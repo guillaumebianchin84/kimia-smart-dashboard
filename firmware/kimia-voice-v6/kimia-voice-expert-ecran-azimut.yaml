@@ -263,14 +263,6 @@ globals:
     type: uint32_t
     restore_value: no
     initial_value: '0'
-  - id: kimia_ui_last_volume
-    type: int
-    restore_value: no
-    initial_value: '-1'
-  - id: kimia_ui_last_bip
-    type: int
-    restore_value: no
-    initial_value: '-1'
   - id: voice_phase
     type: int
     restore_value: no
@@ -1458,9 +1450,6 @@ script:
           condition:
             lambda: 'return id(kimia_face_phase) == 0;'
           then:
-            - lvgl.label.update:
-                id: kimia_lbl_status
-                text: "Bonjour !"
             - lvgl.widget.update:
                 id: kimia_mouth
                 x: 146
@@ -1473,9 +1462,6 @@ script:
           condition:
             lambda: 'return id(kimia_face_phase) == 1;'
           then:
-            - lvgl.label.update:
-                id: kimia_lbl_status
-                text: "Je t'ecoute"
             - lvgl.widget.update:
                 id: kimia_mouth
                 x: 169
@@ -1488,9 +1474,6 @@ script:
           condition:
             lambda: 'return id(kimia_face_phase) == 2;'
           then:
-            - lvgl.label.update:
-                id: kimia_lbl_status
-                text: "Je reflechis..."
             - lvgl.widget.update:
                 id: kimia_mouth
                 x: 170
@@ -1503,9 +1486,6 @@ script:
           condition:
             lambda: 'return id(kimia_face_phase) == 3;'
           then:
-            - lvgl.label.update:
-                id: kimia_lbl_status
-                text: "Je te reponds"
             - lvgl.widget.update:
                 id: kimia_mouth
                 x: 165
@@ -1518,9 +1498,6 @@ script:
           condition:
             lambda: 'return id(kimia_face_phase) == 4;'
           then:
-            - lvgl.label.update:
-                id: kimia_lbl_status
-                text: "Oups..."
             - lvgl.widget.update:
                 id: kimia_mouth
                 x: 159
@@ -2494,34 +2471,6 @@ interval:
             lambda: 'return id(led_ready) && (id(kimia_face_phase) == 0 || id(kimia_face_phase) == 2);'
           then:
             - script.execute: kimia_face_blink
-  - interval: 500ms
-    then:
-      - if:
-          condition:
-            lambda: |-
-              if (!id(led_ready)) return false;
-              const int v = (int) lroundf(id(kimia_media_player).volume * 100.0f);
-              if (v == id(kimia_ui_last_volume)) return false;
-              id(kimia_ui_last_volume) = v;
-              return true;
-          then:
-            - lvgl.label.update:
-                id: kimia_lbl_volume
-                text:
-                  format: "VOL %d%%"
-                  args: ['id(kimia_ui_last_volume)']
-      - if:
-          condition:
-            lambda: |-
-              if (!id(led_ready)) return false;
-              const int b = id(enable_wake_sound).state ? 1 : 0;
-              if (b == id(kimia_ui_last_bip)) return false;
-              id(kimia_ui_last_bip) = b;
-              return true;
-          then:
-            - lvgl.label.update:
-                id: kimia_lbl_sound
-                text: !lambda 'return std::string(id(kimia_ui_last_bip) ? "BIP ON" : "BIP OFF");'
   - interval: 260ms
     then:
       - if:
@@ -2623,17 +2572,6 @@ lvgl:
       skip: false
       bg_color: 0x0B1629
       widgets:
-        - label:
-            x: 145
-            y: 33
-            text: "KIMIA"
-            text_color: 0x55DCC5
-        - label:
-            id: kimia_lbl_status
-            align: TOP_MID
-            y: 65
-            text: "Bonjour !"
-            text_color: 0xF4F9FA
         - obj:
             id: kimia_eye_left
             x: 94
@@ -2685,73 +2623,5 @@ lvgl:
             radius: 5
             bg_color: 0x55DCC5
             border_width: 0
-        # Boutons situes dans la zone utile d'un ecran rond 360 x 360.
-        - button:
-            id: kimia_btn_stop
-            x: 44
-            y: 261
-            width: 65
-            height: 42
-            radius: 13
-            bg_color: 0x1C344B
-            on_click:
-              - script.execute: stop_everything
-            widgets:
-              - label:
-                  align: CENTER
-                  text: "STOP"
-                  text_color: 0xFFFFFF
-        - button:
-            id: kimia_btn_sound
-            x: 113
-            y: 261
-            width: 65
-            height: 42
-            radius: 13
-            bg_color: 0x1C344B
-            on_click:
-              - switch.toggle: enable_wake_sound
-            widgets:
-              - label:
-                  id: kimia_lbl_sound
-                  align: CENTER
-                  text: "BIP ON"
-                  text_color: 0xFFFFFF
-        - button:
-            id: kimia_btn_less
-            x: 182
-            y: 261
-            width: 65
-            height: 42
-            radius: 13
-            bg_color: 0x1C344B
-            on_click:
-              - media_player.volume_down: kimia_media_player
-            widgets:
-              - label:
-                  align: CENTER
-                  text: "-"
-                  text_color: 0xFFFFFF
-        - button:
-            id: kimia_btn_more
-            x: 251
-            y: 261
-            width: 65
-            height: 42
-            radius: 13
-            bg_color: 0x1C344B
-            on_click:
-              - media_player.volume_up: kimia_media_player
-            widgets:
-              - label:
-                  align: CENTER
-                  text: "+"
-                  text_color: 0xFFFFFF
-        - label:
-            id: kimia_lbl_volume
-            x: 151
-            y: 320
-            text: "VOL --%"
-            text_color: 0x92AABD
 
 # FIN DU FICHIER KIMIA - copier jusqu ici
