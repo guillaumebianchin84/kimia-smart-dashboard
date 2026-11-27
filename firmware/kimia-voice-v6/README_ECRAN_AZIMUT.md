@@ -42,9 +42,10 @@ Deux réglages persistants dans HA :
 - Ecran Regard Azimut face avant : valeur d'azimut relevée en parlant face à l'écran.
 - Ecran Regard Inverser gauche droite : corriger le sens sans reflasher.
 
-Boutons tactiles : STOP (script existant), BIP ON/OFF (son d'activation uniquement),
-volume -/+ (lecteur local existant, pas le groupe Sendspin). Le bouton micro
-de démonstration a été remplacé par STOP ; pas de faux mute de confidentialité.
+Page visage épurée à la demande : aucun texte, aucune étiquette de phase, aucun
+bouton visible. Géométrie, couleurs et animations du visage inchangées ;
+les réglages audio restent accessibles dans HA. Le tactile demeure déclaré,
+mais sans action sur cette page.
 
 ## Mise en service
 
