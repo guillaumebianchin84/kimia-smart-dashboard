@@ -16,9 +16,6 @@ substitutions:
   device_name: "kimia-wake-test"
   friendly_name: "KIMIA Voice"
   respeaker_ref: "2026.11.2"
-  # Calibration du regard : angle face avant, sens +/-1 a verifier au banc.
-  face_front_deg: "0"
-  face_gaze_sign: "1"
 
 esphome:
   name: "${device_name}"
@@ -329,6 +326,13 @@ globals:
     initial_value: 'false'
 
 switch:
+  # Calibration du regard, sans ecriture sur le XMOS.
+  - platform: template
+    id: kimia_face_mirror
+    name: "Ecran Regard Inverser gauche droite"
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
   - platform: template
     id: enable_voice_leds
     name: "LEDs assistant vocal"
@@ -342,6 +346,19 @@ switch:
     restore_mode: RESTORE_DEFAULT_ON
 
 number:
+  - platform: template
+    id: kimia_face_front_angle
+    name: "Ecran Regard Azimut face avant"
+    entity_category: config
+    unit_of_measurement: "°"
+    min_value: 0
+    max_value: 359
+    step: 1
+    initial_value: 0
+    restore_value: true
+    optimistic: true
+    update_interval: never
+    mode: box
   - platform: template
     id: led_brightness
     name: "Luminosite LEDs"
@@ -2034,7 +2051,9 @@ script:
       detected_word: string
     then:
       - script.stop: return_to_idle
-      - lambda: id(voice_phase) = 1;
+      - lambda: |-
+          id(voice_phase) = 1;
+          id(kimia_face_error_until) = 0;
       - if:
           condition:
             and:
@@ -2352,8 +2371,10 @@ interval:
                 }
                 // Uniquement CTRL_DONE valide : reutiliser le filtre circulaire existant.
                 // Aucun appel I2C supplementaire. En erreur/RETRY, conserver la cible.
-                const float face_angle = (beam - 5.0f) * M_PI / 6.0f - (${face_front_deg}) * M_PI / 180.0f;
-                id(kimia_gaze_target) = fmaxf(-1.0f, fminf(1.0f, (${face_gaze_sign}) * sinf(face_angle)));
+                const float front = id(kimia_face_front_angle).state;
+                const float face_angle = (beam - 5.0f) * M_PI / 6.0f - (std::isfinite(front) ? front : 0.0f) * M_PI / 180.0f;
+                const float sign = id(kimia_face_mirror).state ? -1.0f : 1.0f;
+                id(kimia_gaze_target) = fmaxf(-1.0f, fminf(1.0f, sign * sinf(face_angle)));
                 ESP_LOGD("kimia_led", "Azimut : %.1f degres, position filtree : %.2f",
                          radians * 180.0f / M_PI, beam);
               }
