@@ -1,6 +1,6 @@
 # KIMIA Voice V6 - integration ecran / azimut - candidat de banc 2026-11-27
 # Base exacte Expert Nabu 20241205.4 sans polling (2275 lignes).
-# Aucun changement de bus audio XVF ni des reglages Expert. Wi-Fi via secrets.
+# Aucun changement de bus audio XVF ni des reglages Expert. Wi-Fi identique au prototype XVF.
 # KIMIA Voice - STOP local, OK_ACTION silencieux, LEDs rapides, GPIO5/6
 # XVF3800 XMOS 1.0.9, I2S master 48 kHz
 # DIAGNOSTIC I2C : lecture azimut en deux transactions STOP/START (Seeed).
@@ -68,7 +68,7 @@ logger:
   baud_rate: 115200
 
 wifi:
-  ssid: !secret wifi_ssid
+  ssid: "Freebox-crack987-2"
   password: !secret wifi_password
   power_save_mode: none
   reboot_timeout: 0s
