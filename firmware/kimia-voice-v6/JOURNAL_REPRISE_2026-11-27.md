@@ -90,3 +90,21 @@ Driver mipi_spi preset ESP-VOCAT : même contrôleur ST77916, séquence d'initia
 6. Plus tard seulement : essai des deux résistances pull-up supplémentaires, ou mesures oscilloscope comparatives si disponible. Pas d'achat d'oscilloscope nécessaire.
 
 **Instruction de reprise :** « Reprends KIMIA Voice V6 à partir de ce journal, du YAML sur la branche et des nouveaux logs. Ne refais pas les essais I2C déjà effectués ; garde le visage original sans textes ni boutons et ne touche pas à la branche main. Priorité au fonctionnement réel de l'écran avec le vocal. »
+
+## 9. Mise à jour après le premier essai du firmware intégré — 27/11, 20:56
+
+Le premier candidat 2627 lignes a effectivement compilé le 27/11 à 20:41:26 et démarré. Wi-Fi/API/HA et Sendspin connectés, 8 Mo de PSRAM, deux bus I2C récupérés, BME280 détecté à 0x76. Le tactile 0x15 n'apparaît pas dans l'extrait du scan. XVF 1.0.9 annoncé, pas de FAILED XVF visible dans cet extrait. QSPI initialisé, mais écran complètement noir signalé par Guillaume. Le log ne prouve pas l'absence de rétroéclairage électrique ; pas encore de mesures tension. Avertissements ring buffer wake-word pendant le dump de configuration.
+
+**Erreur de source identifiée :** le premier candidat avait été dérivé d'une ancienne maquette visage et d'un pilote écran expérimental. La vraie référence matérielle opérationnelle validée le 08/11 est [V16 écran/tactile/BME280](https://github.com/guillaumebianchin84/kimia-smart-dashboard/blob/feature/kimia-screen-esp32s3-20261107/firmware/kimia-screen-esp32s3/16_slide_mesures_bme280_valide_fige.yaml), blob `674cffa891593994b5e6acf4a16260175a9eace9`. Elle documente déjà un écran noir quand reset_pin GPIO18 est utilisé pour le CST816S, et le débit QSPI validé est 3 MHz, non 20 MHz.
+
+### Nouveau candidat à installer (remplace le premier candidat écran)
+
+[**kimia-voice-expert-ecran-v16-azimut.yaml**](./kimia-voice-expert-ecran-v16-azimut.yaml) — 3253 lignes, commit `b8d31d96d4506aa39869193fa77842153654ff1e`, blob `7038c88aa91ee66e50fc237e7f08406a3ee80aed`. Ancien candidat conservé pour comparaison et retour arrière. Pas de modification main ni du programme V16 figé.
+
+- Blocs SPI et display strictement identiques à la V16 validée : ESP-VOCAT, GPIO10–16, QSPI 3 MHz. Rétroéclairage GPIO17, ALWAYS_ON, entité HA conservée.
+- CST816S GPIO21 IRQ, skip_probe true, **aucun pilotage de GPIO18**. Pas de changement des deux bus : XVF GPIO5/6, périphériques GPIO4/9.
+- Visage V16 authentique (yeux turquoise 116×116, pupilles 28×34) : géométrie et couleurs initiales comparées à la source, identiques. Étiquette de phase supprimée uniquement. Animations V16 reprises : clignements aléatoires, mouvements au repos, écoute verticale, réflexion circulaire, bouche 4 niveaux à 200 ms. Le décalage horizontal d'azimut est intégré aux animations actives. Les états réels remplacent le swipe de démonstration ; tap court ouvre la page BME280 validée, retour après 12 s. Veille automatique 120 s désactivée temporairement pour distinguer l'écran noir d'une veille normale. Aucun radar ajouté.
+- BME280 V16, 0x76, oversampling 2x, intervalle 60s, valeurs sur la page de mesures et HA.
+- Vérification statique après relecture GitHub : 26 blocs de configuration (dont audio, réseau, I2C, wake-word, VA) inchangés par rapport au premier candidat ; scripts et boucle audio/I2C conservés, aucune référence C++ id() non déclarée détectée, aucun doublon de clé racine détecté. Ces contrôles ne remplacent pas la compilation ESPHome.
+- **Nouveau candidat non compilé/non flashé à ce point.** Prochaine étape : compiler ce nouveau fichier, vérifier visuellement le rétroéclairage et le visage, puis scan tactile/BME et test vocal. En cas d'écran encore noir, mesurer VCC, GND, BL GPIO17 à pleine luminosité et LCD_RST GPIO16 ; vérifier la liaison TP_RST, laissée non pilotée conformément à la V16, sans multiplier les changements logiciels. Ne pas ajouter les pull-up XVF avant ce test.
+
