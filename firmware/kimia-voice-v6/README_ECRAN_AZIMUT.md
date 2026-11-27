@@ -51,8 +51,8 @@ mais sans action sur cette page.
 
 1. Sauvegarder le YAML actuellement installé.
 2. Copier le fichier complet dans ESPHome. Conserver le nom de noeud kimia-wake-test
-   pour l'OTA du prototype. Le SSID personnel n'est pas publié : ajouter
-   `wifi_ssid` dans le secrets.yaml local s'il manque (wifi_password déjà utilisé).
+   pour l'OTA du prototype. La configuration Wi-Fi est identique au firmware XVF de test ; conserver
+   le secret local `wifi_password`. Aucun secret `wifi_ssid` supplémentaire requis.
 3. Lancer `esphome config`, puis `esphome compile` avec ESPHome 2026.11.1.
    Aucun flash automatique. Le preset ESP-VOCAT utilise le même contrôleur
    ST77916, mais sa séquence d'initialisation n'est pas validée sur ce panneau Waveshare.
