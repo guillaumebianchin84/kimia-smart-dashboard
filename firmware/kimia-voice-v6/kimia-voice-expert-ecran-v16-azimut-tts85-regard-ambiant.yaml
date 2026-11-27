@@ -1803,7 +1803,8 @@ script:
           then:
             - lvgl.widget.update:
                 id: [kimia_pupil_left, kimia_pupil_right]
-                x: !lambda return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 44;
+                x: !lambda |-
+                  return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 44;
                 y: 27
       - if:
           condition:
@@ -1811,7 +1812,8 @@ script:
           then:
             - lvgl.widget.update:
                 id: [kimia_pupil_left, kimia_pupil_right]
-                x: !lambda return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 55;
+                x: !lambda |-
+                  return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 55;
                 y: 31
       - if:
           condition:
@@ -1819,7 +1821,8 @@ script:
           then:
             - lvgl.widget.update:
                 id: [kimia_pupil_left, kimia_pupil_right]
-                x: !lambda return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 59;
+                x: !lambda |-
+                  return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 59;
                 y: 41
       - if:
           condition:
@@ -1827,7 +1830,8 @@ script:
           then:
             - lvgl.widget.update:
                 id: [kimia_pupil_left, kimia_pupil_right]
-                x: !lambda return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 55;
+                x: !lambda |-
+                  return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 55;
                 y: 51
       - if:
           condition:
@@ -1835,7 +1839,8 @@ script:
           then:
             - lvgl.widget.update:
                 id: [kimia_pupil_left, kimia_pupil_right]
-                x: !lambda return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 44;
+                x: !lambda |-
+                  return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 44;
                 y: 55
       - if:
           condition:
@@ -1843,7 +1848,8 @@ script:
           then:
             - lvgl.widget.update:
                 id: [kimia_pupil_left, kimia_pupil_right]
-                x: !lambda return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 33;
+                x: !lambda |-
+                  return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 33;
                 y: 51
       - if:
           condition:
@@ -1851,7 +1857,8 @@ script:
           then:
             - lvgl.widget.update:
                 id: [kimia_pupil_left, kimia_pupil_right]
-                x: !lambda return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 29;
+                x: !lambda |-
+                  return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 29;
                 y: 41
       - if:
           condition:
@@ -1859,7 +1866,8 @@ script:
           then:
             - lvgl.widget.update:
                 id: [kimia_pupil_left, kimia_pupil_right]
-                x: !lambda return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 33;
+                x: !lambda |-
+                  return id(kimia_gaze_tracking) || id(kimia_gaze_returning) ? 44 + (int) lroundf(id(kimia_gaze_offset)) : 33;
                 y: 31
 
   # Mouvement de bouche en quatre niveaux, test DEMO sans vrai son.
