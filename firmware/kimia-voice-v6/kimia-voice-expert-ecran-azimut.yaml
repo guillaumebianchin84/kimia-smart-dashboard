@@ -1,0 +1,2736 @@
+# KIMIA Voice V6 - integration ecran / azimut - candidat de banc 2026-11-27
+# Base exacte Expert Nabu 20241205.4 sans polling (2275 lignes).
+# Aucun changement de bus audio XVF ni des reglages Expert. Wi-Fi via secrets.
+# KIMIA Voice - STOP local, OK_ACTION silencieux, LEDs rapides, GPIO5/6
+# XVF3800 XMOS 1.0.9, I2S master 48 kHz
+# DIAGNOSTIC I2C : lecture azimut en deux transactions STOP/START (Seeed).
+# Pas de delai volontaire entre ecriture et lecture; timeout 13 ms.
+# Ajouts : diagnostic codec, son de reveil local et deux gains analogiques reglables.
+# Aucun gain force au demarrage, pas de sauvegarde ni de polling I2C supplementaire.
+# EQ DAC experimental, commande manuelle en veille, avec bypass et verification.
+# Extension ECOUTE : commandes officielles Seeed/XMOS, lecture avant ecriture.
+# Reglages DSP non forces au premier boot. Sauvegarde ESP locale uniquement.
+# Sources : https://wiki.seeedstudio.com/respeaker_xvf_3800_i2c_list/
+# https://www.xmos.com/documentation/XM-014888-PC/html/modules/fwk_xvf/doc/user_guide/AA_control_command_appendix.html
+substitutions:
+  device_name: "kimia-wake-test"
+  friendly_name: "KIMIA Voice"
+  respeaker_ref: "2026.11.2"
+  # Calibration du regard : angle face avant, sens +/-1 a verifier au banc.
+  face_front_deg: "0"
+  face_gaze_sign: "1"
+
+esphome:
+  name: "${device_name}"
+  friendly_name: "${friendly_name}"
+  on_boot:
+    priority: -100
+    then:
+      - delay: 3s
+      - lambda: id(led_ready) = true;
+      - micro_wake_word.enable_model: okay_nabu
+      - micro_wake_word.enable_model: stop_wake
+      - if:
+          condition:
+            not:
+              voice_assistant.is_running:
+          then:
+            - script.execute: return_to_idle
+      - script.execute: read_audio_gain
+      - lambda: id(eq_status).publish_state("EQ non programme, son original");
+      - lambda: |-
+          { const float v = id(listen_nabu).state; if (std::isfinite(v)) { id(okay_nabu).set_probability_cutoff((uint8_t)(v * 255.0f / 100.0f)); } }
+          { const float v = id(listen_stop).state; if (std::isfinite(v)) { id(stop_wake).set_probability_cutoff((uint8_t)(v * 255.0f / 100.0f)); } }
+          { const float v = id(listen_stt_gain).state; if (std::isfinite(v)) { id(va).set_volume_multiplier(v); } }
+          { const float v = id(listen_ha_agc).state; if (std::isfinite(v)) { id(va).set_auto_gain((uint8_t)v); } }
+          { const float v = id(listen_ha_noise).state; if (std::isfinite(v)) { id(va).set_noise_suppression_level((uint8_t)v); } }
+          id(listen_status).publish_state("Ecoute : appuyer sur Lire les reglages XMOS");
+      - if:
+          condition:
+            lambda: return id(listen_saved_mask) != 0;
+          then:
+            - script.execute:
+                id: listen_dsp_batch
+                operation: 2
+      - logger.log: "KIMIA : ASSISTANT DEMARRE"
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  cpu_frequency: 240MHz
+  framework:
+    type: esp-idf
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:
+  level: DEBUG
+  baud_rate: 115200
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none
+  reboot_timeout: 0s
+
+api:
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/formatBCE/Respeaker-ESPHome-integration
+      ref: "${respeaker_ref}"
+    components:
+      - respeaker_xvf3800
+      - aic3104
+      - decimator
+    refresh: 0s
+
+# BUS I2C - retour aux broches d'Ikabot
+# Pas de scan ou de polling permanent.
+i2c:
+  - id: internal_i2c
+    sda: GPIO5
+    scl: GPIO6
+    frequency: 400kHz
+    timeout: 13ms
+    scan: false
+  # Bus independant : tactile et capteur, aucun changement du bus XVF.
+  - id: peripherals_i2c
+    sda: GPIO4
+    scl: GPIO9
+    frequency: 100kHz
+    scan: true
+
+# Initialisation DSP conservee; LEDs independantes de l'etat FAILED.
+respeaker_xvf3800:
+  id: respeaker
+  address: 0x2C
+  i2c_id: internal_i2c
+
+audio_dac:
+  - platform: aic3104
+    id: aic3104_dac
+    i2c_id: internal_i2c
+
+# AUDIO I2S - configuration validee, inchangee
+i2s_audio:
+  - id: i2s_input
+    i2s_lrclk_pin:
+      number: GPIO7
+      allow_other_uses: true
+    i2s_bclk_pin:
+      number: GPIO8
+      allow_other_uses: true
+  - id: i2s_output
+    i2s_lrclk_pin:
+      number: GPIO7
+      allow_other_uses: true
+    i2s_bclk_pin:
+      number: GPIO8
+      allow_other_uses: true
+
+microphone:
+  - platform: i2s_audio
+    id: i2s_mics_raw
+    i2s_audio_id: i2s_input
+    i2s_din_pin: GPIO1
+    adc_type: external
+    pdm: false
+    sample_rate: 48000
+    bits_per_sample: 32bit
+    i2s_mode: secondary
+    channel: stereo
+  - platform: decimator
+    id: i2s_mics
+    microphone:
+      microphone: i2s_mics_raw
+      channels: [0, 1]
+
+speaker:
+  - platform: i2s_audio
+    id: i2s_audio_speaker
+    i2s_audio_id: i2s_output
+    i2s_dout_pin: GPIO2
+    dac_type: external
+    audio_dac: aic3104_dac
+    sample_rate: 48000
+    bits_per_sample: 32bit
+    i2s_mode: secondary
+    channel: stereo
+    timeout: never
+    buffer_duration: 100ms
+  - platform: mixer
+    id: mixing_speaker
+    output_speaker: i2s_audio_speaker
+    num_channels: 2
+    task_stack_in_psram: true
+    source_speakers:
+      - id: announcement_mixing_input
+        timeout: never
+      - id: media_mixing_input
+        timeout: never
+  - platform: resampler
+    id: announcement_resampling_speaker
+    output_speaker: announcement_mixing_input
+    sample_rate: 48000
+    bits_per_sample: 16
+  - platform: resampler
+    id: media_resampling_speaker
+    output_speaker: media_mixing_input
+    sample_rate: 48000
+    bits_per_sample: 16
+
+# MUSIC ASSISTANT / SENDSPIN - inchange
+sendspin:
+  id: sendspin_hub
+  task_stack_in_psram: false
+
+audio_file:
+  - id: kimia_wake_sound
+    file: https://github.com/esphome/home-assistant-voice-pe/raw/dev/sounds/wake_word_triggered.flac
+
+media_source:
+  - platform: audio_file
+    id: wake_file_source
+  - platform: audio_http
+    id: http_announcement_source
+    buffer_size: 250000
+  - platform: audio_http
+    id: http_media_source
+    buffer_size: 500000
+  - platform: sendspin
+    id: sendspin_media_source
+    codecs: [FLAC, PCM]
+
+media_player:
+  - platform: sendspin
+    id: sendspin_group_media_player
+  - platform: speaker_source
+    id: kimia_media_player
+    name: "Media Player"
+    announcement_pipeline:
+      format: FLAC
+      num_channels: 1
+      sample_rate: 48000
+      speaker: announcement_resampling_speaker
+      sources:
+        - http_announcement_source
+        - wake_file_source
+    media_pipeline:
+      format: FLAC
+      num_channels: 2
+      sample_rate: 48000
+      speaker: media_resampling_speaker
+      sources:
+        - http_media_source
+        - sendspin_media_source
+    volume_min: 0.0
+    volume_max: 1.0
+    volume_increment: 0.05
+
+# 0 = repos, 1 = ecoute, 2 = reflexion, 3 = reponse
+globals:
+  - id: kimia_face_phase
+    type: int
+    restore_value: no
+    initial_value: '-1'
+  - id: kimia_mouth_is_open
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_gaze_target
+    type: float
+    restore_value: no
+    initial_value: '0.0f'
+  - id: kimia_gaze_x
+    type: int
+    restore_value: no
+    initial_value: '18'
+  - id: kimia_gaze_position
+    type: float
+    restore_value: no
+    initial_value: '18.0f'
+  - id: kimia_face_idle_since
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_face_error_until
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_ui_last_volume
+    type: int
+    restore_value: no
+    initial_value: '-1'
+  - id: kimia_ui_last_bip
+    type: int
+    restore_value: no
+    initial_value: '-1'
+  - id: voice_phase
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: stop_started_at
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: stop_in_progress
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: led_ready
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+
+  - id: listen_original
+    type: std::array<float, 23>
+    restore_value: yes
+    initial_value: 'std::array<float, 23>{}'
+  - id: listen_saved
+    type: std::array<float, 23>
+    restore_value: yes
+    initial_value: 'std::array<float, 23>{}'
+  - id: listen_original_mask
+    type: uint32_t
+    restore_value: yes
+    initial_value: '0'
+  - id: listen_saved_mask
+    type: uint32_t
+    restore_value: yes
+    initial_value: '0'
+  - id: listen_batch_active
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: listen_index
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: listen_ok_count
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: listen_err_count
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: listen_last_ok
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+
+switch:
+  - platform: template
+    id: enable_voice_leds
+    name: "LEDs assistant vocal"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
+  - platform: template
+    id: enable_wake_sound
+    name: "Son activation ecoute"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
+number:
+  - platform: template
+    id: led_brightness
+    name: "Luminosite LEDs"
+    min_value: 5
+    max_value: 100
+    step: 5
+    initial_value: 35
+    restore_value: true
+    optimistic: true
+    unit_of_measurement: "%"
+
+  # Valeur initiale d'affichage issue du dernier diagnostic (+3 dB).
+  # Le script de lecture la synchronise avec le codec au demarrage.
+  - platform: template
+    id: gain_headphones
+    name: "Gain analogique casque"
+    min_value: 0
+    max_value: 9
+    step: 1
+    initial_value: 3
+    optimistic: false
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "dB"
+    set_action:
+      - script.execute:
+          id: set_audio_gain
+          line_out: false
+          gain_db: !lambda return (int) x;
+
+  - platform: template
+    id: gain_line_out
+    name: "Gain analogique LINE OUT"
+    min_value: 0
+    max_value: 9
+    step: 1
+    initial_value: 3
+    optimistic: false
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "dB"
+    set_action:
+      - script.execute:
+          id: set_audio_gain
+          line_out: true
+          gain_db: !lambda return (int) x;
+
+  - platform: template
+    id: eq_bass
+    name: "EQ Graves"
+    min_value: -6
+    max_value: 6
+    step: 1
+    initial_value: 0
+    optimistic: true
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "dB"
+
+  - platform: template
+    id: eq_mid
+    name: "EQ Mediums"
+    min_value: -6
+    max_value: 6
+    step: 1
+    initial_value: 0
+    optimistic: true
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "dB"
+
+  - platform: template
+    id: eq_treble
+    name: "EQ Aigus"
+    min_value: -6
+    max_value: 6
+    step: 1
+    initial_value: 0
+    optimistic: true
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "dB"
+
+  - platform: template
+    id: eq_hpf
+    name: "EQ Passe-haut (0 = arret)"
+    min_value: 0
+    max_value: 200
+    step: 20
+    initial_value: 0
+    optimistic: true
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "Hz"
+
+  # ECOUTE : commandes independantes, valeurs DSP inconnues avant lecture.
+  - platform: template
+    id: listen_nabu
+    name: "Ecoute Seuil OK Nabu"
+    min_value: 20
+    max_value: 95
+    step: 1
+    initial_value: 70
+    optimistic: true
+    restore_value: true
+    mode: slider
+    update_interval: never
+    unit_of_measurement: "%"
+    set_action:
+      - lambda: |-
+          const float v = x;
+          id(okay_nabu).set_probability_cutoff((uint8_t)(v * 255.0f / 100.0f));
+          ESP_LOGI("listen_sw", "nabu = %.2f", v);
+    on_value:
+      - component.update: wake_word_sensitivity
+
+  - platform: template
+    id: listen_stop
+    name: "Ecoute Seuil STOP"
+    min_value: 20
+    max_value: 95
+    step: 1
+    initial_value: 50
+    optimistic: true
+    restore_value: true
+    mode: slider
+    update_interval: never
+    unit_of_measurement: "%"
+    set_action:
+      - lambda: |-
+          const float v = x;
+          id(stop_wake).set_probability_cutoff((uint8_t)(v * 255.0f / 100.0f));
+          ESP_LOGI("listen_sw", "stop = %.2f", v);
+
+  - platform: template
+    id: listen_stt_gain
+    name: "Ecoute Gain logiciel STT"
+    min_value: 0.5
+    max_value: 4
+    step: 0.1
+    initial_value: 1
+    optimistic: true
+    restore_value: true
+    mode: slider
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - lambda: |-
+          const float v = x;
+          id(va).set_volume_multiplier(v);
+          ESP_LOGI("listen_sw", "stt_gain = %.2f", v);
+
+  - platform: template
+    id: listen_ha_agc
+    name: "Ecoute AGC logiciel HA"
+    min_value: 0
+    max_value: 31
+    step: 1
+    initial_value: 0
+    optimistic: true
+    restore_value: true
+    mode: slider
+    update_interval: never
+    unit_of_measurement: "dBFS"
+    set_action:
+      - lambda: |-
+          const float v = x;
+          id(va).set_auto_gain((uint8_t)v);
+          ESP_LOGI("listen_sw", "ha_agc = %.2f", v);
+
+  - platform: template
+    id: listen_ha_noise
+    name: "Ecoute Reduction bruit HA"
+    min_value: 0
+    max_value: 4
+    step: 1
+    initial_value: 0
+    optimistic: true
+    restore_value: true
+    mode: slider
+    update_interval: never
+    set_action:
+      - lambda: |-
+          const float v = x;
+          id(va).set_noise_suppression_level((uint8_t)v);
+          ESP_LOGI("listen_sw", "ha_noise = %.2f", v);
+
+  - platform: template
+    id: listen_mic_gain
+    name: "Ecoute Gain micro XMOS"
+    min_value: 0.1
+    max_value: 200
+    step: 0.1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 0
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_asr_gain
+    name: "Ecoute Gain ASR"
+    min_value: 0.1
+    max_value: 100
+    step: 0.1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 1
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_max
+    name: "Ecoute Gain AGC max"
+    min_value: 1
+    max_value: 1000
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 2
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_target
+    name: "Ecoute Cible AGC"
+    min_value: -80
+    max_value: 0
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "dBov"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 3
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_on
+    name: "Ecoute AGC (0=OFF, 1=ON)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 4
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_current
+    name: "Ecoute Gain AGC courant / fixe"
+    min_value: 1
+    max_value: 1000
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 5
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_time
+    name: "Ecoute AGC temps lent"
+    min_value: 0.5
+    max_value: 4
+    step: 0.1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "s"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 6
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_fast
+    name: "Ecoute AGC temps rapide"
+    min_value: 0.05
+    max_value: 4
+    step: 0.05
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "s"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 7
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_limiter_on
+    name: "Ecoute Limiteur (0=OFF, 1=ON)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 8
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_limiter_power
+    name: "Ecoute Limiteur puissance"
+    min_value: -80
+    max_value: 0
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "dBov"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 9
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_noise_static
+    name: "Ecoute Bruit fixe (gain residuel)"
+    min_value: 0
+    max_value: 1
+    step: 0.01
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 10
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_noise_dynamic
+    name: "Ecoute Bruit variable (gain residuel)"
+    min_value: 0
+    max_value: 1
+    step: 0.01
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 11
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_echo_on
+    name: "Ecoute Echo residuel (0=OFF, 1=ON)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 12
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_echo_gamma
+    name: "Ecoute Echo intensite"
+    min_value: 0
+    max_value: 2
+    step: 0.05
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 13
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_echo_tail
+    name: "Ecoute Echo queue"
+    min_value: 0
+    max_value: 2
+    step: 0.05
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 14
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_echo_nl
+    name: "Ecoute Echo non lineaire"
+    min_value: 0
+    max_value: 5
+    step: 0.05
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 15
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_echo_nl_on
+    name: "Ecoute Echo NL attenuation (0/1)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 16
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_double_talk
+    name: "Ecoute Double parole (0-5 ou 10-15)"
+    min_value: 0
+    max_value: 15
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 17
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_mic_hpf
+    name: "Ecoute Passe-haut micro (0-4)"
+    min_value: 0
+    max_value: 4
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 18
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_ref_gain
+    name: "Ecoute Gain reference AEC"
+    min_value: 0.1
+    max_value: 16
+    step: 0.1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 19
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_ref_delay
+    name: "Ecoute Couplage PCD AEC"
+    min_value: 0
+    max_value: 1
+    step: 0.01
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 20
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_aec_bypass
+    name: "Ecoute Bypass AEC (0=actif, 1=bypass)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 21
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_route_stt
+    name: "Ecoute Route STT (0=comms, 1=ASR)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 22
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+button:
+  - platform: restart
+    id: kimia_restart_button
+    name: "Redemarrer KIMIA"
+  - platform: template
+    name: "STOP KIMIA"
+    on_press:
+      - script.execute: stop_everything
+
+  - platform: template
+    name: "Diagnostic gain audio"
+    entity_category: diagnostic
+    on_press:
+      - script.execute: read_audio_gain
+
+  - platform: template
+    name: "EQ Appliquer"
+    on_press:
+      - script.execute:
+          id: apply_codec_eq
+          bypass: false
+
+  - platform: template
+    name: "EQ Bypass (son original)"
+    on_press:
+      - script.execute:
+          id: apply_codec_eq
+          bypass: true
+
+  - platform: template
+    name: "EQ Neutre"
+    on_press:
+      - lambda: |-
+          id(eq_bass).publish_state(0);
+          id(eq_mid).publish_state(0);
+          id(eq_treble).publish_state(0);
+          id(eq_hpf).publish_state(0);
+      - script.execute:
+          id: apply_codec_eq
+          bypass: true
+
+  - platform: template
+    name: "EQ Profil voix claire"
+    on_press:
+      - lambda: |-
+          id(eq_bass).publish_state(-3);
+          id(eq_mid).publish_state(3);
+          id(eq_treble).publish_state(2);
+          id(eq_hpf).publish_state(120);
+      - script.execute:
+          id: apply_codec_eq
+          bypass: false
+
+  - platform: template
+    name: "EQ Profil musique"
+    on_press:
+      - lambda: |-
+          id(eq_bass).publish_state(2);
+          id(eq_mid).publish_state(0);
+          id(eq_treble).publish_state(2);
+          id(eq_hpf).publish_state(100);
+      - script.execute:
+          id: apply_codec_eq
+          bypass: false
+
+  - platform: template
+    name: "EQ Profil graves renforces"
+    on_press:
+      - lambda: |-
+          id(eq_bass).publish_state(3);
+          id(eq_mid).publish_state(0);
+          id(eq_treble).publish_state(0);
+          id(eq_hpf).publish_state(100);
+      - script.execute:
+          id: apply_codec_eq
+          bypass: false
+
+  - platform: template
+    name: "Ecoute Lire les reglages XMOS"
+    on_press:
+      - script.execute:
+          id: listen_dsp_batch
+          operation: 0
+
+  - platform: template
+    name: "Ecoute Reappliquer reglages memorises"
+    on_press:
+      - script.execute:
+          id: listen_dsp_batch
+          operation: 2
+
+  - platform: template
+    name: "Ecoute Restaurer valeurs XMOS initiales"
+    on_press:
+      - script.execute:
+          id: listen_dsp_batch
+          operation: 3
+
+  - platform: template
+    name: "Ecoute Profil Standard"
+    on_press:
+      - number.set:
+          id: listen_nabu
+          value: 70
+      - number.set:
+          id: listen_stop
+          value: 50
+      - number.set:
+          id: listen_stt_gain
+          value: 1
+      - number.set:
+          id: listen_ha_agc
+          value: 0
+      - number.set:
+          id: listen_ha_noise
+          value: 0
+
+  - platform: template
+    name: "Ecoute Profil Longue distance (essai)"
+    on_press:
+      - number.set:
+          id: listen_nabu
+          value: 60
+      - number.set:
+          id: listen_stop
+          value: 45
+      - number.set:
+          id: listen_stt_gain
+          value: 1.2
+      - number.set:
+          id: listen_ha_agc
+          value: 0
+      - number.set:
+          id: listen_ha_noise
+          value: 0
+
+  - platform: template
+    name: "Ecoute Profil Bruit ambiant (essai)"
+    on_press:
+      - number.set:
+          id: listen_nabu
+          value: 80
+      - number.set:
+          id: listen_stop
+          value: 65
+      - number.set:
+          id: listen_stt_gain
+          value: 1
+      - number.set:
+          id: listen_ha_agc
+          value: 0
+      - number.set:
+          id: listen_ha_noise
+          value: 1
+
+  - platform: template
+    name: "Ecoute Profil Nuit (essai)"
+    on_press:
+      - number.set:
+          id: listen_nabu
+          value: 55
+      - number.set:
+          id: listen_stop
+          value: 45
+      - number.set:
+          id: listen_stt_gain
+          value: 1
+      - number.set:
+          id: listen_ha_agc
+          value: 0
+      - number.set:
+          id: listen_ha_noise
+          value: 0
+
+text_sensor:
+  - platform: template
+    id: eq_status
+    name: "Etat equaliseur audio"
+    update_interval: never
+
+  - platform: template
+    id: listen_status
+    name: "Etat reglages ecoute"
+    update_interval: never
+
+# Presets OK Nabu : le seuil numerique Expert reste la source de verite.
+# Seuils repris d'Ikabot (modele 20241226.3), a valider sur 20241205.4.
+# Le select affiche le preset le plus proche si le seuil est regle manuellement.
+# Aucune transaction I2C : lecture locale de l'entite number uniquement.
+select:
+  - platform: template
+    name: "Wake word sensitivity"
+    id: wake_word_sensitivity
+    entity_category: config
+    optimistic: false
+    options:
+      - Slightly sensitive
+      - Moderately sensitive
+      - Very sensitive
+    update_interval: never
+    lambda: |-
+      const float v = id(listen_nabu).state;
+      if (!std::isfinite(v)) return {};
+      if (v >= 77.0f) return std::string("Slightly sensitive");
+      if (v >= 62.5f) return std::string("Moderately sensitive");
+      return std::string("Very sensitive");
+    set_action:
+      - number.set:
+          id: listen_nabu
+          value: !lambda |-
+            if (x == "Slightly sensitive") return 85.0f;
+            if (x == "Moderately sensitive") return 69.0f;
+            return 56.0f;
+
+micro_wake_word:
+  id: mww
+  microphone:
+    microphone: i2s_mics
+    channels: 1
+    gain_factor: 1
+  stop_after_detection: false
+  models:
+    - model: https://github.com/OHF-Voice/micro-wake-word/releases/download/okay_nabu_20241205.4/okay_nabu.json
+      id: okay_nabu
+      probability_cutoff: 0.70
+    - model: https://github.com/OHF-Voice/micro-wake-word/releases/download/stop/stop.json
+      id: stop_wake
+      probability_cutoff: 0.50
+      internal: true
+  on_wake_word_detected:
+    - if:
+        condition:
+          lambda: return wake_word == "Stop" || wake_word == "stop" || wake_word == "STOP";
+        then:
+          - script.execute: stop_everything
+        else:
+          - logger.log:
+              level: WARN
+              format: "========== OK NABU DETECTE =========="
+          - if:
+              condition:
+                and:
+                  - lambda: return !id(stop_in_progress);
+                  - voice_assistant.connected:
+                  - not:
+                      voice_assistant.is_running:
+                  - not:
+                      script.is_running: start_listening_with_sound
+              then:
+                - script.execute:
+                    id: start_listening_with_sound
+                    detected_word: !lambda return wake_word;
+              else:
+                - logger.log: "Assistant indisponible ou deja actif"
+
+voice_assistant:
+  id: va
+  microphone:
+    microphone: i2s_mics
+    channels: 0
+  media_player: kimia_media_player
+  micro_wake_word: mww
+  use_wake_word: false
+  noise_suppression_level: 0
+  auto_gain: 0 dbfs
+  volume_multiplier: 1.0
+
+  on_client_connected:
+    - logger.log: "KIMIA : HOME ASSISTANT CONNECTE"
+    - if:
+        condition:
+          not:
+            voice_assistant.is_running:
+        then:
+          - script.execute: return_to_idle
+
+  on_client_disconnected:
+    - script.stop: start_listening_with_sound
+    - voice_assistant.stop:
+    - script.execute: leds_off
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress);
+        then:
+          - script.execute: return_to_idle
+
+  on_start:
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress);
+        then:
+          - script.stop: return_to_idle
+          - mixer_speaker.apply_ducking:
+              id: announcement_mixing_input
+              decibel_reduction: 0
+              duration: 0s
+          - mixer_speaker.apply_ducking:
+              id: media_mixing_input
+              decibel_reduction: 20
+              duration: 0s
+        else:
+          - voice_assistant.stop:
+
+  on_listening:
+    - lambda: if (!id(stop_in_progress)) id(voice_phase) = 1;
+    - logger.log: "KIMIA : ECOUTE"
+
+  on_stt_vad_start:
+    - lambda: if (!id(stop_in_progress)) id(voice_phase) = 1;
+
+  on_stt_vad_end:
+    - lambda: if (!id(stop_in_progress)) id(voice_phase) = 2;
+    - logger.log: "KIMIA : REFLEXION"
+
+  on_stt_end:
+    - lambda: |-
+        ESP_LOGI("kimia", "COMMANDE : %s", x.c_str());
+
+  on_tts_start:
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress);
+        then:
+          - script.stop: return_to_idle
+          - lambda: |-
+              std::string response = x;
+              const auto first = response.find_first_not_of(" \t\r\n");
+              const auto last = response.find_last_not_of(" \t\r\n");
+              if (first != std::string::npos)
+                response = response.substr(first, last - first + 1);
+              else
+                response.clear();
+              id(voice_phase) = 3;
+              if (response == "OK_ACTION") {
+                // Canal annonce uniquement : laisser le TTS se terminer
+                // sans voix audible, sans toucher au volume DAC ni a la musique.
+                id(announcement_mixing_input).apply_ducking(120, 0);
+                ESP_LOGI("kimia", "OK_ACTION -> annonce silencieuse");
+              } else {
+                id(announcement_mixing_input).apply_ducking(0, 0);
+                ESP_LOGI("kimia", "REPONSE : %s", x.c_str());
+              }
+        else:
+          - voice_assistant.stop:
+
+  on_end:
+    # on_end correspond a la fin du pipeline HA, pas toujours a la
+    # fin de la lecture ni a la fin de la conversation continue.
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress);
+        then:
+          - script.execute: return_to_idle
+
+  on_error:
+    - lambda: |-
+        if (!id(stop_in_progress)) id(kimia_face_error_until) = millis() + 2000U;
+        ESP_LOGW("kimia", "ERREUR : %s - %s",
+                 code.c_str(), message.c_str());
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress);
+        then:
+          - script.execute: return_to_idle
+
+script:
+  - id: kimia_face_refresh
+    mode: restart
+    then:
+      - lambda: id(kimia_mouth_is_open) = false;
+      - if:
+          condition:
+            lambda: 'return id(kimia_face_phase) == 0;'
+          then:
+            - lvgl.label.update:
+                id: kimia_lbl_status
+                text: "Bonjour !"
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 146
+                y: 222
+                width: 68
+                height: 9
+                radius: 5
+                bg_color: 0x55DCC5
+      - if:
+          condition:
+            lambda: 'return id(kimia_face_phase) == 1;'
+          then:
+            - lvgl.label.update:
+                id: kimia_lbl_status
+                text: "Je t'ecoute"
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 169
+                y: 214
+                width: 22
+                height: 25
+                radius: 12
+                bg_color: 0x55DCC5
+      - if:
+          condition:
+            lambda: 'return id(kimia_face_phase) == 2;'
+          then:
+            - lvgl.label.update:
+                id: kimia_lbl_status
+                text: "Je reflechis..."
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 170
+                y: 222
+                width: 20
+                height: 8
+                radius: 4
+                bg_color: 0x55DCC5
+      - if:
+          condition:
+            lambda: 'return id(kimia_face_phase) == 3;'
+          then:
+            - lvgl.label.update:
+                id: kimia_lbl_status
+                text: "Je te reponds"
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 165
+                y: 216
+                width: 30
+                height: 20
+                radius: 10
+                bg_color: 0x55DCC5
+      - if:
+          condition:
+            lambda: 'return id(kimia_face_phase) == 4;'
+          then:
+            - lvgl.label.update:
+                id: kimia_lbl_status
+                text: "Oups..."
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 159
+                y: 223
+                width: 42
+                height: 7
+                radius: 3
+                bg_color: 0xFF887B
+
+  - id: kimia_face_blink
+    mode: single
+    then:
+      - lvgl.widget.update:
+          id: [kimia_eye_left, kimia_eye_right]
+          height: 5
+          y: 155
+          radius: 3
+      - delay: 140ms
+      - lvgl.widget.update:
+          id: [kimia_eye_left, kimia_eye_right]
+          height: 64
+          y: 126
+          radius: 20
+
+  # operation 0=lecture, 1=reglage, 2=restauration sauvegarde, 3=retour initial.
+  # Une commande a la fois. Echec -> pas de memorisation. AGC courant dynamique
+  # volontairement non memorise; ecriture autorisee uniquement AGC coupe.
+  - id: listen_dsp_param
+    mode: single
+    parameters:
+      index: int
+      operation: int
+      requested: float
+    then:
+      - lambda: |-
+          id(listen_last_ok) = false;
+          if (id(va).is_running() || id(stop_in_progress) || id(voice_phase) != 0 ||
+              id(start_listening_with_sound).is_running() ||
+              id(kimia_media_player).state != media_player::MEDIA_PLAYER_STATE_IDLE) {
+            id(listen_status).publish_state("Arreter la lecture et attendre la veille");
+            return;
+          }
+          struct Param { uint8_t resid, cmd, kind; float lo, hi; const char *name; number::Number *entity; };
+          const Param params[] = {
+            {35, 0, 0, 0.1f, 200.0f, "mic_gain", id(listen_mic_gain)},
+            {33, 36, 0, 0.1f, 100.0f, "asr_gain", id(listen_asr_gain)},
+            {17, 11, 0, 1.0f, 1000.0f, "agc_max", id(listen_agc_max)},
+            {17, 12, 3, -80.0f, 0.0f, "agc_target", id(listen_agc_target)},
+            {17, 10, 1, 0.0f, 1.0f, "agc_on", id(listen_agc_on)},
+            {17, 13, 0, 1.0f, 1000.0f, "agc_current", id(listen_agc_current)},
+            {17, 14, 0, 0.5f, 4.0f, "agc_time", id(listen_agc_time)},
+            {17, 15, 0, 0.05f, 4.0f, "agc_fast", id(listen_agc_fast)},
+            {17, 19, 1, 0.0f, 1.0f, "limiter_on", id(listen_limiter_on)},
+            {17, 20, 3, -80.0f, 0.0f, "limiter_power", id(listen_limiter_power)},
+            {17, 21, 0, 0.0f, 1.0f, "noise_static", id(listen_noise_static)},
+            {17, 22, 0, 0.0f, 1.0f, "noise_dynamic", id(listen_noise_dynamic)},
+            {17, 23, 1, 0.0f, 1.0f, "echo_on", id(listen_echo_on)},
+            {17, 24, 0, 0.0f, 2.0f, "echo_gamma", id(listen_echo_gamma)},
+            {17, 25, 0, 0.0f, 2.0f, "echo_tail", id(listen_echo_tail)},
+            {17, 26, 0, 0.0f, 5.0f, "echo_nl", id(listen_echo_nl)},
+            {17, 27, 1, 0.0f, 1.0f, "echo_nl_on", id(listen_echo_nl_on)},
+            {17, 31, 1, 0.0f, 15.0f, "double_talk", id(listen_double_talk)},
+            {33, 1, 1, 0.0f, 4.0f, "mic_hpf", id(listen_mic_hpf)},
+            {35, 1, 0, 0.1f, 16.0f, "ref_gain", id(listen_ref_gain)},
+            {33, 6, 0, 0.0f, 1.0f, "ref_delay", id(listen_ref_delay)},
+            {33, 70, 2, 0.0f, 1.0f, "aec_bypass", id(listen_aec_bypass)},
+            {35, 15, 4, 0.0f, 1.0f, "route_stt", id(listen_route_stt)},
+          };
+          if (index < 0 || index >= (int)(sizeof(params)/sizeof(params[0]))) return;
+          const auto &p = params[index];
+          const uint32_t bit = 1UL << index;
+          auto status = [&](const char *msg) {
+            char buf[128]; snprintf(buf, sizeof(buf), "%s : %s", p.name, msg);
+            id(listen_status).publish_state(buf);
+            ESP_LOGI("listen_dsp", "%s", buf);
+          };
+          auto *bus = id(internal_i2c);
+          auto rd = [&](uint8_t res, uint8_t cmd, uint8_t *out, uint8_t len) -> bool {
+            // Reemettre la commande si status 64, avec pause bornee entre essais.
+            for (int attempt=0; attempt<3; ++attempt) {
+              const uint8_t req[3] = {res, (uint8_t)(cmd | 0x80), (uint8_t)(len+1)};
+              uint8_t reply[5] = {};
+              if (bus->write_readv(0x2C, req, 3, nullptr, 0) == i2c::ERROR_OK &&
+                  bus->write_readv(0x2C, nullptr, 0, reply, len+1) == i2c::ERROR_OK) {
+                if (reply[0] == 0) { memcpy(out, reply+1, len); return true; }
+                if (reply[0] != 64) {
+                  ESP_LOGW("listen_dsp", "XMOS %u/%u status %u", res, cmd, reply[0]);
+                  return false;
+                }
+              }
+              if (attempt < 2) delay(10);
+            }
+            return false;
+          };
+          auto raw_read = [&](float &v) -> bool {
+            uint8_t data[4] = {};
+            uint8_t len = p.kind == 2 ? 1 : (p.kind == 4 ? 2 : 4);
+            if (!rd(p.resid, p.cmd, data, len)) return false;
+            if (p.kind == 1) { int32_t n; memcpy(&n,data,4); v=(float)n; }
+            else if (p.kind == 2) v=(float)data[0];
+            else if (p.kind == 4) {
+              if (data[0]==8 && data[1]==0) v=0;
+              else if (data[0]==7 && data[1]==3) v=1;
+              else return false; // ne pas ecraser un routage non reconnu
+            } else memcpy(&v,data,4);
+            return std::isfinite(v) && (p.kind != 3 || (v>0 && v<=1));
+          };
+          auto to_ui = [&](float raw) { return p.kind==3 ? 10.0f*log10f(raw) : raw; };
+          auto show = [&](float raw) {
+            float v = to_ui(raw);
+            if (std::isfinite(v) && v >= p.lo-0.001f && v <= p.hi+0.001f)
+              p.entity->publish_state(v);
+            ESP_LOGI("listen_dsp", "%s res=%u cmd=%u raw=%.7g affichage=%.5g", p.name,p.resid,p.cmd,raw,v);
+          };
+          float before = 0;
+          if (!raw_read(before)) { status("lecture impossible, aucune ecriture"); return; }
+          show(before);
+          // Sauvegarder la vraie valeur initiale, pas un defaut suppose du fabricant.
+          if (index != 5 && !(id(listen_original_mask) & bit)) {
+            id(listen_original)[index]=before;
+            id(listen_original_mask) |= bit;
+          }
+          if (operation==0 || (operation==2 && !(id(listen_saved_mask)&bit)) ||
+              (operation==3 && !(id(listen_saved_mask)&bit))) {
+            id(listen_last_ok)=true; status("lecture OK"); return;
+          }
+          float target=0;
+          if (operation==1) {
+            if (!std::isfinite(requested) || requested < p.lo-0.0001f || requested > p.hi+0.0001f ||
+                (index==17 && requested>5 && requested<10)) {
+              status("valeur hors plage autorisee"); return;
+            }
+            target = p.kind==3 ? powf(10.0f, requested/10.0f) : requested;
+          } else if (operation==2) target=id(listen_saved)[index];
+          else if (operation==3 && (id(listen_original_mask)&bit)) target=id(listen_original)[index];
+          else { status("pas de valeur initiale valide"); return; }
+          if (!std::isfinite(target)) { status("valeur invalide"); return; }
+          // PP_AGCGAIN est dynamique si AGC active; ne jamais lutter contre l'AGC.
+          if (index==5) {
+            uint8_t data[4]={}; int32_t agc=-1;
+            if (!rd(17,10,data,4)) {status("AGC non lisible");return;}
+            memcpy(&agc,data,4);
+            if (agc!=0) {status("desactiver AGC avant de regler son gain fixe");return;}
+            uint8_t max_data[4]={}; float max_gain=0;
+            if (!rd(17,11,max_data,4)) {status("AGC max non lisible");return;}
+            memcpy(&max_gain,max_data,4);
+            if (!std::isfinite(max_gain) || target>max_gain) {status("gain fixe superieur au max AGC");return;}
+          }
+          // Ne changer que la voie STT gauche. Garder le canal wake word droit inchange.
+          if (p.kind==4 && target==1) {
+            uint8_t data[4]={}; int32_t asr=-1;
+            if (!rd(33,35,data,4)) {status("etat ASR non lisible");return;}
+            memcpy(&asr,data,4);
+            if (asr!=1) {status("sortie ASR non active, route inchangee");return;}
+          }
+          const auto same = [&](float a,float b) {
+            return fabsf(a-b) <= fmaxf(1e-10f, fabsf(b)*0.0001f);
+          };
+          float after=before;
+          if (!same(before,target)) {
+            uint8_t data[7]={p.resid,p.cmd,4,0,0,0,0};
+            if (p.kind==1) {int32_t n=(int32_t)lroundf(target);memcpy(data+3,&n,4);}
+            else if (p.kind==2) {data[2]=1;data[3]=(uint8_t)lroundf(target);}
+            else if (p.kind==4) {data[2]=2;data[3]=target==1?7:8;data[4]=target==1?3:0;}
+            else memcpy(data+3,&target,4);
+            auto err=bus->write_readv(0x2C,data,(size_t)(3+data[2]),nullptr,0);
+            // Verifier meme apres un timeout TX: le DSP a pu recevoir la commande.
+            delay(10);
+            if (!raw_read(after)) {
+              ESP_LOGW("listen_dsp", "%s TX=%d, relecture KO",p.name,(int)err);
+              p.entity->publish_state(NAN);
+              status("etat incertain : relire avant de reessayer"); return;
+            }
+            show(after);
+            if (!same(after,target)) {status("ecriture non confirmee"); return;}
+          }
+          show(after);
+          if (index != 5) {
+            if (operation==1) { id(listen_saved)[index]=after; id(listen_saved_mask)|=bit; }
+            if (operation==3) id(listen_saved_mask)&=~bit;
+          }
+          id(listen_last_ok)=true; status("valeur confirmee");
+
+  # Lot borne et sequentiel : libere la boucle entre chaque parametre.
+  - id: listen_dsp_batch
+    mode: single
+    parameters:
+      operation: int
+    then:
+      - if:
+          condition:
+            lambda: return !id(va).is_running() && !id(stop_in_progress) && id(voice_phase)==0 && id(kimia_media_player).state==media_player::MEDIA_PLAYER_STATE_IDLE;
+          then:
+            - lambda: |-
+                id(listen_batch_active)=true;
+                id(listen_index)=0;
+                id(listen_ok_count)=0;
+                id(listen_err_count)=0;
+                id(listen_status).publish_state("Lecture / restauration en cours");
+            - while:
+                condition:
+                  lambda: return id(listen_index)<23 && !id(va).is_running() && !id(stop_in_progress) && id(voice_phase)==0 && id(kimia_media_player).state==media_player::MEDIA_PLAYER_STATE_IDLE;
+                then:
+                  - script.execute:
+                      id: listen_dsp_param
+                      index: !lambda return id(listen_index);
+                      operation: !lambda return operation;
+                      requested: 0.0
+                  - script.wait: listen_dsp_param
+                  - lambda: |-
+                      if (id(listen_last_ok)) ++id(listen_ok_count);
+                      else ++id(listen_err_count);
+                      ++id(listen_index);
+                  - delay: 80ms
+            - lambda: |-
+                id(listen_batch_active)=false;
+                char buf[120];
+                snprintf(buf,sizeof(buf),"Ecoute : %d OK, %d erreurs, %d/23 traites",id(listen_ok_count),id(listen_err_count),id(listen_index));
+                id(listen_status).publish_state(buf);
+                ESP_LOGI("listen_dsp", "%s",buf);
+          else:
+            - lambda: id(listen_status).publish_state("Attendre la veille et arreter la lecture, puis reessayer");
+
+  # EQ experimental : TI SLAS510G section 10.3.4.1, P0 R12, P1 R1-52.
+  # Aucun changement au boot. Reglages en attente jusqu'au bouton Appliquer.
+  # Deux shelves normalises (300 Hz et 3500 Hz), niveaux relatifs au medium.
+  # Passe-haut premier ordre via bloc de-emphasis, facultatif, DAC seulement.
+  - id: apply_codec_eq
+    mode: single
+    parameters:
+      bypass: bool
+    then:
+      - lambda: |-
+          static bool owned = false;
+          auto status = [&](const char *msg) {
+            id(eq_status).publish_state(msg);
+            ESP_LOGI("audio_eq", "%s", msg);
+          };
+          if (id(va).is_running() || id(stop_in_progress) || id(voice_phase) != 0 ||
+              id(kimia_media_player).state != media_player::MEDIA_PLAYER_STATE_IDLE) {
+            status("Arreter la lecture et attendre la veille, puis reessayer");
+            return;
+          }
+          auto *bus = id(internal_i2c);
+          auto read = [&](uint8_t reg, uint8_t *data, size_t len) {
+            return bus->write_readv(0x18, &reg, 1, data, len) == i2c::ERROR_OK;
+          };
+          auto wr = [&](uint8_t reg, uint8_t val) {
+            uint8_t d[2] = {reg, val};
+            return bus->write_readv(0x18, d, 2, nullptr, 0) == i2c::ERROR_OK;
+          };
+          auto page = [&](uint8_t p) {
+            for (int i=0; i<3; ++i) {
+              uint8_t actual=0xFF;
+              if (wr(0,p) && read(0,&actual,1) && actual==p) return true;
+            }
+            return false;
+          };
+          uint8_t pg=0xFF, control=0, mode3d=0, adc=0;
+          if (!read(0,&pg,1) || pg!=0 || !read(0x0C,&control,1) ||
+              !read(0x08,&mode3d,1) || !read(0x6B,&adc,1)) {
+            status("Lecture codec impossible, aucune modification");
+            return;
+          }
+          // Ne pas ecraser une configuration d'effets usine ou le chemin ADC.
+          if ((mode3d & 0x04) || (adc & 0x08) || (!owned && (control & 0x0F))) {
+            status("Effets codec preexistants/ADC/3D : EQ refuse");
+            return;
+          }
+          uint8_t disabled = control & 0xF0;
+          uint8_t confirmed=0xFF;
+          if (!wr(0x0C,disabled) || !read(0x0C,&confirmed,1) || confirmed!=disabled) {
+            status("Impossible de confirmer le bypass, aucune ecriture des coefficients");
+            return;
+          }
+          if (bypass) {
+            owned=false;
+            status("EQ bypass : filtres DAC desactives");
+            return;
+          }
+          // Tables Q15 precalculees, poles et reponse controles hors ligne.
+          static const int16_t low_shelf[25][5] = {
+            {31590, -15487, 0, 15148, 0},
+            {31675, -15511, 0, 15215, 0},
+            {32012, -15656, 0, 15278, 0},
+            {31838, -15551, 0, 15338, 0},
+            {31917, -15568, 0, 15395, 0},
+            {32250, -15707, 0, 15449, 0},
+            {32327, -15720, 0, 15500, 0},
+            {32402, -15731, 0, 15548, 0},
+            {32476, -15739, 0, 15593, 0},
+            {32550, -15746, 0, 15637, 0},
+            {32623, -15750, 0, 15678, 0},
+            {32435, -15628, 0, 15716, 0},
+            {32767, 0, 0, 0, 0},
+            {29012, -13915, 0, 15788, 0},
+            {26144, -12509, 0, 15820, 0},
+            {23354, -11144, 0, 15851, 0},
+            {20675, -9838, 0, 15881, 0},
+            {18635, -8842, 0, 15908, 0},
+            {16497, -7803, 0, 15935, 0},
+            {14719, -6939, 0, 15960, 0},
+            {13165, -6185, 0, 15983, 0},
+            {11871, -5557, 0, 16005, 0},
+            {10607, -4946, 0, 16026, 0},
+            {9478, -4401, 0, 16046, 0},
+            {8470, -3916, 0, 16065, 0},
+          };
+          static const int16_t high_shelf[25][5] = {
+            {10798, -1971, 0, 12955, 0},
+            {11732, -2285, 0, 12775, 0},
+            {12854, -2659, 0, 12586, 0},
+            {14090, -3081, 0, 12388, 0},
+            {15575, -3585, 0, 12181, 0},
+            {17081, -4123, 0, 11966, 0},
+            {18739, -4727, 0, 11741, 0},
+            {20561, -5404, 0, 11507, 0},
+            {22565, -6162, 0, 11263, 0},
+            {24768, -7010, 0, 11010, 0},
+            {27188, -7956, 0, 10746, 0},
+            {29847, -9012, 0, 10472, 0},
+            {32767, 0, 0, 0, 0},
+            {32062, -10247, 0, 9894, 0},
+            {31370, -10288, 0, 9589, 0},
+            {30691, -10312, 0, 9274, 0},
+            {30024, -10320, 0, 8948, 0},
+            {29366, -10313, 0, 8612, 0},
+            {28718, -10290, 0, 8266, 0},
+            {27856, -10172, 0, 7909, 0},
+            {27446, -10203, 0, 7542, 0},
+            {26820, -10139, 0, 7166, 0},
+            {26201, -10063, 0, 6780, 0},
+            {25586, -9975, 0, 6384, 0},
+            {24977, -9875, 0, 5980, 0},
+          };
+          static const int16_t high_pass[11][3] = {
+            {32767, 0, 0},
+            {32725, -32725, 32682},
+            {32682, -32682, 32597},
+            {32640, -32640, 32512},
+            {32597, -32597, 32427},
+            {32555, -32555, 32342},
+            {32513, -32513, 32257},
+            {32470, -32470, 32173},
+            {32428, -32428, 32089},
+            {32386, -32386, 32005},
+            {32345, -32345, 31921},
+          };
+          int bass=(int)id(eq_bass).state, mid=(int)id(eq_mid).state;
+          int treble=(int)id(eq_treble).state, hpf=(int)id(eq_hpf).state;
+          if (bass < -6 || bass > 6 || mid < -6 || mid > 6 || treble < -6 || treble > 6 || hpf < 0 || hpf > 200 || hpf%20) {
+            owned=false;
+            status("Valeurs invalides, EQ bypass");
+            return;
+          }
+          const int16_t *lo=low_shelf[bass-mid+12];
+          const int16_t *hi=high_shelf[treble-mid+12];
+          const int16_t *hp=high_pass[hpf/20];
+          // P1 R1..20: N0,N1,N2,N3,N4,N5,D1,D2,D4,D5.
+          // P1 R21..26: premier ordre N0,N1,D1. R27..52 idem droite.
+          int16_t words[13]={lo[0],lo[1],lo[2],hi[0],hi[1],hi[2],
+                             lo[3],lo[4],hi[3],hi[4],hp[0],hp[1],hp[2]};
+          uint8_t payload[26];
+          for (int i=0;i<13;++i) {
+            uint16_t q=(uint16_t)words[i];
+            payload[2*i]=(uint8_t)(q>>8);
+            payload[2*i+1]=(uint8_t)q;
+          }
+          // Regrouper les ecritures; verifier chaque canal avant de re-activer.
+          // Ne jamais reutiliser les filtres partiellement ecrits.
+          auto block = [&](uint8_t reg) {
+            uint8_t data[27], back[26];
+            data[0]=reg;
+            for(int i=0;i<26;++i) data[i+1]=payload[i];
+            if(bus->write_readv(0x18,data,sizeof(data),nullptr,0)!=i2c::ERROR_OK ||
+               !read(reg,back,sizeof(back))) return false;
+            for(int i=0;i<26;++i) if(back[i]!=payload[i]) return false;
+            return true;
+          };
+          bool ok=page(1);
+          if(ok) ok=block(1) && block(27);
+          if(!page(0)) {
+            owned=false;
+            status("ERREUR page 0 non restauree : redemarrer KIMIA avant utilisation");
+            return;
+          }
+          if(!ok) {
+            owned=false;
+            status("Ecriture/verif EQ echouee : filtres DAC laisses en bypass");
+            return;
+          }
+          uint8_t enabled=disabled | 0x0A | (hpf ? 0x05 : 0);
+          if(!wr(0x0C,enabled) || !read(0x0C,&confirmed,1) || confirmed!=enabled) {
+            bool safe=wr(0x0C,disabled) && read(0x0C,&confirmed,1) && confirmed==disabled;
+            owned=!safe;
+            status(safe ? "Activation non confirmee : EQ bypass" : "Etat EQ incertain : redemarrer KIMIA");
+            return;
+          }
+          owned=true;
+          char message[120];
+          snprintf(message,sizeof(message),"EQ actif : G%+d M%+d A%+d dB relatifs, HP %d Hz",bass,mid,treble,hpf);
+          status(message);
+
+  # Lecture seule : synchroniser les curseurs avec les registres reels.
+  - id: read_audio_gain
+    mode: single
+    then:
+      - lambda: |-
+          if (id(va).is_running() || id(stop_in_progress) || id(voice_phase) != 0) {
+            ESP_LOGW("audio_diag", "Attendre le retour en veille");
+            return;
+          }
+          uint8_t page_reg = 0x00;
+          uint8_t page = 0xFF;
+          auto err = id(internal_i2c).write_readv(0x18, &page_reg, 1, &page, 1);
+          if (err != i2c::ERROR_OK || page != 0) {
+            ESP_LOGW("audio_diag", "Page codec invalide : err=%d page=%u", (int)err, (unsigned)page);
+            return;
+          }
+          const uint8_t regs[] = {0x2B, 0x2C, 0x33, 0x41, 0x56, 0x5D};
+          int gains[4] = {-1, -1, -1, -1};
+          for (int i = 0; i < 6; i++) {
+            uint8_t reg = regs[i];
+            uint8_t val = 0;
+            auto result = id(internal_i2c).write_readv(0x18, &reg, 1, &val, 1);
+            if (result != i2c::ERROR_OK) {
+              ESP_LOGW("audio_diag", "Erreur lecture 0x%02X : %d", reg, (int)result);
+              continue;
+            }
+            if (i < 2) {
+              ESP_LOGI("audio_diag", "REG 0x%02X = 0x%02X | DAC %.1f dB | mute=%s",
+                  reg, val, -0.5f * (val & 0x7F), (val & 0x80) ? "OUI" : "NON");
+            } else {
+              gains[i - 2] = val >> 4;
+              ESP_LOGI("audio_diag", "REG 0x%02X = 0x%02X | Gain analogique +%u dB",
+                  reg, val, (unsigned)(val >> 4));
+            }
+          }
+          if (gains[0] >= 0 && gains[0] <= 9 && gains[0] == gains[1]) {
+            id(gain_headphones).publish_state(gains[0]);
+          } else {
+            ESP_LOGW("audio_diag", "Casque : lecture incomplete ou gains G/D differents");
+          }
+          if (gains[2] >= 0 && gains[2] <= 9 && gains[2] == gains[3]) {
+            id(gain_line_out).publish_state(gains[2]);
+          } else {
+            ESP_LOGW("audio_diag", "LINE OUT : lecture incomplete ou gains G/D differents");
+          }
+
+  # Ecriture manuelle uniquement : gain D7-D4, 0 a 9 dB.
+  # D1 est en lecture seule ; D2 est reserve sur LINE OUT.
+  # Conserver les autres bits accessibles en ecriture (mute/power/drive).
+  - id: set_audio_gain
+    mode: single
+    parameters:
+      line_out: bool
+      gain_db: int
+    then:
+      - lambda: |-
+          const char *label = line_out ? "LINE OUT" : "CASQUE";
+          if (gain_db < 0 || gain_db > 9 || id(va).is_running() ||
+              id(stop_in_progress) || id(voice_phase) != 0) {
+            ESP_LOGW("audio_gain", "%s : reglage refuse, attendre la veille", label);
+            return;
+          }
+          auto read_reg = [&](uint8_t reg, uint8_t &val) {
+            return id(internal_i2c).write_readv(0x18, &reg, 1, &val, 1) == i2c::ERROR_OK;
+          };
+          auto write_reg = [&](uint8_t reg, uint8_t val) {
+            const uint8_t data[] = {reg, val};
+            return id(internal_i2c).write_readv(0x18, data, 2, nullptr, 0) == i2c::ERROR_OK;
+          };
+          uint8_t page = 0xFF;
+          if (!read_reg(0x00, page) || page != 0) {
+            ESP_LOGW("audio_gain", "%s : page codec non confirmee, aucune ecriture", label);
+            return;
+          }
+          const uint8_t regs[] = {
+            (uint8_t)(line_out ? 0x56 : 0x33),
+            (uint8_t)(line_out ? 0x5D : 0x41)
+          };
+          const uint8_t low_mask = line_out ? 0x09 : 0x0D;
+          uint8_t before[2] = {0, 0};
+          if (!read_reg(regs[0], before[0]) || !read_reg(regs[1], before[1]) ||
+              (before[0] >> 4) > 9 || (before[1] >> 4) > 9) {
+            ESP_LOGW("audio_gain", "%s : lecture initiale invalide, aucune ecriture", label);
+            return;
+          }
+          bool ok = true;
+          for (int i = 0; i < 2; i++) {
+            uint8_t next = (uint8_t)((gain_db << 4) | (before[i] & low_mask));
+            if ((before[i] >> 4) != gain_db && !write_reg(regs[i], next)) {
+              ESP_LOGW("audio_gain", "%s : erreur ecriture 0x%02X", label, regs[i]);
+              ok = false;
+              break;
+            }
+          }
+          uint8_t after[2] = {0, 0};
+          if (ok) {
+            ok = read_reg(regs[0], after[0]) && read_reg(regs[1], after[1]) &&
+                 (after[0] >> 4) == gain_db && (after[1] >> 4) == gain_db &&
+                 (after[0] & low_mask) == (before[0] & low_mask) &&
+                 (after[1] & low_mask) == (before[1] & low_mask);
+          }
+          if (!ok) {
+            // Restauration au mieux des deux valeurs precedentes si echec partiel.
+            ESP_LOGW("audio_gain", "%s : verification KO, restauration des gains precedents", label);
+            if (read_reg(0x00, page) && page == 0) {
+              for (int i = 0; i < 2; i++) {
+                if (!write_reg(regs[i], (uint8_t)(before[i] & (0xF0 | low_mask)))) {
+                  ESP_LOGE("audio_gain", "%s : restauration 0x%02X non confirmee", label, regs[i]);
+                }
+              }
+            }
+            id(read_audio_gain).execute();
+            return;
+          }
+          if (line_out) id(gain_line_out).publish_state(gain_db);
+          else id(gain_headphones).publish_state(gain_db);
+          ESP_LOGI("audio_gain", "%s : +%d dB confirme G/D (0x%02X, 0x%02X)",
+              label, gain_db, after[0], after[1]);
+
+  # Jouer le son local avant de transmettre le micro a HA, pour eviter
+  # que le bip soit capture comme debut de commande. Attentes bornees.
+  - id: start_listening_with_sound
+    mode: single
+    parameters:
+      detected_word: string
+    then:
+      - script.stop: return_to_idle
+      - lambda: id(voice_phase) = 1;
+      - if:
+          condition:
+            and:
+              - switch.is_on: enable_wake_sound
+              - not:
+                  media_player.is_announcing: kimia_media_player
+              - not:
+                  media_player.is_muted: kimia_media_player
+          then:
+            - mixer_speaker.apply_ducking:
+                id: announcement_mixing_input
+                decibel_reduction: 0
+                duration: 0s
+            - mixer_speaker.apply_ducking:
+                id: media_mixing_input
+                decibel_reduction: 20
+                duration: 0s
+            - media_player.play_media:
+                id: kimia_media_player
+                media_url: "audio-file://kimia_wake_sound"
+                announcement: true
+            - wait_until:
+                condition:
+                  media_player.is_announcing: kimia_media_player
+                timeout: 500ms
+            - wait_until:
+                condition:
+                  not:
+                    media_player.is_announcing: kimia_media_player
+                timeout: 2s
+            - if:
+                condition:
+                  media_player.is_announcing: kimia_media_player
+                then:
+                  - media_player.stop:
+                      id: kimia_media_player
+                      announcement: true
+            - delay: 80ms
+      - if:
+          condition:
+            and:
+              - lambda: return !id(stop_in_progress);
+              - voice_assistant.connected:
+              - not:
+                  voice_assistant.is_running:
+          then:
+            - voice_assistant.start:
+                wake_word: !lambda return detected_word;
+          else:
+            - if:
+                condition:
+                  lambda: return !id(stop_in_progress);
+                then:
+                  - script.execute: return_to_idle
+
+  - id: leds_off
+    mode: restart
+    then:
+      - lambda: id(voice_phase) = 0;
+
+  # STOP local : annule le pipeline, la conversation et les deux files audio.
+  # Pas de reboot en fonctionnement normal; secours si pipeline bloque.
+  # Pas de reset usine ni de modification de configuration.
+  - id: stop_everything
+    mode: single
+    then:
+      - lambda: |-
+          id(stop_in_progress) = true;
+          id(stop_started_at) = millis();
+          id(kimia_face_error_until) = 0;
+          id(voice_phase) = 0;
+          id(va).reset_conversation_id();
+          ESP_LOGW("kimia", "STOP -> annulation complete");
+      - script.stop: start_listening_with_sound
+      - script.stop: return_to_idle
+      - voice_assistant.stop:
+      - script.execute: stop_audio
+      # Reiterer en cas de fin de pipeline/annonce recue tardivement.
+      - delay: 350ms
+      - while:
+          condition:
+            lambda: return id(va).is_running_or_continuous() && (uint32_t)(millis() - id(stop_started_at)) < 8000U;
+          then:
+            - voice_assistant.stop:
+            - script.execute: stop_audio
+            - delay: 500ms
+      - if:
+          condition:
+            voice_assistant.is_running:
+          then:
+            - logger.log: "KIMIA : STOP bloque, redemarrage de secours"
+            - button.press: kimia_restart_button
+      - delay: 350ms
+      - script.execute: stop_audio
+      - lambda: |-
+          id(va).reset_conversation_id();
+          id(voice_phase) = 0;
+          id(stop_in_progress) = false;
+      - micro_wake_word.enable_model: stop_wake
+      - script.execute: return_to_idle
+      - logger.log: "KIMIA : STOP TERMINE"
+
+  - id: stop_audio
+    mode: restart
+    then:
+      - lambda: |-
+          // STOP sur le lecteur Sendspin (le groupe peut etre concerne).
+          id(sendspin_group_media_player).make_call()
+            .set_command(media_player::MEDIA_PLAYER_COMMAND_STOP).perform();
+          // STOP et purge de la file annonces, puis de la file media.
+          id(kimia_media_player).make_call()
+            .set_command(media_player::MEDIA_PLAYER_COMMAND_STOP)
+            .set_announcement(true).perform();
+          id(kimia_media_player).make_call()
+            .set_command(media_player::MEDIA_PLAYER_COMMAND_STOP)
+            .set_announcement(false).perform();
+      - mixer_speaker.apply_ducking:
+          id: media_mixing_input
+          decibel_reduction: 0
+          duration: 0s
+
+  - id: return_to_idle
+    mode: restart
+    then:
+      - wait_until:
+          condition:
+            not:
+              voice_assistant.is_running:
+      # Eviter une transition transitoire pendant une reprise de conversation.
+      - delay: 300ms
+      - if:
+          condition:
+            lambda: return !id(stop_in_progress) && !id(va).is_running_or_continuous();
+          then:
+            - script.execute: leds_off
+            - mixer_speaker.apply_ducking:
+                id: announcement_mixing_input
+                decibel_reduction: 0
+                duration: 0s
+            - mixer_speaker.apply_ducking:
+                id: media_mixing_input
+                decibel_reduction: 0
+                duration: 1s
+            - if:
+                condition:
+                  not:
+                    micro_wake_word.is_running:
+                then:
+                  - micro_wake_word.start:
+            - logger.log: "KIMIA : EN VEILLE"
+
+# LEDS ET AZIMUT - commandes directes XMOS 1.0.9.
+# Une operation LED ou azimut par passage (azimut en deux transactions).
+interval:
+  - interval: 50ms
+    then:
+      - lambda: |-
+          if (!id(led_ready)) return;
+
+          static int last_phase = -1;
+          static bool frame_valid = false;
+          static uint32_t last_frame[12] = {0};
+          static uint32_t next_led = 0;
+          static uint32_t next_az = 0;
+          static bool prefer_az = false;
+          static bool beam_valid = false;
+          static float beam = 0.0f;
+          static uint32_t phase_started = 0;
+
+          // Instrumentation : mesures distinctes ecriture / lecture azimut.
+          struct Timing {
+            uint32_t n = 0, minimum = 0xFFFFFFFFU, maximum = 0;
+            uint64_t total = 0;
+            void add(uint32_t us) {
+              ++n;
+              if (us < minimum) minimum = us;
+              if (us > maximum) maximum = us;
+              total += us;
+            }
+          };
+          static Timing led_ok, led_err, az_ok, az_err;
+          static Timing az_tx_ok, az_tx_err, az_rx_ok, az_rx_err;
+          static uint32_t az_done = 0, az_retry = 0, az_other = 0;
+          static uint32_t last_report = 0;
+          const uint32_t now = millis();
+          if (now - last_report >= 5000U) {
+            last_report = now;
+            auto report = [](const char *name, Timing &t) {
+              if (t.n == 0) return;
+              ESP_LOGI("i2c_diag", "%s n=%lu min=%lu moy=%lu max=%lu us",
+                       name, (unsigned long)t.n, (unsigned long)t.minimum,
+                       (unsigned long)(t.total / t.n), (unsigned long)t.maximum);
+              t = Timing{};
+            };
+            report("LED OK", led_ok);
+            report("LED ERR", led_err);
+            report("AZ OK", az_ok);
+            report("AZ ERR", az_err);
+            report("AZ TX OK", az_tx_ok);
+            report("AZ TX ERR", az_tx_err);
+            report("AZ RX OK", az_rx_ok);
+            report("AZ RX ERR", az_rx_err);
+            if (az_done || az_retry || az_other) {
+              ESP_LOGI("i2c_diag", "AZ statut: DONE=%lu RETRY_64=%lu AUTRE=%lu",
+                       (unsigned long)az_done, (unsigned long)az_retry,
+                       (unsigned long)az_other);
+              az_done = az_retry = az_other = 0;
+            }
+          }
+          const int phase = id(enable_voice_leds).state ? id(voice_phase) : 0;
+          const bool changed = phase != last_phase;
+          if (changed) {
+            last_phase = phase;
+            phase_started = now;
+            next_led = now;
+            next_az = now;
+            prefer_az = false;
+            if (phase == 1) {
+              beam_valid = false;
+              id(kimia_gaze_target) = 0.0f;
+              id(kimia_face_error_until) = 0;
+            }
+            ESP_LOGI("kimia_led", "Phase : %d", phase);
+          }
+
+          // Les deux canaux ont leurs propres delais apres erreur.
+          const bool led_due = (int32_t)(now - next_led) >= 0;
+          const bool az_due = phase == 1 && (int32_t)(now - next_az) >= 0;
+
+          uint32_t colors[12] = {0};
+          float level = id(led_brightness).state / 100.0f;
+          if (!std::isfinite(level)) level = 0.35f;
+          level = fmaxf(0.0f, fminf(1.0f, level));
+          const uint32_t blue = (uint32_t)(255.0f * level);
+
+          if (phase == 1) {
+            if (!beam_valid) {
+              for (int i = 0; i < 12; ++i) colors[i] = blue;
+            } else {
+              // Degrade lumineux autour d'une position angulaire filtree.
+              for (int i = 0; i < 12; ++i) {
+                float dist = fabsf((float)i - beam);
+                dist = fminf(dist, 12.0f - dist);
+                float factor = fmaxf(0.0f, 1.0f - dist / 2.0f);
+                colors[i] = (uint32_t)(blue * factor);
+              }
+            }
+          } else if (phase == 2) {
+            const int pos = ((now - phase_started) / 50U) % 12;
+            colors[pos] = blue;
+            colors[(pos + 11) % 12] = blue / 3;
+            colors[(pos + 10) % 12] = blue / 6;
+          } else if (phase == 3) {
+            const float pulse = 0.6f + 0.4f * sinf((now - phase_started) / 350.0f);
+            for (int i = 0; i < 12; ++i) colors[i] = (uint32_t)(blue * pulse);
+          }
+
+          const bool led_pending = !frame_valid || memcmp(last_frame, colors, sizeof(colors)) != 0;
+          const bool can_write = led_due && led_pending;
+
+          // Ecriture prioritaire a l'entree d'une phase; ensuite alternance
+          // pour que des erreurs d'azimut ne bloquent jamais les LEDs.
+          if (az_due && (!can_write || (prefer_az && !changed))) {
+            prefer_az = false;
+            const uint8_t request[3] = {33, 0xCB, 17};
+            uint8_t response[17] = {0};
+            const uint32_t az_t0 = micros();
+            // Seeed: envoi de la commande avec STOP, puis lecture avec START.
+            auto err = id(internal_i2c).write_readv(
+                0x2C, request, sizeof(request), nullptr, 0);
+            const uint32_t tx_us = micros() - az_t0;
+            const bool tx_ok = err == i2c::ERROR_OK;
+            if (tx_ok) {
+              az_tx_ok.add(tx_us);
+              const uint32_t rx_t0 = micros();
+              err = id(internal_i2c).write_readv(
+                  0x2C, nullptr, 0, response, sizeof(response));
+              const uint32_t rx_us = micros() - rx_t0;
+              if (err == i2c::ERROR_OK) az_rx_ok.add(rx_us);
+              else az_rx_err.add(rx_us);
+            } else {
+              az_tx_err.add(tx_us);
+            }
+            const uint32_t az_us = micros() - az_t0;
+            if (err != i2c::ERROR_OK) {
+              az_err.add(az_us);
+              next_az = millis() + 250;
+              ESP_LOGW("kimia_led", "Azimut I2C erreur %s : %d, duree totale=%lu us", tx_ok ? "LECTURE" : "ECRITURE", (int)err, (unsigned long)az_us);
+              return;
+            }
+            az_ok.add(az_us);
+            if (response[0] == 0) ++az_done;
+            else if (response[0] == 64) ++az_retry;
+            else ++az_other;
+            next_az = millis() + 150;
+            // CTRL_DONE : le 4e float correspond au faisceau automatique.
+            // CTRL_WAIT / retry : conserver la derniere direction.
+            if (response[0] == 0) {
+              float radians;
+              memcpy(&radians, &response[13], sizeof(float));
+              if (std::isfinite(radians) && fabsf(radians) <= 6.4f) {
+                float target = fmodf(radians * 6.0f / M_PI + 5.0f, 12.0f);
+                if (target < 0.0f) target += 12.0f;
+                if (!beam_valid) {
+                  beam = target;
+                  beam_valid = true;
+                } else {
+                  // Chemin le plus court sur le cercle, filtre alpha=0.45.
+                  float delta = target - beam;
+                  if (delta > 6.0f) delta -= 12.0f;
+                  if (delta < -6.0f) delta += 12.0f;
+                  beam += 0.45f * delta;
+                  if (beam < 0.0f) beam += 12.0f;
+                  if (beam >= 12.0f) beam -= 12.0f;
+                }
+                // Uniquement CTRL_DONE valide : reutiliser le filtre circulaire existant.
+                // Aucun appel I2C supplementaire. En erreur/RETRY, conserver la cible.
+                const float face_angle = (beam - 5.0f) * M_PI / 6.0f - (${face_front_deg}) * M_PI / 180.0f;
+                id(kimia_gaze_target) = fmaxf(-1.0f, fminf(1.0f, (${face_gaze_sign}) * sinf(face_angle)));
+                ESP_LOGD("kimia_led", "Azimut : %.1f degres, position filtree : %.2f",
+                         radians * 180.0f / M_PI, beam);
+              }
+            }
+            return;
+          }
+
+          if (!can_write) return;
+          prefer_az = true;
+
+          // LED_RING_COLOR, firmware XMOS 1.0.9 : resid 20, cmd 19, 48 octets.
+          uint8_t payload[51] = {20, 19, 48};
+          for (int i = 0; i < 12; ++i) {
+            payload[3 + i * 4] = colors[i] & 0xFF;
+            payload[4 + i * 4] = (colors[i] >> 8) & 0xFF;
+            payload[5 + i * 4] = (colors[i] >> 16) & 0xFF;
+          }
+          const uint32_t led_t0 = micros();
+          auto err = id(internal_i2c).write_readv(
+              0x2C, payload, sizeof(payload), nullptr, 0);
+          const uint32_t led_us = micros() - led_t0;
+          if (err == i2c::ERROR_OK) {
+            led_ok.add(led_us);
+            if (!frame_valid || phase == 0)
+              ESP_LOGI("kimia_led", "LED I2C OK");
+            memcpy(last_frame, colors, sizeof(colors));
+            frame_valid = true;
+            next_led = millis() + 50;
+          } else {
+            // Invalider le cache : la transmission n'est pas garantie.
+            // Retenter apres 250 ms, meme au repos si extinction non confirmee.
+            // Jamais d'abandon definitif; aucun trafic LED si trame identique valide.
+            led_err.add(led_us);
+            frame_valid = false;
+            next_led = millis() + 250;
+            ESP_LOGW("kimia_led", "LED I2C erreur : %d, duree=%lu us", (int)err, (unsigned long)led_us);
+          }
+
+  # Le modele STOP reste actif pendant l'ecoute, la reflexion et le TTS.
+  # Ne pas arreter micro_wake_word : sinon STOP ne peut pas etre detecte.
+  - interval: 2s
+    then:
+      - lambda: |-
+          if (id(led_ready) && !id(stop_wake).is_enabled())
+            id(stop_wake).enable();
+      - if:
+          condition:
+            lambda: return id(led_ready) && !id(mww).is_running();
+          then:
+            - micro_wake_word.start:
+
+  # Recuperation de la veille, sans interrompre une conversation continue.
+  - interval: 2s
+    then:
+      - if:
+          condition:
+            and:
+              - lambda: return id(led_ready) && !id(stop_in_progress);
+              - not:
+                  voice_assistant.is_running:
+              - not:
+                  script.is_running: return_to_idle
+              - not:
+                  script.is_running: start_listening_with_sound
+              - or:
+                  - lambda: return id(voice_phase) != 0;
+                  - not:
+                      micro_wake_word.is_running:
+          then:
+            - script.execute: return_to_idle
+
+
+  # Ecran : aucun acces I2C au XVF, seulement etats et azimut deja en RAM.
+  - interval: 100ms
+    then:
+      - if:
+          condition:
+            lambda: |-
+              if (!id(led_ready)) return false;
+              const bool err = id(kimia_face_error_until) != 0 &&
+                  (int32_t)(id(kimia_face_error_until) - millis()) > 0;
+              const int phase = err && id(voice_phase) == 0 ? 4 : id(voice_phase);
+              if (phase == id(kimia_face_phase)) return false;
+              id(kimia_face_phase) = phase;
+              if (phase == 0) id(kimia_face_idle_since) = millis();
+              return true;
+          then:
+            - script.execute: kimia_face_refresh
+      - if:
+          condition:
+            lambda: |-
+              if (!id(led_ready)) return false;
+              float target = 18.0f;
+              const int phase = id(kimia_face_phase);
+              if (phase == 0) {
+                // Animation d'origine : petit regard a gauche, droite, centre.
+                const uint32_t cycle = (millis() - id(kimia_face_idle_since)) % 9000U;
+                if (cycle >= 7400U && cycle < 8050U) target = 9.0f;
+                else if (cycle >= 8050U && cycle < 8700U) target = 27.0f;
+              } else if (phase >= 1 && phase <= 3 && id(enable_voice_leds).state) {
+                // Maintenir la derniere direction pendant reflexion et parole.
+                target += 9.0f * id(kimia_gaze_target);
+              }
+              id(kimia_gaze_position) += 0.30f * (target - id(kimia_gaze_position));
+              const int next = (int) lroundf(id(kimia_gaze_position));
+              if (next == id(kimia_gaze_x)) return false;
+              id(kimia_gaze_x) = next;
+              return true;
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: !lambda return id(kimia_gaze_x);
+  - interval: 5s
+    then:
+      - if:
+          condition:
+            lambda: 'return id(led_ready) && (id(kimia_face_phase) == 0 || id(kimia_face_phase) == 2);'
+          then:
+            - script.execute: kimia_face_blink
+  - interval: 500ms
+    then:
+      - if:
+          condition:
+            lambda: |-
+              if (!id(led_ready)) return false;
+              const int v = (int) lroundf(id(kimia_media_player).volume * 100.0f);
+              if (v == id(kimia_ui_last_volume)) return false;
+              id(kimia_ui_last_volume) = v;
+              return true;
+          then:
+            - lvgl.label.update:
+                id: kimia_lbl_volume
+                text:
+                  format: "VOL %d%%"
+                  args: ['id(kimia_ui_last_volume)']
+      - if:
+          condition:
+            lambda: |-
+              if (!id(led_ready)) return false;
+              const int b = id(enable_wake_sound).state ? 1 : 0;
+              if (b == id(kimia_ui_last_bip)) return false;
+              id(kimia_ui_last_bip) = b;
+              return true;
+          then:
+            - lvgl.label.update:
+                id: kimia_lbl_sound
+                text: !lambda 'return std::string(id(kimia_ui_last_bip) ? "BIP ON" : "BIP OFF");'
+  - interval: 260ms
+    then:
+      - if:
+          condition:
+            and:
+              - lambda: 'return id(kimia_face_phase) == 3;'
+              - media_player.is_announcing: kimia_media_player
+          then:
+            - lambda: 'id(kimia_mouth_is_open) = !id(kimia_mouth_is_open);'
+            - if:
+                condition:
+                  lambda: 'return id(kimia_mouth_is_open);'
+                then:
+                  - lvgl.widget.update:
+                      id: kimia_mouth
+                      x: 165
+                      y: 212
+                      width: 30
+                      height: 29
+                      radius: 14
+                else:
+                  - lvgl.widget.update:
+                      id: kimia_mouth
+                      x: 165
+                      y: 225
+                      width: 30
+                      height: 7
+                      radius: 3
+
+# Ecran Waveshare 1.85 pouces, 360x360 : preset ST77916 experimental.
+spi:
+  - id: kimia_display_qspi
+    type: quad
+    interface: spi2
+    clk_pin: GPIO10
+    data_pins: [GPIO11, GPIO12, GPIO13, GPIO14]
+
+display:
+  - platform: mipi_spi
+    id: kimia_display
+    model: ESP-VOCAT
+    spi_id: kimia_display_qspi
+    bus_mode: quad
+    cs_pin: GPIO15
+    reset_pin: GPIO16
+    dimensions:
+      width: 360
+      height: 360
+    data_rate: 20MHz
+    color_order: rgb
+    auto_clear_enabled: false
+    update_interval: never
+
+output:
+  - platform: ledc
+    id: kimia_backlight_pwm
+    pin: GPIO17
+
+light:
+  - platform: monochromatic
+    id: kimia_backlight
+    name: "KIMIA luminosité écran"
+    output: kimia_backlight_pwm
+    restore_mode: ALWAYS_ON
+
+touchscreen:
+  - platform: cst816
+    id: kimia_touch
+    i2c_id: peripherals_i2c
+    interrupt_pin: GPIO21
+    reset_pin: GPIO18
+    skip_probe: true
+    display: kimia_display
+
+sensor:
+  - platform: bme280_i2c
+    i2c_id: peripherals_i2c
+    address: 0x76 # verifier le scan ; autre adresse possible 0x77
+    temperature:
+      name: "KIMIA température"
+      id: kimia_temperature
+      oversampling: 16x
+    pressure:
+      name: "KIMIA pression"
+      id: kimia_pression
+      oversampling: 16x
+    humidity:
+      name: "KIMIA humidité"
+      id: kimia_humidite
+      oversampling: 16x
+    update_interval: 30s
+
+lvgl:
+  displays: [kimia_display]
+  touchscreens: [kimia_touch]
+  buffer_size: 25%
+  pages:
+    - id: kimia_page_face
+      skip: false
+      bg_color: 0x0B1629
+      widgets:
+        - label:
+            x: 145
+            y: 33
+            text: "KIMIA"
+            text_color: 0x55DCC5
+        - label:
+            id: kimia_lbl_status
+            align: TOP_MID
+            y: 65
+            text: "Bonjour !"
+            text_color: 0xF4F9FA
+        - obj:
+            id: kimia_eye_left
+            x: 94
+            y: 126
+            width: 56
+            height: 64
+            radius: 20
+            bg_color: 0xF7FAFC
+            border_width: 0
+            pad_all: 0
+            scrollable: false
+            widgets:
+              - obj:
+                  id: kimia_pupil_left
+                  x: 18
+                  y: 19
+                  width: 20
+                  height: 25
+                  radius: 10
+                  bg_color: 0x172838
+                  border_width: 0
+        - obj:
+            id: kimia_eye_right
+            x: 210
+            y: 126
+            width: 56
+            height: 64
+            radius: 20
+            bg_color: 0xF7FAFC
+            border_width: 0
+            pad_all: 0
+            scrollable: false
+            widgets:
+              - obj:
+                  id: kimia_pupil_right
+                  x: 18
+                  y: 19
+                  width: 20
+                  height: 25
+                  radius: 10
+                  bg_color: 0x172838
+                  border_width: 0
+        - obj:
+            id: kimia_mouth
+            x: 146
+            y: 222
+            width: 68
+            height: 9
+            radius: 5
+            bg_color: 0x55DCC5
+            border_width: 0
+        # Boutons situes dans la zone utile d'un ecran rond 360 x 360.
+        - button:
+            id: kimia_btn_stop
+            x: 44
+            y: 261
+            width: 65
+            height: 42
+            radius: 13
+            bg_color: 0x1C344B
+            on_click:
+              - script.execute: stop_everything
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "STOP"
+                  text_color: 0xFFFFFF
+        - button:
+            id: kimia_btn_sound
+            x: 113
+            y: 261
+            width: 65
+            height: 42
+            radius: 13
+            bg_color: 0x1C344B
+            on_click:
+              - switch.toggle: enable_wake_sound
+            widgets:
+              - label:
+                  id: kimia_lbl_sound
+                  align: CENTER
+                  text: "BIP ON"
+                  text_color: 0xFFFFFF
+        - button:
+            id: kimia_btn_less
+            x: 182
+            y: 261
+            width: 65
+            height: 42
+            radius: 13
+            bg_color: 0x1C344B
+            on_click:
+              - media_player.volume_down: kimia_media_player
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "-"
+                  text_color: 0xFFFFFF
+        - button:
+            id: kimia_btn_more
+            x: 251
+            y: 261
+            width: 65
+            height: 42
+            radius: 13
+            bg_color: 0x1C344B
+            on_click:
+              - media_player.volume_up: kimia_media_player
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "+"
+                  text_color: 0xFFFFFF
+        - label:
+            id: kimia_lbl_volume
+            x: 151
+            y: 320
+            text: "VOL --%"
+            text_color: 0x92AABD
+
+# FIN DU FICHIER KIMIA - copier jusqu ici
