@@ -1750,7 +1750,7 @@ script:
   - id: kimia_show_volume_feedback
     mode: restart
     then:
-      - lvgl.widget.update:
+      - lvgl.label.update:
           id: kimia_volume_feedback
           text: !lambda |-
             char buf[32];
