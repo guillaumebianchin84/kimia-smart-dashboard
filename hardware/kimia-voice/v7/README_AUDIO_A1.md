@@ -19,3 +19,6 @@ Le profil 2D donne ~600 ml bruts avant transducteurs (calcul géométrique prél
 - Dimensionner le berceau réel ESP32, connectique, BME, fixation des passifs et accès de vissage. Le modèle A1 représente le volume ESP par une boîte, pas un berceau final.
 - Vérifier rigidité des grilles, stabilité des 3 pieds, montage par dessous, étanchéité et absence de vibrations parasites.
 - Commencer à 5 W XVF avec filtrage protecteur. Mesurer accord, SPL, distorsion, réponse et AEC avant ajout d'amplification.
+
+## Références à commander
+Voir [liste d'achat audio V7](LISTE_ACHATS_AUDIO_V7.md) : 1 × CE70PR-4 et 2 × ND65-PR. Budget indicatif 35,91 € hors port.
