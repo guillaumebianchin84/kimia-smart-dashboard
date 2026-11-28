@@ -95,12 +95,23 @@ def chamber():
     for p in SIDES:
         q=p.buffer(-WALL)
         air=air.union(solid(q,LOW_TOP-CAP-.3,HIGH_TOP-CAP-(LOW_TOP-CAP)+.3))
+    # Add sealed local pockets around the conservative PR basket envelope.
+    # Maintain a 3 mm radial wall and 0.6 mm basket clearance.
+    # Original 52 mm face aperture remains; exterior is audited below.
+    for sign in (-1,1):
+        def inward(r,depth,offset=0.):
+            x=PR_X-offset-depth if sign>0 else -PR_X+offset
+            return xcyl(r,depth,x,PR_Y,PR_Z)
+        # Rear relief stops 1 mm behind the face: preserve mounting land.
+        outer=inward(30.6,25.6)
+        pocket=inward(27.6,22.6,1.)
+        s=s.union(outer)
+        air=air.union(pocket)
     s=s.cut(air)
     for sign in (-1,1):
-        # through-wall opening, and four provisional mounting bores (PCD TBD).
         start=sign*PR_X-10
         s=s.cut(xcyl(PR_CUT/2,20,start,PR_Y,PR_Z))
-        # NO guessed PR bolt pattern: mark drilling only after actual part measured.
+        # NO guessed PR bolt pattern: verify on real hardware.
     # Cable passage must be sealed after wiring.
     s=s.cut(v6.axis_y_cylinder(2.,20.,0,35.,LOW_TOP-12))
     return s,air
@@ -178,6 +189,9 @@ def run():
     for sign,pr in zip((-1,1),prs):
         rear=pr.intersect(B(sign*(PR_X-WALL-50.),PR_Y,PR_Z,100.,100.,100.))
         overlaps[f'PR rear {sign}/chamber']=round(rear.val().intersect(ch.val()).Volume(),3)
+    # Audit outer pocket clearance from electronics, other parts and swept insertion.
+    overlaps['chamber/ESP']=round(ch.val().intersect(esp.val()).Volume(),3)
+    overlaps['chamber/XVF']=round(ch.val().intersect(xvf.val()).Volume(),3)
     # Conservative net volume: subtract occupied envelope volume in cavity.
     occupied=hp.union(prs[0]).union(prs[1])
     gross=air.val().Volume()/1000
