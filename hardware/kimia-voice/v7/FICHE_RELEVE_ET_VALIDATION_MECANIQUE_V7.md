@@ -1,0 +1,126 @@
+# KIMIA V7 Audio Premium — relevé réel et validation avant impression
+
+**Statut : EN ATTENTE DES PIÈCES — ne pas lancer l'impression de la coque définitive.**
+Fiche de travail du 28 novembre 2026. Aucune cote physique n'a encore été relevée dans cette fiche.
+
+## 1. Révision de départ et règles de protection
+
+- Base : **A2 dessus lisse monobloc sans plexiglas**, dérivée de l'A1 audio. Ne pas repartir de V6, ni du premier A1.
+- [Générateur A2](generer_kimia_v7_audio_a2_top.py) ; [A1 audio conservé](generer_kimia_v7_audio_a1.py) ; [rapport A2 effectivement publié](preview_3d_a2_top/AUDIT_A2_TOP.json) ; [STL A2](preview_3d_a2_top/).
+- Rapport A2 vérifié : 4 solides valides, 23 tests de recouvrement + 2 tests toit/électronique à 0 mm³, 96 positions d'insertion (pas de 1 mm) à 0 mm³. Volume net théorique 376,14 ml ; brut 620,58 ml. Encombrement théorique 132,135 × 133,857 × 117 mm avec pieds.
+- Ce résultat ne valide que les enveloppes modélisées, pas les vis, connecteurs, pièces physiques, étanchéité, passage des micros ou résistance du toit.
+- Ne pas modifier main, la V6, les générateurs A1/A2, leurs STL ou le firmware. Créer une nouvelle révision mécanique A3 et un dossier d'exports distinct à partir d'A2. Garder PR #40 en brouillon jusqu'à accord explicite. Aucun agrandissement extérieur ni changement de principe audio sans accord.
+- Distinguer **mesuré**, **plan constructeur**, **hypothèse**, **à mesurer**. Les cases vides ne sont pas des zéros. Conserver source, photo et date des mesures. Si une cote contredit le modèle, corriger la CAO et refaire les essais ; ne jamais désactiver un contrôle pour obtenir un résultat vert.
+
+## 2. Mode opératoire de relevé
+
+Pied à coulisse, balance au dixième de gramme si disponible, règle, photos bien de face et de profil. Mesurer sans appuyer sur les membranes ou les micros ; pièces hors tension. Vérifier deux fois les cotes critiques. Toutes les longueurs en mm, masses en g. Photographier la référence exacte et la révision PCB.
+
+Pour les PCB, photographier une face avec repères X/Y (origine clairement indiquée sur la photo ; pour le XVF, centre du disque, axe +Y vers USB-C, +X à droite en vue côté LED). Relever les coordonnées des centres des trous sur cette même vue. Pour trois trous, fournir aussi les trois distances centre-centre A-B, B-C et C-A pour contrôler la géométrie. Pour deux trous identiques, distance extérieure moins diamètre = entraxe. Si photo de la face opposée, signaler le miroir ; ne pas inverser les coordonnées au hasard. Pour les transducteurs, prendre Z=0 sur la face de joint de la bride et relever séparément les saillies intérieure et extérieure.
+
+## 3. Fiche audio — Dayton CE70PR-4 (1 pièce)
+
+| Mesure | Référence CAO actuelle (hypothèse) | Relevé réel |
+|---|---|---|
+| Référence / impédance inscrite | CE70PR-4 / 4 Ω | |
+| Bride largeur × longueur, rayon des coins | 70 × 70, rayon 7 | |
+| Ouverture utile / profil du panier à chaque profondeur | Ø63,8 découpe prévue | |
+| Nombre, diamètre et coordonnées des trous | 4 ; PCD79 à confirmer | |
+| Entraxes X/Y et diagonales | à mesurer | |
+| Épaisseur bride, plan de joint et joint libre/comprimé | à mesurer | |
+| Profondeur arrière maximale depuis face de joint | enveloppe actuelle jusqu'à z44 (repère CAO, pas mesure) | |
+| Diamètre/profil aimant et panier | enveloppes Ø66 / Ø62 | |
+| Saillie avant (suspension et membrane au repos) | à mesurer | |
+| Encombrement de débattement avant/arrière (plan constructeur) | Xmax nominal ±4, à distinguer du débattement mécanique max | |
+| Position et dimensions des bornes, cosses/fil branchés | à mesurer | |
+| Vis retenues, longueur utile et accès tournevis | à définir | |
+
+Photos : face avant, arrière, profil avec pied à coulisse, détail bornes. Vérifier dégagement vers la table avec pieds de 10 mm, fixation étanche, pas de contact au débattement. Ne pas pousser le cône pour chercher sa course maximale.
+
+## 4. Fiche audio — Dayton ND65-PR (2 pièces)
+
+Relever les deux exemplaires, noter toute différence ; les masses et l'accord devront rester symétriques.
+
+| Mesure | Hypothèse CAO | PR gauche | PR droit |
+|---|---|---|---|
+| Référence exacte | ND65-PR | | |
+| Bride largeur × longueur / coins | 64 × 64 | | |
+| Diamètre/profil de découpe | Ø52 | | |
+| Nombre, diamètre et coordonnées des trous | non figés | | |
+| Entraxes X/Y, diagonales | à mesurer | | |
+| Épaisseur bride et joint libre/comprimé | à mesurer | | |
+| Profondeur panier depuis face de joint | 22 (enveloppe provisoire) | | |
+| Diamètre maximal panier | Ø54 (enveloppe) | | |
+| Profondeur arrière réelle au repos avec tige, écrou et masses | à mesurer | | |
+| Enveloppe arrière avec course maximale et masse de réglage | 48 mm maximum provisoire dans A2 | | |
+| Saillie avant au repos / réserve au débattement | course modélisée ±5 ; vérifier limite réelle | | |
+| Diamètre et longueur tige, filetage, écrou | à mesurer | | |
+| Masse des rondelles fournies, masse totale ajoutable et épaisseur | à peser si possible | | |
+| Vis et accès de vissage | à définir | | |
+
+Photos : face, arrière et profil, détail tige/masses. Ne pas supposer que la profondeur catalogue correspond à la course disponible. Vérifier avec masses montées et réserve de sécurité ; ne pas forcer les membranes. Mesurer l'accord par réponse/impédance après montage et ajuster les deux masses ensemble. La cible de 95 Hz est indicative, non garantie.
+
+## 5. XVF3800 — intégration sous toit sans plexiglas
+
+| Mesure (repère photo défini §2) | Relevé réel |
+|---|---|
+| Révision PCB, diamètre extérieur, épaisseur | |
+| Fixation A : X, Y, Ø trou, surface libre autour | |
+| Fixation B : X, Y, Ø trou, surface libre autour | |
+| Fixation C : X, Y, Ø trou, surface libre autour | |
+| Distances A-B / B-C / C-A centre-centre | |
+| Micro 1 : X/Y de l'orifice acoustique et face concernée | |
+| Micro 2 : idem | |
+| Micro 3 : idem | |
+| Micro 4 : idem | |
+| Hauteur et largeur de chaque zone micro / joint possible | |
+| Position et hauteur LED : rayon, zone occupée | |
+| Hauteur maximale composants face LED et face arrière, emplacement | |
+| USB-C : position et encombrement prise branchée | |
+| Nappe / autres connecteurs : positions, hauteur et rayon de courbure | |
+| Vis de fixation et longueur admissible sans toucher PCB/toit | |
+
+Photos : dessus, dessous, profil, prises branchées. Les 3 accroches internes doivent correspondre aux vrais trous, permettre une dépose par dessous, éviter les composants et ne laisser aucune tête de vis visible sur le toit. 4 passages micro courts, étanches entre carte et toit, sans mettre les micros en communication avec le caisson ou obstruer les orifices. Toit A2 : 0,8 mm zone LED, 1,2 mm centre, à confirmer sur coupons 0,6/0,8/1,0/1,2 mm (diffusion, rigidité, impression sans défaut). Aucun plexiglas.
+
+## 6. Électronique, câbles et accessoires
+
+| Pièce | Mesures à relever | Relevé réel |
+|---|---|---|
+| ESP32-S3 N16R8 | L × l × e PCB ; hauteur totale deux faces ; trous ; borniers L/l/h ; position USB-C ; prises et fils branchés, accès retrait | |
+| Waveshare rond 1,85 pouces | Ø verre/PCB ; épaisseur ; profondeur totale avec prises ; 3 inserts M2 et coordonnées ; sortie de nappe ; longueur vis admissible | |
+| BME280 | L × l × e, hauteur composants, trous, connecteur branché, surface sensible et ouverture air | |
+| Rallonge USB-C / alimentation | corps de prise, découpe, bride/vis, longueur intérieure branchée et courbure, maintien mécanique | |
+| Câbles audio / écran / I²C | Ø ou section, connecteurs, longueur et chemin réel ; passage étanche audio ; réserve pour montage/démontage | |
+| Visserie, inserts, joints | références, diamètres, longueurs, diamètre extérieur des têtes, outil, compression de joint, épaisseur après serrage | |
+
+ESP démontable, accès USB sans couper de fils. BME ventilé vers l'extérieur et séparé des sources de chaleur et des vibrations, pas dans le volume acoustique. Vérifier la dépose de chaque pièce ; noter les dépendances de démontage réelles plutôt que promettre un accès indépendant non vérifié.
+
+## 7. Critères bloquants avant export final
+
+- [ ] Toutes les cotes critiques réelles et leur provenance renseignées ; références et révisions identifiées.
+- [ ] Nouvelle A3 paramétrée ; A1/A2 et V6 conservées ; comparaison des dimensions externes.
+- [ ] Modèles détaillés des transducteurs, membranes aux extrêmes, masses, vis, joints, supports, connecteurs branchés et câbles. Vérifier à la fois collision et jeu minimal ; définir les jeux selon les coupons et la précision de l'imprimante (pas simplement zéro intersection).
+- [ ] Fixations des trois membranes étanches, surfaces d'appui planes, vis accessibles, longueur sans contact avec membrane/PCB ; pas de fuite par vis ou traversée de fil.
+- [ ] Contrôle des ouvertures réelles : HP dans socle, paniers PR dans leurs découpes, grilles et pieds à débattement maximal. L'A2 ne vérifie pas toutes ces interfaces.
+- [ ] Trois accroches XVF et quatre conduits micro conformes au PCB réel, toiture imprimable et LED visibles.
+- [ ] ESP, BME, écran, alimentation et câbles installables/remplaçables ; BME isolé thermiquement.
+- [ ] Chaque pièce imprimée valide, un seul solide si attendu, épaisseurs minimales, export STL fermé et échelle mm.
+- [ ] Collisions non intentionnelles nulles ; contacts fonctionnels (joint, clips) explicitement documentés. Vérifier les marges, pas seulement le volume de recouvrement.
+- [ ] Simulation d'insertion et de retrait de chaque sous-ensemble avec vis, câbles et outil, contrôle fin des passages critiques ; les 96 positions A2 ne sont pas une preuve de balayage continu.
+- [ ] Volume d'air net recalculé après composants/supports/joints ; plan de mesure d'étanchéité, fréquence d'accord et réponse acoustique.
+- [ ] Vérifier le sens d'impression, supports, pontage du toit, tolérances, rigidité des grilles et stabilité des pieds ; imprimer d'abord petits gabarits de perçage, inserts, clips et coupons LED.
+- [ ] Publier STL/STEP A3, assemblage, vue éclatée, nomenclature, ordre de montage, photos/cotes et audit JSON ; lien GitHub direct aux STL.
+- [ ] Accord de Guillaume avant impression du boîtier complet ; montage à blanc puis contrôle réel. Ce n'est qu'après montage et tests que la V7 pourra être déclarée validée physiquement.
+
+## 8. Suivi
+
+| Étape | État |
+|---|---|
+| A2 dessus lisse et audit CAO théorique | Validé sur les enveloppes |
+| Achat CE70PR-4 et 2 ND65-PR | Commandé, déclaré par Guillaume |
+| Réception et mesures | À faire |
+| A3 intégration réelle | À faire |
+| Tests de montage et impression | À faire |
+| Étanchéité, accord, réponse, AEC et écoute comparative | À faire |
+
+Ne pas fusionner automatiquement la branche ; les STL de prévisualisation ne constituent pas une autorisation d'impression définitive.
