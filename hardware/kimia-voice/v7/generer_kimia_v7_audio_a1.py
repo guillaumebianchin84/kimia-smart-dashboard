@@ -31,7 +31,7 @@ HIGH_TOP=97.8
 SIDE_START=20.
 WALL=3.5
 CAP=4.
-SCREWS=tuple((x*SCALE,y*SCALE) for x,y in mono.UNDER_BASE_SCREWS)
+SCREWS=((-28*SCALE,-56*SCALE),(28*SCALE,-56*SCALE),(-18.,54.),(18.,54.))
 FEET=((-40.,-42.,8.),(40.,-42.,8.),(0.,57.,5.))
 
 def configure():
@@ -81,6 +81,9 @@ def shell():
         for dy in (-24,-16,-8,0,8,16,24):
             h=2*math.sqrt(29**2-dy**2)-2
             s=s.cut(B(sign*65,PR_Y+dy,PR_Z,40,5.6,h))
+        # Recess inner ribs to reserve outward excursion; outer shape unchanged.
+        start=PR_X+2. if sign>0 else -(PR_X+9.)
+        s=s.cut(xcyl(27.5,7.,start,PR_Y,PR_Z))
     return s
 
 def chamber():
@@ -137,7 +140,11 @@ def envelopes():
     screen=fx.support_ecran_assemble()
     screen=screen.union(v6.axis_y_cylinder(27.5,11.,0,v6.FRONT_Y+.65,v6.SCREEN_Z))
     xvf=v6.cylinder(50.,1.6,0,v6.TOP_CENTER_Y,v6.BODY_TOP+4.8)
-    return hp,prs,esp,screen,xvf
+    fronts=[]
+    for sign in (-1,1):
+        start=PR_X+3. if sign>0 else -(PR_X+8.)
+        fronts.append(xcyl(26.,5.,start,PR_Y,PR_Z))
+    return hp,prs,esp,screen,xvf,fronts
 
 def export(obj,name):
     for ext in ('.stl','.step'):
@@ -145,7 +152,7 @@ def export(obj,name):
 
 def run():
     sh=shell();ba=base();ch,air=chamber()
-    hp,prs,esp,screen,xvf=envelopes()
+    hp,prs,esp,screen,xvf,fronts=envelopes()
     export(sh,'01_COQUE_V7_AUDIO_PREVIEW')
     export(ba,'02_SOCLE_CE70PR_PREVIEW')
     export(ch,'03_CAISSON_DUAL_PR_PREVIEW')
@@ -163,8 +170,14 @@ def run():
            ('ESP/PR left',esp,prs[0]),('ESP/PR right',esp,prs[1]),
            ('ESP/XVF',esp,xvf),('chamber/screen',ch,screen),
            ('HP/chamber',hp,ch),('PR left/shell',prs[0],sh),
-           ('PR right/shell',prs[1],sh)]
+           ('PR right/shell',prs[1],sh),('PR left outward/shell',fronts[0],sh),
+           ('PR right outward/shell',fronts[1],sh),('HP flange/feet',hp,union([v6.cylinder(r,10.,x,y,-10.) for x,y,r in FEET]))]
     overlaps={name:round(a.val().intersect(b.val()).Volume(),3) for name,a,b in pairs}
+    # The inflated basket is intentionally larger than the mounting hole;
+    # only check its rear part behind the mounting wall for chamber collisions.
+    for sign,pr in zip((-1,1),prs):
+        rear=pr.intersect(B(sign*(PR_X-WALL-50.),PR_Y,PR_Z,100.,100.,100.))
+        overlaps[f'PR rear {sign}/chamber']=round(rear.val().intersect(ch.val()).Volume(),3)
     # Conservative net volume: subtract occupied envelope volume in cavity.
     occupied=hp.union(prs[0]).union(prs[1])
     gross=air.val().Volume()/1000
