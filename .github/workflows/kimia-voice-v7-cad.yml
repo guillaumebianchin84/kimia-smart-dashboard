@@ -1,0 +1,31 @@
+name: KIMIA Voice V7 - experimental CAD
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/kimia-voice-v7-acoustique
+    paths:
+      - 'hardware/kimia-voice/v7/**'
+      - '.github/workflows/kimia-voice-v7-cad.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - run: python hardware/kimia-voice/v7/generer_kimia_v7.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-EXPERIMENTAL-NOT-PRINT-READY
+          path: |
+            hardware/kimia-voice/v7/*.stl
+            hardware/kimia-voice/v7/*.step
+          if-no-files-found: warn
+          retention-days: 30
