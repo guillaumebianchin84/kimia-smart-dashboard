@@ -1,0 +1,4690 @@
+# REVISION 16 - double tap : deux yeux en coeurs roses pleins (widgets LVGL locaux)
+# R15 preservee; meme geometrie au repos, aucune ressource externe ni polling I2C.
+# REVISION 15 - somnolence et retroeclairage sur compteur d'inactivite unique
+# Le suivi ambiant seul ne repousse plus la veille; reveil ambiant reste configurable.
+# REVISION 14 - minuteur anneau seul, alarme tactile/vocale, horloge agrandie
+# R13 conservee; dimensions du visage et fonctions audio/tactiles hors alarme inchangees.
+# REVISION 13 - interactions tactiles du visage et mesures par appui 1 a 3 s
+# Base R12 intacte; aucune modification des dimensions, audio, minuteurs ou volume.
+# REVISION 12 - heure permanente sur le visage, minuteur Assist, caresse, musique et statut HA
+# Visage et dimensions R11a conserves. Pas de nouveau polling I2C/audio.
+# REVISION 11 - micro mute sur le visage anime original (clignements, sourires, regard autonome)
+# Seuls les yeux corail et le pictogramme distinguent le mute; audio R10 conserve.
+# REVISION 10 - appui long 3 s, micro mute logiciel, visage corail et micro barre
+# R9 conservee : volume, BME280, audio et cablage inchanges.
+# REVISION 9 - page volume verticale et retour visage apres 3 s, 28/11/2026
+# R8 preservee. Apercu pendant le geste, une commande audio au relachement.
+# R7 conservee. Taille +6% par rapport a R7, +16.6% par rapport a R6.
+# Swipe haut/bas: volume media, ou cible TTS pendant une reponse (95% initial, max 95%).
+# R6 preservee. Veille visuelle : 90 s somnolence, 120 s attenuation, 300 s extinction.
+# R5 conservee : sourire discret, accueil, repos, bouche somnolente.
+# R4 TTS95 preservee. Animations locales uniquement, pas de polling I2C en plus.
+# Gain visuel par defaut x2, limite physique +/-35 pixels (visage x1.166).
+# R2 preservee : cadence DOA 350/220ms, affichage 75ms, filtres plus reactifs.
+# KIMIA Voice V6 - fusion XVF Expert + V16 ecran/capteur validee - 2026-11-27
+# Variante TTS : 95% par defaut, ajustable par swipe pendant la reponse, restauration du volume media.
+# Regard ambiant DOA/VAD (experimental XMOS 1.0.9), sans declenchement Assist.
+# V16 source : feature/kimia-screen-esp32s3-20261107 / 16_slide_mesures_bme280_valide_fige.yaml
+# SPI 3 MHz, aucun reset GPIO18 tactile (ecran noir historique V3).
+# Base exacte Expert Nabu 20241205.4 sans polling (2275 lignes).
+# Aucun changement de bus audio XVF ni des reglages Expert. Wi-Fi identique au prototype XVF.
+# KIMIA Voice - STOP local, OK_ACTION silencieux, LEDs rapides, GPIO5/6
+# XVF3800 XMOS 1.0.9, I2S master 48 kHz
+# DIAGNOSTIC I2C : lecture azimut en deux transactions STOP/START (Seeed).
+# Pas de delai volontaire entre ecriture et lecture; timeout 13 ms.
+# Ajouts : diagnostic codec, son de reveil local et deux gains analogiques reglables.
+# Aucun gain force au demarrage, pas de sauvegarde ni de polling I2C supplementaire.
+# EQ DAC experimental, commande manuelle en veille, avec bypass et verification.
+# Extension ECOUTE : commandes officielles Seeed/XMOS, lecture avant ecriture.
+# Reglages DSP non forces au premier boot. Sauvegarde ESP locale uniquement.
+# Sources : https://wiki.seeedstudio.com/respeaker_xvf_3800_i2c_list/
+# https://www.xmos.com/documentation/XM-014888-PC/html/modules/fwk_xvf/doc/user_guide/AA_control_command_appendix.html
+substitutions:
+  device_name: "kimia-wake-test"
+  friendly_name: "KIMIA Voice"
+  respeaker_ref: "2026.11.2"
+
+esphome:
+  name: "${device_name}"
+  friendly_name: "${friendly_name}"
+  on_boot:
+    priority: -100
+    then:
+      - delay: 3s
+      - lambda: id(led_ready) = true;
+      - micro_wake_word.enable_model: okay_nabu
+      - micro_wake_word.enable_model: stop_wake
+      - if:
+          condition:
+            lambda: 'return id(kimia_mic_muted);'
+          then:
+            - script.execute: kimia_apply_mic_state
+          else:
+            - if:
+                condition:
+                  not:
+                    voice_assistant.is_running:
+                then:
+                  - script.execute: return_to_idle
+      - script.execute: read_audio_gain
+      - lambda: id(eq_status).publish_state("EQ non programme, son original");
+      - lambda: |-
+          { const float v = id(listen_nabu).state; if (std::isfinite(v)) { id(okay_nabu).set_probability_cutoff((uint8_t)(v * 255.0f / 100.0f)); } }
+          { const float v = id(listen_stop).state; if (std::isfinite(v)) { id(stop_wake).set_probability_cutoff((uint8_t)(v * 255.0f / 100.0f)); } }
+          { const float v = id(listen_stt_gain).state; if (std::isfinite(v)) { id(va).set_volume_multiplier(v); } }
+          { const float v = id(listen_ha_agc).state; if (std::isfinite(v)) { id(va).set_auto_gain((uint8_t)v); } }
+          { const float v = id(listen_ha_noise).state; if (std::isfinite(v)) { id(va).set_noise_suppression_level((uint8_t)v); } }
+          id(listen_status).publish_state("Ecoute : appuyer sur Lire les reglages XMOS");
+      - if:
+          condition:
+            lambda: return id(listen_saved_mask) != 0;
+          then:
+            - script.execute:
+                id: listen_dsp_batch
+                operation: 2
+      - logger.log: "KIMIA : ASSISTANT DEMARRE"
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  cpu_frequency: 240MHz
+  framework:
+    type: esp-idf
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:
+  level: DEBUG
+  baud_rate: 115200
+
+wifi:
+  ssid: "Freebox-crack987-2"
+  password: !secret wifi_password
+  power_save_mode: none
+  reboot_timeout: 0s
+
+api:
+  reboot_timeout: 0s
+
+time:
+  - platform: homeassistant
+    id: kimia_time
+
+ota:
+  - platform: esphome
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/formatBCE/Respeaker-ESPHome-integration
+      ref: "${respeaker_ref}"
+    components:
+      - respeaker_xvf3800
+      - aic3104
+      - decimator
+    refresh: 0s
+
+# BUS I2C - retour aux broches d'Ikabot
+# Pas de scan ou de polling permanent.
+i2c:
+  - id: internal_i2c
+    sda: GPIO5
+    scl: GPIO6
+    frequency: 400kHz
+    timeout: 13ms
+    scan: false
+  # Bus independant : tactile et capteur, aucun changement du bus XVF.
+  - id: peripherals_i2c
+    sda: GPIO4
+    scl: GPIO9
+    frequency: 100kHz
+    scan: true
+
+# Initialisation DSP conservee; LEDs independantes de l'etat FAILED.
+respeaker_xvf3800:
+  id: respeaker
+  address: 0x2C
+  i2c_id: internal_i2c
+
+audio_dac:
+  - platform: aic3104
+    id: aic3104_dac
+    i2c_id: internal_i2c
+
+# AUDIO I2S - configuration validee, inchangee
+i2s_audio:
+  - id: i2s_input
+    i2s_lrclk_pin:
+      number: GPIO7
+      allow_other_uses: true
+    i2s_bclk_pin:
+      number: GPIO8
+      allow_other_uses: true
+  - id: i2s_output
+    i2s_lrclk_pin:
+      number: GPIO7
+      allow_other_uses: true
+    i2s_bclk_pin:
+      number: GPIO8
+      allow_other_uses: true
+
+microphone:
+  - platform: i2s_audio
+    id: i2s_mics_raw
+    i2s_audio_id: i2s_input
+    i2s_din_pin: GPIO1
+    adc_type: external
+    pdm: false
+    sample_rate: 48000
+    bits_per_sample: 32bit
+    i2s_mode: secondary
+    channel: stereo
+  - platform: decimator
+    id: i2s_mics
+    microphone:
+      microphone: i2s_mics_raw
+      channels: [0, 1]
+
+speaker:
+  - platform: i2s_audio
+    id: i2s_audio_speaker
+    i2s_audio_id: i2s_output
+    i2s_dout_pin: GPIO2
+    dac_type: external
+    audio_dac: aic3104_dac
+    sample_rate: 48000
+    bits_per_sample: 32bit
+    i2s_mode: secondary
+    channel: stereo
+    timeout: never
+    buffer_duration: 100ms
+  - platform: mixer
+    id: mixing_speaker
+    output_speaker: i2s_audio_speaker
+    num_channels: 2
+    task_stack_in_psram: true
+    source_speakers:
+      - id: announcement_mixing_input
+        timeout: never
+      - id: media_mixing_input
+        timeout: never
+  - platform: resampler
+    id: announcement_resampling_speaker
+    output_speaker: announcement_mixing_input
+    sample_rate: 48000
+    bits_per_sample: 16
+  - platform: resampler
+    id: media_resampling_speaker
+    output_speaker: media_mixing_input
+    sample_rate: 48000
+    bits_per_sample: 16
+
+# MUSIC ASSISTANT / SENDSPIN - inchange
+sendspin:
+  id: sendspin_hub
+  task_stack_in_psram: false
+
+audio_file:
+  - id: kimia_wake_sound
+    file: https://github.com/esphome/home-assistant-voice-pe/raw/dev/sounds/wake_word_triggered.flac
+
+media_source:
+  - platform: audio_file
+    id: wake_file_source
+  - platform: audio_http
+    id: http_announcement_source
+    buffer_size: 250000
+  - platform: audio_http
+    id: http_media_source
+    buffer_size: 500000
+  - platform: sendspin
+    id: sendspin_media_source
+    codecs: [FLAC, PCM]
+
+media_player:
+  - platform: sendspin
+    id: sendspin_group_media_player
+  - platform: speaker_source
+    id: kimia_media_player
+    name: "Media Player"
+    announcement_pipeline:
+      format: FLAC
+      num_channels: 1
+      sample_rate: 48000
+      speaker: announcement_resampling_speaker
+      sources:
+        - http_announcement_source
+        - wake_file_source
+    media_pipeline:
+      format: FLAC
+      num_channels: 2
+      sample_rate: 48000
+      speaker: media_resampling_speaker
+      sources:
+        - http_media_source
+        - sendspin_media_source
+    volume_min: 0.0
+    volume_max: 1.0
+    volume_increment: 0.05
+
+# 0 = repos, 1 = ecoute, 2 = reflexion, 3 = reponse
+globals:
+  - id: kimia_timer_alarm_owns_audio
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  # 0 repos, 1 suivi doigt, 2 clin gauche, 3 clin droit, 4 louche, 5 coeur, 6 rire, 7 front.
+  - id: kimia_touch_expression
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_touch_expression_until
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_tap_last_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_tap_count
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_ha_online
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_clock_last_minute
+    type: int
+    restore_value: no
+    initial_value: '-2'
+  - id: kimia_timer_seconds
+    type: int
+    restore_value: no
+    initial_value: '-1'
+  - id: kimia_timer_total
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_timer_paused
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_timer_finished_until
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_timer_selected
+    type: std::string
+    restore_value: no
+    initial_value: '""'
+  - id: kimia_caresse_until
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_music_playing
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_mic_muted
+    type: bool
+    restore_value: yes
+    initial_value: 'false'
+  - id: kimia_long_touch_done
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_touch_started_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  # Volume temporaire TTS : conserver la consigne du lecteur hors réponse.
+  - id: kimia_tts_volume_active
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_tts_previous_volume
+    type: float
+    restore_value: no
+    initial_value: '0.85f'
+  - id: kimia_mode
+    type: int
+    restore_value: no
+    initial_value: '-1' # mode pilote par voice_phase reel
+  - id: kimia_idle_mouth_drawn
+    type: int
+    restore_value: no
+    initial_value: '-1'
+  - id: kimia_smile_until
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_next_smile_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_mouth_shape
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_gaze_direction
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_next_blink_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_next_gaze_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  # Animation V14, pas de stockage au redemarrage
+  - id: kimia_listening_step
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_thinking_step
+    type: int
+    restore_value: no
+    initial_value: '0'
+  # Veille et reconnaissance du swipe
+  - id: kimia_backlight_stage
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_normal_brightness
+    type: float
+    restore_value: no
+    initial_value: '1.0f'
+  - id: kimia_vad_run_since
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_vad_last_sample
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_screen_sleeping
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_last_activity_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_wake_touch_only
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_tts_target_volume
+    type: float
+    restore_value: yes
+    initial_value: '0.95f'
+  - id: kimia_volume_page_visible
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_volume_last_gesture_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_volume_preview_started
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_touch_volume_percent
+    type: int
+    restore_value: no
+    initial_value: '95'
+  - id: kimia_touch_volume_tts
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_touch_max_dx
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_touch_max_dy
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_touch_active
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_touch_start_x
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_touch_start_y
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_touch_last_x
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_touch_last_y
+    type: int
+    restore_value: no
+    initial_value: '0'
+  # Page supplementaire pour le BME280, sans modifier les etats du visage.
+  - id: kimia_measures_visible
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_measures_opened_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+
+  # Pont azimut : dernier resultat valide, DOA/VAD ambiant cadence limitee.
+  - id: kimia_doze_stage
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_curiosity_since
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_gaze_drawn_y
+    type: int
+    restore_value: no
+    initial_value: '48'
+  - id: kimia_gaze_last_voice_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: kimia_gaze_tracking
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_gaze_force_update
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_gaze_returning
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: kimia_gaze_target
+    type: float
+    restore_value: no
+    initial_value: '0.0f'
+  - id: kimia_gaze_offset
+    type: float
+    restore_value: no
+    initial_value: '0.0f'
+  - id: kimia_gaze_drawn_x
+    type: int
+    restore_value: no
+    initial_value: '51'
+  - id: kimia_face_error_until
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: voice_phase
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: stop_started_at
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: stop_in_progress
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: led_ready
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+
+  - id: listen_original
+    type: std::array<float, 23>
+    restore_value: yes
+    initial_value: 'std::array<float, 23>{}'
+  - id: listen_saved
+    type: std::array<float, 23>
+    restore_value: yes
+    initial_value: 'std::array<float, 23>{}'
+  - id: listen_original_mask
+    type: uint32_t
+    restore_value: yes
+    initial_value: '0'
+  - id: listen_saved_mask
+    type: uint32_t
+    restore_value: yes
+    initial_value: '0'
+  - id: listen_batch_active
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: listen_index
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: listen_ok_count
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: listen_err_count
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: listen_last_ok
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+
+switch:
+  # Calibration du regard, sans ecriture sur le XMOS.
+  - platform: template
+    id: kimia_face_mirror
+    name: "Ecran Regard Inverser gauche droite"
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: template
+    id: kimia_auto_screen
+    name: "Ecran Veille Automatique"
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+  - platform: template
+    id: kimia_ambient_wake
+    name: "Ecran Veille Reveil voix ambiante"
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+  - platform: template
+    id: kimia_doze_enabled
+    name: "Ecran Regard Somnolence"
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+  - platform: template
+    id: kimia_ambient_gaze
+    name: "Ecran Regard suivi ambiant"
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+  - platform: template
+    id: enable_voice_leds
+    name: "LEDs assistant vocal"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
+  - platform: template
+    id: enable_wake_sound
+    name: "Son activation ecoute"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
+number:
+  - platform: template
+    id: kimia_face_front_angle
+    name: "Ecran Regard Azimut face avant"
+    entity_category: config
+    unit_of_measurement: "°"
+    min_value: 0
+    max_value: 359
+    step: 1
+    initial_value: 0
+    restore_value: true
+    optimistic: true
+    update_interval: never
+    mode: box
+  - platform: template
+    id: kimia_screen_off_minutes
+    name: "Ecran Veille Delai extinction"
+    entity_category: config
+    unit_of_measurement: "min"
+    min_value: 3
+    max_value: 30
+    step: 1
+    initial_value: 5
+    restore_value: true
+    optimistic: true
+    update_interval: never
+    mode: box
+  - platform: template
+    id: kimia_screen_dim_percent
+    name: "Ecran Veille Luminosite"
+    entity_category: config
+    unit_of_measurement: "%"
+    min_value: 5
+    max_value: 50
+    step: 5
+    initial_value: 15
+    restore_value: true
+    optimistic: true
+    update_interval: never
+    mode: slider
+  - platform: template
+    id: kimia_gaze_sensitivity
+    name: "Ecran Regard Sensibilite"
+    entity_category: config
+    unit_of_measurement: "x"
+    min_value: 0.5
+    max_value: 4.0
+    step: 0.25
+    initial_value: 2.0
+    restore_value: true
+    optimistic: true
+    update_interval: never
+    mode: slider
+  - platform: template
+    id: led_brightness
+    name: "Luminosite LEDs"
+    min_value: 5
+    max_value: 100
+    step: 5
+    initial_value: 35
+    restore_value: true
+    optimistic: true
+    unit_of_measurement: "%"
+
+  # Valeur initiale d'affichage issue du dernier diagnostic (+3 dB).
+  # Le script de lecture la synchronise avec le codec au demarrage.
+  - platform: template
+    id: gain_headphones
+    name: "Gain analogique casque"
+    min_value: 0
+    max_value: 9
+    step: 1
+    initial_value: 3
+    optimistic: false
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "dB"
+    set_action:
+      - script.execute:
+          id: set_audio_gain
+          line_out: false
+          gain_db: !lambda return (int) x;
+
+  - platform: template
+    id: gain_line_out
+    name: "Gain analogique LINE OUT"
+    min_value: 0
+    max_value: 9
+    step: 1
+    initial_value: 3
+    optimistic: false
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "dB"
+    set_action:
+      - script.execute:
+          id: set_audio_gain
+          line_out: true
+          gain_db: !lambda return (int) x;
+
+  - platform: template
+    id: eq_bass
+    name: "EQ Graves"
+    min_value: -6
+    max_value: 6
+    step: 1
+    initial_value: 0
+    optimistic: true
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "dB"
+
+  - platform: template
+    id: eq_mid
+    name: "EQ Mediums"
+    min_value: -6
+    max_value: 6
+    step: 1
+    initial_value: 0
+    optimistic: true
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "dB"
+
+  - platform: template
+    id: eq_treble
+    name: "EQ Aigus"
+    min_value: -6
+    max_value: 6
+    step: 1
+    initial_value: 0
+    optimistic: true
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "dB"
+
+  - platform: template
+    id: eq_hpf
+    name: "EQ Passe-haut (0 = arret)"
+    min_value: 0
+    max_value: 200
+    step: 20
+    initial_value: 0
+    optimistic: true
+    restore_value: false
+    mode: slider
+    unit_of_measurement: "Hz"
+
+  # ECOUTE : commandes independantes, valeurs DSP inconnues avant lecture.
+  - platform: template
+    id: listen_nabu
+    name: "Ecoute Seuil OK Nabu"
+    min_value: 20
+    max_value: 95
+    step: 1
+    initial_value: 70
+    optimistic: true
+    restore_value: true
+    mode: slider
+    update_interval: never
+    unit_of_measurement: "%"
+    set_action:
+      - lambda: |-
+          const float v = x;
+          id(okay_nabu).set_probability_cutoff((uint8_t)(v * 255.0f / 100.0f));
+          ESP_LOGI("listen_sw", "nabu = %.2f", v);
+    on_value:
+      - component.update: wake_word_sensitivity
+
+  - platform: template
+    id: listen_stop
+    name: "Ecoute Seuil STOP"
+    min_value: 20
+    max_value: 95
+    step: 1
+    initial_value: 50
+    optimistic: true
+    restore_value: true
+    mode: slider
+    update_interval: never
+    unit_of_measurement: "%"
+    set_action:
+      - lambda: |-
+          const float v = x;
+          id(stop_wake).set_probability_cutoff((uint8_t)(v * 255.0f / 100.0f));
+          ESP_LOGI("listen_sw", "stop = %.2f", v);
+
+  - platform: template
+    id: listen_stt_gain
+    name: "Ecoute Gain logiciel STT"
+    min_value: 0.5
+    max_value: 4
+    step: 0.1
+    initial_value: 1
+    optimistic: true
+    restore_value: true
+    mode: slider
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - lambda: |-
+          const float v = x;
+          id(va).set_volume_multiplier(v);
+          ESP_LOGI("listen_sw", "stt_gain = %.2f", v);
+
+  - platform: template
+    id: listen_ha_agc
+    name: "Ecoute AGC logiciel HA"
+    min_value: 0
+    max_value: 31
+    step: 1
+    initial_value: 0
+    optimistic: true
+    restore_value: true
+    mode: slider
+    update_interval: never
+    unit_of_measurement: "dBFS"
+    set_action:
+      - lambda: |-
+          const float v = x;
+          id(va).set_auto_gain((uint8_t)v);
+          ESP_LOGI("listen_sw", "ha_agc = %.2f", v);
+
+  - platform: template
+    id: listen_ha_noise
+    name: "Ecoute Reduction bruit HA"
+    min_value: 0
+    max_value: 4
+    step: 1
+    initial_value: 0
+    optimistic: true
+    restore_value: true
+    mode: slider
+    update_interval: never
+    set_action:
+      - lambda: |-
+          const float v = x;
+          id(va).set_noise_suppression_level((uint8_t)v);
+          ESP_LOGI("listen_sw", "ha_noise = %.2f", v);
+
+  - platform: template
+    id: listen_mic_gain
+    name: "Ecoute Gain micro XMOS"
+    min_value: 0.1
+    max_value: 200
+    step: 0.1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 0
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_asr_gain
+    name: "Ecoute Gain ASR"
+    min_value: 0.1
+    max_value: 100
+    step: 0.1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 1
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_max
+    name: "Ecoute Gain AGC max"
+    min_value: 1
+    max_value: 1000
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 2
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_target
+    name: "Ecoute Cible AGC"
+    min_value: -80
+    max_value: 0
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "dBov"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 3
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_on
+    name: "Ecoute AGC (0=OFF, 1=ON)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 4
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_current
+    name: "Ecoute Gain AGC courant / fixe"
+    min_value: 1
+    max_value: 1000
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 5
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_time
+    name: "Ecoute AGC temps lent"
+    min_value: 0.5
+    max_value: 4
+    step: 0.1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "s"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 6
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_agc_fast
+    name: "Ecoute AGC temps rapide"
+    min_value: 0.05
+    max_value: 4
+    step: 0.05
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "s"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 7
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_limiter_on
+    name: "Ecoute Limiteur (0=OFF, 1=ON)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 8
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_limiter_power
+    name: "Ecoute Limiteur puissance"
+    min_value: -80
+    max_value: 0
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "dBov"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 9
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_noise_static
+    name: "Ecoute Bruit fixe (gain residuel)"
+    min_value: 0
+    max_value: 1
+    step: 0.01
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 10
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_noise_dynamic
+    name: "Ecoute Bruit variable (gain residuel)"
+    min_value: 0
+    max_value: 1
+    step: 0.01
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 11
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_echo_on
+    name: "Ecoute Echo residuel (0=OFF, 1=ON)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 12
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_echo_gamma
+    name: "Ecoute Echo intensite"
+    min_value: 0
+    max_value: 2
+    step: 0.05
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 13
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_echo_tail
+    name: "Ecoute Echo queue"
+    min_value: 0
+    max_value: 2
+    step: 0.05
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 14
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_echo_nl
+    name: "Ecoute Echo non lineaire"
+    min_value: 0
+    max_value: 5
+    step: 0.05
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 15
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_echo_nl_on
+    name: "Ecoute Echo NL attenuation (0/1)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 16
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_double_talk
+    name: "Ecoute Double parole (0-5 ou 10-15)"
+    min_value: 0
+    max_value: 15
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 17
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_mic_hpf
+    name: "Ecoute Passe-haut micro (0-4)"
+    min_value: 0
+    max_value: 4
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 18
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_ref_gain
+    name: "Ecoute Gain reference AEC"
+    min_value: 0.1
+    max_value: 16
+    step: 0.1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    unit_of_measurement: "x"
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 19
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_ref_delay
+    name: "Ecoute Couplage PCD AEC"
+    min_value: 0
+    max_value: 1
+    step: 0.01
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 20
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_aec_bypass
+    name: "Ecoute Bypass AEC (0=actif, 1=bypass)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 21
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+  - platform: template
+    id: listen_route_stt
+    name: "Ecoute Route STT (0=comms, 1=ASR)"
+    min_value: 0
+    max_value: 1
+    step: 1
+    mode: slider
+    optimistic: false
+    lambda: 'return {};'
+    update_interval: never
+    set_action:
+      - if:
+          condition:
+            lambda: return !id(listen_batch_active);
+          then:
+            - script.execute:
+                id: listen_dsp_param
+                index: 22
+                operation: 1
+                requested: !lambda return x;
+          else:
+            - logger.log: "Ecoute : lecture/restauration en cours, reessayer"
+
+button:
+  - platform: restart
+    id: kimia_restart_button
+    name: "Redemarrer KIMIA"
+  - platform: template
+    name: "STOP KIMIA"
+    on_press:
+      - script.execute: stop_everything
+
+  - platform: template
+    name: "Diagnostic gain audio"
+    entity_category: diagnostic
+    on_press:
+      - script.execute: read_audio_gain
+
+  - platform: template
+    name: "EQ Appliquer"
+    on_press:
+      - script.execute:
+          id: apply_codec_eq
+          bypass: false
+
+  - platform: template
+    name: "EQ Bypass (son original)"
+    on_press:
+      - script.execute:
+          id: apply_codec_eq
+          bypass: true
+
+  - platform: template
+    name: "EQ Neutre"
+    on_press:
+      - lambda: |-
+          id(eq_bass).publish_state(0);
+          id(eq_mid).publish_state(0);
+          id(eq_treble).publish_state(0);
+          id(eq_hpf).publish_state(0);
+      - script.execute:
+          id: apply_codec_eq
+          bypass: true
+
+  - platform: template
+    name: "EQ Profil voix claire"
+    on_press:
+      - lambda: |-
+          id(eq_bass).publish_state(-3);
+          id(eq_mid).publish_state(3);
+          id(eq_treble).publish_state(2);
+          id(eq_hpf).publish_state(120);
+      - script.execute:
+          id: apply_codec_eq
+          bypass: false
+
+  - platform: template
+    name: "EQ Profil musique"
+    on_press:
+      - lambda: |-
+          id(eq_bass).publish_state(2);
+          id(eq_mid).publish_state(0);
+          id(eq_treble).publish_state(2);
+          id(eq_hpf).publish_state(100);
+      - script.execute:
+          id: apply_codec_eq
+          bypass: false
+
+  - platform: template
+    name: "EQ Profil graves renforces"
+    on_press:
+      - lambda: |-
+          id(eq_bass).publish_state(3);
+          id(eq_mid).publish_state(0);
+          id(eq_treble).publish_state(0);
+          id(eq_hpf).publish_state(100);
+      - script.execute:
+          id: apply_codec_eq
+          bypass: false
+
+  - platform: template
+    name: "Ecoute Lire les reglages XMOS"
+    on_press:
+      - script.execute:
+          id: listen_dsp_batch
+          operation: 0
+
+  - platform: template
+    name: "Ecoute Reappliquer reglages memorises"
+    on_press:
+      - script.execute:
+          id: listen_dsp_batch
+          operation: 2
+
+  - platform: template
+    name: "Ecoute Restaurer valeurs XMOS initiales"
+    on_press:
+      - script.execute:
+          id: listen_dsp_batch
+          operation: 3
+
+  - platform: template
+    name: "Ecoute Profil Standard"
+    on_press:
+      - number.set:
+          id: listen_nabu
+          value: 70
+      - number.set:
+          id: listen_stop
+          value: 50
+      - number.set:
+          id: listen_stt_gain
+          value: 1
+      - number.set:
+          id: listen_ha_agc
+          value: 0
+      - number.set:
+          id: listen_ha_noise
+          value: 0
+
+  - platform: template
+    name: "Ecoute Profil Longue distance (essai)"
+    on_press:
+      - number.set:
+          id: listen_nabu
+          value: 60
+      - number.set:
+          id: listen_stop
+          value: 45
+      - number.set:
+          id: listen_stt_gain
+          value: 1.2
+      - number.set:
+          id: listen_ha_agc
+          value: 0
+      - number.set:
+          id: listen_ha_noise
+          value: 0
+
+  - platform: template
+    name: "Ecoute Profil Bruit ambiant (essai)"
+    on_press:
+      - number.set:
+          id: listen_nabu
+          value: 80
+      - number.set:
+          id: listen_stop
+          value: 65
+      - number.set:
+          id: listen_stt_gain
+          value: 1
+      - number.set:
+          id: listen_ha_agc
+          value: 0
+      - number.set:
+          id: listen_ha_noise
+          value: 1
+
+  - platform: template
+    name: "Ecoute Profil Nuit (essai)"
+    on_press:
+      - number.set:
+          id: listen_nabu
+          value: 55
+      - number.set:
+          id: listen_stop
+          value: 45
+      - number.set:
+          id: listen_stt_gain
+          value: 1
+      - number.set:
+          id: listen_ha_agc
+          value: 0
+      - number.set:
+          id: listen_ha_noise
+          value: 0
+
+text_sensor:
+  - platform: template
+    id: eq_status
+    name: "Etat equaliseur audio"
+    update_interval: never
+
+  - platform: template
+    id: listen_status
+    name: "Etat reglages ecoute"
+    update_interval: never
+
+# Presets OK Nabu : le seuil numerique Expert reste la source de verite.
+# Seuils repris d'Ikabot (modele 20241226.3), a valider sur 20241205.4.
+# Le select affiche le preset le plus proche si le seuil est regle manuellement.
+# Aucune transaction I2C : lecture locale de l'entite number uniquement.
+select:
+  - platform: template
+    name: "Wake word sensitivity"
+    id: wake_word_sensitivity
+    entity_category: config
+    optimistic: false
+    options:
+      - Slightly sensitive
+      - Moderately sensitive
+      - Very sensitive
+    update_interval: never
+    lambda: |-
+      const float v = id(listen_nabu).state;
+      if (!std::isfinite(v)) return {};
+      if (v >= 77.0f) return std::string("Slightly sensitive");
+      if (v >= 62.5f) return std::string("Moderately sensitive");
+      return std::string("Very sensitive");
+    set_action:
+      - number.set:
+          id: listen_nabu
+          value: !lambda |-
+            if (x == "Slightly sensitive") return 85.0f;
+            if (x == "Moderately sensitive") return 69.0f;
+            return 56.0f;
+
+micro_wake_word:
+  id: mww
+  microphone:
+    microphone: i2s_mics
+    channels: 1
+    gain_factor: 1
+  stop_after_detection: false
+  models:
+    - model: https://github.com/OHF-Voice/micro-wake-word/releases/download/okay_nabu_20241205.4/okay_nabu.json
+      id: okay_nabu
+      probability_cutoff: 0.70
+    - model: https://github.com/OHF-Voice/micro-wake-word/releases/download/stop/stop.json
+      id: stop_wake
+      probability_cutoff: 0.50
+      internal: true
+  on_wake_word_detected:
+    - if:
+        condition:
+          lambda: 'return !id(kimia_mic_muted);'
+        then:
+          - if:
+              condition:
+                lambda: return wake_word == "Stop" || wake_word == "stop" || wake_word == "STOP";
+              then:
+                - if:
+                    condition:
+                      lambda: 'return id(kimia_timer_finished_until) != 0;'
+                    then:
+                      - script.execute: kimia_timer_ack
+                    else:
+                      - script.execute: stop_everything
+              else:
+                - logger.log:
+                    level: WARN
+                    format: "========== OK NABU DETECTE =========="
+                - if:
+                    condition:
+                      and:
+                        - lambda: return !id(stop_in_progress);
+                        - voice_assistant.connected:
+                        - not:
+                            voice_assistant.is_running:
+                        - not:
+                            script.is_running: start_listening_with_sound
+                    then:
+                      - script.execute:
+                          id: start_listening_with_sound
+                          detected_word: !lambda return wake_word;
+                    else:
+                      - logger.log: "Assistant indisponible ou deja actif"
+
+voice_assistant:
+  id: va
+  microphone:
+    microphone: i2s_mics
+    channels: 0
+  media_player: kimia_media_player
+  micro_wake_word: mww
+  use_wake_word: false
+  noise_suppression_level: 0
+  auto_gain: 0 dbfs
+  volume_multiplier: 1.0
+
+  on_client_connected:
+    - lambda: id(kimia_ha_online) = true;
+    - script.execute: kimia_mic_visual
+    - logger.log: "KIMIA : HOME ASSISTANT CONNECTE"
+    - if:
+        condition:
+          not:
+            voice_assistant.is_running:
+        then:
+          - script.execute: return_to_idle
+
+  on_client_disconnected:
+    - lambda: id(kimia_ha_online) = false;
+    - script.execute: kimia_mic_visual
+    - script.stop: start_listening_with_sound
+    - voice_assistant.stop:
+    - script.execute: leds_off
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress);
+        then:
+          - script.execute: return_to_idle
+
+  on_start:
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress) && !id(kimia_mic_muted);
+        then:
+          - script.stop: return_to_idle
+          - mixer_speaker.apply_ducking:
+              id: announcement_mixing_input
+              decibel_reduction: 0
+              duration: 0s
+          - mixer_speaker.apply_ducking:
+              id: media_mixing_input
+              decibel_reduction: 20
+              duration: 0s
+        else:
+          - voice_assistant.stop:
+
+  on_listening:
+    # Conversation continue : l'annonce precedente est terminee.
+    - script.execute: kimia_restore_tts_volume
+    - lambda: if (!id(stop_in_progress) && !id(kimia_mic_muted)) id(voice_phase) = 1;
+    - logger.log: "KIMIA : ECOUTE"
+
+  on_stt_vad_start:
+    - lambda: if (!id(stop_in_progress) && !id(kimia_mic_muted)) id(voice_phase) = 1;
+
+  on_stt_vad_end:
+    - lambda: if (!id(stop_in_progress) && !id(kimia_mic_muted)) id(voice_phase) = 2;
+    - logger.log: "KIMIA : REFLEXION"
+
+  on_stt_end:
+    - lambda: |-
+        ESP_LOGI("kimia", "COMMANDE : %s", x.c_str());
+
+  on_tts_start:
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress) && !id(kimia_mic_muted);
+        then:
+          - script.stop: return_to_idle
+          - lambda: |-
+              std::string response = x;
+              const auto first = response.find_first_not_of(" \t\r\n");
+              const auto last = response.find_last_not_of(" \t\r\n");
+              if (first != std::string::npos)
+                response = response.substr(first, last - first + 1);
+              else
+                response.clear();
+              id(voice_phase) = 3;
+              if (response == "OK_ACTION") {
+                // Canal annonce uniquement : laisser le TTS se terminer
+                // sans voix audible, sans toucher au volume DAC ni a la musique.
+                id(announcement_mixing_input).apply_ducking(120, 0);
+                ESP_LOGI("kimia", "OK_ACTION -> annonce silencieuse");
+              } else {
+                id(announcement_mixing_input).apply_ducking(0, 0);
+                if (!id(kimia_tts_volume_active)) {
+                  const float previous = id(kimia_media_player).volume;
+                  id(kimia_tts_previous_volume) = std::isfinite(previous)
+                      ? fmaxf(0.0f, fminf(1.0f, previous)) : 0.85f;
+                  id(kimia_tts_volume_active) = true;
+                }
+                float target = id(kimia_tts_target_volume);
+                if (!std::isfinite(target)) target = 0.95f;
+                target = fmaxf(0.05f, fminf(0.95f, target));
+                id(kimia_media_player).make_call().set_volume(target).perform();
+                ESP_LOGI("kimia", "Volume TTS : %.0f %% (ancien %.0f %%)",
+                         target * 100.0f, id(kimia_tts_previous_volume) * 100.0f);
+                ESP_LOGI("kimia", "REPONSE : %s", x.c_str());
+              }
+        else:
+          - voice_assistant.stop:
+
+  on_end:
+    # on_end correspond a la fin du pipeline HA, pas toujours a la
+    # fin de la lecture ni a la fin de la conversation continue.
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress);
+        then:
+          - script.execute: return_to_idle
+
+  on_error:
+    - lambda: |-
+        if (!id(stop_in_progress) && !id(kimia_mic_muted)) id(kimia_face_error_until) = millis() + 2000U;
+        ESP_LOGW("kimia", "ERREUR : %s - %s",
+                 code.c_str(), message.c_str());
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress);
+        then:
+          - script.execute: return_to_idle
+
+  # Minuteurs natifs Assist : selection du plus proche, y compris pause.
+  on_timer_started:
+    - lambda: |-
+        if (id(kimia_timer_seconds) < 0 || (int)timer.seconds_left < id(kimia_timer_seconds)) {
+          id(kimia_timer_selected) = timer.id;
+          id(kimia_timer_seconds) = timer.seconds_left;
+          id(kimia_timer_total) = timer.total_seconds;
+          id(kimia_timer_paused) = !timer.is_active;
+        }
+    - script.execute: kimia_timer_draw
+  on_timer_updated:
+    - lambda: |-
+        if (id(kimia_timer_selected) == timer.id || id(kimia_timer_seconds) < 0 ||
+            (int)timer.seconds_left < id(kimia_timer_seconds)) {
+          id(kimia_timer_selected) = timer.id;
+          id(kimia_timer_seconds) = timer.seconds_left;
+          id(kimia_timer_total) = timer.total_seconds;
+          id(kimia_timer_paused) = !timer.is_active;
+        }
+    - script.execute: kimia_timer_draw
+  on_timer_cancelled:
+    - lambda: |-
+        if (id(kimia_timer_selected) == timer.id) {
+          id(kimia_timer_selected).clear();
+          id(kimia_timer_seconds) = -1;
+        }
+    - script.execute: kimia_timer_draw
+  on_timer_tick:
+    - lambda: |-
+        const voice_assistant::Timer *best = nullptr;
+        for (const auto &t : timers) {
+          if (!best || (t.is_active && !best->is_active) ||
+              (t.is_active == best->is_active && t.seconds_left < best->seconds_left))
+            best = &t;
+        }
+        if (best) {
+          id(kimia_timer_selected) = best->id;
+          id(kimia_timer_seconds) = best->seconds_left;
+          id(kimia_timer_total) = best->total_seconds;
+          id(kimia_timer_paused) = !best->is_active;
+        } else {
+          id(kimia_timer_selected).clear();
+          id(kimia_timer_seconds) = -1;
+        }
+    - script.execute: kimia_timer_draw
+  on_timer_finished:
+    - lambda: |-
+        if (id(kimia_timer_selected) == timer.id) {
+          id(kimia_timer_selected).clear();
+          id(kimia_timer_seconds) = -1;
+        }
+        id(kimia_timer_finished_until) = millis() + 60000U;
+        id(kimia_smile_until) = millis() + 60000U;
+    - script.execute: kimia_touch_clear
+    - script.execute: kimia_screen_wake
+    - script.execute: kimia_show_face
+    - script.execute: kimia_timer_draw
+    - script.execute: kimia_timer_alarm
+
+script:
+  - id: kimia_timer_draw
+    mode: restart
+    then:
+      - lvgl.widget.update:
+          id: kimia_timer_arc
+          hidden: !lambda |-
+            return id(kimia_timer_seconds) < 0 || id(kimia_timer_finished_until) != 0 ||
+                (id(kimia_timer_total) > 0 && 10LL * id(kimia_timer_seconds) <= id(kimia_timer_total));
+      - lvgl.widget.update:
+          id: kimia_timer_arc_orange
+          hidden: !lambda |-
+            if (id(kimia_timer_finished_until) != 0) return (millis() / 500U) % 2U != 0;
+            return id(kimia_timer_seconds) < 0 || id(kimia_timer_total) <= 0 ||
+                10LL * id(kimia_timer_seconds) > id(kimia_timer_total);
+      - lvgl.arc.update:
+          id: kimia_timer_arc
+          value: !lambda |-
+            if (id(kimia_timer_seconds) < 0 || id(kimia_timer_total) <= 0) return 0;
+            return (int)fmaxf(0, fminf(100, ceilf(100.0f * id(kimia_timer_seconds) / id(kimia_timer_total))));
+      - lvgl.arc.update:
+          id: kimia_timer_arc_orange
+          value: !lambda |-
+            if (id(kimia_timer_finished_until) != 0) return 100;
+            if (id(kimia_timer_seconds) < 0 || id(kimia_timer_total) <= 0) return 0;
+            return (int)fmaxf(0, fminf(100, ceilf(100.0f * id(kimia_timer_seconds) / id(kimia_timer_total))));
+
+  # Son local connu; l'alarme se repete jusqu'a acquittement ou 60 s maximum.
+  # Ne jamais stopper la musique ni interrompre une annonce Assist pour jouer le bip.
+  - id: kimia_timer_alarm
+    mode: restart
+    then:
+      - while:
+          condition:
+            lambda: 'return id(kimia_timer_finished_until) != 0 && (int32_t)(id(kimia_timer_finished_until) - millis()) > 0;'
+          then:
+            - if:
+                condition:
+                  lambda: |-
+                    return !id(stop_in_progress) && !id(va).is_running_or_continuous() &&
+                        id(voice_phase) == 0 &&
+                        id(kimia_media_player).state != media_player::MEDIA_PLAYER_STATE_ANNOUNCING;
+                then:
+                  - lambda: id(kimia_timer_alarm_owns_audio) = true;
+                  - media_player.play_media:
+                      id: kimia_media_player
+                      media_url: "audio-file://kimia_wake_sound"
+                      announcement: true
+                  - wait_until:
+                      condition:
+                        media_player.is_announcing: kimia_media_player
+                      timeout: 500ms
+                  - wait_until:
+                      condition:
+                        not:
+                          media_player.is_announcing: kimia_media_player
+                      timeout: 3s
+                  - lambda: id(kimia_timer_alarm_owns_audio) = false;
+            - delay: 1500ms
+
+  - id: kimia_timer_ack
+    mode: restart
+    then:
+      - lambda: |-
+          id(kimia_timer_finished_until) = 0;
+          id(kimia_smile_until) = 0;
+          id(kimia_idle_mouth_drawn) = -1;
+      - script.stop: kimia_timer_alarm
+      - if:
+          condition:
+            lambda: |-
+              return id(kimia_timer_alarm_owns_audio) && !id(va).is_running_or_continuous() &&
+                  id(voice_phase) == 0;
+          then:
+            - media_player.stop:
+                id: kimia_media_player
+                announcement: true
+      - lambda: id(kimia_timer_alarm_owns_audio) = false;
+      - script.execute: kimia_timer_draw
+      - logger.log: "KIMIA : MINUTEUR ACQUITTE"
+
+  # Dessin temporaire des reactions sur les widgets d'origine.
+  - id: kimia_touch_draw
+    mode: restart
+    then:
+      - script.stop: kimia_blink
+      - lvgl.widget.update:
+          id: [kimia_eye_left, kimia_eye_right]
+          hidden: !lambda 'return id(kimia_touch_expression) == 5;'
+      - lvgl.widget.update:
+          id: kimia_eye_left
+          y: !lambda |-
+            int e = id(kimia_touch_expression);
+            return e == 2 ? 144 : (e == 6 ? 130 : 82);
+          height: !lambda |-
+            int e = id(kimia_touch_expression);
+            return e == 2 ? 12 : (e == 6 ? 40 : 136);
+      - lvgl.widget.update:
+          id: kimia_eye_right
+          y: !lambda |-
+            int e = id(kimia_touch_expression);
+            return e == 3 ? 144 : (e == 6 ? 130 : 82);
+          height: !lambda |-
+            int e = id(kimia_touch_expression);
+            return e == 3 ? 12 : (e == 6 ? 40 : 136);
+      - lvgl.widget.update:
+          id: kimia_pupil_left
+          hidden: !lambda 'return id(kimia_touch_expression) == 2 || id(kimia_touch_expression) == 6;'
+          x: !lambda |-
+            const int e = id(kimia_touch_expression);
+            if (e == 1) return 51 + (int) fmaxf(-33, fminf(33, (id(kimia_touch_last_x)-92)*0.32f));
+            if (e == 4) return 81;
+            return 51;
+          y: !lambda |-
+            const int e = id(kimia_touch_expression);
+            if (e == 1) return 48 + (int) fmaxf(-20, fminf(20, (id(kimia_touch_last_y)-150)*0.26f));
+            return (e == 5 || e == 7) ? 28 : 48;
+      - lvgl.widget.update:
+          id: kimia_pupil_right
+          hidden: !lambda 'return id(kimia_touch_expression) == 3 || id(kimia_touch_expression) == 6;'
+          x: !lambda |-
+            const int e = id(kimia_touch_expression);
+            if (e == 1) return 51 + (int) fmaxf(-33, fminf(33, (id(kimia_touch_last_x)-269)*0.32f));
+            if (e == 4) return 21;
+            return 51;
+          y: !lambda |-
+            const int e = id(kimia_touch_expression);
+            if (e == 1) return 48 + (int) fmaxf(-20, fminf(20, (id(kimia_touch_last_y)-150)*0.26f));
+            return (e == 5 || e == 7) ? 28 : 48;
+      - lvgl.widget.update:
+          id: [kimia_heart_left_lobe_a, kimia_heart_left_lobe_b, kimia_heart_left_fill, kimia_heart_right_lobe_a, kimia_heart_right_lobe_b, kimia_heart_right_fill]
+          hidden: !lambda 'return id(kimia_touch_expression) != 5;'
+      - lvgl.widget.update:
+          id: [kimia_touch_cheek_left, kimia_touch_cheek_right]
+          hidden: !lambda 'return id(kimia_touch_expression) != 6;'
+
+  - id: kimia_touch_clear
+    mode: restart
+    then:
+      - if:
+          condition:
+            lambda: 'return id(kimia_touch_expression) != 0;'
+          then:
+            - lambda: |-
+                id(kimia_touch_expression) = 0;
+                id(kimia_touch_expression_until) = 0;
+                if (id(kimia_mode) != 0 || id(kimia_touch_active) || id(kimia_volume_page_visible) || id(kimia_measures_visible)) {
+                  id(kimia_caresse_until) = 0;
+                  id(kimia_smile_until) = 0;
+                }
+                id(kimia_idle_mouth_drawn) = -1;
+                id(kimia_gaze_force_update) = true;
+                id(kimia_next_gaze_ms) = millis() + 1500U;
+                id(kimia_next_blink_ms) = millis() + 1200U;
+            - script.execute: kimia_touch_draw
+
+  # Appui long : minuterie independante des evenements on_update du CST816.
+  - id: kimia_long_touch
+    mode: restart
+    then:
+      - delay: 3s
+      - if:
+          condition:
+            lambda: |-
+              return id(kimia_touch_active) && !id(kimia_long_touch_done) &&
+                  !id(kimia_volume_preview_started) &&
+                  id(kimia_touch_max_dx) <= 22 && id(kimia_touch_max_dy) <= 22;
+          then:
+            - lambda: |-
+                id(kimia_long_touch_done) = true;
+                id(kimia_mic_muted) = !id(kimia_mic_muted);
+            - script.execute: kimia_touch_clear
+            - script.execute: kimia_apply_mic_state
+
+  # Coupure logicielle PCM + arret des consommateurs, sans couper le lecteur media.
+  - id: kimia_apply_mic_state
+    mode: restart
+    then:
+      - if:
+          condition:
+            lambda: 'return id(kimia_mic_muted);'
+          then:
+            - microphone.mute: i2s_mics_raw
+            - microphone.mute: i2s_mics
+            - if:
+                condition:
+                  lambda: |-
+                    return id(voice_phase) != 0 || id(kimia_tts_volume_active) ||
+                        id(start_listening_with_sound).is_running();
+                then:
+                  - media_player.stop:
+                      id: kimia_media_player
+                      announcement: true
+            - script.stop: start_listening_with_sound
+            - script.stop: return_to_idle
+            - voice_assistant.stop:
+            - micro_wake_word.stop:
+            - script.execute: kimia_restore_tts_volume
+            - mixer_speaker.apply_ducking:
+                id: announcement_mixing_input
+                decibel_reduction: 0
+                duration: 0s
+            - mixer_speaker.apply_ducking:
+                id: media_mixing_input
+                decibel_reduction: 0
+                duration: 0s
+            - lambda: |-
+                id(va).reset_conversation_id();
+                id(voice_phase) = 0;
+                id(kimia_face_error_until) = 0;
+                id(kimia_gaze_last_voice_ms) = 0;
+                id(kimia_gaze_target) = 0;
+                id(kimia_gaze_offset) = 0;
+                id(kimia_gaze_tracking) = false;
+                id(kimia_gaze_returning) = false;
+                id(kimia_vad_run_since) = 0;
+                id(kimia_vad_last_sample) = 0;
+            - logger.log: "KIMIA : MICRO COUPE"
+          else:
+            - microphone.unmute: i2s_mics_raw
+            - microphone.unmute: i2s_mics
+            - script.execute: return_to_idle
+            - logger.log: "KIMIA : MICRO ACTIF"
+      - script.execute: kimia_screen_wake
+      - script.execute: kimia_mic_visual
+      - script.execute: kimia_show_face
+
+  # Superposition visuelle seulement; les animations R9 restent sur la meme page.
+  - id: kimia_mic_visual
+    mode: restart
+    then:
+      - lvgl.widget.update:
+          id: [kimia_offline_1, kimia_offline_2, kimia_offline_3, kimia_offline_4]
+          hidden: !lambda 'return id(kimia_ha_online);'
+      - if:
+          condition:
+            lambda: 'return id(kimia_mic_muted);'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_eye_left, kimia_eye_right]
+                bg_color: 0xFF6864
+            - lvgl.widget.update:
+                id: [kimia_mute_icon_1, kimia_mute_icon_2, kimia_mute_icon_3, kimia_mute_icon_4, kimia_mute_icon_5]
+                hidden: false
+          else:
+            - lvgl.widget.update:
+                id: [kimia_eye_left, kimia_eye_right]
+                bg_color: !lambda 'return lv_color_hex(id(kimia_ha_online) ? 0x5CE1E6 : 0xFFAE67);'
+            - lvgl.widget.update:
+                id: [kimia_mute_icon_1, kimia_mute_icon_2, kimia_mute_icon_3, kimia_mute_icon_4, kimia_mute_icon_5]
+                hidden: true
+
+  # Slide manuel pour cette premiere V16 : pas encore de rotation periodique.
+  - id: kimia_show_measures
+    mode: restart
+    then:
+      - script.execute: kimia_touch_clear
+      - lambda: |-
+          id(kimia_volume_page_visible) = false;
+          id(kimia_measures_visible) = true;
+          id(kimia_measures_opened_ms) = millis();
+          ESP_LOGI("KIMIA_UI", "Slide BME280 affiche");
+      - lvgl.page.show: kimia_measures
+
+  - id: kimia_show_face
+    mode: restart
+    then:
+      - lambda: |-
+          id(kimia_volume_page_visible) = false;
+          id(kimia_measures_visible) = false;
+          id(kimia_measures_opened_ms) = 0;
+          id(kimia_gaze_force_update) = true;
+          ESP_LOGI("KIMIA_UI", "Retour au visage V14");
+      - lvgl.page.show: kimia_face
+
+  # Controle veille — appele plus tard par detection vocale/presence si besoin.
+  # Ne coupe que le retroeclairage pour garder le tactile operationnel.
+  - id: kimia_screen_dim
+    mode: single
+    then:
+      - lambda: |-
+          if (id(kimia_backlight_stage) != 0) return;
+          const float current = id(lcd_light).remote_values.get_brightness();
+          if (std::isfinite(current) && current > 0.0f)
+            id(kimia_normal_brightness) = current;
+          id(kimia_backlight_stage) = 1;
+          ESP_LOGI("KIMIA_SLEEP", "Ecran attenue");
+      - light.turn_on:
+          id: lcd_light
+          brightness: !lambda |-
+            float dim = id(kimia_screen_dim_percent).state / 100.0f;
+            if (!std::isfinite(dim)) dim = 0.15f;
+            return fminf(id(kimia_normal_brightness), fmaxf(0.05f, fminf(0.5f, dim)));
+          transition_length: 1s
+
+  - id: kimia_screen_sleep
+    mode: restart
+    then:
+      - lambda: |-
+          id(kimia_backlight_stage) = 2;
+          id(kimia_screen_sleeping) = true;
+          ESP_LOGI("KIMIA_SLEEP", "Ecran en veille (retro-eclairage OFF)");
+      - light.turn_off:
+          id: lcd_light
+          transition_length: 1s
+
+  - id: kimia_screen_wake
+    mode: restart
+    then:
+      - lambda: |-
+          id(kimia_screen_sleeping) = false;
+          id(kimia_backlight_stage) = 0;
+          id(kimia_last_activity_ms) = millis();
+          id(kimia_gaze_force_update) = true;
+          id(kimia_idle_mouth_drawn) = -1;
+          ESP_LOGI("KIMIA_SLEEP", "Ecran reveille (luminosite normale)");
+      - light.turn_on:
+          id: lcd_light
+          brightness: !lambda return id(kimia_normal_brightness);
+          transition_length: 0s
+
+  - id: kimia_show_volume_feedback
+    mode: restart
+    then:
+      - script.execute: kimia_touch_clear
+      - lvgl.widget.update:
+          id: kimia_volume_fill
+          height: !lambda |-
+            return (int) lroundf(204.0f * id(kimia_touch_volume_percent) / 100.0f);
+          y: !lambda |-
+            return 274 - (int) lroundf(204.0f * id(kimia_touch_volume_percent) / 100.0f);
+      - lvgl.label.update:
+          id: kimia_volume_feedback
+          text: !lambda |-
+            char buf[12];
+            snprintf(buf, sizeof(buf), "%d%%", id(kimia_touch_volume_percent));
+            return std::string(buf);
+      - lvgl.label.update:
+          id: kimia_volume_title
+          text: !lambda |-
+            if (id(kimia_touch_volume_tts)) return std::string("VOIX");
+            return std::string("VOLUME");
+      - if:
+          condition:
+            lambda: 'return !id(kimia_volume_page_visible);'
+          then:
+            - lambda: |-
+                id(kimia_volume_page_visible) = true;
+                id(kimia_measures_visible) = false;
+                id(kimia_measures_opened_ms) = 0;
+            - lvgl.page.show: kimia_volume_page
+      - lambda: |-
+          id(kimia_volume_last_gesture_ms) = millis();
+
+  - id: kimia_refresh_mode
+    mode: restart
+    then:
+      # Une seule expression de bouche visible : les etats vocaux sont prioritaires.
+      - lvgl.widget.update:
+          id: kimia_smile
+          hidden: true
+      - lvgl.widget.update:
+          id: kimia_mouth
+          hidden: false
+      # Retourne le regard au centre en changeant d'etat.
+      - lambda: |-
+          id(kimia_listening_step) = 0;
+          id(kimia_thinking_step) = 0;
+          id(kimia_gaze_direction) = 0;
+          id(kimia_mouth_shape) = 0;
+          id(kimia_idle_mouth_drawn) = -1;
+          id(kimia_next_smile_ms) = 0;
+          if (id(kimia_mode) == 4) id(kimia_gaze_offset) = 0.0f;
+          id(kimia_gaze_drawn_x) = 51 + (int) lroundf(id(kimia_gaze_offset));
+          id(kimia_gaze_drawn_y) = 48;
+          id(kimia_gaze_force_update) = true;
+      - lvgl.widget.update:
+          id: [kimia_pupil_left, kimia_pupil_right]
+          x: !lambda return id(kimia_gaze_drawn_x);
+          y: 48
+      - if:
+          condition:
+            lambda: 'return id(kimia_mode) == 0;'
+          then:
+            - script.execute: kimia_mic_visual
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 125
+                y: 254
+                width: 109
+                height: 20
+                radius: 11
+                bg_color: 0xE1EFF4
+      - if:
+          condition:
+            lambda: 'return id(kimia_mode) == 1;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_eye_left, kimia_eye_right]
+                bg_color: 0x9EFAED
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 158
+                y: 238
+                width: 45
+                height: 50
+                radius: 22
+                bg_color: 0xE1EFF4
+      - if:
+          condition:
+            lambda: 'return id(kimia_mode) == 2;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_eye_left, kimia_eye_right]
+                bg_color: 0x5CE1E6
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 157
+                y: 257
+                width: 47
+                height: 13
+                radius: 7
+                bg_color: 0xE1EFF4
+      - if:
+          condition:
+            lambda: 'return id(kimia_mode) == 3;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_eye_left, kimia_eye_right]
+                bg_color: 0x5CE1E6
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 151
+                y: 256
+                width: 58
+                height: 16
+                radius: 8
+                bg_color: 0xE1EFF4
+      - if:
+          condition:
+            lambda: 'return id(kimia_mode) == 4;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_eye_left, kimia_eye_right]
+                bg_color: 0xFFAE67
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 133
+                y: 257
+                width: 93
+                height: 14
+                radius: 7
+                bg_color: 0xFF7777
+
+  # Regarder autour sans bouger le visage complet.
+  # Chaque pupille reste a l'interieur de son oeil.
+  - id: kimia_move_gaze
+    mode: restart
+    then:
+      - if:
+          condition:
+            lambda: 'return id(kimia_gaze_direction) == 0;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: 51
+                y: 48
+      - if:
+          condition:
+            lambda: 'return id(kimia_gaze_direction) == 1;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: 32
+                y: 48
+      - if:
+          condition:
+            lambda: 'return id(kimia_gaze_direction) == 2;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: 71
+                y: 48
+      - if:
+          condition:
+            lambda: 'return id(kimia_gaze_direction) == 3;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: 51
+                y: 27
+      - if:
+          condition:
+            lambda: 'return id(kimia_gaze_direction) == 4;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: 51
+                y: 69
+
+  # Ecoute : les deux pupilles montent et descendent doucement.
+  - id: kimia_listening_motion
+    mode: restart
+    then:
+      - if:
+          condition:
+            lambda: 'return id(kimia_listening_step) == 0;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: !lambda return 51 + (int) lroundf(id(kimia_gaze_offset));
+                y: 48
+      - if:
+          condition:
+            lambda: 'return id(kimia_listening_step) == 1;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: !lambda return 51 + (int) lroundf(id(kimia_gaze_offset));
+                y: 39
+      - if:
+          condition:
+            lambda: 'return id(kimia_listening_step) == 2;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: !lambda return 51 + (int) lroundf(id(kimia_gaze_offset));
+                y: 32
+      - if:
+          condition:
+            lambda: 'return id(kimia_listening_step) == 3;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: !lambda return 51 + (int) lroundf(id(kimia_gaze_offset));
+                y: 39
+      - if:
+          condition:
+            lambda: 'return id(kimia_listening_step) == 4;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: !lambda return 51 + (int) lroundf(id(kimia_gaze_offset));
+                y: 48
+      - if:
+          condition:
+            lambda: 'return id(kimia_listening_step) == 5;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: !lambda return 51 + (int) lroundf(id(kimia_gaze_offset));
+                y: 56
+      - if:
+          condition:
+            lambda: 'return id(kimia_listening_step) == 6;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: !lambda return 51 + (int) lroundf(id(kimia_gaze_offset));
+                y: 65
+      - if:
+          condition:
+            lambda: 'return id(kimia_listening_step) == 7;'
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: !lambda return 51 + (int) lroundf(id(kimia_gaze_offset));
+                y: 56
+
+  # Reflexion : les deux pupilles decrivent une orbite synchronisee.
+  - id: kimia_thinking_motion
+    mode: restart
+    then:
+      - lvgl.widget.update:
+          id: [kimia_pupil_left, kimia_pupil_right]
+          x: !lambda |-
+            if (id(kimia_gaze_tracking) || id(kimia_gaze_returning)) {
+              return 51 + (int) lroundf(id(kimia_gaze_offset));
+            }
+            const int positions[8] = {51, 65, 69, 65, 51, 38, 34, 38};
+            return positions[id(kimia_thinking_step) % 8];
+          y: !lambda |-
+            // Avec interlocuteur, petit regard vers le haut, sans orbite horizontale.
+            if (id(kimia_gaze_tracking)) {
+              const int subtle[8] = {39, 38, 37, 38, 39, 41, 42, 41};
+              return subtle[id(kimia_thinking_step) % 8];
+            }
+            const int positions[8] = {32, 36, 48, 59, 65, 59, 48, 36};
+            return positions[id(kimia_thinking_step) % 8];
+
+  - id: kimia_animate_mouth
+    mode: restart
+    then:
+      - if:
+          condition:
+            lambda: 'return id(kimia_mouth_shape) == 0;'
+          then:
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 151
+                y: 257
+                width: 58
+                height: 13
+                radius: 7
+      - if:
+          condition:
+            lambda: 'return id(kimia_mouth_shape) == 1;'
+          then:
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 151
+                y: 253
+                width: 58
+                height: 20
+                radius: 11
+      - if:
+          condition:
+            lambda: 'return id(kimia_mouth_shape) == 2;'
+          then:
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 151
+                y: 246
+                width: 58
+                height: 34
+                radius: 18
+      - if:
+          condition:
+            lambda: 'return id(kimia_mouth_shape) == 3;'
+          then:
+            - lvgl.widget.update:
+                id: kimia_mouth
+                x: 151
+                y: 238
+                width: 58
+                height: 48
+                radius: 24
+
+  - id: kimia_blink
+    mode: single
+    then:
+      - lvgl.widget.update:
+          id: [kimia_pupil_left, kimia_pupil_right]
+          hidden: true
+      - lvgl.widget.update:
+          id: [kimia_eye_left, kimia_eye_right]
+          y: 144
+          height: 12
+      - delay: 180ms
+      - lvgl.widget.update:
+          id: [kimia_eye_left, kimia_eye_right]
+          y: 82
+          height: 136
+      - lvgl.widget.update:
+          id: [kimia_pupil_left, kimia_pupil_right]
+          hidden: false
+      # Environ 1 clignement sur 8 est un double-clignement.
+      - if:
+          condition:
+            lambda: 'return (random_uint32() % 8) == 0;'
+          then:
+            - delay: 150ms
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                hidden: true
+            - lvgl.widget.update:
+                id: [kimia_eye_left, kimia_eye_right]
+                y: 144
+                height: 12
+            - delay: 160ms
+            - lvgl.widget.update:
+                id: [kimia_eye_left, kimia_eye_right]
+                y: 82
+                height: 136
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                hidden: false
+
+
+  # operation 0=lecture, 1=reglage, 2=restauration sauvegarde, 3=retour initial.
+  # Une commande a la fois. Echec -> pas de memorisation. AGC courant dynamique
+  # volontairement non memorise; ecriture autorisee uniquement AGC coupe.
+  - id: listen_dsp_param
+    mode: single
+    parameters:
+      index: int
+      operation: int
+      requested: float
+    then:
+      - lambda: |-
+          id(listen_last_ok) = false;
+          if (id(va).is_running() || id(stop_in_progress) || id(voice_phase) != 0 ||
+              id(start_listening_with_sound).is_running() ||
+              id(kimia_media_player).state != media_player::MEDIA_PLAYER_STATE_IDLE) {
+            id(listen_status).publish_state("Arreter la lecture et attendre la veille");
+            return;
+          }
+          struct Param { uint8_t resid, cmd, kind; float lo, hi; const char *name; number::Number *entity; };
+          const Param params[] = {
+            {35, 0, 0, 0.1f, 200.0f, "mic_gain", id(listen_mic_gain)},
+            {33, 36, 0, 0.1f, 100.0f, "asr_gain", id(listen_asr_gain)},
+            {17, 11, 0, 1.0f, 1000.0f, "agc_max", id(listen_agc_max)},
+            {17, 12, 3, -80.0f, 0.0f, "agc_target", id(listen_agc_target)},
+            {17, 10, 1, 0.0f, 1.0f, "agc_on", id(listen_agc_on)},
+            {17, 13, 0, 1.0f, 1000.0f, "agc_current", id(listen_agc_current)},
+            {17, 14, 0, 0.5f, 4.0f, "agc_time", id(listen_agc_time)},
+            {17, 15, 0, 0.05f, 4.0f, "agc_fast", id(listen_agc_fast)},
+            {17, 19, 1, 0.0f, 1.0f, "limiter_on", id(listen_limiter_on)},
+            {17, 20, 3, -80.0f, 0.0f, "limiter_power", id(listen_limiter_power)},
+            {17, 21, 0, 0.0f, 1.0f, "noise_static", id(listen_noise_static)},
+            {17, 22, 0, 0.0f, 1.0f, "noise_dynamic", id(listen_noise_dynamic)},
+            {17, 23, 1, 0.0f, 1.0f, "echo_on", id(listen_echo_on)},
+            {17, 24, 0, 0.0f, 2.0f, "echo_gamma", id(listen_echo_gamma)},
+            {17, 25, 0, 0.0f, 2.0f, "echo_tail", id(listen_echo_tail)},
+            {17, 26, 0, 0.0f, 5.0f, "echo_nl", id(listen_echo_nl)},
+            {17, 27, 1, 0.0f, 1.0f, "echo_nl_on", id(listen_echo_nl_on)},
+            {17, 31, 1, 0.0f, 15.0f, "double_talk", id(listen_double_talk)},
+            {33, 1, 1, 0.0f, 4.0f, "mic_hpf", id(listen_mic_hpf)},
+            {35, 1, 0, 0.1f, 16.0f, "ref_gain", id(listen_ref_gain)},
+            {33, 6, 0, 0.0f, 1.0f, "ref_delay", id(listen_ref_delay)},
+            {33, 70, 2, 0.0f, 1.0f, "aec_bypass", id(listen_aec_bypass)},
+            {35, 15, 4, 0.0f, 1.0f, "route_stt", id(listen_route_stt)},
+          };
+          if (index < 0 || index >= (int)(sizeof(params)/sizeof(params[0]))) return;
+          const auto &p = params[index];
+          const uint32_t bit = 1UL << index;
+          auto status = [&](const char *msg) {
+            char buf[128]; snprintf(buf, sizeof(buf), "%s : %s", p.name, msg);
+            id(listen_status).publish_state(buf);
+            ESP_LOGI("listen_dsp", "%s", buf);
+          };
+          auto *bus = id(internal_i2c);
+          auto rd = [&](uint8_t res, uint8_t cmd, uint8_t *out, uint8_t len) -> bool {
+            // Reemettre la commande si status 64, avec pause bornee entre essais.
+            for (int attempt=0; attempt<3; ++attempt) {
+              const uint8_t req[3] = {res, (uint8_t)(cmd | 0x80), (uint8_t)(len+1)};
+              uint8_t reply[5] = {};
+              if (bus->write_readv(0x2C, req, 3, nullptr, 0) == i2c::ERROR_OK &&
+                  bus->write_readv(0x2C, nullptr, 0, reply, len+1) == i2c::ERROR_OK) {
+                if (reply[0] == 0) { memcpy(out, reply+1, len); return true; }
+                if (reply[0] != 64) {
+                  ESP_LOGW("listen_dsp", "XMOS %u/%u status %u", res, cmd, reply[0]);
+                  return false;
+                }
+              }
+              if (attempt < 2) delay(10);
+            }
+            return false;
+          };
+          auto raw_read = [&](float &v) -> bool {
+            uint8_t data[4] = {};
+            uint8_t len = p.kind == 2 ? 1 : (p.kind == 4 ? 2 : 4);
+            if (!rd(p.resid, p.cmd, data, len)) return false;
+            if (p.kind == 1) { int32_t n; memcpy(&n,data,4); v=(float)n; }
+            else if (p.kind == 2) v=(float)data[0];
+            else if (p.kind == 4) {
+              if (data[0]==8 && data[1]==0) v=0;
+              else if (data[0]==7 && data[1]==3) v=1;
+              else return false; // ne pas ecraser un routage non reconnu
+            } else memcpy(&v,data,4);
+            return std::isfinite(v) && (p.kind != 3 || (v>0 && v<=1));
+          };
+          auto to_ui = [&](float raw) { return p.kind==3 ? 10.0f*log10f(raw) : raw; };
+          auto show = [&](float raw) {
+            float v = to_ui(raw);
+            if (std::isfinite(v) && v >= p.lo-0.001f && v <= p.hi+0.001f)
+              p.entity->publish_state(v);
+            ESP_LOGI("listen_dsp", "%s res=%u cmd=%u raw=%.7g affichage=%.5g", p.name,p.resid,p.cmd,raw,v);
+          };
+          float before = 0;
+          if (!raw_read(before)) { status("lecture impossible, aucune ecriture"); return; }
+          show(before);
+          // Sauvegarder la vraie valeur initiale, pas un defaut suppose du fabricant.
+          if (index != 5 && !(id(listen_original_mask) & bit)) {
+            id(listen_original)[index]=before;
+            id(listen_original_mask) |= bit;
+          }
+          if (operation==0 || (operation==2 && !(id(listen_saved_mask)&bit)) ||
+              (operation==3 && !(id(listen_saved_mask)&bit))) {
+            id(listen_last_ok)=true; status("lecture OK"); return;
+          }
+          float target=0;
+          if (operation==1) {
+            if (!std::isfinite(requested) || requested < p.lo-0.0001f || requested > p.hi+0.0001f ||
+                (index==17 && requested>5 && requested<10)) {
+              status("valeur hors plage autorisee"); return;
+            }
+            target = p.kind==3 ? powf(10.0f, requested/10.0f) : requested;
+          } else if (operation==2) target=id(listen_saved)[index];
+          else if (operation==3 && (id(listen_original_mask)&bit)) target=id(listen_original)[index];
+          else { status("pas de valeur initiale valide"); return; }
+          if (!std::isfinite(target)) { status("valeur invalide"); return; }
+          // PP_AGCGAIN est dynamique si AGC active; ne jamais lutter contre l'AGC.
+          if (index==5) {
+            uint8_t data[4]={}; int32_t agc=-1;
+            if (!rd(17,10,data,4)) {status("AGC non lisible");return;}
+            memcpy(&agc,data,4);
+            if (agc!=0) {status("desactiver AGC avant de regler son gain fixe");return;}
+            uint8_t max_data[4]={}; float max_gain=0;
+            if (!rd(17,11,max_data,4)) {status("AGC max non lisible");return;}
+            memcpy(&max_gain,max_data,4);
+            if (!std::isfinite(max_gain) || target>max_gain) {status("gain fixe superieur au max AGC");return;}
+          }
+          // Ne changer que la voie STT gauche. Garder le canal wake word droit inchange.
+          if (p.kind==4 && target==1) {
+            uint8_t data[4]={}; int32_t asr=-1;
+            if (!rd(33,35,data,4)) {status("etat ASR non lisible");return;}
+            memcpy(&asr,data,4);
+            if (asr!=1) {status("sortie ASR non active, route inchangee");return;}
+          }
+          const auto same = [&](float a,float b) {
+            return fabsf(a-b) <= fmaxf(1e-10f, fabsf(b)*0.0001f);
+          };
+          float after=before;
+          if (!same(before,target)) {
+            uint8_t data[7]={p.resid,p.cmd,4,0,0,0,0};
+            if (p.kind==1) {int32_t n=(int32_t)lroundf(target);memcpy(data+3,&n,4);}
+            else if (p.kind==2) {data[2]=1;data[3]=(uint8_t)lroundf(target);}
+            else if (p.kind==4) {data[2]=2;data[3]=target==1?7:8;data[4]=target==1?3:0;}
+            else memcpy(data+3,&target,4);
+            auto err=bus->write_readv(0x2C,data,(size_t)(3+data[2]),nullptr,0);
+            // Verifier meme apres un timeout TX: le DSP a pu recevoir la commande.
+            delay(10);
+            if (!raw_read(after)) {
+              ESP_LOGW("listen_dsp", "%s TX=%d, relecture KO",p.name,(int)err);
+              p.entity->publish_state(NAN);
+              status("etat incertain : relire avant de reessayer"); return;
+            }
+            show(after);
+            if (!same(after,target)) {status("ecriture non confirmee"); return;}
+          }
+          show(after);
+          if (index != 5) {
+            if (operation==1) { id(listen_saved)[index]=after; id(listen_saved_mask)|=bit; }
+            if (operation==3) id(listen_saved_mask)&=~bit;
+          }
+          id(listen_last_ok)=true; status("valeur confirmee");
+
+  # Lot borne et sequentiel : libere la boucle entre chaque parametre.
+  - id: listen_dsp_batch
+    mode: single
+    parameters:
+      operation: int
+    then:
+      - if:
+          condition:
+            lambda: return !id(va).is_running() && !id(stop_in_progress) && id(voice_phase)==0 && id(kimia_media_player).state==media_player::MEDIA_PLAYER_STATE_IDLE;
+          then:
+            - lambda: |-
+                id(listen_batch_active)=true;
+                id(listen_index)=0;
+                id(listen_ok_count)=0;
+                id(listen_err_count)=0;
+                id(listen_status).publish_state("Lecture / restauration en cours");
+            - while:
+                condition:
+                  lambda: return id(listen_index)<23 && !id(va).is_running() && !id(stop_in_progress) && id(voice_phase)==0 && id(kimia_media_player).state==media_player::MEDIA_PLAYER_STATE_IDLE;
+                then:
+                  - script.execute:
+                      id: listen_dsp_param
+                      index: !lambda return id(listen_index);
+                      operation: !lambda return operation;
+                      requested: 0.0
+                  - script.wait: listen_dsp_param
+                  - lambda: |-
+                      if (id(listen_last_ok)) ++id(listen_ok_count);
+                      else ++id(listen_err_count);
+                      ++id(listen_index);
+                  - delay: 80ms
+            - lambda: |-
+                id(listen_batch_active)=false;
+                char buf[120];
+                snprintf(buf,sizeof(buf),"Ecoute : %d OK, %d erreurs, %d/23 traites",id(listen_ok_count),id(listen_err_count),id(listen_index));
+                id(listen_status).publish_state(buf);
+                ESP_LOGI("listen_dsp", "%s",buf);
+          else:
+            - lambda: id(listen_status).publish_state("Attendre la veille et arreter la lecture, puis reessayer");
+
+  # EQ experimental : TI SLAS510G section 10.3.4.1, P0 R12, P1 R1-52.
+  # Aucun changement au boot. Reglages en attente jusqu'au bouton Appliquer.
+  # Deux shelves normalises (300 Hz et 3500 Hz), niveaux relatifs au medium.
+  # Passe-haut premier ordre via bloc de-emphasis, facultatif, DAC seulement.
+  - id: apply_codec_eq
+    mode: single
+    parameters:
+      bypass: bool
+    then:
+      - lambda: |-
+          static bool owned = false;
+          auto status = [&](const char *msg) {
+            id(eq_status).publish_state(msg);
+            ESP_LOGI("audio_eq", "%s", msg);
+          };
+          if (id(va).is_running() || id(stop_in_progress) || id(voice_phase) != 0 ||
+              id(kimia_media_player).state != media_player::MEDIA_PLAYER_STATE_IDLE) {
+            status("Arreter la lecture et attendre la veille, puis reessayer");
+            return;
+          }
+          auto *bus = id(internal_i2c);
+          auto read = [&](uint8_t reg, uint8_t *data, size_t len) {
+            return bus->write_readv(0x18, &reg, 1, data, len) == i2c::ERROR_OK;
+          };
+          auto wr = [&](uint8_t reg, uint8_t val) {
+            uint8_t d[2] = {reg, val};
+            return bus->write_readv(0x18, d, 2, nullptr, 0) == i2c::ERROR_OK;
+          };
+          auto page = [&](uint8_t p) {
+            for (int i=0; i<3; ++i) {
+              uint8_t actual=0xFF;
+              if (wr(0,p) && read(0,&actual,1) && actual==p) return true;
+            }
+            return false;
+          };
+          uint8_t pg=0xFF, control=0, mode3d=0, adc=0;
+          if (!read(0,&pg,1) || pg!=0 || !read(0x0C,&control,1) ||
+              !read(0x08,&mode3d,1) || !read(0x6B,&adc,1)) {
+            status("Lecture codec impossible, aucune modification");
+            return;
+          }
+          // Ne pas ecraser une configuration d'effets usine ou le chemin ADC.
+          if ((mode3d & 0x04) || (adc & 0x08) || (!owned && (control & 0x0F))) {
+            status("Effets codec preexistants/ADC/3D : EQ refuse");
+            return;
+          }
+          uint8_t disabled = control & 0xF0;
+          uint8_t confirmed=0xFF;
+          if (!wr(0x0C,disabled) || !read(0x0C,&confirmed,1) || confirmed!=disabled) {
+            status("Impossible de confirmer le bypass, aucune ecriture des coefficients");
+            return;
+          }
+          if (bypass) {
+            owned=false;
+            status("EQ bypass : filtres DAC desactives");
+            return;
+          }
+          // Tables Q15 precalculees, poles et reponse controles hors ligne.
+          static const int16_t low_shelf[25][5] = {
+            {31590, -15487, 0, 15148, 0},
+            {31675, -15511, 0, 15215, 0},
+            {32012, -15656, 0, 15278, 0},
+            {31838, -15551, 0, 15338, 0},
+            {31917, -15568, 0, 15395, 0},
+            {32250, -15707, 0, 15449, 0},
+            {32327, -15720, 0, 15500, 0},
+            {32402, -15731, 0, 15548, 0},
+            {32476, -15739, 0, 15593, 0},
+            {32550, -15746, 0, 15637, 0},
+            {32623, -15750, 0, 15678, 0},
+            {32435, -15628, 0, 15716, 0},
+            {32767, 0, 0, 0, 0},
+            {29012, -13915, 0, 15788, 0},
+            {26144, -12509, 0, 15820, 0},
+            {23354, -11144, 0, 15851, 0},
+            {20675, -9838, 0, 15881, 0},
+            {18635, -8842, 0, 15908, 0},
+            {16497, -7803, 0, 15935, 0},
+            {14719, -6939, 0, 15960, 0},
+            {13165, -6185, 0, 15983, 0},
+            {11871, -5557, 0, 16005, 0},
+            {10607, -4946, 0, 16026, 0},
+            {9478, -4401, 0, 16046, 0},
+            {8470, -3916, 0, 16065, 0},
+          };
+          static const int16_t high_shelf[25][5] = {
+            {10798, -1971, 0, 12955, 0},
+            {11732, -2285, 0, 12775, 0},
+            {12854, -2659, 0, 12586, 0},
+            {14090, -3081, 0, 12388, 0},
+            {15575, -3585, 0, 12181, 0},
+            {17081, -4123, 0, 11966, 0},
+            {18739, -4727, 0, 11741, 0},
+            {20561, -5404, 0, 11507, 0},
+            {22565, -6162, 0, 11263, 0},
+            {24768, -7010, 0, 11010, 0},
+            {27188, -7956, 0, 10746, 0},
+            {29847, -9012, 0, 10472, 0},
+            {32767, 0, 0, 0, 0},
+            {32062, -10247, 0, 9894, 0},
+            {31370, -10288, 0, 9589, 0},
+            {30691, -10312, 0, 9274, 0},
+            {30024, -10320, 0, 8948, 0},
+            {29366, -10313, 0, 8612, 0},
+            {28718, -10290, 0, 8266, 0},
+            {27856, -10172, 0, 7909, 0},
+            {27446, -10203, 0, 7542, 0},
+            {26820, -10139, 0, 7166, 0},
+            {26201, -10063, 0, 6780, 0},
+            {25586, -9975, 0, 6384, 0},
+            {24977, -9875, 0, 5980, 0},
+          };
+          static const int16_t high_pass[11][3] = {
+            {32767, 0, 0},
+            {32725, -32725, 32682},
+            {32682, -32682, 32597},
+            {32640, -32640, 32512},
+            {32597, -32597, 32427},
+            {32555, -32555, 32342},
+            {32513, -32513, 32257},
+            {32470, -32470, 32173},
+            {32428, -32428, 32089},
+            {32386, -32386, 32005},
+            {32345, -32345, 31921},
+          };
+          int bass=(int)id(eq_bass).state, mid=(int)id(eq_mid).state;
+          int treble=(int)id(eq_treble).state, hpf=(int)id(eq_hpf).state;
+          if (bass < -6 || bass > 6 || mid < -6 || mid > 6 || treble < -6 || treble > 6 || hpf < 0 || hpf > 200 || hpf%20) {
+            owned=false;
+            status("Valeurs invalides, EQ bypass");
+            return;
+          }
+          const int16_t *lo=low_shelf[bass-mid+12];
+          const int16_t *hi=high_shelf[treble-mid+12];
+          const int16_t *hp=high_pass[hpf/20];
+          // P1 R1..20: N0,N1,N2,N3,N4,N5,D1,D2,D4,D5.
+          // P1 R21..26: premier ordre N0,N1,D1. R27..52 idem droite.
+          int16_t words[13]={lo[0],lo[1],lo[2],hi[0],hi[1],hi[2],
+                             lo[3],lo[4],hi[3],hi[4],hp[0],hp[1],hp[2]};
+          uint8_t payload[26];
+          for (int i=0;i<13;++i) {
+            uint16_t q=(uint16_t)words[i];
+            payload[2*i]=(uint8_t)(q>>8);
+            payload[2*i+1]=(uint8_t)q;
+          }
+          // Regrouper les ecritures; verifier chaque canal avant de re-activer.
+          // Ne jamais reutiliser les filtres partiellement ecrits.
+          auto block = [&](uint8_t reg) {
+            uint8_t data[27], back[26];
+            data[0]=reg;
+            for(int i=0;i<26;++i) data[i+1]=payload[i];
+            if(bus->write_readv(0x18,data,sizeof(data),nullptr,0)!=i2c::ERROR_OK ||
+               !read(reg,back,sizeof(back))) return false;
+            for(int i=0;i<26;++i) if(back[i]!=payload[i]) return false;
+            return true;
+          };
+          bool ok=page(1);
+          if(ok) ok=block(1) && block(27);
+          if(!page(0)) {
+            owned=false;
+            status("ERREUR page 0 non restauree : redemarrer KIMIA avant utilisation");
+            return;
+          }
+          if(!ok) {
+            owned=false;
+            status("Ecriture/verif EQ echouee : filtres DAC laisses en bypass");
+            return;
+          }
+          uint8_t enabled=disabled | 0x0A | (hpf ? 0x05 : 0);
+          if(!wr(0x0C,enabled) || !read(0x0C,&confirmed,1) || confirmed!=enabled) {
+            bool safe=wr(0x0C,disabled) && read(0x0C,&confirmed,1) && confirmed==disabled;
+            owned=!safe;
+            status(safe ? "Activation non confirmee : EQ bypass" : "Etat EQ incertain : redemarrer KIMIA");
+            return;
+          }
+          owned=true;
+          char message[120];
+          snprintf(message,sizeof(message),"EQ actif : G%+d M%+d A%+d dB relatifs, HP %d Hz",bass,mid,treble,hpf);
+          status(message);
+
+  # Lecture seule : synchroniser les curseurs avec les registres reels.
+  - id: read_audio_gain
+    mode: single
+    then:
+      - lambda: |-
+          if (id(va).is_running() || id(stop_in_progress) || id(voice_phase) != 0) {
+            ESP_LOGW("audio_diag", "Attendre le retour en veille");
+            return;
+          }
+          uint8_t page_reg = 0x00;
+          uint8_t page = 0xFF;
+          auto err = id(internal_i2c).write_readv(0x18, &page_reg, 1, &page, 1);
+          if (err != i2c::ERROR_OK || page != 0) {
+            ESP_LOGW("audio_diag", "Page codec invalide : err=%d page=%u", (int)err, (unsigned)page);
+            return;
+          }
+          const uint8_t regs[] = {0x2B, 0x2C, 0x33, 0x41, 0x56, 0x5D};
+          int gains[4] = {-1, -1, -1, -1};
+          for (int i = 0; i < 6; i++) {
+            uint8_t reg = regs[i];
+            uint8_t val = 0;
+            auto result = id(internal_i2c).write_readv(0x18, &reg, 1, &val, 1);
+            if (result != i2c::ERROR_OK) {
+              ESP_LOGW("audio_diag", "Erreur lecture 0x%02X : %d", reg, (int)result);
+              continue;
+            }
+            if (i < 2) {
+              ESP_LOGI("audio_diag", "REG 0x%02X = 0x%02X | DAC %.1f dB | mute=%s",
+                  reg, val, -0.5f * (val & 0x7F), (val & 0x80) ? "OUI" : "NON");
+            } else {
+              gains[i - 2] = val >> 4;
+              ESP_LOGI("audio_diag", "REG 0x%02X = 0x%02X | Gain analogique +%u dB",
+                  reg, val, (unsigned)(val >> 4));
+            }
+          }
+          if (gains[0] >= 0 && gains[0] <= 9 && gains[0] == gains[1]) {
+            id(gain_headphones).publish_state(gains[0]);
+          } else {
+            ESP_LOGW("audio_diag", "Casque : lecture incomplete ou gains G/D differents");
+          }
+          if (gains[2] >= 0 && gains[2] <= 9 && gains[2] == gains[3]) {
+            id(gain_line_out).publish_state(gains[2]);
+          } else {
+            ESP_LOGW("audio_diag", "LINE OUT : lecture incomplete ou gains G/D differents");
+          }
+
+  # Ecriture manuelle uniquement : gain D7-D4, 0 a 9 dB.
+  # D1 est en lecture seule ; D2 est reserve sur LINE OUT.
+  # Conserver les autres bits accessibles en ecriture (mute/power/drive).
+  - id: set_audio_gain
+    mode: single
+    parameters:
+      line_out: bool
+      gain_db: int
+    then:
+      - lambda: |-
+          const char *label = line_out ? "LINE OUT" : "CASQUE";
+          if (gain_db < 0 || gain_db > 9 || id(va).is_running() ||
+              id(stop_in_progress) || id(voice_phase) != 0) {
+            ESP_LOGW("audio_gain", "%s : reglage refuse, attendre la veille", label);
+            return;
+          }
+          auto read_reg = [&](uint8_t reg, uint8_t &val) {
+            return id(internal_i2c).write_readv(0x18, &reg, 1, &val, 1) == i2c::ERROR_OK;
+          };
+          auto write_reg = [&](uint8_t reg, uint8_t val) {
+            const uint8_t data[] = {reg, val};
+            return id(internal_i2c).write_readv(0x18, data, 2, nullptr, 0) == i2c::ERROR_OK;
+          };
+          uint8_t page = 0xFF;
+          if (!read_reg(0x00, page) || page != 0) {
+            ESP_LOGW("audio_gain", "%s : page codec non confirmee, aucune ecriture", label);
+            return;
+          }
+          const uint8_t regs[] = {
+            (uint8_t)(line_out ? 0x56 : 0x33),
+            (uint8_t)(line_out ? 0x5D : 0x41)
+          };
+          const uint8_t low_mask = line_out ? 0x09 : 0x0D;
+          uint8_t before[2] = {0, 0};
+          if (!read_reg(regs[0], before[0]) || !read_reg(regs[1], before[1]) ||
+              (before[0] >> 4) > 9 || (before[1] >> 4) > 9) {
+            ESP_LOGW("audio_gain", "%s : lecture initiale invalide, aucune ecriture", label);
+            return;
+          }
+          bool ok = true;
+          for (int i = 0; i < 2; i++) {
+            uint8_t next = (uint8_t)((gain_db << 4) | (before[i] & low_mask));
+            if ((before[i] >> 4) != gain_db && !write_reg(regs[i], next)) {
+              ESP_LOGW("audio_gain", "%s : erreur ecriture 0x%02X", label, regs[i]);
+              ok = false;
+              break;
+            }
+          }
+          uint8_t after[2] = {0, 0};
+          if (ok) {
+            ok = read_reg(regs[0], after[0]) && read_reg(regs[1], after[1]) &&
+                 (after[0] >> 4) == gain_db && (after[1] >> 4) == gain_db &&
+                 (after[0] & low_mask) == (before[0] & low_mask) &&
+                 (after[1] & low_mask) == (before[1] & low_mask);
+          }
+          if (!ok) {
+            // Restauration au mieux des deux valeurs precedentes si echec partiel.
+            ESP_LOGW("audio_gain", "%s : verification KO, restauration des gains precedents", label);
+            if (read_reg(0x00, page) && page == 0) {
+              for (int i = 0; i < 2; i++) {
+                if (!write_reg(regs[i], (uint8_t)(before[i] & (0xF0 | low_mask)))) {
+                  ESP_LOGE("audio_gain", "%s : restauration 0x%02X non confirmee", label, regs[i]);
+                }
+              }
+            }
+            id(read_audio_gain).execute();
+            return;
+          }
+          if (line_out) id(gain_line_out).publish_state(gain_db);
+          else id(gain_headphones).publish_state(gain_db);
+          ESP_LOGI("audio_gain", "%s : +%d dB confirme G/D (0x%02X, 0x%02X)",
+              label, gain_db, after[0], after[1]);
+
+  # Jouer le son local avant de transmettre le micro a HA, pour eviter
+  # que le bip soit capture comme debut de commande. Attentes bornees.
+  - id: kimia_restore_tts_volume
+    mode: restart
+    then:
+      - lambda: |-
+          if (!id(kimia_tts_volume_active)) return;
+          const float previous = id(kimia_tts_previous_volume);
+          id(kimia_tts_volume_active) = false;
+          id(kimia_media_player).make_call().set_volume(previous).perform();
+          ESP_LOGI("kimia", "Volume lecteur restaure : %.0f %%", previous * 100.0f);
+
+  - id: start_listening_with_sound
+    mode: single
+    parameters:
+      detected_word: string
+    then:
+      - script.stop: return_to_idle
+      - script.execute: kimia_restore_tts_volume
+      - lambda: |-
+          id(voice_phase) = 1;
+          id(kimia_face_error_until) = 0;
+      - if:
+          condition:
+            and:
+              - switch.is_on: enable_wake_sound
+              - not:
+                  media_player.is_announcing: kimia_media_player
+              - not:
+                  media_player.is_muted: kimia_media_player
+          then:
+            - mixer_speaker.apply_ducking:
+                id: announcement_mixing_input
+                decibel_reduction: 0
+                duration: 0s
+            - mixer_speaker.apply_ducking:
+                id: media_mixing_input
+                decibel_reduction: 20
+                duration: 0s
+            - media_player.play_media:
+                id: kimia_media_player
+                media_url: "audio-file://kimia_wake_sound"
+                announcement: true
+            - wait_until:
+                condition:
+                  media_player.is_announcing: kimia_media_player
+                timeout: 500ms
+            - wait_until:
+                condition:
+                  not:
+                    media_player.is_announcing: kimia_media_player
+                timeout: 2s
+            - if:
+                condition:
+                  media_player.is_announcing: kimia_media_player
+                then:
+                  - media_player.stop:
+                      id: kimia_media_player
+                      announcement: true
+            - delay: 80ms
+      - if:
+          condition:
+            and:
+              - lambda: return !id(stop_in_progress) && !id(kimia_mic_muted);
+              - voice_assistant.connected:
+              - not:
+                  voice_assistant.is_running:
+          then:
+            - voice_assistant.start:
+                wake_word: !lambda return detected_word;
+          else:
+            - if:
+                condition:
+                  lambda: return !id(stop_in_progress);
+                then:
+                  - script.execute: return_to_idle
+
+  - id: leds_off
+    mode: restart
+    then:
+      - lambda: id(voice_phase) = 0;
+
+  # STOP local : annule le pipeline, la conversation et les deux files audio.
+  # Pas de reboot en fonctionnement normal; secours si pipeline bloque.
+  # Pas de reset usine ni de modification de configuration.
+  - id: stop_everything
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: 'return id(kimia_timer_finished_until) != 0;'
+          then:
+            - script.execute: kimia_timer_ack
+      - lambda: |-
+          id(stop_in_progress) = true;
+          id(stop_started_at) = millis();
+          id(kimia_face_error_until) = 0;
+          id(voice_phase) = 0;
+          id(va).reset_conversation_id();
+          ESP_LOGW("kimia", "STOP -> annulation complete");
+      - script.stop: start_listening_with_sound
+      - script.stop: return_to_idle
+      - voice_assistant.stop:
+      - script.execute: stop_audio
+      # Reiterer en cas de fin de pipeline/annonce recue tardivement.
+      - delay: 350ms
+      - while:
+          condition:
+            lambda: return id(va).is_running_or_continuous() && (uint32_t)(millis() - id(stop_started_at)) < 8000U;
+          then:
+            - voice_assistant.stop:
+            - script.execute: stop_audio
+            - delay: 500ms
+      - if:
+          condition:
+            voice_assistant.is_running:
+          then:
+            - logger.log: "KIMIA : STOP bloque, redemarrage de secours"
+            - button.press: kimia_restart_button
+      - delay: 350ms
+      - script.execute: stop_audio
+      - lambda: |-
+          id(va).reset_conversation_id();
+          id(voice_phase) = 0;
+          id(stop_in_progress) = false;
+      - micro_wake_word.enable_model: stop_wake
+      - script.execute: return_to_idle
+      - logger.log: "KIMIA : STOP TERMINE"
+
+  - id: stop_audio
+    mode: restart
+    then:
+      - lambda: |-
+          // STOP sur le lecteur Sendspin (le groupe peut etre concerne).
+          id(sendspin_group_media_player).make_call()
+            .set_command(media_player::MEDIA_PLAYER_COMMAND_STOP).perform();
+          // STOP et purge de la file annonces, puis de la file media.
+          id(kimia_media_player).make_call()
+            .set_command(media_player::MEDIA_PLAYER_COMMAND_STOP)
+            .set_announcement(true).perform();
+          id(kimia_media_player).make_call()
+            .set_command(media_player::MEDIA_PLAYER_COMMAND_STOP)
+            .set_announcement(false).perform();
+      - script.execute: kimia_restore_tts_volume
+      - mixer_speaker.apply_ducking:
+          id: media_mixing_input
+          decibel_reduction: 0
+          duration: 0s
+
+  - id: return_to_idle
+    mode: restart
+    then:
+      - wait_until:
+          condition:
+            not:
+              voice_assistant.is_running:
+      # Eviter une transition transitoire pendant une reprise de conversation.
+      - delay: 300ms
+      - if:
+          condition:
+            lambda: return !id(stop_in_progress) && !id(va).is_running_or_continuous();
+          then:
+            - script.execute: kimia_restore_tts_volume
+            - script.execute: leds_off
+            - mixer_speaker.apply_ducking:
+                id: announcement_mixing_input
+                decibel_reduction: 0
+                duration: 0s
+            - mixer_speaker.apply_ducking:
+                id: media_mixing_input
+                decibel_reduction: 0
+                duration: 1s
+            - if:
+                condition:
+                  and:
+                    - lambda: 'return !id(kimia_mic_muted);'
+                    - not:
+                        micro_wake_word.is_running:
+                then:
+                  - micro_wake_word.start:
+            - logger.log: "KIMIA : EN VEILLE"
+
+# LEDS ET AZIMUT - commandes directes XMOS 1.0.9.
+# Une operation LED ou azimut par passage (azimut en deux transactions).
+interval:
+  # Fin des expressions temporaires; aucun acces I2C.
+  - interval: 100ms
+    then:
+      - if:
+          condition:
+            lambda: |-
+              const int e = id(kimia_touch_expression);
+              if (e == 0) return false;
+              if (id(kimia_mode) != 0 || id(kimia_screen_sleeping) || id(kimia_measures_visible) || id(kimia_volume_page_visible)) return true;
+              if (e == 1) return !id(kimia_touch_active);
+              return (int32_t)(millis() - id(kimia_touch_expression_until)) >= 0;
+          then:
+            - script.execute: kimia_touch_clear
+  # Horloge HA : actualisation seulement si la minute change.
+  - interval: 1s
+    then:
+      - if:
+          condition:
+            lambda: |-
+              if (!id(led_ready)) return false;
+              const auto t = id(kimia_time).now();
+              const int minute = t.is_valid() ? t.hour * 60 + t.minute : -1;
+              if (minute == id(kimia_clock_last_minute)) return false;
+              id(kimia_clock_last_minute) = minute;
+              return true;
+          then:
+            - lvgl.label.update:
+                id: kimia_clock
+                text: !lambda |-
+                  const int minute = id(kimia_clock_last_minute);
+                  if (minute < 0) return std::string("--:--");
+                  char buf[12];
+                  snprintf(buf, sizeof(buf), "%02d:%02d", minute/60, minute%60);
+                  return std::string(buf);
+      - if:
+          condition:
+            lambda: |-
+              return id(kimia_timer_finished_until) != 0 &&
+                  (int32_t)(millis() - id(kimia_timer_finished_until)) >= 0;
+          then:
+            - script.execute: kimia_timer_ack
+  # Clignotement de l'anneau d'alarme (horloge et visage restent affiches).
+  - interval: 500ms
+    then:
+      - if:
+          condition:
+            lambda: 'return id(kimia_timer_finished_until) != 0;'
+          then:
+            - script.execute: kimia_timer_draw
+  # Animation musicale locale : etat de lecture seulement, pas d'analyse PCM.
+  - interval: 500ms
+    then:
+      - lambda: |-
+          id(kimia_music_playing) =
+              id(kimia_media_player).state == media_player::MEDIA_PLAYER_STATE_PLAYING ||
+              id(sendspin_group_media_player).state == media_player::MEDIA_PLAYER_STATE_PLAYING;
+  - interval: 50ms
+    then:
+      - lambda: |-
+          if (!id(led_ready)) return;
+
+          static int last_phase = -1;
+          static bool frame_valid = false;
+          static uint32_t last_frame[12] = {0};
+          static uint32_t next_led = 0;
+          static uint32_t next_az = 0;
+          static uint32_t next_ambient = 0;
+          static uint8_t ambient_failures = 0;
+          static int last_ambient_vad = -1;
+          static uint32_t ambient_log_ms = 0;
+          static bool prefer_az = false;
+          static bool beam_valid = false;
+          static float beam = 0.0f;
+          static uint32_t phase_started = 0;
+
+          // Instrumentation : mesures distinctes ecriture / lecture azimut.
+          struct Timing {
+            uint32_t n = 0, minimum = 0xFFFFFFFFU, maximum = 0;
+            uint64_t total = 0;
+            void add(uint32_t us) {
+              ++n;
+              if (us < minimum) minimum = us;
+              if (us > maximum) maximum = us;
+              total += us;
+            }
+          };
+          static Timing led_ok, led_err, az_ok, az_err;
+          static Timing az_tx_ok, az_tx_err, az_rx_ok, az_rx_err;
+          static uint32_t az_done = 0, az_retry = 0, az_other = 0;
+          static uint32_t last_report = 0;
+          const uint32_t now = millis();
+          if (now - last_report >= 5000U) {
+            last_report = now;
+            auto report = [](const char *name, Timing &t) {
+              if (t.n == 0) return;
+              ESP_LOGI("i2c_diag", "%s n=%lu min=%lu moy=%lu max=%lu us",
+                       name, (unsigned long)t.n, (unsigned long)t.minimum,
+                       (unsigned long)(t.total / t.n), (unsigned long)t.maximum);
+              t = Timing{};
+            };
+            report("LED OK", led_ok);
+            report("LED ERR", led_err);
+            report("AZ OK", az_ok);
+            report("AZ ERR", az_err);
+            report("AZ TX OK", az_tx_ok);
+            report("AZ TX ERR", az_tx_err);
+            report("AZ RX OK", az_rx_ok);
+            report("AZ RX ERR", az_rx_err);
+            if (az_done || az_retry || az_other) {
+              ESP_LOGI("i2c_diag", "AZ statut: DONE=%lu RETRY_64=%lu AUTRE=%lu",
+                       (unsigned long)az_done, (unsigned long)az_retry,
+                       (unsigned long)az_other);
+              az_done = az_retry = az_other = 0;
+            }
+          }
+          const int actual_phase = id(kimia_mic_muted) ? 0 : id(voice_phase);
+          const int phase = id(enable_voice_leds).state ? actual_phase : 0;
+          const bool changed = phase != last_phase;
+          if (changed) {
+            last_phase = phase;
+            phase_started = now;
+            next_led = now;
+            next_az = now;
+            prefer_az = false;
+            if (phase == 1) {
+              beam_valid = false;
+              if (id(kimia_gaze_last_voice_ms) == 0 || (uint32_t)(now - id(kimia_gaze_last_voice_ms)) > 2500U)
+                id(kimia_gaze_target) = 0.0f;
+              id(kimia_face_error_until) = 0;
+            }
+            ESP_LOGI("kimia_led", "Phase : %d", phase);
+          }
+
+          // Les deux canaux ont leurs propres delais apres erreur.
+          const bool led_due = (int32_t)(now - next_led) >= 0;
+          const bool az_due = actual_phase == 1 && (int32_t)(now - next_az) >= 0;
+          // DOA+VAD au repos/reflexion. Pendant TTS, conserver le regard pour
+          // ne pas suivre sa propre voix. Pas de nouveau bus ni de concurrent I2C.
+          const bool ambient_due = !id(kimia_mic_muted) && id(kimia_ambient_gaze).state && !id(stop_in_progress) &&
+              (actual_phase == 0 || actual_phase == 2) &&
+              (int32_t)(now - next_ambient) >= 0;
+
+          uint32_t colors[12] = {0};
+          float level = id(led_brightness).state / 100.0f;
+          if (!std::isfinite(level)) level = 0.35f;
+          level = fmaxf(0.0f, fminf(1.0f, level));
+          const uint32_t blue = (uint32_t)(255.0f * level);
+
+          if (phase == 1) {
+            if (!beam_valid) {
+              for (int i = 0; i < 12; ++i) colors[i] = blue;
+            } else {
+              // Degrade lumineux autour d'une position angulaire filtree.
+              for (int i = 0; i < 12; ++i) {
+                float dist = fabsf((float)i - beam);
+                dist = fminf(dist, 12.0f - dist);
+                float factor = fmaxf(0.0f, 1.0f - dist / 2.0f);
+                colors[i] = (uint32_t)(blue * factor);
+              }
+            }
+          } else if (phase == 2) {
+            const int pos = ((now - phase_started) / 50U) % 12;
+            colors[pos] = blue;
+            colors[(pos + 11) % 12] = blue / 3;
+            colors[(pos + 10) % 12] = blue / 6;
+          } else if (phase == 3) {
+            const float pulse = 0.6f + 0.4f * sinf((now - phase_started) / 350.0f);
+            for (int i = 0; i < 12; ++i) colors[i] = (uint32_t)(blue * pulse);
+          }
+
+          const bool led_pending = !frame_valid || memcmp(last_frame, colors, sizeof(colors)) != 0;
+          const bool can_write = led_due && led_pending;
+
+          // Ecriture prioritaire a l'entree d'une phase; ensuite alternance
+          // pour que des erreurs d'azimut ne bloquent jamais les LEDs.
+          // Seeed DOA_VALUE : ResID 20, CmdID 18, 2 uint16 little endian.
+          // 5 octets = statut + angle (0..359) + VAD (0/1).
+          // https://wiki.seeedstudio.com/respeaker_xvf_3800_i2c_list/
+          if (ambient_due && (!can_write || (prefer_az && !changed))) {
+            prefer_az = false;
+            const uint8_t req[3] = {20, 0x92, 5};
+            uint8_t resp[5] = {0};
+            const uint32_t t0 = micros();
+            auto err = id(internal_i2c).write_readv(0x2C, req, sizeof(req), nullptr, 0);
+            if (err == i2c::ERROR_OK)
+              err = id(internal_i2c).write_readv(0x2C, nullptr, 0, resp, sizeof(resp));
+            if (err != i2c::ERROR_OK || (resp[0] != 0 && resp[0] != 64)) {
+              if (ambient_failures < 5) ++ambient_failures;
+              next_ambient = millis() + 1000U * ambient_failures;
+              ESP_LOGW("kimia_doa", "DOA I2C/statut err=%d statut=%u duree=%lu us; reprise %u s",
+                       (int)err, (unsigned)resp[0], (unsigned long)(micros() - t0), (unsigned)ambient_failures);
+              return;
+            }
+            if (resp[0] == 64) {
+              next_ambient = millis() + 250U;
+              return;
+            }
+            const uint16_t angle = (uint16_t)resp[1] | ((uint16_t)resp[2] << 8);
+            const uint16_t vad = (uint16_t)resp[3] | ((uint16_t)resp[4] << 8);
+            if (angle > 359 || vad > 1) {
+              if (ambient_failures < 5) ++ambient_failures;
+              next_ambient = millis() + 1000U * ambient_failures;
+              ESP_LOGW("kimia_doa", "DOA invalide: angle=%u VAD=%u", (unsigned)angle, (unsigned)vad);
+              return;
+            }
+            ambient_failures = 0;
+            next_ambient = millis() + (vad ? 220U : 350U);
+            // Reutilise les echantillons DOA existants, aucun appel I2C en plus.
+            const uint32_t vad_now = millis();
+            if (vad) {
+              if (id(kimia_vad_run_since) == 0 ||
+                  vad_now - id(kimia_vad_last_sample) > 750U)
+                id(kimia_vad_run_since) = vad_now;
+              id(kimia_vad_last_sample) = vad_now;
+            } else {
+              id(kimia_vad_run_since) = 0;
+              id(kimia_vad_last_sample) = 0;
+            }
+            if (vad) {
+              const float front = id(kimia_face_front_angle).state;
+              const float delta = ((float)angle - (std::isfinite(front) ? front : 0.0f)) * M_PI / 180.0f;
+              const float sign = id(kimia_face_mirror).state ? -1.0f : 1.0f;
+              id(kimia_gaze_target) = fmaxf(-1.0f, fminf(1.0f, sign * sinf(delta)));
+              id(kimia_gaze_last_voice_ms) = millis();
+            }
+            if (last_ambient_vad != (int)vad || now - ambient_log_ms >= 5000U) {
+              last_ambient_vad = vad;
+              ambient_log_ms = now;
+              ESP_LOGI("kimia_doa", "DOA ambiant : %u degres, VAD=%u", (unsigned)angle, (unsigned)vad);
+            }
+            return;
+          }
+
+          if (az_due && (!can_write || (prefer_az && !changed))) {
+            prefer_az = false;
+            const uint8_t request[3] = {33, 0xCB, 17};
+            uint8_t response[17] = {0};
+            const uint32_t az_t0 = micros();
+            // Seeed: envoi de la commande avec STOP, puis lecture avec START.
+            auto err = id(internal_i2c).write_readv(
+                0x2C, request, sizeof(request), nullptr, 0);
+            const uint32_t tx_us = micros() - az_t0;
+            const bool tx_ok = err == i2c::ERROR_OK;
+            if (tx_ok) {
+              az_tx_ok.add(tx_us);
+              const uint32_t rx_t0 = micros();
+              err = id(internal_i2c).write_readv(
+                  0x2C, nullptr, 0, response, sizeof(response));
+              const uint32_t rx_us = micros() - rx_t0;
+              if (err == i2c::ERROR_OK) az_rx_ok.add(rx_us);
+              else az_rx_err.add(rx_us);
+            } else {
+              az_tx_err.add(tx_us);
+            }
+            const uint32_t az_us = micros() - az_t0;
+            if (err != i2c::ERROR_OK) {
+              az_err.add(az_us);
+              next_az = millis() + 250;
+              ESP_LOGW("kimia_led", "Azimut I2C erreur %s : %d, duree totale=%lu us", tx_ok ? "LECTURE" : "ECRITURE", (int)err, (unsigned long)az_us);
+              return;
+            }
+            az_ok.add(az_us);
+            if (response[0] == 0) ++az_done;
+            else if (response[0] == 64) ++az_retry;
+            else ++az_other;
+            next_az = millis() + 120;
+            // CTRL_DONE : le 4e float correspond au faisceau automatique.
+            // CTRL_WAIT / retry : conserver la derniere direction.
+            if (response[0] == 0) {
+              float radians;
+              memcpy(&radians, &response[13], sizeof(float));
+              if (std::isfinite(radians) && fabsf(radians) <= 6.4f) {
+                float target = fmodf(radians * 6.0f / M_PI + 5.0f, 12.0f);
+                if (target < 0.0f) target += 12.0f;
+                if (!beam_valid) {
+                  beam = target;
+                  beam_valid = true;
+                } else {
+                  // Chemin le plus court sur le cercle, filtre alpha=0.65.
+                  float delta = target - beam;
+                  if (delta > 6.0f) delta -= 12.0f;
+                  if (delta < -6.0f) delta += 12.0f;
+                  beam += 0.65f * delta;
+                  if (beam < 0.0f) beam += 12.0f;
+                  if (beam >= 12.0f) beam -= 12.0f;
+                }
+                // Uniquement CTRL_DONE valide : reutiliser le filtre circulaire existant.
+                // Aucun appel I2C supplementaire. En erreur/RETRY, conserver la cible.
+                const float front = id(kimia_face_front_angle).state;
+                const float face_angle = (beam - 5.0f) * M_PI / 6.0f - (std::isfinite(front) ? front : 0.0f) * M_PI / 180.0f;
+                const float sign = id(kimia_face_mirror).state ? -1.0f : 1.0f;
+                id(kimia_gaze_target) = fmaxf(-1.0f, fminf(1.0f, sign * sinf(face_angle)));
+                id(kimia_gaze_last_voice_ms) = millis();
+                ESP_LOGD("kimia_led", "Azimut : %.1f degres, position filtree : %.2f",
+                         radians * 180.0f / M_PI, beam);
+              }
+            }
+            return;
+          }
+
+          if (!can_write) return;
+          prefer_az = true;
+
+          // LED_RING_COLOR, firmware XMOS 1.0.9 : resid 20, cmd 19, 48 octets.
+          uint8_t payload[51] = {20, 19, 48};
+          for (int i = 0; i < 12; ++i) {
+            payload[3 + i * 4] = colors[i] & 0xFF;
+            payload[4 + i * 4] = (colors[i] >> 8) & 0xFF;
+            payload[5 + i * 4] = (colors[i] >> 16) & 0xFF;
+          }
+          const uint32_t led_t0 = micros();
+          auto err = id(internal_i2c).write_readv(
+              0x2C, payload, sizeof(payload), nullptr, 0);
+          const uint32_t led_us = micros() - led_t0;
+          if (err == i2c::ERROR_OK) {
+            led_ok.add(led_us);
+            if (!frame_valid || phase == 0)
+              ESP_LOGI("kimia_led", "LED I2C OK");
+            memcpy(last_frame, colors, sizeof(colors));
+            frame_valid = true;
+            next_led = millis() + 50;
+          } else {
+            // Invalider le cache : la transmission n'est pas garantie.
+            // Retenter apres 250 ms, meme au repos si extinction non confirmee.
+            // Jamais d'abandon definitif; aucun trafic LED si trame identique valide.
+            led_err.add(led_us);
+            frame_valid = false;
+            next_led = millis() + 250;
+            ESP_LOGW("kimia_led", "LED I2C erreur : %d, duree=%lu us", (int)err, (unsigned long)led_us);
+          }
+
+  # Le modele STOP reste actif pendant l'ecoute, la reflexion et le TTS.
+  # Ne pas arreter micro_wake_word : sinon STOP ne peut pas etre detecte.
+  - interval: 2s
+    then:
+      - lambda: |-
+          if (id(led_ready) && !id(kimia_mic_muted) && !id(stop_wake).is_enabled())
+            id(stop_wake).enable();
+      - if:
+          condition:
+            lambda: return id(led_ready) && !id(kimia_mic_muted) && !id(mww).is_running();
+          then:
+            - micro_wake_word.start:
+
+  # Recuperation de la veille, sans interrompre une conversation continue.
+  - interval: 2s
+    then:
+      - if:
+          condition:
+            and:
+              - lambda: return id(led_ready) && !id(stop_in_progress) && !id(kimia_mic_muted);
+              - not:
+                  voice_assistant.is_running:
+              - not:
+                  script.is_running: return_to_idle
+              - not:
+                  script.is_running: start_listening_with_sound
+              - or:
+                  - lambda: return id(voice_phase) != 0;
+                  - not:
+                      micro_wake_word.is_running:
+          then:
+            - script.execute: return_to_idle
+
+
+  # Pont XVF -> V16 : affichage depuis les resultats du planificateur I2C unique.
+  - interval: 75ms
+    then:
+      - if:
+          condition:
+            lambda: |-
+              if (!id(led_ready)) return false;
+              const bool err = id(kimia_face_error_until) != 0 &&
+                  (int32_t)(id(kimia_face_error_until) - millis()) > 0;
+              const int phase = id(kimia_mic_muted) ? 0 : (err && id(voice_phase) == 0 ? 4 : id(voice_phase));
+              if (phase == id(kimia_mode)) return false;
+              // Petit sourire de fin de reponse, uniquement au retour en veille.
+              if (phase == 0 && id(kimia_mode) == 3)
+                id(kimia_smile_until) = millis() + 2200U;
+              else
+                id(kimia_smile_until) = 0;
+              id(kimia_mode) = phase;
+              return true;
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(kimia_mode) >= 1 && id(kimia_mode) <= 3;'
+                then:
+                  - if:
+                      condition:
+                        lambda: 'return id(kimia_backlight_stage) != 0;'
+                      then:
+                        - script.execute: kimia_screen_wake
+                  - if:
+                      condition:
+                        lambda: 'return id(kimia_measures_visible);'
+                      then:
+                        - script.execute: kimia_show_face
+            - script.execute: kimia_touch_clear
+            - script.execute: kimia_refresh_mode
+      - lambda: |-
+          if (!id(led_ready)) return;
+          const int phase = id(kimia_mode);
+          const bool recent = id(kimia_gaze_last_voice_ms) != 0 &&
+              (uint32_t)(millis() - id(kimia_gaze_last_voice_ms)) <= 2500U;
+          const bool active = (phase == 0 && id(kimia_doze_stage) == 0 && !id(kimia_screen_sleeping) && id(kimia_ambient_gaze).state && recent) ||
+              (phase == 1 && recent) ||
+              ((phase == 2 || phase == 3) && id(kimia_gaze_last_voice_ms) != 0 &&
+                (recent || id(kimia_gaze_tracking)));
+          if (id(kimia_gaze_tracking) && !active) id(kimia_gaze_returning) = true;
+          if (!id(kimia_gaze_tracking) && active) {
+            id(kimia_gaze_force_update) = true;
+            id(kimia_curiosity_since) = millis();
+            id(kimia_next_blink_ms) = millis() + 1800U + random_uint32() % 1800U;
+          }
+          id(kimia_gaze_tracking) = active;
+          if (active) id(kimia_gaze_returning) = false;
+          // Gain visuel reglable sans changer la cadence de lecture du XVF.
+          // Saturation avant conversion : ne jamais depasser +/-35 pixels.
+          float sensitivity = id(kimia_gaze_sensitivity).state;
+          if (!std::isfinite(sensitivity)) sensitivity = 2.0f;
+          sensitivity = fmaxf(0.5f, fminf(4.0f, sensitivity));
+          const float scaled = fmaxf(-1.0f, fminf(1.0f, sensitivity * id(kimia_gaze_target)));
+          float target = 0.0f;
+          if (active) target = 35.0f * scaled;
+          id(kimia_gaze_offset) += 0.70f * (target - id(kimia_gaze_offset));
+          if (!active && fabsf(id(kimia_gaze_offset)) < 0.6f)
+            id(kimia_gaze_offset) = 0.0f;
+      # Regard ambiant au repos, direction horizontale prioritaire pendant la voix.
+      - if:
+          condition:
+            lambda: |-
+              if (id(kimia_touch_expression) != 0 || id(kimia_screen_sleeping) || id(kimia_measures_visible) || id(kimia_doze_stage) != 0 || id(kimia_mode) < 0 || id(kimia_mode) == 4) return false;
+              if (!id(kimia_gaze_tracking) && !id(kimia_gaze_returning)) return false;
+              const int x = 51 + (int) lroundf(id(kimia_gaze_offset));
+              const bool returning = id(kimia_gaze_returning);
+              if (returning && id(kimia_gaze_offset) == 0.0f) {
+                id(kimia_gaze_returning) = false;
+                id(kimia_next_gaze_ms) = millis() + 2600U;
+              }
+              int y = 48;
+              if (id(kimia_mode) == 0 && id(kimia_gaze_tracking)) {
+                const uint32_t age = millis() - id(kimia_curiosity_since);
+                if (age < 850U) y = 38;
+                else y = 46;
+              }
+              const bool vertical = id(kimia_mode) == 0 || id(kimia_mode) == 3;
+              if (x == id(kimia_gaze_drawn_x) && (!vertical || y == id(kimia_gaze_drawn_y)) &&
+                  !returning && !id(kimia_gaze_force_update)) return false;
+              id(kimia_gaze_force_update) = false;
+              id(kimia_gaze_drawn_x) = x;
+              id(kimia_gaze_drawn_y) = y;
+              return true;
+          then:
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                x: !lambda return id(kimia_gaze_drawn_x);
+            - if:
+                condition:
+                  lambda: 'return id(kimia_mode) == 0 || id(kimia_mode) == 3;'
+                then:
+                  - lvgl.widget.update:
+                      id: [kimia_pupil_left, kimia_pupil_right]
+                      y: !lambda return id(kimia_gaze_drawn_y);
+
+  # Retour au visage 3 secondes apres la fin du dernier geste, jamais pendant le toucher.
+  - interval: 100ms
+    then:
+      - if:
+          condition:
+            lambda: |-
+              return id(kimia_volume_page_visible) && !id(kimia_touch_active) &&
+                  (uint32_t)(millis() - id(kimia_volume_last_gesture_ms)) >= 3000U;
+          then:
+            - script.execute: kimia_show_face
+
+  # Le slide se referme automatiquement apres 12 secondes.
+  # Pas d'affichage automatique periodique a ce stade : valider d'abord le rendu.
+  - interval: 1s
+    then:
+      - if:
+          condition:
+            lambda: |-
+              return id(kimia_measures_visible) && !id(kimia_screen_sleeping) &&
+                     ((uint32_t) (millis() - id(kimia_measures_opened_ms)) >= 12000UL);
+          then:
+            - script.execute: kimia_show_face
+
+  # Diagnostic non-intrusif : laisse le temps a la premiere mesure (60s),
+  # puis verifie la presence des trois valeurs sans fausse alerte initiale.
+  - interval: 90s
+    then:
+      - lambda: |-
+          if (!id(kimia_temperature).has_state() ||
+              !id(kimia_humidite).has_state() ||
+              !id(kimia_pression).has_state()) {
+            ESP_LOGW("KIMIA_BME280", "AUCUNE MESURE complete publiee : verifier lecture et alimentation du capteur");
+          } else {
+            ESP_LOGI("KIMIA_BME280", "OK T=%.2f C HR=%.2f %% P=%.2f hPa",
+                     id(kimia_temperature).state,
+                     id(kimia_humidite).state,
+                     id(kimia_pression).state);
+          }
+
+  # Une seule horloge d'inactivite pour somnolence et retroeclairage.
+  # Le micro, le DOA et la connectivite restent actifs pendant la veille.
+  - interval: 250ms
+    then:
+      - if:
+          condition:
+            lambda: |-
+              if (!id(led_ready)) return false;
+              const uint32_t now = millis();
+              if (id(kimia_last_activity_ms) == 0) id(kimia_last_activity_ms) = now;
+              const auto player = id(kimia_media_player).state;
+              const auto group = id(sendspin_group_media_player).state;
+              const bool speech = !id(kimia_mic_muted) && id(kimia_ambient_wake).state &&
+                  id(kimia_ambient_gaze).state &&
+                  id(kimia_vad_run_since) != 0 &&
+                  (uint32_t)(id(kimia_vad_last_sample) - id(kimia_vad_run_since)) >= 1000U &&
+                  (uint32_t)(now - id(kimia_vad_last_sample)) <= 750U;
+              const bool busy = id(kimia_mic_muted) || id(kimia_timer_seconds) >= 0 || id(kimia_timer_finished_until) != 0 || id(voice_phase) != 0 || id(kimia_mode) > 0 || id(kimia_touch_active) || id(kimia_touch_expression) != 0 ||
+                  id(kimia_measures_visible) || id(kimia_volume_page_visible) || speech ||
+                  player == media_player::MEDIA_PLAYER_STATE_PLAYING ||
+                  player == media_player::MEDIA_PLAYER_STATE_ANNOUNCING ||
+                  group == media_player::MEDIA_PLAYER_STATE_PLAYING ||
+                  group == media_player::MEDIA_PLAYER_STATE_ANNOUNCING;
+              if (busy) id(kimia_last_activity_ms) = now;
+              return (busy || !id(kimia_auto_screen).state) && id(kimia_backlight_stage) != 0;
+          then:
+            - script.execute: kimia_screen_wake
+      # Les trois paliers des yeux utilisent exactement le meme compteur.
+      # Le regard ambiant seul, le clignement et l'horloge ne sont pas de l'activite.
+      - if:
+          condition:
+            lambda: |-
+              if (!id(led_ready) || id(kimia_last_activity_ms) == 0) return false;
+              const uint32_t quiet = millis() - id(kimia_last_activity_ms);
+              int next = 0;
+              if (id(kimia_doze_enabled).state && !id(kimia_mic_muted)) {
+                if (quiet >= 94000U) next = 3;
+                else if (quiet >= 92000U) next = 2;
+                else if (quiet >= 90000U) next = 1;
+              }
+              if (next == id(kimia_doze_stage)) return false;
+              id(kimia_doze_stage) = next;
+              if (next != 0) {
+                id(kimia_gaze_tracking) = false;
+                id(kimia_gaze_returning) = false;
+                id(kimia_gaze_offset) = 0.0f;
+              }
+              id(kimia_idle_mouth_drawn) = -1;
+              ESP_LOGI("KIMIA_SLEEP", "Somnolence palier %d, inactivite %lu s",
+                       next, (unsigned long)(quiet / 1000U));
+              return true;
+          then:
+            - script.stop: kimia_blink
+            - lvgl.widget.update:
+                id: [kimia_pupil_left, kimia_pupil_right]
+                hidden: true
+            - lvgl.widget.update:
+                id: [kimia_eye_left, kimia_eye_right]
+                height: !lambda |-
+                  const int heights[4] = {136, 93, 42, 12};
+                  return heights[id(kimia_doze_stage)];
+                y: !lambda |-
+                  const int top[4] = {82, 103, 129, 144};
+                  return top[id(kimia_doze_stage)];
+            - if:
+                condition:
+                  lambda: 'return id(kimia_doze_stage) <= 1;'
+                then:
+                  - lvgl.widget.update:
+                      id: [kimia_pupil_left, kimia_pupil_right]
+                      x: 51
+                      y: !lambda |-
+                        if (id(kimia_doze_stage) == 1) return 26;
+                        return 48;
+                      hidden: false
+            - lambda: |-
+                id(kimia_gaze_force_update) = true;
+                id(kimia_gaze_drawn_y) = 48;
+                id(kimia_next_blink_ms) = millis() + 2000U + random_uint32() % 1800U;
+                id(kimia_next_gaze_ms) = millis() + 2600U;
+      - if:
+          condition:
+            lambda: |-
+              if (!id(led_ready) || id(kimia_mic_muted) || !id(kimia_auto_screen).state ||
+                  id(kimia_backlight_stage) != 0 || id(kimia_last_activity_ms) == 0 ||
+                  !id(lcd_light).remote_values.is_on()) return false;
+              return (uint32_t)(millis() - id(kimia_last_activity_ms)) >= 120000U;
+          then:
+            - script.execute: kimia_screen_dim
+      - if:
+          condition:
+            lambda: |-
+              if (id(kimia_mic_muted) || !id(kimia_auto_screen).state || id(kimia_backlight_stage) != 1) return false;
+              float delay_min = id(kimia_screen_off_minutes).state;
+              if (!std::isfinite(delay_min)) delay_min = 5.0f;
+              delay_min = fmaxf(3.0f, fminf(30.0f, delay_min));
+              return (uint32_t)(millis() - id(kimia_last_activity_ms)) >=
+                  (uint32_t)(delay_min * 60000.0f);
+          then:
+            - script.execute: kimia_screen_sleep
+
+  # Horloge interne de l'animation : espacements aleatoires.
+  - interval: 500ms
+    then:
+      - if:
+          condition:
+            lambda: |-
+              if (id(kimia_touch_expression) != 0 || id(kimia_doze_stage) != 0 || id(kimia_measures_visible) || id(kimia_screen_sleeping) || id(kimia_mode) == 2 || id(kimia_mode) == 3 || id(kimia_mode) == 4) return false;
+              const uint32_t now = millis();
+              if (id(kimia_next_blink_ms) == 0) {
+                id(kimia_next_blink_ms) = now + 2000 + (random_uint32() % 2500);
+                return false;
+              }
+              if ((int32_t) (now - id(kimia_next_blink_ms)) < 0) return false;
+              id(kimia_next_blink_ms) = now + 3400 + (random_uint32() % 4500);
+              return true;
+          then:
+            - script.execute: kimia_blink
+
+  # Regard discret : gauche, droite, haut, bas, centre.
+  - interval: 700ms
+    then:
+      - if:
+          condition:
+            lambda: |-
+              if (id(kimia_touch_expression) != 0 || id(kimia_mode) != 0 || id(kimia_doze_stage) != 0 || id(kimia_measures_visible) || id(kimia_screen_sleeping) || id(kimia_gaze_tracking) || id(kimia_gaze_returning)) return false;
+              const uint32_t now = millis();
+              if (id(kimia_next_gaze_ms) == 0) {
+                id(kimia_next_gaze_ms) = now + 1800 + (random_uint32() % 2200);
+                return false;
+              }
+              if (id(kimia_caresse_until) != 0 && (int32_t)(id(kimia_caresse_until) - now) > 0) return false;
+              if ((int32_t) (now - id(kimia_next_gaze_ms)) < 0) return false;
+              id(kimia_next_gaze_ms) = now + (id(kimia_music_playing) ? 700U + random_uint32() % 600U : 2600U + random_uint32() % 4000U);
+              id(kimia_gaze_direction) = random_uint32() % 5;
+              return true;
+          then:
+            - script.execute: kimia_move_gaze
+
+  # Ecoute verticale - animations 250ms (2 sec par cycle).
+  - interval: 250ms
+    then:
+      - if:
+          condition:
+            lambda: 'return id(kimia_mode) == 1 && !id(kimia_screen_sleeping);'
+          then:
+            - lambda: |-
+                id(kimia_listening_step) = (id(kimia_listening_step) + 1) % 8;
+            - script.execute: kimia_listening_motion
+
+  # Reflexion circulaire - une orbite complete toutes les 1 sec.
+  - interval: 125ms
+    then:
+      - if:
+          condition:
+            lambda: 'return id(kimia_mode) == 2 && !id(kimia_screen_sleeping);'
+          then:
+            - lambda: |-
+                id(kimia_thinking_step) = (id(kimia_thinking_step) + 1) % 8;
+            - script.execute: kimia_thinking_motion
+
+  # Expressions de repos, sans aucun acces au flux audio ni au bus I2C.
+  # 0 neutre, 1 sourire, 2 bouche somnolente.
+  - interval: 250ms
+    then:
+      - if:
+          condition:
+            lambda: |-
+              if (!id(led_ready) || id(kimia_mode) != 0 ||
+                  id(kimia_screen_sleeping) || id(kimia_measures_visible)) return false;
+              const uint32_t now = millis();
+              int shape = 0;
+              if (id(kimia_timer_finished_until) != 0 || (id(kimia_caresse_until) != 0 && (int32_t)(id(kimia_caresse_until) - now) > 0)) {
+                shape = 1;
+              } else if (id(kimia_doze_stage) > 0) {
+                shape = 2;
+                id(kimia_smile_until) = 0;
+                id(kimia_next_smile_ms) = 0;
+              } else {
+                if (id(kimia_next_smile_ms) == 0) {
+                  id(kimia_next_smile_ms) = now + 14000U + random_uint32() % 16000U;
+                }
+                if (id(kimia_gaze_tracking)) {
+                  // Sourire d'accueil : bref, puis retour au calme pendant la conversation.
+                  if ((uint32_t)(now - id(kimia_curiosity_since)) < 2200U) shape = 1;
+                  id(kimia_next_smile_ms) = 0;
+                } else if (!id(kimia_gaze_returning) &&
+                           (int32_t)(now - id(kimia_next_smile_ms)) >= 0) {
+                  id(kimia_smile_until) = now + 1400U + random_uint32() % 900U;
+                  id(kimia_next_smile_ms) = now + 14000U + random_uint32() % 16000U;
+                }
+                if (id(kimia_smile_until) != 0 &&
+                    (int32_t)(id(kimia_smile_until) - now) > 0) shape = 1;
+                if (id(kimia_music_playing) && !id(kimia_gaze_tracking) && (now % 2400U) < 1200U) shape = 1;
+              }
+              if (shape == id(kimia_idle_mouth_drawn)) return false;
+              id(kimia_idle_mouth_drawn) = shape;
+              return true;
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(kimia_idle_mouth_drawn) == 1;'
+                then:
+                  - lvgl.widget.update:
+                      id: kimia_mouth
+                      hidden: true
+                  - lvgl.widget.update:
+                      id: kimia_smile
+                      hidden: false
+                else:
+                  - lvgl.widget.update:
+                      id: kimia_smile
+                      hidden: true
+                  - lvgl.widget.update:
+                      id: kimia_mouth
+                      x: !lambda |-
+                        if (id(kimia_idle_mouth_drawn) == 2) return 161;
+                        return 125;
+                      y: !lambda |-
+                        if (id(kimia_idle_mouth_drawn) == 2) return 260;
+                        return 254;
+                      width: !lambda |-
+                        if (id(kimia_idle_mouth_drawn) == 2) return 37;
+                        return 109;
+                      height: !lambda |-
+                        if (id(kimia_idle_mouth_drawn) == 2) return 10;
+                        return 20;
+                      radius: !lambda |-
+                        if (id(kimia_idle_mouth_drawn) == 2) return 4;
+                        return 11;
+                      bg_color: 0xE1EFF4
+                      hidden: false
+
+  # Parole reelle : conserver les 4 ouvertures V16, cadence 200 ms.
+  - interval: 200ms
+    then:
+      - if:
+          condition:
+            and:
+              - lambda: 'return id(kimia_mode) == 3;'
+              - media_player.is_announcing: kimia_media_player
+          then:
+            - lambda: |-
+                id(kimia_mouth_shape) = random_uint32() % 4;
+            - script.execute: kimia_animate_mouth
+
+# Ecran/capteur : V16 validée matériel 08/11/2026, reprise exacte du pilote.
+spi:
+  - id: kimia_qspi
+    type: quad
+    interface: spi2
+    clk_pin: GPIO10
+    data_pins:
+      - GPIO11
+      - GPIO12
+      - GPIO13
+      - GPIO14
+
+display:
+  - platform: mipi_spi
+    id: kimia_display
+    model: ESP-VOCAT
+    spi_id: kimia_qspi
+    bus_mode: quad
+    cs_pin: GPIO15
+    reset_pin: GPIO16
+    dimensions:
+      width: 360
+      height: 360
+    data_rate: 3MHz
+    color_order: rgb
+    auto_clear_enabled: false
+    update_interval: never
+    # Pas de lambda : c'est LVGL qui dessine.
+
+sensor:
+  - platform: bme280_i2c
+    i2c_id: peripherals_i2c
+    address: 0x76
+    temperature:
+      name: "KIMIA température"
+      id: kimia_temperature
+      oversampling: 2x
+      on_value:
+        then:
+          - lambda: 'ESP_LOGI("KIMIA_BME280", "Temperature: %.2f C", x);'
+          - lvgl.label.update:
+              id: kimia_measure_temp
+              text:
+                format: "%.1f °C"
+                args: [x]
+                if_nan: "--.- °C"
+    humidity:
+      name: "KIMIA humidité"
+      id: kimia_humidite
+      oversampling: 2x
+      on_value:
+        then:
+          - lambda: 'ESP_LOGI("KIMIA_BME280", "Humidite: %.2f %%", x);'
+          - lvgl.label.update:
+              id: kimia_measure_humidity
+              text:
+                format: "%.0f %%"
+                args: [x]
+                if_nan: "-- %"
+    pressure:
+      name: "KIMIA pression"
+      id: kimia_pression
+      oversampling: 2x
+      on_value:
+        then:
+          - lambda: 'ESP_LOGI("KIMIA_BME280", "Pression: %.2f hPa", x);'
+          - lvgl.label.update:
+              id: kimia_measure_pressure
+              text:
+                format: "%.0f hPa"
+                args: [x]
+                if_nan: "---- hPa"
+    update_interval: 60s
+
+touchscreen:
+  - platform: cst816
+    id: kimia_touch
+    i2c_id: peripherals_i2c
+    display: kimia_display
+    interrupt_pin: GPIO21
+    skip_probe: true
+    # NE PAS activer reset_pin: GPIO18 (ecran noir en V3).
+    # Debut du geste ; si l'ecran dormait, ce toucher sert UNIQUEMENT au reveil.
+    on_touch:
+      - lambda: |-
+          id(kimia_touch_active) = true;
+          id(kimia_long_touch_done) = false;
+          id(kimia_touch_started_ms) = millis();
+          id(kimia_touch_start_x) = touch.x;
+          id(kimia_touch_start_y) = touch.y;
+          id(kimia_touch_last_x) = touch.x;
+          id(kimia_touch_last_y) = touch.y;
+          id(kimia_touch_max_dx) = 0;
+          id(kimia_touch_max_dy) = 0;
+          id(kimia_volume_preview_started) = false;
+          id(kimia_wake_touch_only) = id(kimia_backlight_stage) != 0;
+          id(kimia_last_activity_ms) = millis();
+          ESP_LOGI("KIMIA_TOUCH", "DEBUT x=%d y=%d, reveil=%d", touch.x, touch.y, id(kimia_wake_touch_only));
+      - if:
+          condition:
+            lambda: 'return id(kimia_wake_touch_only);'
+          then:
+            - script.execute: kimia_screen_wake
+      # Un premier contact acquitte l'alarme et ne declenche aucun autre geste.
+      - if:
+          condition:
+            lambda: 'return id(kimia_timer_finished_until) != 0;'
+          then:
+            - lambda: |-
+                id(kimia_long_touch_done) = true;
+                id(kimia_tap_count) = 0;
+            - script.execute: kimia_timer_ack
+          else:
+            - script.execute: kimia_long_touch
+      - if:
+          condition:
+            lambda: |-
+              return id(kimia_touch_active) && !id(kimia_wake_touch_only) &&
+                  !id(kimia_long_touch_done) && !id(kimia_volume_preview_started) &&
+                  !id(kimia_measures_visible) && !id(kimia_volume_page_visible) &&
+                  id(kimia_mode) == 0 && id(kimia_doze_stage) == 0 &&
+                  (uint32_t)(millis() - id(kimia_touch_started_ms)) < 1000U;
+          then:
+            - lambda: |-
+                id(kimia_touch_expression) = 1;
+                id(kimia_caresse_until) = 0;
+            - script.execute: kimia_touch_draw
+
+    # Derniere position durant le glissement.
+    on_update:
+      - lambda: |-
+          if (id(kimia_touch_active) && !touches.empty()) {
+            id(kimia_touch_last_x) = touches[0].x;
+            id(kimia_touch_last_y) = touches[0].y;
+            const int dx = abs(id(kimia_touch_last_x) - id(kimia_touch_start_x));
+            const int dy = abs(id(kimia_touch_last_y) - id(kimia_touch_start_y));
+            if (dx > id(kimia_touch_max_dx)) id(kimia_touch_max_dx) = dx;
+            if (dy > id(kimia_touch_max_dy)) id(kimia_touch_max_dy) = dy;
+            id(kimia_last_activity_ms) = millis();
+          }
+      # Apercu visuel par paliers, sans ecriture sur le codec pendant le geste.
+      - if:
+          condition:
+            lambda: |-
+              if (!id(kimia_touch_active) || id(kimia_wake_touch_only) || id(kimia_long_touch_done)) return false;
+              const int dx = abs(id(kimia_touch_last_x) - id(kimia_touch_start_x));
+              const int dy = id(kimia_touch_start_y) - id(kimia_touch_last_y);
+              if (!id(kimia_volume_preview_started) &&
+                  (abs(dy) < 35 || abs(dy) < 2 * dx)) return false;
+              const bool valid = abs(dy) >= 35 && abs(dy) >= 2 * dx;
+              const int steps = valid ? (abs(dy) + 17) / 35 : 0;
+              const bool tts = id(kimia_tts_volume_active);
+              float current = id(kimia_media_player).volume;
+              if (!std::isfinite(current)) current = tts ? id(kimia_tts_target_volume) : 0.5f;
+              if (!std::isfinite(current)) current = 0.5f;
+              const float target = fmaxf(0.05f, fminf(0.95f,
+                  current + (dy > 0 ? 1.0f : -1.0f) * 0.05f * steps));
+              const int percent = (int) lroundf(target * 100.0f);
+              const bool changed = !id(kimia_volume_preview_started) ||
+                  !id(kimia_volume_page_visible) ||
+                  percent != id(kimia_touch_volume_percent) ||
+                  tts != id(kimia_touch_volume_tts);
+              id(kimia_volume_preview_started) = true;
+              id(kimia_touch_volume_percent) = percent;
+              id(kimia_touch_volume_tts) = tts;
+              return changed;
+          then:
+            - script.execute: kimia_show_volume_feedback
+      - if:
+          condition:
+            lambda: |-
+              return id(kimia_touch_active) && !id(kimia_wake_touch_only) &&
+                  !id(kimia_long_touch_done) && !id(kimia_volume_preview_started) &&
+                  !id(kimia_measures_visible) && !id(kimia_volume_page_visible) &&
+                  id(kimia_mode) == 0 && id(kimia_doze_stage) == 0 &&
+                  (uint32_t)(millis() - id(kimia_touch_started_ms)) < 1000U;
+          then:
+            - lambda: |-
+                id(kimia_touch_expression) = 1;
+                id(kimia_caresse_until) = 0;
+            - script.execute: kimia_touch_draw
+
+    # Appui court : mesures ; les phases sont exclusivement pilotees par la voix.
+    on_release:
+      - script.stop: kimia_long_touch
+      - lambda: |-
+          if (id(kimia_touch_active)) {
+            ESP_LOGI("KIMIA_TOUCH", "FIN dx=%d dy=%d, reveil_seul=%d",
+                     id(kimia_touch_last_x) - id(kimia_touch_start_x),
+                     id(kimia_touch_last_y) - id(kimia_touch_start_y),
+                     id(kimia_wake_touch_only));
+          }
+      # Swipe vertical: une seule commande au relachement, pas de polling codec.
+      # Pendant un TTS audible, ajuste egalement le niveau cible des prochaines reponses.
+      - if:
+          condition:
+            lambda: |-
+              if (!id(kimia_touch_active) || id(kimia_wake_touch_only) || id(kimia_long_touch_done)) return false;
+              const int dx = abs(id(kimia_touch_last_x) - id(kimia_touch_start_x));
+              const int dy = id(kimia_touch_start_y) - id(kimia_touch_last_y);
+              return abs(dy) >= 35 && abs(dy) >= 2 * dx;
+          then:
+            - lambda: |-
+                const int dy = id(kimia_touch_start_y) - id(kimia_touch_last_y);
+                const int steps = (abs(dy) + 17) / 35;
+                const float delta = (dy > 0 ? 1.0f : -1.0f) * 0.05f * steps;
+                const bool tts = id(kimia_tts_volume_active);
+                float current = id(kimia_media_player).volume;
+                if (!std::isfinite(current)) current = tts ? id(kimia_tts_target_volume) : 0.5f;
+                if (!std::isfinite(current)) current = 0.5f;
+                const float target = fmaxf(0.05f, fminf(0.95f, current + delta));
+                id(kimia_touch_volume_percent) = (int) lroundf(target * 100.0f);
+                id(kimia_touch_volume_tts) = tts;
+                if (tts) id(kimia_tts_target_volume) = target;
+                if (fabsf(target - current) > 0.001f)
+                  id(kimia_media_player).make_call().set_volume(target).perform();
+                ESP_LOGI("KIMIA_TOUCH", "Volume %s: %d %%", tts ? "TTS" : "media",
+                         id(kimia_touch_volume_percent));
+            - script.execute: kimia_show_volume_feedback
+      # Mesures : pression stable de 1 a 3 s, seulement bouche/heure.
+      # Le relachement evite un conflit avec le mute a 3 s.
+      - if:
+          condition:
+            lambda: |-
+              if (!id(kimia_touch_active) || id(kimia_wake_touch_only) || id(kimia_long_touch_done) ||
+                  id(kimia_volume_preview_started)) return false;
+              const uint32_t elapsed = millis() - id(kimia_touch_started_ms);
+              const int x = id(kimia_touch_start_x), y = id(kimia_touch_start_y);
+              return elapsed >= 1000U && elapsed < 3000U &&
+                  id(kimia_touch_max_dx) <= 22 && id(kimia_touch_max_dy) <= 22 &&
+                  (id(kimia_measures_visible) || (x >= 75 && x <= 285 && y >= 235));
+          then:
+            - script.execute: kimia_touch_clear
+            - lambda: id(kimia_tap_count) = 0;
+            - if:
+                condition:
+                  lambda: 'return id(kimia_measures_visible) || id(kimia_volume_page_visible);'
+                then:
+                  - script.execute: kimia_show_face
+                else:
+                  - script.execute: kimia_show_measures
+      # Tap sur le visage : clin d'oeil, louche, front, coeur puis rire.
+      - if:
+          condition:
+            lambda: |-
+              return id(kimia_touch_active) && !id(kimia_wake_touch_only) &&
+                  !id(kimia_long_touch_done) && !id(kimia_volume_preview_started) &&
+                  !id(kimia_measures_visible) && !id(kimia_volume_page_visible) &&
+                  id(kimia_mode) == 0 && id(kimia_doze_stage) == 0 &&
+                  (uint32_t)(millis() - id(kimia_touch_started_ms)) < 1000U &&
+                  id(kimia_touch_max_dx) <= 22 && id(kimia_touch_max_dy) <= 22;
+          then:
+            - lambda: |-
+                const uint32_t now = millis();
+                const int x = id(kimia_touch_start_x), y = id(kimia_touch_start_y);
+                if (id(kimia_tap_count) > 0 && now - id(kimia_tap_last_ms) <= 550U)
+                  id(kimia_tap_count) = std::min(3, id(kimia_tap_count) + 1);
+                else id(kimia_tap_count) = 1;
+                id(kimia_tap_last_ms) = now;
+                int e = 4;
+                if (id(kimia_tap_count) >= 3) e = 6;
+                else if (id(kimia_tap_count) == 2) e = 5;
+                else if (y < 82) e = 7;
+                else if (y <= 218 && x >= 24 && x <= 160) e = 2;
+                else if (y <= 218 && x >= 201 && x <= 337) e = 3;
+                else if (y >= 235) e = 1;
+                id(kimia_touch_expression) = e;
+                id(kimia_touch_expression_until) = now + (e == 2 || e == 3 ? 420U : 2500U);
+                id(kimia_caresse_until) = now + 2500U;
+                id(kimia_smile_until) = id(kimia_caresse_until);
+                ESP_LOGI("KIMIA_TOUCH", "Expression %d taps=%d", e, id(kimia_tap_count));
+            - script.execute: kimia_touch_draw
+          else:
+            - script.execute: kimia_touch_clear
+      - lambda: |-
+          id(kimia_touch_active) = false;
+          id(kimia_wake_touch_only) = false;
+          id(kimia_volume_preview_started) = false;
+          id(kimia_last_activity_ms) = millis();
+          if (id(kimia_volume_page_visible)) id(kimia_volume_last_gesture_ms) = millis();
+
+output:
+  - platform: ledc
+    id: lcd_backlight
+    pin: GPIO17
+
+light:
+  - platform: monochromatic
+    id: lcd_light
+    name: "KIMIA luminosité écran"
+    output: lcd_backlight
+    restore_mode: ALWAYS_ON
+
+lvgl:
+  displays: [kimia_display]
+  touchscreens: [kimia_touch]
+  buffer_size: 25%
+  pages:
+    - id: kimia_face
+      bg_color: 0x07101F
+      widgets:
+        - arc:
+            id: kimia_timer_arc
+            x: 4
+            y: 4
+            width: 352
+            height: 352
+            adjustable: false
+            clickable: false
+            hidden: true
+            start_angle: 0
+            end_angle: 360
+            rotation: 270
+            arc_width: 7
+            arc_color: 0x183444
+            indicator:
+              arc_width: 7
+              arc_color: 0x5CE1E6
+              arc_rounded: true
+            value: 0
+        - arc:
+            id: kimia_timer_arc_orange
+            x: 4
+            y: 4
+            width: 352
+            height: 352
+            adjustable: false
+            clickable: false
+            hidden: true
+            start_angle: 0
+            end_angle: 360
+            rotation: 270
+            arc_width: 7
+            arc_color: 0x183444
+            indicator:
+              arc_width: 7
+              arc_color: 0xFFAE67
+              arc_rounded: true
+            value: 0
+        - obj:
+            id: kimia_eye_left
+            x: 24
+            y: 82
+            width: 136
+            height: 136
+            radius: 60
+            bg_color: 0x5CE1E6
+            border_width: 0
+            pad_all: 0
+            clip_corner: true
+            scrollable: false
+            widgets:
+              - obj:
+                  id: kimia_pupil_left
+                  x: 51
+                  y: 48
+                  width: 33
+                  height: 39
+                  radius: 18
+                  bg_color: 0x0E1F2D
+                  border_width: 0
+                  scrollable: false
+
+        - obj:
+            id: kimia_eye_right
+            x: 201
+            y: 82
+            width: 136
+            height: 136
+            radius: 60
+            bg_color: 0x5CE1E6
+            border_width: 0
+            pad_all: 0
+            clip_corner: true
+            scrollable: false
+            widgets:
+              - obj:
+                  id: kimia_pupil_right
+                  x: 51
+                  y: 48
+                  width: 33
+                  height: 39
+                  radius: 18
+                  bg_color: 0x0E1F2D
+                  border_width: 0
+                  scrollable: false
+
+        - obj:
+            id: kimia_mouth
+            x: 125
+            y: 254
+            width: 109
+            height: 20
+            radius: 11
+            bg_color: 0xE1EFF4
+            border_width: 0
+            scrollable: false
+
+        # Sourire doux en courbe, meme couleur que la bouche originale.
+        - line:
+            id: kimia_smile
+            x: 131
+            y: 250
+            width: 98
+            height: 35
+            line_color: 0xE1EFF4
+            line_width: 12
+            line_rounded: true
+            hidden: true
+            points: ["7,7", "19,14", "33,19", "49,21", "66,19", "80,14", "91,7"]
+
+        # Pictogramme micro barre, objets LVGL natifs sans police externe.
+        - obj:
+            id: kimia_mute_icon_1
+            hidden: true
+            x: 169
+            y: 20
+            width: 22
+            height: 36
+            radius: 11
+            bg_color: 0xFF6864
+            border_width: 0
+            scrollable: false
+        - line:
+            id: kimia_mute_icon_2
+            hidden: true
+            x: 156
+            y: 37
+            width: 48
+            height: 33
+            line_color: 0xFF6864
+            line_width: 5
+            line_rounded: true
+            points: ["7,1", "7,12", "10,20", "17,25", "24,27", "31,25", "38,20", "41,12", "41,1"]
+        - line:
+            id: kimia_mute_icon_3
+            hidden: true
+            x: 165
+            y: 63
+            width: 30
+            height: 14
+            line_color: 0xFF6864
+            line_width: 5
+            line_rounded: true
+            points: ["15,0", "15,9", "2,9", "28,9"]
+        - line:
+            id: kimia_mute_icon_4
+            hidden: true
+            x: 151
+            y: 15
+            width: 58
+            height: 58
+            line_color: 0x07101F
+            line_width: 11
+            line_rounded: true
+            points: ["4,53", "53,4"]
+        - line:
+            id: kimia_mute_icon_5
+            hidden: true
+            x: 151
+            y: 15
+            width: 58
+            height: 58
+            line_color: 0xFF6864
+            line_width: 5
+            line_rounded: true
+            points: ["4,53", "53,4"]
+
+        # Heure sous la bouche, taille du visage strictement identique.
+        - label:
+            id: kimia_clock
+            x: 80
+            y: 301
+            width: 200
+            text_align: CENTER
+            text_font: montserrat_32
+            text_color: 0x91B9C7
+            text: "--:--"
+        # HA indisponible : symbole separe du micro barre (priorite corail).
+        - line:
+            id: kimia_offline_1
+            x: 90
+            y: 40
+            width: 42
+            height: 20
+            line_color: 0xFFAE67
+            line_width: 3
+            line_rounded: true
+            points: ["2,14", "8,8", "15,4", "21,3", "27,4", "34,8", "40,14"]
+        - line:
+            id: kimia_offline_2
+            x: 100
+            y: 53
+            width: 22
+            height: 12
+            line_color: 0xFFAE67
+            line_width: 3
+            line_rounded: true
+            points: ["1,8", "6,3", "11,2", "16,3", "21,8"]
+        - obj:
+            id: kimia_offline_3
+            x: 108
+            y: 66
+            width: 6
+            height: 6
+            radius: 3
+            bg_color: 0xFFAE67
+            border_width: 0
+            scrollable: false
+        - line:
+            id: kimia_offline_4
+            x: 91
+            y: 36
+            width: 42
+            height: 42
+            line_color: 0xFF6864
+            line_width: 4
+            line_rounded: true
+            points: ["2,2", "40,40"]
+
+        # Reactions temporaires. Pas de modification de la geometrie de repos.
+        - obj:
+            id: kimia_heart_left_lobe_a
+            x: 30
+            y: 92
+            width: 66
+            height: 66
+            radius: 33
+            bg_color: 0xFF80AB
+            border_width: 0
+            scrollable: false
+            hidden: true
+        - obj:
+            id: kimia_heart_left_lobe_b
+            x: 88
+            y: 92
+            width: 66
+            height: 66
+            radius: 33
+            bg_color: 0xFF80AB
+            border_width: 0
+            scrollable: false
+            hidden: true
+        - line:
+            id: kimia_heart_left_fill
+            x: 28
+            y: 92
+            width: 128
+            height: 120
+            line_color: 0xFF80AB
+            line_width: 6
+            line_rounded: true
+            hidden: true
+            points: ["4,34", "124,34", "124,39", "4,39", "5,44", "123,44", "121,49", "7,49", "9,54", "119,54", "116,59", "12,59", "16,64", "112,64", "108,69", "20,69", "25,74", "103,74", "98,79", "30,79", "35,84", "93,84", "88,89", "40,89", "45,94", "83,94", "78,99", "50,99", "55,104", "73,104", "68,109", "60,109", "63,112", "65,112"]
+        - obj:
+            id: kimia_heart_right_lobe_a
+            x: 207
+            y: 92
+            width: 66
+            height: 66
+            radius: 33
+            bg_color: 0xFF80AB
+            border_width: 0
+            scrollable: false
+            hidden: true
+        - obj:
+            id: kimia_heart_right_lobe_b
+            x: 265
+            y: 92
+            width: 66
+            height: 66
+            radius: 33
+            bg_color: 0xFF80AB
+            border_width: 0
+            scrollable: false
+            hidden: true
+        - line:
+            id: kimia_heart_right_fill
+            x: 205
+            y: 92
+            width: 128
+            height: 120
+            line_color: 0xFF80AB
+            line_width: 6
+            line_rounded: true
+            hidden: true
+            points: ["4,34", "124,34", "124,39", "4,39", "5,44", "123,44", "121,49", "7,49", "9,54", "119,54", "116,59", "12,59", "16,64", "112,64", "108,69", "20,69", "25,74", "103,74", "98,79", "30,79", "35,84", "93,84", "88,89", "40,89", "45,94", "83,94", "78,99", "50,99", "55,104", "73,104", "68,109", "60,109", "63,112", "65,112"]
+        - obj:
+            id: kimia_touch_cheek_left
+            x: 43
+            y: 226
+            width: 28
+            height: 10
+            radius: 5
+            bg_color: 0xFF8C9C
+            border_width: 0
+            scrollable: false
+            hidden: true
+        - obj:
+            id: kimia_touch_cheek_right
+            x: 289
+            y: 226
+            width: 28
+            height: 10
+            radius: 5
+            bg_color: 0xFF8C9C
+            border_width: 0
+            scrollable: false
+            hidden: true
+
+    # Page 2 : valeurs environnementales, design pour ecran rond 360x360.
+    # Le visage KIMIA (premiere page) est copie strictement de la V14.
+    - id: kimia_measures
+      bg_color: 0x07101F
+      widgets:
+        - label:
+            id: kimia_measure_title
+            x: 60
+            y: 44
+            width: 240
+            text_align: CENTER
+            text: "TEMPERATURE"
+            text_font: montserrat_18
+            text_color: 0x91B9C7
+
+        - label:
+            id: kimia_measure_temp
+            x: 15
+            y: 88
+            width: 330
+            text_align: CENTER
+            text: "--.- °C"
+            text_font: montserrat_48
+            text_color: 0x5CE1E6
+
+        - label:
+            id: kimia_measure_humidity_title
+            x: 52
+            y: 178
+            width: 256
+            text_align: CENTER
+            text: "HUMIDITE"
+            text_font: montserrat_16
+            text_color: 0x91B9C7
+
+        - label:
+            id: kimia_measure_humidity
+            x: 52
+            y: 204
+            width: 256
+            text_align: CENTER
+            text: "-- %"
+            text_font: montserrat_28
+            text_color: 0xE1EFF4
+
+        - label:
+            id: kimia_measure_pressure_title
+            x: 52
+            y: 256
+            width: 256
+            text_align: CENTER
+            text: "PRESSION"
+            text_font: montserrat_16
+            text_color: 0x91B9C7
+
+        - label:
+            id: kimia_measure_pressure
+            x: 52
+            y: 281
+            width: 256
+            text_align: CENTER
+            text: "---- hPa"
+            text_font: montserrat_26
+            text_color: 0xE1EFF4
+
+    # Page 3 : grande jauge verticale. Objets LVGL natifs (pas de widget bar specifique).
+    - id: kimia_volume_page
+      bg_color: 0x07101F
+      widgets:
+        - label:
+            id: kimia_volume_title
+            x: 80
+            y: 30
+            width: 200
+            text_align: CENTER
+            text: "VOLUME"
+            text_font: montserrat_18
+            text_color: 0x91B9C7
+        - obj:
+            id: kimia_volume_track
+            x: 132
+            y: 62
+            width: 96
+            height: 220
+            radius: 32
+            bg_color: 0x203544
+            border_width: 0
+            pad_all: 0
+            scrollable: false
+        - obj:
+            id: kimia_volume_fill
+            x: 140
+            y: 80
+            width: 80
+            height: 194
+            radius: 24
+            bg_color: 0x5CE1E6
+            border_width: 0
+            pad_all: 0
+            scrollable: false
+        - label:
+            id: kimia_volume_feedback
+            x: 90
+            y: 293
+            width: 180
+            text_align: CENTER
+            text: "95%"
+            text_font: montserrat_26
+            text_color: 0xE1EFF4
+
+# FIN DU FICHIER KIMIA - copier jusqu ici
