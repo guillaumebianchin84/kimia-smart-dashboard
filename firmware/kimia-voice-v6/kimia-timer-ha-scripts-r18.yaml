@@ -1,0 +1,53 @@
+# A ajouter au scripts.yaml de Home Assistant (ne pas remplacer le fichier existant).
+# Noms d'actions attendus pour device_name: kimia-wake-test.
+# Verifier ces noms dans Outils de developpement > Actions apres flash R18.
+# Exposer les 4 scripts a Assist/Gemini. Pour la lecture du temps, exposer
+# aussi les entites ESPHome Minuteur temps restant et Minuteur etat.
+kimia_minuteur_demarrer:
+  alias: "KIMIA - Démarrer le minuteur local"
+  description: "Démarre ou remplace le minuteur autonome de KIMIA. Convertir la durée demandée en secondes (5 minutes = 300 secondes). Utiliser ce script plutôt que créer un minuteur Home Assistant."
+  mode: single
+  fields:
+    duration_seconds:
+      name: "Durée en secondes"
+      description: "Durée totale demandée, en secondes, entre 1 et 86400."
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 86400
+          step: 1
+          mode: box
+          unit_of_measurement: s
+  sequence:
+    - if:
+        - condition: template
+          value_template: "{{ duration_seconds | default(0) | int(0) >= 1 and duration_seconds | default(0) | int(0) <= 86400 }}"
+      then:
+        - action: esphome.kimia_wake_test_timer_start
+          data:
+            duration_seconds: "{{ duration_seconds | int }}"
+      else:
+        - stop: "Durée invalide : 1 à 86400 secondes."
+          error: true
+
+kimia_minuteur_annuler:
+  alias: "KIMIA - Annuler le minuteur local"
+  description: "Annule le minuteur autonome de KIMIA ou acquitte sa sonnerie, sans arrêter la musique."
+  mode: single
+  sequence:
+    - action: esphome.kimia_wake_test_timer_cancel
+
+kimia_minuteur_pause:
+  alias: "KIMIA - Mettre le minuteur en pause"
+  description: "Met en pause le minuteur autonome de KIMIA en conservant le temps restant."
+  mode: single
+  sequence:
+    - action: esphome.kimia_wake_test_timer_pause
+
+kimia_minuteur_reprendre:
+  alias: "KIMIA - Reprendre le minuteur"
+  description: "Reprend le minuteur local de KIMIA à partir du temps restant."
+  mode: single
+  sequence:
+    - action: esphome.kimia_wake_test_timer_resume
