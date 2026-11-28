@@ -26,6 +26,8 @@ PR_Y=-20.
 PR_Z=64.
 PR_REAR=48. # includes excursion: reject if measured envelope is larger
 PR_CUT=52.
+SCREEN_FORWARD=3.0
+SCREEN_BOSS_END=13.0 # relative to front; 0.2 mm behind new bracket front
 LOW_TOP=80.
 HIGH_TOP=97.8
 SIDE_START=20.
@@ -75,6 +77,9 @@ def B(x,y,z,sx,sy,sz):
 
 def shell():
     s=mono.shell_mono()
+    # Shorten only the rear ends of the two screen bosses; do not touch the facade.
+    for x in (-33.,33.):
+        s=s.cut(B(x,v6.FRONT_Y+SCREEN_BOSS_END+3.,v6.SCREEN_Z,11.6,6.,11.6))
     # Vertical slits rather than exposed membrane. Preserve exterior envelope.
     # Acoustic free area must be measured and optimised after physical test.
     for sign in (-1,1):
@@ -133,6 +138,18 @@ def base():
     for x,y,r in FEET: s=s.union(v6.cylinder(r,10.,x,y,-10.))
     return s
 
+def screen_retainer():
+    # Keep the original three Waveshare and two shell fasteners. Only shorten
+    # the standoffs and advance the rear ring, leaving LCD/glass position fixed.
+    old=v6.SCREEN_SPACER_LENGTH
+    try:
+        v6.SCREEN_SPACER_LENGTH=old-SCREEN_FORWARD
+        assert v6.SCREEN_SPACER_LENGTH>=3.
+        s=v6.retainer_ecran()
+    finally:
+        v6.SCREEN_SPACER_LENGTH=old
+    return s.rotate((0,0,0),(1,0,0),-90).translate((0,v6.FRONT_Y+16.2-SCREEN_FORWARD,v6.SCREEN_Z))
+
 def envelopes():
     # Nominal conservative bounds, NOT manufacturer STEP models.
     hp=v6.cylinder(33.,30.,0,HP_Y,0).union(v6.cylinder(31.,14.,0,HP_Y,30.))
@@ -148,7 +165,7 @@ def envelopes():
         body=body.union(flange)
         prs.append(body)
     esp=B(0,0,LOW_TOP+8.,37.8,75.4,14.)
-    screen=fx.support_ecran_assemble()
+    screen=screen_retainer()
     screen=screen.union(v6.axis_y_cylinder(27.5,11.,0,v6.FRONT_Y+.65,v6.SCREEN_Z))
     xvf=v6.cylinder(50.,1.6,0,v6.TOP_CENTER_Y,v6.BODY_TOP+4.8)
     fronts=[]
@@ -167,11 +184,13 @@ def run():
     export(sh,'01_COQUE_V7_AUDIO_PREVIEW')
     export(ba,'02_SOCLE_CE70PR_PREVIEW')
     export(ch,'03_CAISSON_DUAL_PR_PREVIEW')
+    retainer=screen_retainer()
+    export(retainer,'04_SUPPORT_ECRAN_V7_PREVIEW')
     parts=[sh,ba,ch,hp,*prs,esp,screen,xvf]
     export(cq.Compound.makeCompound([p.val() for p in parts]),'00_V7_AUDIO_ASSEMBLAGE_ENVELOPPES')
     export(cq.Compound.makeCompound([ba.val(),ch.translate((0,0,45)).val(),sh.translate((0,0,150)).val()]),'00_V7_AUDIO_ECLATE')
     results={}
-    for name,obj in [('shell',sh),('base',ba),('chamber',ch)]:
+    for name,obj in [('shell',sh),('base',ba),('chamber',ch),('screen_retainer',retainer)]:
         results[name+'_valid']=obj.val().isValid() and len(obj.solids().vals())==1
     # Contact flange/chamber expected; check only independent solids here.
     pairs=[('shell/chamber',sh,ch),('base/chamber',ba,ch),
@@ -190,6 +209,7 @@ def run():
         rear=pr.intersect(B(sign*(PR_X-WALL-50.),PR_Y,PR_Z,100.,100.,100.))
         overlaps[f'PR rear {sign}/chamber']=round(rear.val().intersect(ch.val()).Volume(),3)
     # Audit outer pocket clearance from electronics, other parts and swept insertion.
+    overlaps['retainer/shell']=round(retainer.val().intersect(sh.val()).Volume(),3)
     overlaps['chamber/ESP']=round(ch.val().intersect(esp.val()).Volume(),3)
     overlaps['chamber/XVF']=round(ch.val().intersect(xvf.val()).Volume(),3)
     # Conservative net volume: subtract occupied envelope volume in cavity.
@@ -199,13 +219,14 @@ def run():
     # Test chamber insertion, including lateral flanges and screen, at 5 mm steps.
     pack=cq.Compound.makeCompound([ch.val(),prs[0].val(),prs[1].val()])
     insertion=[]
-    for dz in range(-95,1,5):
+    # 1 mm samples of insertion travel (not a continuous sweep).
+    for dz in range(-95,1):
         moved=pack.translate((0,0,dz))
         insertion.append([dz,round(moved.intersect(sh.val()).Volume(),3),round(moved.intersect(screen.val()).Volume(),3)])
-    report=dict(dimensions_mm=[round(P.bounds[2]-P.bounds[0],3),round(P.bounds[3]-P.bounds[1],3),117],
+    report=dict(screen_retainer_forward_mm=SCREEN_FORWARD,dimensions_mm=[round(P.bounds[2]-P.bounds[0],3),round(P.bounds[3]-P.bounds[1],3),117],
         geometry_valid=results,overlaps_mm3=overlaps,insertion_mm3=insertion,
         gross_ml=round(gross,2),net_conservative_ml=round(net,2),
-        status='PREVIEW_ONLY',unknowns=['PR rear depth with mass and excursion','PR bolt pattern','real ESP/connectors','BME location','gaskets and grille clearance','XVF top without plexi'])
+        status='PREVIEW_ONLY',unknowns=['PR rear depth with mass and excursion','PR bolt pattern','real ESP/connectors','screen M2 screw length / standoff and connector clearance','BME location','gaskets and grille clearance','XVF top without plexi'])
     (OUT/'AUDIT_A1.json').write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2),flush=True)
     # Fail the build rather than declaring a collision-free design when not true.
