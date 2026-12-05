@@ -164,8 +164,16 @@ Reprendre l'intégration globale des composants sur la base de l'A2 après relev
 - Préserver diamètre, vitrage et centrage horizontal ; déplacer ouverture, bossages, bague et enveloppe écran ensemble. Vérifier l'aspect de face, le passage du caisson et les connecteurs réels.
 - Variante préliminaire séparée : [générateur A3 design](generer_kimia_v7_audio_a3_design.py). Nid d'abeille latéral et maquette de grille basse non fixée, pas de validation physique. Les volumes, prise arrière et fixations finales restent à étudier après relevé.
 
+### Assemblage coque monobloc / socle inférieur — centrage et renfort de vissage
+- Ajouter une rainure périphérique de positionnement dans le socle, suivant le contour inférieur de la coque monobloc, avec emboîtement complémentaire. Distinguer cette interface de la lèvre existante qui centre le caisson acoustique. Rechercher un joint extérieur régulier, sans désaffleurement ni jeu audible, montage et dépose par dessous.
+- Étudier une profondeur de rainure de 1,5 à 2 mm et un jeu latéral par côté de 0,2 à 0,3 mm comme points de départ FDM uniquement ; valider avec coupon et mesures réelles. Préserver une épaisseur suffisante sous la rainure, la rigidité du socle et l'accès aux vis.
+- Actuellement quatre vis de socle dans A1/A2. Étudier deux vis supplémentaires par côté (huit au total), symétriques, avec têtes invisibles depuis les faces visibles, inserts laiton borgnes ou bossages renforcés intégrés à la coque. Cotes et visserie à définir ; ne pas percer ni figer huit vis si six suffisent au maintien ou si l'encombrement l'impose.
+- Positionner les nouvelles fixations en dehors du volume acoustique et des enveloppes des radiateurs (y compris les masses, débattements et insertion), du haut-parleur, des grilles, des câbles et des pieds ; vérifier les trajectoires des outils et les contraintes de serrage.
+- Étudier une fine bande souple EPDM sur la portée coque/socle si nécessaire pour supprimer les bruits de contact, sans empêcher le centrage ni compromettre l'étanchéité séparée du caisson. Vérifier la dépose et l'absence de vibration parasite à niveau sonore utile. Ne pas modifier A1/A2/A3 design avant arbitrage des cotes.
+
 Critères supplémentaires bloquants :
 - [ ] Prise arrière intégrée et testée avec ses deux connecteurs branchés.
+- [ ] Rainure périphérique de centrage coque/socle, nouvelles fixations latérales, jeux, serrage, outil et montage/démontage validés ; pas de conflit avec le caisson et les membranes.
 - [ ] Écran centré visuellement en hauteur, fixation et passage des câbles validés avec le caisson final.
 - [ ] Comparatif des volumes A3 avant/arrière/haut, choix motivé, volume net et accord recalculés.
 - [ ] Trois ouvertures nid d'abeille (dessous et deux côtés), section libre calculée pour chacune, débattement maximal, dégagement sous socle et montage validés.
