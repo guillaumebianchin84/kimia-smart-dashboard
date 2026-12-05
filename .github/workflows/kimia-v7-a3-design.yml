@@ -1,0 +1,58 @@
+name: KIMIA V7 A3 - design preview
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - 'hardware/kimia-voice/v7/generer_kimia_v7_audio_a3_design.py'
+      - '.github/workflows/kimia-v7-a3-design.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/feature/kimia-voice-v7-acoustique'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Generate A3 design and run nominal collision tests
+        id: cad
+        continue-on-error: true
+        run: python hardware/kimia-voice/v7/generer_kimia_v7_audio_a3_design.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A3-DESIGN-ONLY
+          path: hardware/kimia-voice/v7/audio_a3_design/
+          if-no-files-found: warn
+      - name: Publish design-only visual STL files
+        env:
+          AUDIT_OUTCOME: ${{ steps.cad.outcome }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib, shutil
+          src=pathlib.Path('hardware/kimia-voice/v7/audio_a3_design')
+          dst=src.parent/'preview_3d_a3_design'
+          a=json.loads((src/'DESIGN_A3.json').read_text())
+          assert a['status']=='DESIGN_PREVIEW_ONLY'
+          dst.mkdir(exist_ok=True)
+          for name in ['00_KIMIA_A3_DESIGN_EXTERIEUR.stl','01_COQUE_A3_DESIGN_NID_ABEILLE.stl','05_GRILLE_INFERIEURE_A3_MAQUETTE.stl','DESIGN_A3.json']:
+              shutil.copy2(src/name,dst/name)
+          if (src/'AUDIT_A1.json').exists():
+              shutil.copy2(src/'AUDIT_A1.json',dst/'AUDIT_A3_NOMINAL.json')
+          (dst/'README.md').write_text('# A3 : étude esthétique uniquement\n\nÉcran recentré et trois ouvertures hexagonales. Grille basse représentée séparément, sans fixation définitive. Ne pas imprimer pour montage. Audit nominal : '+os.environ['AUDIT_OUTCOME']+'. Les cotes physiques, le débattement réel, les fixations, la prise arrière et le volume acoustique restent à finaliser. A1/A2 inchangées.\n',encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/preview_3d_a3_design
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish A3 design-only STL previews"
+          git push origin HEAD:feature/kimia-voice-v7-acoustique
+      - name: Preserve audit failure status
+        if: steps.cad.outcome != 'success'
+        run: exit 1
