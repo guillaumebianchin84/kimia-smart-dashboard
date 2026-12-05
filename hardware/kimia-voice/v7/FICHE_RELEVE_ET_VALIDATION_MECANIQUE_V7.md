@@ -133,10 +133,16 @@ Reprendre l'intégration globale des composants sur la base de l'A2 après relev
 - Préserver l'étanchéité de la bride du HP ; la grille protège l'avant, elle ne doit pas ouvrir le caisson vers l'extérieur par l'arrière.
 - Contrôler rigidité, absence de vibrations parasites, accessibilité et démontage, et conserver les pieds de 10 mm sauf accord contraire.
 
+### Design commun des trois ouvertures — nid d'abeille (choix utilisateur)
+- Remplacer les fentes latérales A2 par deux ouvertures hexagonales en nid d'abeille, symétriques et centrées sur les deux ND65-PR. Appliquer le même motif sous le CE70PR-4. Motif intégré à la coque sur les côtés et au socle dessous, sans grille rapportée visible de préférence.
+- Conserver une couronne périphérique rigide et une finition extérieure régulière. Parois d'alvéoles 1,5 à 2 mm comme point de départ uniquement ; dimensionner le pas, la profondeur, les rayons et la section libre suivant les mesures réelles et les contraintes FDM. Harmoniser le motif sur les trois faces, sans imposer des dimensions identiques si l'acoustique ou l'impression exigent une adaptation.
+- Calculer la section libre réelle de chaque ouverture après troncature du motif et vérifier le trajet d'air jusqu'à l'extérieur. Viser une section au moins comparable à la surface rayonnante nominale de chaque transducteur (15,6 cm² par ND65-PR, 24,6 cm² pour CE70PR-4) si possible ; vérifier les pertes et bruits d'écoulement en essai réel.
+- Vérifier le débattement maximal des membranes, les jeux de fabrication, la rigidité des alvéoles, le passage du caisson avec les deux radiateurs montés et l'impression des ouvertures latérales sans supports piégés. Pas de modification A2 ni de validation finale avant relevé réel.
+
 Critères supplémentaires bloquants :
 - [ ] Prise arrière intégrée et testée avec ses deux connecteurs branchés.
 - [ ] Comparatif des volumes A3 avant/arrière/haut, choix motivé, volume net et accord recalculés.
-- [ ] Grille inférieure et espace sous le socle validés au débattement maximal, avec vérification de la section libre et de l'assemblage.
+- [ ] Trois ouvertures nid d'abeille (dessous et deux côtés), section libre calculée pour chacune, débattement maximal, dégagement sous socle et montage validés.
 
 ## 9. Suivi
 
