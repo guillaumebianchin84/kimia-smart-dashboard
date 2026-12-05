@@ -15,6 +15,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: feature/kimia-voice-v7-acoustique
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -52,6 +55,8 @@ jobs:
           git add hardware/kimia-voice/v7/preview_3d_a3_design
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish A3 design-only STL previews"
+          git fetch origin feature/kimia-voice-v7-acoustique
+          git rebase origin/feature/kimia-voice-v7-acoustique
           git push origin HEAD:feature/kimia-voice-v7-acoustique
       - name: Preserve audit failure status
         if: steps.cad.outcome != 'success'
