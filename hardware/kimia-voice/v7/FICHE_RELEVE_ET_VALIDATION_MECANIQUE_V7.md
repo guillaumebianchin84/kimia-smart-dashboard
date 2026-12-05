@@ -18,6 +18,26 @@ Pied à coulisse, balance au dixième de gramme si disponible, règle, photos bi
 
 Pour les PCB, photographier une face avec repères X/Y (origine clairement indiquée sur la photo ; pour le XVF, centre du disque, axe +Y vers USB-C, +X à droite en vue côté LED). Relever les coordonnées des centres des trous sur cette même vue. Pour trois trous, fournir aussi les trois distances centre-centre A-B, B-C et C-A pour contrôler la géométrie. Pour deux trous identiques, distance extérieure moins diamètre = entraxe. Si photo de la face opposée, signaler le miroir ; ne pas inverser les coordonnées au hasard. Pour les transducteurs, prendre Z=0 sur la face de joint de la bride et relever séparément les saillies intérieure et extérieure.
 
+## 2 bis. Plans constructeur reçus le 05/12/2026
+
+Sources fournies par Guillaume : `285-175--dayton-audio-ce70pr-4-specification-sheet.pdf` et `290-205--dayton-audio-nd65-pr 2-1-2-inch-aluminum-cone-passive-radiator-specifications.pdf`, une page chacune. Les valeurs suivantes sont des **cotes constructeur**, pas des relevés physiques. Ne pas modifier A1/A2/A3 design ni valider l'impression sur cette seule base.
+
+| Paramètre | CE70PR-4 | ND65-PR |
+|---|---|---|
+| Bride | 70,0 ±0,3 mm carrée, coins R7 | 64 × 64 mm |
+| Fixations | 4 trous Ø4,2 ±0,2 mm, cercle Ø79,0 ±0,2 mm indiqué sur le dessin | 4 trous Ø4,2 mm ; cote 66 mm indiquée sur la vue de face, implantation exacte à confirmer au pied à coulisse |
+| Corps | Ø63,8 ±0,3 mm ; aimant Ø60,0 ±1,2 mm | cote 52 mm sur la vue latérale |
+| Hauteur | 42,7 ±0,5 mm totale ; autres cotes axiales 41,2 ±0,3 et 38,6 ±0,3 mm | 25 mm totale et 20 mm depuis le plan de bride selon dessin ; masse, tige et écrou réels à vérifier |
+| Cosses | 187# (+), 110# (-) | sans alimentation |
+| Fs | 109 Hz | 73 Hz sans masse ajoutée |
+| Sd | 24,6 cm² | 15,6 cm² chacun |
+| Xmax | 4 mm | 5 mm (10 mm crête à crête) |
+| Mms / Cms | 3,5 g / 0,61 mm/N | 3,2 g / 1,45 mm/N sans masse ajoutée |
+| Vas | 0,523 L | 0,5 L |
+| Autres | 4 Ω, Re 3,13 Ω, Qts 0,63, BL 3,11 Tm, 20 W AES, 85–13 000 Hz utilisables constructeur | Qms 2,69 ; Rms 0,56 kg/s |
+
+Points à vérifier : ouverture HP avec tolérance de fabrication, position et saillie des cosses avec fils branchés, entraxes réels des deux radiateurs, épaisseurs de bride, tige et masses montées, réserve de débattement. Xmax n'est pas une cote de butée mécanique. Ne pas réduire la réserve arrière CAO de 48 mm sur la seule foi de la cote 25 mm du plan. Relever les jeux des trois grilles avec les pièces réelles. Prévoir un absorbant polyester intérieur mince et localisé, du butyle/aluminium extérieur sur les parois vibrantes si l'espace le permet, et des joints EPDM étanches ; mesurer les épaisseurs réelles et comptabiliser leur encombrement avant recalcul du volume acoustique. Ne pas remplir le caisson ni obstruer les membranes.
+
 ## 3. Fiche audio — Dayton CE70PR-4 (1 pièce)
 
 | Mesure | Référence CAO actuelle (hypothèse) | Relevé réel |
