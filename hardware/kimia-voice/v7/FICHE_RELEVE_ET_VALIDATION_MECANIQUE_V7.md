@@ -139,8 +139,14 @@ Reprendre l'intégration globale des composants sur la base de l'A2 après relev
 - Calculer la section libre réelle de chaque ouverture après troncature du motif et vérifier le trajet d'air jusqu'à l'extérieur. Viser une section au moins comparable à la surface rayonnante nominale de chaque transducteur (15,6 cm² par ND65-PR, 24,6 cm² pour CE70PR-4) si possible ; vérifier les pertes et bruits d'écoulement en essai réel.
 - Vérifier le débattement maximal des membranes, les jeux de fabrication, la rigidité des alvéoles, le passage du caisson avec les deux radiateurs montés et l'impression des ouvertures latérales sans supports piégés. Pas de modification A2 ni de validation finale avant relevé réel.
 
+### Façade : recentrage vertical de l'écran (choix utilisateur)
+- Étudier le centrage par rapport à la hauteur visible hors pieds : z=53,5 mm sur l'enveloppe actuelle (0 à 107 mm), contre z=51 mm dans A2.
+- Préserver diamètre, vitrage et centrage horizontal ; déplacer ouverture, bossages, bague et enveloppe écran ensemble. Vérifier l'aspect de face, le passage du caisson et les connecteurs réels.
+- Variante préliminaire séparée : [générateur A3 design](generer_kimia_v7_audio_a3_design.py). Nid d'abeille latéral et maquette de grille basse non fixée, pas de validation physique. Les volumes, prise arrière et fixations finales restent à étudier après relevé.
+
 Critères supplémentaires bloquants :
 - [ ] Prise arrière intégrée et testée avec ses deux connecteurs branchés.
+- [ ] Écran centré visuellement en hauteur, fixation et passage des câbles validés avec le caisson final.
 - [ ] Comparatif des volumes A3 avant/arrière/haut, choix motivé, volume net et accord recalculés.
 - [ ] Trois ouvertures nid d'abeille (dessous et deux côtés), section libre calculée pour chacune, débattement maximal, dégagement sous socle et montage validés.
 
