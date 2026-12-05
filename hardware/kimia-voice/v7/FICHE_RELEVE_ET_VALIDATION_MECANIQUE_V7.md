@@ -112,13 +112,40 @@ ESP démontable, accès USB sans couper de fils. BME ventilé vers l'extérieur 
 - [ ] Publier STL/STEP A3, assemblage, vue éclatée, nomenclature, ordre de montage, photos/cotes et audit JSON ; lien GitHub direct aux STL.
 - [ ] Accord de Guillaume avant impression du boîtier complet ; montage à blanc puis contrôle réel. Ce n'est qu'après montage et tests que la V7 pourra être déclarée validée physiquement.
 
-## 8. Suivi
+## 8. Évolutions A3 demandées le 05/12/2026
+
+Reprendre l'intégration globale des composants sur la base de l'A2 après relevé physique. Ne pas considérer les réserves actuelles comme des volumes définitivement perdus.
+
+### Alimentation arrière
+- Intégrer une prise d'alimentation fixe et démontable à l'arrière de la coque, affleurante si possible. Type (USB-C ou autre), tension, courant admissible et référence exacte à confirmer avec l'alimentation existante.
+- Modéliser bride/écrou/vis, connecteur intérieur ET fiche extérieure branchée, rayon de courbure, maintien mécanique et passage de câble. Ne pas transmettre les efforts d'insertion aux PCB ; conserver l'accès maintenance.
+- Garder le raccordement hors du volume acoustique ; ne pas créer de fuite, ni gêner l'insertion du caisson, les pieds ou l'électronique.
+
+### Maximiser le volume acoustique utile
+- Explorer l'espace disponible à l'avant (autour du support écran et de ses câbles, sans recouvrement ni obstruction de montage) et au-dessus (autour de l'ESP, du XVF et de ses connecteurs, en conservant accès et isolation des microphones).
+- Favoriser un caisson unique étanche à géométrie adaptée ; vérifier la communication interne des extensions, les sections de passage, les épaisseurs de paroi et la rigidité. Ne pas confondre volume brut avec volume d'air net.
+- Comparer volume net A2 estimé 376,14 ml et candidats A3 après retrait des volumes déplacés réels, joints et accessoires. Retenir la meilleure solution compatible avec montage, maintenance, rigidité et acoustique ; aucune hausse de dimensions extérieures sans accord.
+- Recalculer l'accord des deux ND65-PR pour le volume retenu, puis mesurer l'accord réel ; ne pas conserver aveuglément les masses calculées pour l'A2.
+
+### Grille inférieure de protection du CE70PR-4
+- Ajouter une grille sous le haut-parleur actif, intégrée au socle ou démontable selon la meilleure solution mécanique. Aucune membrane exposée sans protection.
+- Vérifier le débattement vers le bas, les marges avec la grille, la visserie et la table, la section libre cumulée des ouvertures et de l'évacuation périphérique sous les pieds. Viser une section libre au moins comparable à Sd du haut-parleur (24,6 cm² nominal) si réalisable, et limiter les bruits d'air ; valider acoustiquement.
+- Préserver l'étanchéité de la bride du HP ; la grille protège l'avant, elle ne doit pas ouvrir le caisson vers l'extérieur par l'arrière.
+- Contrôler rigidité, absence de vibrations parasites, accessibilité et démontage, et conserver les pieds de 10 mm sauf accord contraire.
+
+Critères supplémentaires bloquants :
+- [ ] Prise arrière intégrée et testée avec ses deux connecteurs branchés.
+- [ ] Comparatif des volumes A3 avant/arrière/haut, choix motivé, volume net et accord recalculés.
+- [ ] Grille inférieure et espace sous le socle validés au débattement maximal, avec vérification de la section libre et de l'assemblage.
+
+## 9. Suivi
 
 | Étape | État |
 |---|---|
 | A2 dessus lisse et audit CAO théorique | Validé sur les enveloppes |
 | Achat CE70PR-4 et 2 ND65-PR | Commandé, déclaré par Guillaume |
-| Réception et mesures | À faire |
+| Réception CE70PR-4 et 2 ND65-PR | Reçus le 05/12/2026, déclaré par Guillaume |
+| Relevé des cotes réelles | À faire |
 | A3 intégration réelle | À faire |
 | Tests de montage et impression | À faire |
 | Étanchéité, accord, réponse, AEC et écoute comparative | À faire |
