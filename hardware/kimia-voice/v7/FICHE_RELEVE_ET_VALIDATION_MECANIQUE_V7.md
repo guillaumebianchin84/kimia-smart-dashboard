@@ -171,9 +171,16 @@ Reprendre l'intégration globale des composants sur la base de l'A2 après relev
 - Contrôler les nouvelles fixations et leur accès outil hors volume acoustique, hors débattement des radiateurs, HP, grilles, câbles et pieds. Préserver le montage et démontage du monobloc par dessous.
 - Joint souple EPDM très fin à étudier seulement si nécessaire pour les vibrations de contact ; ne pas créer de désaffleurement ni compromettre l'étanchéité indépendante du caisson. CAO A1/A2/A3 design inchangée jusqu'à relevé et validation mécanique.
 
+### Fixation indépendante du caisson acoustique sur le socle
+- Audit du générateur A1 réutilisé par A3 design : le caisson possède uniquement une lèvre de centrage périphérique sur le socle (hauteur 2 mm, jeu nominal 0,5 mm). Aucune vis dédiée ne solidarise actuellement le caisson au socle. Le montage n'est donc pas finalisé.
+- Étudier quatre oreilles ou bossages de vissage extérieurs à la chambre, répartis autour de sa portée basse, vis adaptées au plastique depuis le dessous du socle, sans déboucher dans le volume acoustique. Nombre et positions provisoires, à optimiser après relevés physiques, selon place et répartition de compression du joint. Fixation indépendante des six vis de la carrosserie ; pas de maintien par simple coincement de la coque.
+- Joint continu en EPDM à cellules fermées ou silicone adapté entre caisson et socle, sur une portée plane, avec compression contrôlée selon le matériau choisi. Distinguer ce joint d'étanchéité acoustique du joint éventuel de carrosserie. Éviter les contacts parasites caisson/coque ; le socle restera une voie de transmission mécanique à vérifier en essai.
+- Vérifier épaisseur et rigidité des oreilles/bossages, résistance à la fissuration, accès aux têtes, longueur des vis, retrait du caisson, absence de conflit avec HP, radiateurs, pieds, rainure périphérique, six vis de coque et cheminements. Conserver le volume utile, aucun perçage non étanche dans le caisson. CAO inchangée avant dimensionnement réel.
+
 Critères supplémentaires bloquants :
 - [ ] Prise arrière intégrée et testée avec ses deux connecteurs branchés.
 - [ ] Rainure périphérique de centrage coque/socle, nouvelles fixations latérales, jeux, serrage, outil et montage/démontage validés ; pas de conflit avec le caisson et les membranes.
+- [ ] Fixation indépendante du caisson sur socle, joint continu comprimé, étanchéité et démontage vérifiés ; aucune fixation débouchant dans la chambre.
 - [ ] Écran centré visuellement en hauteur, fixation et passage des câbles validés avec le caisson final.
 - [ ] Comparatif des volumes A3 avant/arrière/haut, choix motivé, volume net et accord recalculés.
 - [ ] Trois ouvertures nid d'abeille (dessous et deux côtés), section libre calculée pour chacune, débattement maximal, dégagement sous socle et montage validés.
