@@ -100,7 +100,7 @@ def run():
         for part,obj in [('caisson',ch),('esp32',pcb),('poche',pocket)]:
             cq.exporters.export(obj,str(OUT/(name+'_'+part+'.stl')))
         cq.exporters.export(cq.Compound.makeCompound(
-           [shell.val(),ch.val(),pcb.val(),conn.val(),hp.val(),
+           [shell.val(),ch.val(),pcb.val(),connector.val(),hp.val(),
             prs[0].val(),prs[1].val()]),str(OUT/(name+'_assemblage.stl')))
         print('A10_CANDIDATE',json.dumps(row,ensure_ascii=False))
     result={'status':'DIAGNOSTIC_ONLY_NO_PRINT',
