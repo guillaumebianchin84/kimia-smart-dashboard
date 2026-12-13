@@ -293,3 +293,21 @@ Ne pas fusionner automatiquement la branche ; les STL de prévisualisation ne co
 
 **Avertissement :** zéro intersection coque/caisson ≠ zéro intersection avec les véritables prises XVF/ESP, leurs câbles, les fixations, les joints, ni preuve de passage lors de l'insertion. Le connecteur branché XVF descend **20 mm** depuis son PCB : si même emprise XY, la carte au-dessus du toit du caisson chevauche ce connecteur en Z. Il faut relever l'implantation XY (prise + nappe branchée) et construire ensuite **une fixation réelle démontable**, testée avec espace de travail. Ne pas générer d'impression finale sur ce seul résultat.
 
+
+### 10.11 Sensibilité à la position du connecteur XVF : calcul A4 exécuté
+
+**Workflow GitHub Actions [#49121902350](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49121902350) : succès.**
+La recherche conserve les **36 candidats** qui passent dans la coque et hors du caisson, puis introduit une **emprise XY hypothétique** du connecteur XVF de **20 × 20 mm** avec **3 mm de marge sur chaque bord**. **Ne pas confondre cette emprise XY hypothétique avec la profondeur verticale 20 mm, réellement mesurée.** Le connecteur réel et la nappe n'ont pas encore été cotés en X/Y.
+
+| Hypothèse centre du connecteur XVF (mm) | Positions ESP restantes | Centres ESP survivants |
+|---|---:|---|
+| X0, Y−25 | **6** | X−5,0,+5 ; Y+20 ou +25 |
+| X0, Y0 | **0** | Aucun candidat horizontal simple |
+| X0, Y+25 | **9** | X−5,0,+5 ; Y−30,−25,−20 |
+
+**Interprétation :** si la fiche et sa nappe occupent sensiblement la région centrale de 20 × 20 mm sous le XVF, l'ESP nu à plat au-dessus de la tablette centrale ne trouve **aucune position libre avec la garde choisie** dans le balayage actuel. Si la fiche est plus proche d'une extrémité Y, un décalage opposé paraît possible. Ceci n'est pas une preuve d'impossibilité générale, et ne justifie pas de rogner le caisson.
+
+**Prochaine validation ciblée :** relever une seule enveloppe **X/Y du connecteur XVF branché et de son départ de nappe**, dans le repère du disque, puis recalculer la zone d'exclusion. En parallèle, explorer un support ESP incliné/vertical dans un espace libre, ou une petite réimplantation locale de la tablette **sans enlever de volume acoustique** si cela suffit. Ne pas changer le boîtier A3, ses grilles, ses deux PR ou la position extérieure de l'écran.
+
+**Règle qualité :** la réussite du workflow A4 valide seulement les recouvrements géométriques explicitement testés, pas la fixation, l'insertion, la marge thermique/électrique, les vibrations ou le branchement des câbles.
+
