@@ -329,3 +329,13 @@ La recherche conserve les **36 candidats** qui passent dans la coque et hors du 
 
 **Règle de conservation :** extérieur V7 A3, caisson, volume acoustique, grilles et deux radiateurs passifs **inchangés**. Ni la CAO A1/A2/A3 ni les STL existants n'ont été modifiés par ce test.
 
+
+### 10.13 Choix d'architecture proposé le 13/12/2026 : ESP arrière puis éventuel écran remonté
+
+**Priorité explicitement indiquée par Guillaume :** placer l'ESP32-S3 nu **verticalement derrière le caisson**, adapter la forme interne de ce dernier pour libérer un logement étanche côté électronique et **rehausser la partie supérieure du caisson dans la zone jadis réservée à l'ESP32** pour augmenter le volume net. Conserver l'enveloppe extérieure V7 A3, ses ouvertures nid d'abeille et les deux radiateurs passifs. Seule une variante CAO mécanique séparée peut être modifiée, pas les générateurs A1/A2/A3 existants.
+
+**Alternative de second choix :** ESP32 en partie avant sous l'écran, quitte à **remonter l'écran**. Ceci modifierait la position esthétique A3 approuvée ; traiter comme variante indépendante, pas comme changement automatique de l'A3.
+
+**Tests effectués :** A6 balayage vertical arrière sur géométrie A3 initiale : 13 positions de gabarit sans collision (recherche grossière, sans connectique). A7 premier caisson rehaussé : volume net 373,93 ml (moins bien que 376,14 ml A2), collisions caisson/équipements. A7B toit central rehaussé : 390,15 ml nets **estimés**, mais ESP en collision avec coque et intersections persistantes caisson/HP et radiateurs ; **non validé**. Les collisions doivent être corrigées, les tests ne doivent pas être retirés. Voir workflows A6/A7 et scripts dans le dossier V7. Le volume net n'est qu'une estimation à enveloppes simplifiées.
+
+**Critères décisionnels :** zéro collision pour la carte, ses connecteurs et vis, le caisson, la coque et les HP/PR ; maintien de l'étanchéité et de jeux d'assemblage ; volume net réellement accru par rapport à A2 ; accès alimentation arrière, démontage et ventilation ; aucun changement extérieur tant que la variante arrière n'est pas épuisée.
