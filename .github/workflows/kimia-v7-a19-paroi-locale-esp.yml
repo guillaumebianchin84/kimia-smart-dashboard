@@ -21,7 +21,7 @@ jobs:
           python-version: '3.11'
       - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
       - name: Audit caisson et ESP
-        run: python hardware/kimia-voice/v7/etude_a19_vis_arriere_esp_vertical.py
+        run: python hardware/kimia-voice/v7/etude_a19_paroi_locale_esp_vertical.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
