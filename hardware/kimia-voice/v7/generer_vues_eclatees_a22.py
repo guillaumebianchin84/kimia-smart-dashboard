@@ -43,17 +43,17 @@ def view(parts, angle, name):
     light /= np.linalg.norm(light)
     from matplotlib.colors import to_rgb
     for label, mesh, color in parts:
-        # Ces triangles sont issus des STL. Sous-échantillonnage pour une
-        # prévisualisation rapide, le STL éclaté conserve tous les triangles.
-        skip = max(1, math.ceil(len(mesh.faces)/6500))
-        triangles = mesh.triangles[::skip]
-        normals = mesh.face_normals[::skip]
+        # Conserver absolument tous les triangles en image : un simple
+        # sous-échantillonnage supprimerait des faces et ferait apparaître
+        # des ouvertures fictives dans la coque.
+        triangles = mesh.triangles
+        normals = mesh.face_normals
         brightness = 0.52 + 0.48 * np.maximum(0, normals @ light)
         rgb = np.array(to_rgb(color))
         shades = np.clip(brightness[:,None] * rgb[None,:],0,1)
         poly = Poly3DCollection(triangles, facecolors=shades,
-                                edgecolors=(.18,.25,.32,.12),
-                                linewidths=.05, zsort="average")
+                                edgecolors="none",
+                                linewidths=0, zsort="average")
         ax.add_collection3d(poly)
     ax.set(xlim=(-91,91), ylim=(-94,94), zlim=(-55,255))
     ax.set_box_aspect((182,188,310), zoom=.9)
