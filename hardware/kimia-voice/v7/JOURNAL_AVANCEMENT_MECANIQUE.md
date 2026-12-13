@@ -122,3 +122,13 @@
 - **Statut à cette entrée : A25 lancé, résultat non encore contrôlé.** A22 reste référence. Toute pièce A25 qui ne peut être placée sans collision doit être enregistrée ÉCHEC/NON FIXÉ, pas déclarée prête.
 - **Point XVF critique :** le PDF mécanique public Seeed 2D (https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_2d_mechanical_drawing.pdf) semble montrer **quatre trous à entraxes 66×66**, contrairement aux **trois trous mesurés 62/62/42** sur le module de Guillaume. Le PDF ne doit pas écraser le relevé physique ; identifier la variante exacte du PCB avant de figer les trous XY, la rotation du connecteur et les 4 ports microphones.
 - **Prise d'alimentation arrière : REPORTÉE**, aucune empreinte figée.
+
+
+## 13 décembre 2026 — RECTIFICATIF critique XVF : plan 2D officiel interprété correctement
+
+**Corrige l'hypothèse antérieure 4 trous/3 trous :** le dessin Seeed montre **4 microphones** aux centres en carré **66×66 mm** (±33,±33), et **3 petits trous de fixation** aux centres, dans le repère vue face avec USB-C en bas : **X=±21,355 / Y=+24,50 mm**, et **X=0 / Y=−34,00 mm**. Les distances centres des 3 trous sont 42,71 et environ 62,27 mm, cohérentes avec les 62/62/42 mesurés. Ne **pas** considérer les quatre grands ronds comme points de visserie.
+
+- Référence fabricant : https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_2d_mechanical_drawing.pdf (vue cotée). La variante exacte de PCB et son sens de montage dans KIMIA doivent être confirmés avant impression finale.
+- **A25 mis à jour** : [générateur](generer_a25_fixations_integrales.py) utilise désormais les XY officiels des 3 vis M2 et des 4 micros, ajoute quatre passages acoustiques **Ø2 mm PROVISOIRES** sur la coque d'essai, avec rotation paramétrique. Le diamètre acoustique, les joints micro, leur isolation du HP et le dégagement câblage restent à tester.
+- **XVF sortie nappe réelle 33×8×20 mm** : vérifier orientation fonctionnelle avec connecteur et nappe installés, puisque quatre hypothèses en A24 recouvrent le caisson de 772–990 mm³.
+- **Statut : correctif de CAO soumis à CI**, résultats à ajouter. Aucun modèle prétendu prêt pour impression finale.
