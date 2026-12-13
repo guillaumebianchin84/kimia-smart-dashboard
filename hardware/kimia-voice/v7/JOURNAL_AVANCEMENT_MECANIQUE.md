@@ -259,3 +259,9 @@
 - Demande Guillaume : étudier ESP à plat, PCB parallèles, sans abandonner A29 ni ses fixations. Dimensions extérieures maximales figées 132,14 × 135,86 × 117 mm. A29 et A30 intacts.
 - A30 publié : caisson nu et socle A29 passent aux positions testées ; XVF PCB nu passe, enveloppe périphérique extrême non ; trajectoire ESP vertical 69,14389 mm³ d'intersection, PR équipés 79,77696 chacun contre coque, écran depuis façade 269,12001 (gabarit), support écran 0,72203. Joint A27 sur A29 couvert à 100 % des deux côtés. Aucun montage complet libéré.
 - Script [etudier_a31_esp_horizontal.py](etudier_a31_esp_horizontal.py), commit d51b88cfd171b28ff298a6364126e52e53746784 : ESP mesuré 64×28×13, réserve 70×34×15 ; scan XY par pas 3 mm et orientations 15°, trois hauteurs, deux hypothèses de connecteur et marge 5 mm. Compare caisson A29 et coque A26 avec/sans clips verticaux existants (lecture seule), quantifie éventuel conflit de toit et contrôle CAO des finalistes. Aucun STEP modifié, aucun nouveau support fabriqué. Résultat à vérifier avant toute décision.
+
+
+## A31 — résultat de faisabilité ESP horizontal
+
+- CI 49151517273 SUCCESS ; [rapport](etude_a31_esp_horizontal/FAISABILITE_A31.json). Aux trois hauteurs Z=90,5 / 92,5 / 93,5 mm et pour les trois hypothèses de prise XVF, zéro implantation de l'enveloppe ESP 70×34×15 mm avec garde prise 5 mm et obstacles projetés, même en ignorant le caisson. Aucun finaliste CAO. Ce résultat exclut uniquement les configurations échantillonnées avec ces réserves et ces gabarits ; ne prouve pas l'impossibilité physique de l'ESP nu à plat.
+- Ne pas modifier le toit ou supprimer les fixations verticales sur ce résultat. A29 reste la référence ; une étude plus fine devrait distinguer PCB nu, zones réelles des connecteurs, sorties des fils et marges localisées plutôt qu'une réserve uniforme.
