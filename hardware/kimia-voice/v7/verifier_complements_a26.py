@@ -55,8 +55,13 @@ def main():
         for sign in (-1,1):
             post=cyl(2.15,8.8,sign*post_x,54.5,98.2)
             guide=box(sign*guide_x,54.5,zguide,1.5,3.,8.)
-            bridge=box(sign*(post_x+guide_x)/2,54.5,99.0,
-                       abs(post_x-guide_x)+4.2,3.8,2.4)
+            # Bridge overlaps BOTH the guide top and roof post bottom.
+            # A too-short bridge creates a disconnected second solid.
+            guide_top=zguide+4.
+            bridge_z=(guide_top+99.)/2.
+            bridge_h=99.-guide_top+1.4
+            bridge=box(sign*(post_x+guide_x)/2,54.5,bridge_z,
+                       abs(post_x-guide_x)+4.2,3.8,bridge_h)
             units.append(post.union(bridge).union(guide))
         # No tool or component intersection; actual contact with roof
         # must fuse each guide into ONE valid solid with the shell.
