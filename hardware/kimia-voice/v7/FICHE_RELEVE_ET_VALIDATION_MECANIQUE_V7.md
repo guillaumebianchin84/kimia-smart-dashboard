@@ -351,3 +351,33 @@ La recherche conserve les **36 candidats** qui passent dans la coque et hors du 
 - A13 affiche **273,62 à 304,35 ml nets estimés**, inférieur aux 376,14 ml de référence ; ces résultats de volume sont provisoires et leur méthode de reconstruction autour des paniers HP/PR est encore à corriger. Une encoche 72 mm de large peut être beaucoup trop agressive et la surélévation centrale trop étroite.
 - L'étude A10 avec encastrement et renfort n'est plus l'architecture souhaitée et **ne doit pas être présentée comme celle demandée par Guillaume**.
 - **Consigne de suite :** optimiser une découpe arrière de surface minimale, conserver l'arrière latéral autant que possible, rechercher une implantation plus haut/bas si le HP le permet, et contrôler le caisson acoustique réel sans intersections. Ne pas modifier le modèle esthétique A3 approuvé.
+
+
+### 10.16 Audit d'intégration R1 sur A3 d'origine — 13 décembre 2026
+
+**Décision demandée :** avant toute nouvelle optimisation de volume, vérifier l'intégration de TOUTES les pièces avec les cotes mesurées et leurs fixations. **L'A3 source, la coque extérieure, le toit, le caisson et les autres générateurs n'ont PAS été modifiés** lors de cet audit.
+
+- [Rapport lisible R1](audit_a3_integration_publie/RAPPORT_CONTROLE_A3_R1.md)
+- [Contrôles numériques JSON R1](audit_a3_integration_publie/AUDIT_INTEGRATION_A3_R1.json)
+- [Assemblage des gabarits A3 d'origine, non fabricable](audit_a3_integration_publie/00_A3_ASSEMBLAGE_GABARITS_R1.stl)
+
+**Résultats constatés par exécution CAO :**
+- Tous les solides de contrôle générés sont géométriquement valides. Le volume air net du modèle simplifié A3 reste **376,14 ml**. Cela ne valide pas les dimensions réelles, les joints ni les fixations.
+- Le gabarit HP simplifié A1 (Ø66 mm à la traversée) **recouvre le socle de 1 121,391 mm³** à travers la découpe Ø63,8 mm. La pièce mesurée a une section maximale Ø69, mais la position axiale de ce diamètre reste à clarifier. **Ne pas déplacer le HP** pour compenser une géométrie de panier non résolue.
+- Les trous HP **55×55 mm mesurés** donnent PCD = **77,782 mm**, mais le socle A3 perce PCD = **79 mm** : écart nominal **0,431 mm sur chaque axe** de chaque trou (0,609 mm radial). Le dessin constructeur et le relevé doivent être réconciliés avant perçage final.
+- Les deux PR présentent **166,504 mm³ de chevauchement de leurs gabarits avec le caisson**, possiblement lié aux zones de bride mais non validable comme contact fonctionnel à ce stade. **Les 4 trous Ø4 à entraxes 46×46 mm de chaque PR ne sont toujours pas percés ni renforcés en A3.**
+- Les **3 trous Ø2 du XVF**, formant triangle 62/62/42 mm, n'ont **pas** de supports vissés définitifs ; seules d'anciennes empreintes de clips sont dans la couronne A3. Leurs positions XY exactes par rapport au centre et à la rotation réelle restent non codées. Quatre orientations/signes **hypothétiques** d'une fiche 33×8×20 mm à 18 mm du centre montrent chacune un recouvrement **772 à 990 mm³ avec le caisson**. **Ne PAS en déduire qu'un trou est nécessaire :** le modèle de la fiche et sa rotation ne sont pas prouvés ; vérifier avant choix d'un toit entièrement plein.
+- Le support Waveshare comporte trois colonnettes M2, mais leur triangle calculé (29,7 / 38,804 mm) diffère légèrement du relevé (29,5 / 38,5 mm). Le rebord du verre en partie basse et le chemin de nappe ne sont pas validés.
+- Dans l'A3 d'origine, **aucune des 9 positions de gabarit ESP nu vertical 28(X)×13(Y)×64(Z)** testées ne passe sans recouvrement. Ne pas utiliser le support de l'ancienne carte 57 mm / plateau 75,4 mm comme validation de la vraie carte 64 mm ; il faut une implantation de PCB avec connecteurs **après** résolution du HP et de la prise arrière.
+- La coque A3 possède un **trou de prise arrière 20×22×10 mm centré (X0,Y65,Z39)** mais aucun corps réel de connecteur. Un ESP nu centré (X0,Y53,Z65) occuperait **1 100 mm³ du même volume rectangulaire que cette ouverture**, ce qui pourrait gêner une prise en place : il ne s'agit pas d'une collision avec la coque évidée, mais d'une **interférence à contrôler avec la future prise physiquement montée**.
+- A3 : **4** points de vissage coque/socle générés contre **6** demandés (dont deux latéraux manquants) ; **0** point de fixation indépendante du caisson contre **4** demandés ; rainure d'alignement coque/socle encore absente. La traversée de fil Ø4 dans le caisson n'est pas étanchéifiée en CAO.
+- Le support définitif BME280 (PCB réel 13,5×10,5, épaisseur totale branchée 19 mm), la prise d'alimentation arrière, les vis, joints, câbles et l'insertion complète ne sont **pas** modélisés/validés.
+
+**Séquence de correction obligatoire avant optimisation du volume :** 
+1. Positionnement et profils complets des composants réels (HP axial, PR avec masses, XVF carte + fiche + ses trois trous et microphones, LCD + verre + nappe, ESP branché, BME, alimentation). Pas de découpes de caisson inventées.
+2. Corriger les trous HP et intégrer les 8 ancrages PR et les 3 fixations XVF ; vérifier accès des vis et étanchéité.
+3. Corriger le support d'écran et intégrer ESP/BME, la prise d'alimentation et les câbles, avec contrôle du dégagement réciproque.
+4. Ajouter les 2 vis latérales (total 6) et les 4 fixations indépendantes du caisson, la rainure et le passage étanche de câbles.
+5. Contrôler enveloppes réelles, marges de montage, démontage et joint continu par simulation de déplacement, puis seulement **optimiser le volume du caisson**.
+
+**Statut :** A3 = référence esthétique, **PAS assemblage mécanique imprimable validé**. R1 = audit des dimensions et gabarits, **PAS autorisation d'impression**.
