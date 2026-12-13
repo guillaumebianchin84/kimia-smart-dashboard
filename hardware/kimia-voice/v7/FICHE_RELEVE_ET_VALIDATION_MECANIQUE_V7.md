@@ -1,6 +1,6 @@
 # KIMIA V7 Audio Premium — relevé réel et validation avant impression
 
-**Statut : EN ATTENTE DES PIÈCES — ne pas lancer l'impression de la coque définitive.**
+**Statut au 13/12/2026 : composants reçus et première campagne de cotes physiques effectuée ; révision CAO mécanique et essais d'assemblage encore nécessaires. Ne pas lancer l'impression de la coque définitive.**
 Fiche de travail du 28 novembre 2026. Aucune cote physique n'a encore été relevée dans cette fiche.
 
 ## 1. Révision de départ et règles de protection
@@ -192,9 +192,71 @@ Critères supplémentaires bloquants :
 | A2 dessus lisse et audit CAO théorique | Validé sur les enveloppes |
 | Achat CE70PR-4 et 2 ND65-PR | Commandé, déclaré par Guillaume |
 | Réception CE70PR-4 et 2 ND65-PR | Reçus le 05/12/2026, déclaré par Guillaume |
-| Relevé des cotes réelles | À faire |
-| A3 intégration réelle | À faire |
+| Relevé des cotes réelles | Première campagne effectuée le 13/12/2026 ; compléments ciblés encore nécessaires |
+| A3 intégration réelle | Audit initial des hypothèses effectué ; nouveau modèle mécanique détaillé à réaliser |
 | Tests de montage et impression | À faire |
 | Étanchéité, accord, réponse, AEC et écoute comparative | À faire |
 
 Ne pas fusionner automatiquement la branche ; les STL de prévisualisation ne constituent pas une autorisation d'impression définitive.
+
+## 10. Mesures physiques reçues le 13/12/2026 et confrontation A3
+
+**Provenance :** mesures directes au pied à coulisse par Guillaume sur les composants physiques, photographies échangées pendant la campagne du 13 décembre 2026. Relevé préalablement consigné sur `main` dans [PLAN_MONTAGE_V6.md](../v6/PLAN_MONTAGE_V6.md), section « Campagne de mesures réelles ». Ces données **ne signifient pas** que les deux exemplaires de ND65-PR ont été individuellement identifiés et contrôlés. Les valeurs sont réelles lorsqu'indiquées « mesuré » ; les jeux de débattement et volumes « hypothèse » restent à vérifier.
+
+### 10.1 Dayton CE70PR-4 — HP actif (mesuré)
+- Platine de montage **70 × 70 mm**, quatre trous **Ø4 mm**.
+- **Entraxes X/Y mesurés : 55 × 55 mm**, soit **PCD calculé 77,78 mm** si les trous sont disposés sur un carré centré. **CONFLIT à résoudre** : modèle A1/A2/A3 `HP_PCD=79` mm et ancien plan fabricant indiquant Ø79. Ne pas imprimer les trous avec Ø79 sans levée de doute ; vérifier la géométrie sur la pièce.
+- Saladier / partie circulaire **Ø69 mm**, aimant **Ø59 mm**.
+- Profondeur totale **42,5 mm** mesurée de la **face avant de la platine** jusqu'à l'arrière de l'aimant ; platine épaisseur **1 mm**.
+- Le générateur A1 utilise une ouverture de socle Ø63,8 mm et un gabarit HP simplifié Ø66 / Ø62. **Ø69 réel > Ø63,8 de 5,2 mm en diamètre** si la partie Ø69 doit franchir l'ouverture : clarifier à quelle hauteur se trouve cette section Ø69 avant de modifier la découpe. Cosses, saillie avant/membrane et joint restent à contrôler.
+
+### 10.2 Dayton ND65-PR — radiateur passif (mesuré sur l'exemplaire présenté)
+- Bride arrondie, maximum extérieur **64 mm**, environ **62 mm aux extrémités** (forme non strictement carrée).
+- Quatre trous **Ø4 mm**, entraxes **46 × 46 mm** annoncés, diagonale calculée **65,05 mm** ; à comparer au dessin constructeur ancien « Ø66 », sans confondre l'enveloppe et le perçage.
+- Panier **Ø54 mm**, profondeur totale **38 mm au repos avec masse(s), vis et écrou montés**. Épaisseur bride **1 mm**.
+- L'enveloppe conservatrice A2 de **48 mm pour masse et excursion** reste en place pour l'instant : 38 mm au repos ne prouve pas la profondeur maximale en mouvement, ni l'encombrement axial depuis le plan de joint. Les deux radiateurs devront être vérifiés individuellement.
+- Les trous des brides et les appuis de joints ne sont **pas modélisés** dans A3. Vérifier également l'outil de vissage et la course des membranes derrière les alvéoles.
+
+### 10.3 ReSpeaker XVF3800 (mesuré sur ancien module)
+- PCB rond **Ø100,5 mm**, épaisseur **1,1 mm** ; trois trous alternatifs de **Ø2 mm**, triangle **62 / 62 / 42 mm**.
+- Port USB-C et prise jack dépassent chacun d'environ **4 mm** du contour du PCB ; deux boutons de **2 mm**. Jack décalé de **17 mm** à gauche de l'axe du trou de référence aligné avec USB-C selon la vue relevée.
+- LED en saillie **1 mm** côté supérieur ; connexions de la face inférieure **jusqu'à ~15 mm**, estimation non encore mesurée.
+- Quatre microphones ; une distance de **65 mm** rapportée entre microphones, **coordonnées XY individuelles non encore relevées**.
+- L'A2/A3 comporte un **toit blanc monobloc sans plexiglas** (0,8 mm zone LED, 1,2 mm au centre), et non la feuillure plexiglas de la V6 ; conserver cette décision V7. Aucun perçage micro définitif et aucune fixation trois trous n'ont encore été modélisés. Les anciens clips de la V6 ne constituent pas une validation des trous Ø2. Vérifier possibilité de fixer sans abîmer pistes/micros.
+- **Risque d'empilement :** le modèle A1 `envelopes()` représente le XVF par un simple disque de 1,6 mm et n'intègre pas les connecteurs descendants ; le test ESP/XVF à 0 mm³ ne valide pas les prises réelles.
+
+### 10.4 ESP32-S3 et adaptateur (mesuré)
+- Carte ESP32-S3 N16R8 : PCB **64 × 28 mm** ; hauteur **13 mm jusqu'aux pins** dans la configuration photographiée ; connecteurs branchés/câbles non compris.
+- Carte d'extension à borniers : **84,5 × 74 mm**, hauteur assemblée avec ESP32 **19 mm**.
+- Gabarit A1/A2/A3 de l'électronique : boîte `37,8 × 75,4 × 14` mm, **orientée différemment** de la carte réelle, et sans géométrie des prises. À remplacer par l'enveloppe orientée réelle + connecteurs avant de conclure à l'absence de collision.
+- L'adaptateur à borniers n'est pas validé dans ce volume et reste une option seulement après contrôle de la place et de l'accès à la connectique. Préférer une solution démontable si nécessaire, sans changer l'extérieur.
+
+### 10.5 BME280 GYBMEP (mesuré)
+- PCB **13,5 × 10,5 mm**, épaisseur **1,5 mm**, hauteur connecteur inclus **19 mm**.
+- Un trou **Ø3 mm**, centre à **2,5 mm des deux bords adjacents** dans un angle.
+- Le support de la V6 supposait 20 × 15 mm ; en V7 A3 le **support BME n'est pas intégré** au modèle de collision complet. Prévoir support interne ventilé et accès câbles, isolé du caisson étanche.
+
+### 10.6 Écran Waveshare tactile rond 1,85 pouce (mesuré)
+- Verre **Ø55 mm**, épaisseur **1 mm**.
+- **Montage par l'extérieur**, retenue intérieure par **trois fixations M2**.
+- Triangle des inserts : **29,5 mm** entre les deux inférieurs, **38,5 mm** des inférieurs vers le supérieur.
+- Entretoises laiton **4 mm** au-dessus du PCB ; épaisseur totale **8,2 mm** depuis l'avant du verre jusqu'au sommet des entretoises.
+- Nappe **sortie latérale**.
+- Retrait entre le bord du PCB et le bord du verre **~2 mm sur la majorité de l'arc jusqu'aux deux entretoises inférieures** ; **aucun rebord utilisable sur l'arc bas entre ces deux fixations**, PCB presque au ras du verre.
+- La bague V6 réemployée repose sur **29,7 mm** de largeur inférieure, **9,1 mm** de profondeur nominale, verre **0,7 mm** : ces hypothèses ne correspondent pas aux mesures. Prévoir un appui **discontinu / dégagé dans l'arc inférieur**, fixation sans contrainte sur le verre, nappe non pincée et adaptation de la longueur d'entretoises. Conserver la position esthétique A3 de l'écran, **Z=53,5 mm**, tant qu'aucune collision réelle n'impose autre décision.
+
+### 10.7 Audit de lecture des générateurs A2/A3 — 13 décembre 2026
+- **Dimensions extérieures à verrouiller : 132,135 × 133,857 × 117 mm, pieds compris.** Pas de nouvelle homothétie, déplacement d'écran, modification de silhouette ni de motif esthétique sans accord.
+- Les rapports `AUDIT_A2_TOP.json` et `AUDIT_A3_NOMINAL.json` ne relèvent **aucune intersection de leurs enveloppes simplifiées** et annoncent **620,58 ml bruts / 376,14 ml nets conservateurs** ; ceci n'est pas un audit complet des pièces physiques.
+- A3 : nid d'abeille latéral estimé **18,94 cm² par ouverture de motif**, grille basse **23,47 cm²** de surface projetée ; ces valeurs ne garantissent pas la section libre effective à travers la coque, ni la marge dynamique. Pour comparaison, Sd des passifs **15,6 cm² chacun** et Sd du HP **24,6 cm²** : la projection inférieure est déjà **1,13 cm² sous Sd du HP**, avant toute obstruction supplémentaire.
+- Grille inférieure A3 **séparée, sans fixation réelle**, entre Z=-7 et -5,2 mm, seulement **3 mm théoriques jusqu'à la table** avec les pieds Z=-10. Vérifier le trajet d'air, la rigidité, et l'excursion maximale à la grille.
+- La conception n'intègre toujours pas complètement **six vis de carrosserie** (4 anciennes + 2 latérales), **rainure périphérique affleurante**, **fixation vissée indépendante du caisson avec joint étanche**, **prise arrière fixe**, et **support BME**. Ces décisions sont conservées de la section 8.
+- Le code A3 réemploie le caisson A1/A2 sans agrandissement du volume ; le déplacement écran de +2,5 mm et les grilles n'équivalent pas à une nouvelle validation des cotes réelles.
+- **Statut : lecture de code + contrôle des rapports de géométrie déjà présents, sans régénération locale de STL ni nouvel essai physique.** Ne pas déclarer la fabrication validée.
+
+### 10.8 Ordre de travail avant release impression
+1. Créer une **nouvelle itération mécanique V7** sur la branche de PR #40 en laissant **A1, A2 et maquette A3** intacts ; verrouiller numériquement l'extérieur A3.
+2. Insérer les gabarits **réels** CE70PR, 2 × ND65-PR, écran, XVF et ESP, avec fixations/joints et prises branchées ; exécuter des tests de collisions en volumes **et de jeux minimaux**.
+3. Étudier l'ouverture centrale et les brides de HP, le trajet des PR, leur pose et l'assemblage de leurs deux paires de vis ; ne pas déduire le comportement en excursion des 38 mm au repos.
+4. Redessiner seulement les **éléments internes** : support ESP/BME, entretoises écran, trois ancrages XVF, caisson étanche et fixation sur le socle, rainure et six vis de coque, prise arrière ; conserver le nid d'abeille et l'écran A3.
+5. Contrôler les dégagements de câbles et d'outils, le montage par-dessous et le démontage, puis recalculer volume net et accord acoustique ; ensuite seulement imprimer des coupons/gabarits de validation.
