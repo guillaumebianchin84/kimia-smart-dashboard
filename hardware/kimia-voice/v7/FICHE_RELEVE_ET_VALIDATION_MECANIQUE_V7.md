@@ -394,3 +394,16 @@ Pourtant, `generer_kimia_v7_audio_a1.py` applique à l'empreinte `F` du caisson 
 **Contrôle complémentaire sur la coque A3 issue de STEP + HP proxy A1, sans caisson :** une carte verticale 28×13×64 centrée en (X0,Y51,Z65) ou (X0,Y53,Z65) n'a **aucune intersection volumique avec la coque ou le HP proxy**. Cela ne valide pas les ports et câbles. Les volumes (X±8,Y51,Z65) sont aussi libres pour la coque et le HP. Ces positions ne passent pas dans le **caisson A3 d'origine** sans réduction locale de sa paroi arrière, et elles sont proches de la **prise arrière Y65/Z39**, dont le corps réel reste non modélisé.
 
 **Règle de refonte :** avant de déplacer les vis arrière, envisager de **ne réserver leurs passages qu'en partie basse (jusqu'à ~Z19/20 avec marge)**. Au-dessus, la paroi acoustique peut être redressée et raccordée de façon **continue, étanche, imprimable**, tout en préservant un **retrait étroit seulement pour l'ESP**. Le contrôle final exige les surfaces réelles du HP, de l'alimentation, la connectique et les fixations, avant toute annonce de gain en millilitres. Ne pas modifier A3 validée.
+
+
+### 10.18 A22 — +2 mm uniquement derrière : premier résultat mesuré en CAO
+
+Suite à la proposition de Guillaume, extension progressivement déformée des côtés de la coque en direction Y arrière ; largeur, hauteur, écran, emplacements HP et PR inchangés. Coque et socle A3 originaux conservés comme référence : variante indépendante `etude_a22_allonger_arriere_esp.py`.
+
+**Meilleure présélection :** carrosserie passe de 132,135 × 133,857 × 117 mm à **132,135 × 135,857 × 117 mm**, ESP vertical 28(X) × 13(Y) × 64(Z) mm, centre (0 ; 54,5 ; 65) mm. Paroi arrière locale **3,2 mm** (autres zones 3,5 mm). Gabarits PCB/coque/caisson/HP/PR/écran/XVF sans nouvelles intersections ; **jeu minimum carte nue/coque 0,85 mm** ; **jeu HP/caisson 0,15 mm** — très faible, **pas une tolérance d'impression validée**. Volume air net théorique **381,75 ml**, soit +5,61 ml vs A3.
+
+**Comparaison :** +1 mm seul n'offre que 0,113 mm de jeu coque dans une position sans collision ; insuffisant. Avec +2 mm et paroi de 3,5 mm complète, centre carte Y=54,8 donne 0,79 mm de jeu coque et 0,15 mm côté HP : proche du critère de 0,8 mm, mais non retenu comme configuration robuste. Une étude réelle sur dimensions HP et PCB branché reste nécessaire.
+
+**Blocage supplémentaire :** gabarit ESP et **volume réservé à l'ouverture de prise arrière** se recouvrent d'environ **1400 mm³** ; la prise réelle et ses câbles ne sont pas dans la CAO. Déterminer le type, la position et le passage des fils avant validation. Les 3 fixations XVF, HP/PR réels, support ESP, BME, joint, 6 vis coque et 4 caisson restent à traiter. Pas de trou prévu dans le toit du caisson pour le connecteur XVF.
+
+[Rapport A22 et modèles STL/STEP](preview_a22_allonge_arriere/README.md). **Statut : étude géométrique seulement, aucun accord d'impression.**
