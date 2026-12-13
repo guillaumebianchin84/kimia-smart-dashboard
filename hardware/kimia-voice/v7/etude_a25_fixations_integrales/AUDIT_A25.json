@@ -297,22 +297,43 @@
         62,
         42
       ],
-      "coordonnees_relatives_hypothese_concentrique": [
+      "coordonnees_montage_XY_officielles_face_USB_vers_moinsY": [
         [
-          -21.0,
-          -25.387742454596758
+          -21.355,
+          24.5
         ],
         [
-          21.0,
-          -25.387742454596758
+          21.355,
+          24.5
         ],
         [
           0.0,
-          32.947495609544205
+          -34.0
         ]
       ],
-      "points_reels_orientes_par_rapport_USB_inconnus": true,
-      "points_micros_XY_inconnus": true,
+      "quatre_micros_XY_officiels_carre_66x66": [
+        [
+          -33.0,
+          -33.0
+        ],
+        [
+          -33.0,
+          33.0
+        ],
+        [
+          33.0,
+          -33.0
+        ],
+        [
+          33.0,
+          33.0
+        ]
+      ],
+      "source_dessin_officiel": "https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_2d_mechanical_drawing.pdf",
+      "points_reels_orientes_par_rapport_USB_inconnus": false,
+      "orientation_finale_dans_boîtier_non_confirmee": true,
+      "points_micros_XY_inconnus": false,
+      "micros_ports_provisoires_sans_joints_etancheite": true,
       "descente_nappe_branchee_mm": 20,
       "prise_XY_mesuree_mm": [
         33,
@@ -322,254 +343,482 @@
       "variants_12_angles": [
         {
           "rotation_hypothese_deg": 0.0,
-          "positionnement_xy": [
+          "quatre_micro_ports_XY_mecanique": [
             [
-              -21.0,
-              -31.188
+              -33.0,
+              -38.8
             ],
             [
-              21.0,
-              -31.188
+              -33.0,
+              27.2
+            ],
+            [
+              33.0,
+              -38.8
+            ],
+            [
+              33.0,
+              27.2
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
+          "positionnement_xy": [
+            [
+              -21.355,
+              18.7
+            ],
+            [
+              21.355,
+              18.7
             ],
             [
               0.0,
-              27.147
+              -39.8
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 30.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              -12.079,
+              -50.879
+            ],
+            [
+              -45.079,
+              6.279
+            ],
+            [
+              45.079,
+              -17.879
+            ],
+            [
+              12.079,
+              39.279
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              -5.493,
-              -38.286
+              -30.744,
+              4.74
             ],
             [
-              30.88,
-              -17.286
+              6.244,
+              26.095
             ],
             [
-              -16.474,
-              22.733
+              17.0,
+              -35.245
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 60.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              12.079,
+              -50.879
+            ],
+            [
+              -45.079,
+              -17.879
+            ],
+            [
+              45.079,
+              6.279
+            ],
+            [
+              -12.079,
+              39.279
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              11.486,
-              -36.68
+              -31.895,
+              -12.044
             ],
             [
-              32.486,
-              -0.307
+              -10.54,
+              24.944
             ],
             [
-              -28.533,
-              10.674
+              29.445,
+              -22.8
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 90.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              33.0,
+              -38.8
+            ],
+            [
+              -33.0,
+              -38.8
+            ],
+            [
+              33.0,
+              27.2
+            ],
+            [
+              -33.0,
+              27.2
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              25.388,
-              -26.8
+              -24.5,
+              -27.155
             ],
             [
-              25.388,
-              15.2
+              -24.5,
+              15.555
             ],
             [
-              -32.947,
+              34.0,
               -5.8
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 120.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              45.079,
+              -17.879
+            ],
+            [
+              -12.079,
+              -50.879
+            ],
+            [
+              12.079,
+              39.279
+            ],
+            [
+              -45.079,
+              6.279
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              32.486,
-              -11.293
+              -10.54,
+              -36.544
             ],
             [
-              11.486,
-              25.08
+              -31.895,
+              0.444
             ],
             [
-              -28.533,
-              -22.274
+              29.445,
+              11.2
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 150.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              45.079,
+              6.279
+            ],
+            [
+              12.079,
+              -50.879
+            ],
+            [
+              -12.079,
+              39.279
+            ],
+            [
+              -45.079,
+              -17.879
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              30.88,
-              5.686
+              6.244,
+              -37.695
             ],
             [
-              -5.493,
-              26.686
+              -30.744,
+              -16.34
             ],
             [
-              -16.474,
-              -34.333
+              17.0,
+              23.645
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 180.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              33.0,
+              27.2
+            ],
+            [
+              33.0,
+              -38.8
+            ],
+            [
+              -33.0,
+              27.2
+            ],
+            [
+              -33.0,
+              -38.8
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              21.0,
-              19.588
+              21.355,
+              -30.3
             ],
             [
-              -21.0,
-              19.588
+              -21.355,
+              -30.3
             ],
             [
-              -0.0,
-              -38.747
+              0.0,
+              28.2
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 210.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              12.079,
+              39.279
+            ],
+            [
+              45.079,
+              -17.879
+            ],
+            [
+              -45.079,
+              6.279
+            ],
+            [
+              -12.079,
+              -50.879
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              5.493,
-              26.686
+              30.744,
+              -16.34
             ],
             [
-              -30.88,
-              5.686
+              -6.244,
+              -37.695
             ],
             [
-              16.474,
-              -34.333
+              -17.0,
+              23.645
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 240.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              -12.079,
+              39.279
+            ],
+            [
+              45.079,
+              6.279
+            ],
+            [
+              -45.079,
+              -17.879
+            ],
+            [
+              12.079,
+              -50.879
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              -11.486,
-              25.08
+              31.895,
+              0.444
             ],
             [
-              -32.486,
-              -11.293
+              10.54,
+              -36.544
             ],
             [
-              28.533,
-              -22.274
+              -29.445,
+              11.2
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 270.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              -33.0,
+              27.2
+            ],
+            [
+              33.0,
+              27.2
+            ],
+            [
+              -33.0,
+              -38.8
+            ],
+            [
+              33.0,
+              -38.8
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              -25.388,
-              15.2
+              24.5,
+              15.555
             ],
             [
-              -25.388,
-              -26.8
+              24.5,
+              -27.155
             ],
             [
-              32.947,
+              -34.0,
               -5.8
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 300.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              -45.079,
+              6.279
+            ],
+            [
+              12.079,
+              39.279
+            ],
+            [
+              -12.079,
+              -50.879
+            ],
+            [
+              45.079,
+              -17.879
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              -32.486,
-              -0.307
+              10.54,
+              24.944
             ],
             [
-              -11.486,
-              -36.68
+              31.895,
+              -12.044
             ],
             [
-              28.533,
-              10.674
+              -29.445,
+              -22.8
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         },
         {
           "rotation_hypothese_deg": 330.0,
+          "quatre_micro_ports_XY_mecanique": [
+            [
+              -45.079,
+              -17.879
+            ],
+            [
+              -12.079,
+              39.279
+            ],
+            [
+              12.079,
+              -50.879
+            ],
+            [
+              45.079,
+              6.279
+            ]
+          ],
+          "diametre_micro_percage_provisoire_mm": 2.0,
           "positionnement_xy": [
             [
-              -30.88,
-              -17.286
+              -6.244,
+              26.095
             ],
             [
-              5.493,
-              -38.286
+              30.744,
+              4.74
             ],
             [
-              16.474,
-              22.733
+              -17.0,
+              -35.245
             ]
           ],
           "coque_valide": true,
           "collision_nouvelle_caisson_mm3": 0.0,
-          "ecart_min_au_centre_mm": 32.947,
+          "ecart_min_au_centre_mm": 32.501,
           "hauteur_sous_toit_mm": 4.2
         }
       ],
@@ -634,6 +883,7 @@
     "coque": true,
     "base": true,
     "caisson": false,
+    "caisson_post_audits_valid": true,
     "caisson_OCC_valid": false,
     "caisson_solid_count": 1,
     "volume_caisson_solid_mm3": 161860.77,
@@ -653,7 +903,7 @@
     "00_A25_CAISSON_PILOTES_ET_PR": true
   },
   "blocages_a_lever": [
-    "XVF : trous relatifs déduits du triangle 62/62/42, centre/rotation absolus à mesurer; 4 conduits micro NON percés",
+    "XVF : trous XY et micros XY relevés sur dessin Seeed 2D; rotation dans boîtier encore à confirmer; quatre conduits Ø2 percés PROVISOIREMENT (joints/étanchéité à faire)",
     "XVF : vérifier position réelle de la prise 33x8x20, du câble, des boutons, USB-C et LED",
     "HP : trou 55x55 rectifié mais section axiale Ø69 derrière ouverture Ø63.8 non contrôlée; jeu caisson 0.15",
     "PR : fixations pilotes n'impliquent pas joints ni débattement réel; contact brides 166.5mm3 à qualifier",
