@@ -1,0 +1,377 @@
+"""KIMIA V7 A25 — prototype de fixations mécaniques depuis A22+2.
+
+Fixations réellement modélisées à tester :
+  - six vis coque/socle, vissées dans plastique ;
+  - quatre bossages de vissage aveugles caisson/socle ;
+  - 4 trous HP aux entraxes mesurés 55x55 ;
+  - 8 bossages à perçages pilotes PR 46x46 ;
+  - 3 colonnettes XVF à trou pilote M2 suivant triangle 62/62/42,
+    avec angles d'orientation paramétrables ; NE PAS traiter les coordonnées
+    absolues comme mesurées (inconnues).
+  - support écran M2 29.5 / 38.5 ;
+  - berceau ESP prototype séparé (sans fixation finale) et platine BME
+    séparée, faute de chemin de passage fiable.
+  - joint acoustique de présentation et rainure XY bord de socle provisoire.
+
+Ne jamais déclarer une fixation conforme si montage/retrait non contrôlés.
+N'écrase aucun fichier A22 et ne touche pas à l'alimentation arrière.
+"""
+import json, math, traceback
+from pathlib import Path
+import cadquery as cq
+from shapely.geometry import Point, LineString
+import etude_a22_allonger_arriere_esp as a22
+
+a1,a19,a3,v6=a22.a1,a22.a19,a22.a3,a22.v6
+OUT=Path(__file__).parent/"etude_a25_fixations_integrales"
+OUT.mkdir(exist_ok=True)
+def V(a): return a.val().Volume()
+def hit(a,b): return round(V(a.intersect(b)),3)
+def gap(a,b): return 0. if hit(a,b)>.05 else round(a.val().distance(b.val()),3)
+def zc(r,h,x,y,z): return v6.cylinder(r,h,x,y,z)
+def yc(r,h,x,y,z): return v6.axis_y_cylinder(r,h,x,y,z)
+def xc(r,h,x,y,z): return a1.xcyl(r,h,x,y,z)
+def B(x,y,z,dx,dy,dz):return a1.B(x,y,z,dx,dy,dz)
+def valid(a): return bool(a.val().isValid()) and len(a.solids().vals())==1
+def export(obj,stem):
+    try:
+        cq.exporters.export(obj,str(OUT/(stem+".step")))
+        cq.exporters.export(obj,str(OUT/(stem+".stl")))
+        return True
+    except Exception as e:
+        print("A25_EXPORT_ERROR",stem,str(e),flush=True)
+        return False
+
+def run():
+    a3.a2.original_shell=a3.design_shell
+    a22.rebuild_profile(2.)
+    a19.LOCAL_WALL=3.2
+    a19.BOARD_CLEAR=.65
+    shell0=a3.a2.smooth_shell()
+    base0=a1.base()
+    caisson0,air,board=a19.chamber(0.,54.5,65.)
+    hp,prs,_,screen,xvf,_=a1.envelopes()
+    report={"version":"A25 fixations PROTOTYPES depuis A22+2",
+       "etat":"ESSAIS_CA0_NON_VALIDES_POUR_IMPRESSION",
+       "conserve_A22_A3_V6":True,"alimentation_arriere":"REPORTEE",
+       "fixations":{},"essais":[],"collision_inconnue":[]}
+    sh=shell0
+    ba=base0
+    ca=caisson0
+    # 1. EXISTING four screws: retain shell holes. No inserts in new 2 posts.
+    # Side pair chosen by actual solids; do not assume there is room.
+    lateral=[]
+    for px,py in [(55.,-10.),(55.,0.),(55.,10.),(55.,20.),(56.,-18.),
+                  (54.,-25.),(53.,25.),(51.,30.),(50.,-31.),(50.,35.)]:
+        try:
+            cand=sh; cand_base=ba
+            passes=True
+            entries=[]
+            for sign in (-1,1):
+                x=sign*px
+                if not v6.PROFILE.contains(Point(x,py).buffer(4.2)):
+                    passes=False;break
+                post=v6.linked_post(cand,x,py,v6.BODY_Z,12.,4.2)
+                # linked_post takes entire solid, avoid dupes
+                cand=post.cut(zc(1.25,8.5,x,py,v6.BODY_Z-.15))
+                cand_base=cand_base.cut(zc(1.60,5.3,x,py,-.1))
+                cand_base=cand_base.cut(zc(3.10,2.05,x,py,-.1))
+                entries.append([x,py])
+            conf=hit(cand,caisson0) if passes else None
+            if passes:
+                passes=(conf<.05 and valid(cand) and valid(cand_base)
+                        and hit(cand_base,hp)<=hit(base0,hp)+.05)
+            lateral.append(dict(positions=entries,essai=[px,py],
+                  collision_caisson_mm3=conf,success=passes))
+            if passes:
+                sh=cand;ba=cand_base
+                break
+        except Exception as e:
+            lateral.append(dict(essai=[px,py],success=False,error=str(e)))
+    additional=next((x for x in lateral if x.get("success")),None)
+    report["fixations"]["coque_socle"]={
+       "vis_existantes":4,"vis_laterales_ajoutees":2 if additional else 0,
+       "essais":lateral,"fixations_directes_plastique_nouvelles":True,
+       "rainure_reste_a_etudier":True,
+       "etat":"CANDIDAT_CA0" if additional else "ECHEC_IMPLANTATION"}
+    print("A25_SHELL",json.dumps(report["fixations"]["coque_socle"],ensure_ascii=False),flush=True)
+
+    # 2. CHANGE HP NOMINAL HOLES: fill original 4 holes and drill
+    # measured pitch 55x55; keep existing opening Ø63.8 because axial
+    # basket profile of Ø69 has NOT been measured.
+    oldpos=[]
+    for angle in (45,135,225,315):
+        th=math.radians(angle)
+        oldpos.append((a1.HP_PCD/2*math.cos(th),
+                      a1.HP_Y+a1.HP_PCD/2*math.sin(th)))
+    for x,y in oldpos:
+        ba=ba.union(zc(1.85,5.,x,y,0.))
+    holepos=[]
+    for x in (-27.5,27.5):
+        for dy in (-27.5,27.5):
+            y=a1.HP_Y+dy
+            ba=ba.cut(zc(1.70,5.4,x,y,-.2))
+            holepos.append([x,y])
+    report["fixations"]["HP"]={
+       "entraxe_mesure_mm":[55,55],
+       "PCD_recalcule_mm":round(math.sqrt(2)*55,3),
+       "4_centres_courants_avec_ancienne_implantation_bouchee":holepos,
+       "ouverture_socle_inchangee_mm":63.8,
+       "diametre_panier_reel_max_mm":69.,
+       "avertissement":"profil axial panier Ø69 inconnu, étanchéité et appui bride non validés"}
+    print("A25_HP",json.dumps(report["fixations"]["HP"],ensure_ascii=False),flush=True)
+
+    # 3. CAISSON -> SOCLE: pick four inside lower wall; new material
+    # bosses are fully closed above the 6mm screw pilot.
+    # Attachment inside the caisson displaces acoustic air; no holes
+    # may penetrate newly adjusted air volume.
+    accepted=[]
+    tries=[]
+    used=set()
+    for nominal_deg in (35,145,215,325):
+        chosen=None
+        for offset in (0,-12,12,-24,24,-36,36):
+            deg=nominal_deg+offset
+            th=math.radians(deg)
+            ray=LineString([(0,0),(95*math.cos(th),95*math.sin(th))])
+            pts=ray.intersection(a19.F_LOW.boundary)
+            if pts.is_empty:continue
+            coordinates=[]
+            if pts.geom_type=="Point":coordinates=[pts.coords[0]]
+            elif hasattr(pts,"geoms"):
+                coordinates=[p.coords[0] for p in pts.geoms if p.geom_type=="Point"]
+            if not coordinates:continue
+            xx,yy=max(coordinates,key=lambda p:p[0]*p[0]+p[1]*p[1])
+            x,y=xx-2.7*math.cos(th),yy-2.7*math.sin(th)
+            key=(round(x),round(y))
+            if key in used:continue
+            boss=zc(4.2,11.,x,y,v6.BASE_H)
+            pilot=zc(1.25,6.3,x,y,v6.BASE_H-.15)
+            trial=ca.union(boss).cut(pilot)
+            trialbase=ba.cut(zc(1.55,5.25,x,y,-.1))
+            trialbase=trialbase.cut(zc(3.05,2.05,x,y,-.1))
+            result=dict(xy=[round(x,3),round(y,3)],nominal_angle=nominal_deg,
+                        angle=deg,contact_initial_mm3=hit(boss,ca),
+                        recouvrement_coque_mm3=hit(boss,sh),
+                        recouvrement_HP_mm3=hit(boss,hp),
+                        recouvrement_PR_mm3=hit(boss,prs[0])+hit(boss,prs[1]),
+                        valide=valid(trial) and valid(trialbase))
+            result["success"]=(result["contact_initial_mm3"]>4.
+                 and result["recouvrement_coque_mm3"]<.05
+                 and result["recouvrement_HP_mm3"]<.05
+                 and result["recouvrement_PR_mm3"]<.05
+                 and result["valide"])
+            tries.append(result)
+            if result["success"]:
+                ca=trial;ba=trialbase;chosen=result
+                used.add(key)
+                accepted.append(result)
+                break
+        if not chosen:
+            accepted.append(dict(nominal_angle=nominal_deg,success=False))
+    report["fixations"]["caisson_socle"]={
+        "vis_demandees":4,"vis_candidates_retendues":sum(bool(r.get("success")) for r in accepted),
+        "points":accepted,"essais":tries,
+        "avant_trou_diametre_mm":2.5,"profondeur_pilote_mm":6.15,
+        "passefil_etanche":False,"joint_compresse_test":False}
+    print("A25_CHAMBER_BOLTS",json.dumps(report["fixations"]["caisson_socle"],ensure_ascii=False),flush=True)
+
+    # 4. TWO PASSIVE RADIATORS: eight real 46x46 hole positions, blind
+    # pilot holes, local flange pads bonded to the acoustic wall. Never
+    # cut through to the air.
+    pr_results=[]
+    for sign in (-1,1):
+        for dy in (-23.,23.):
+            for dz in (-23.,23.):
+                fy=a1.PR_Y+dy;fz=a1.PR_Z+dz
+                face=sign*a1.PR_X
+                start=face-5.8 if sign==1 else face
+                support=xc(4.25,5.8,start,fy,fz)
+                borestart=face-5.25 if sign==1 else face
+                bore=xc(1.3,5.25,borestart,fy,fz)
+                try:
+                    pad_contact=hit(ca,support)
+                    trial=ca.union(support).cut(bore)
+                    row=dict(sign=sign,centre_YZ=[fy,fz],support_contact_mm3=pad_contact,
+                             piece_valide=valid(trial),
+                             collision_coque_new_mm3=hit(support,sh),
+                             percement_air_preexistant_mm3=hit(bore,air))
+                    row["success"]=row["piece_valide"] and row["support_contact_mm3"]>1. and row["collision_coque_new_mm3"]<.05
+                    if row["success"]:ca=trial
+                    pr_results.append(row)
+                except Exception as e:
+                    pr_results.append(dict(sign=sign,centre_YZ=[fy,fz],success=False,error=str(e)))
+    report["fixations"]["PR_2x4"]={
+       "vis_demandees":8,"bossages_candidates":sum(r.get("success",False) for r in pr_results),
+       "perçages_mesures_YZ_mm":[46,46],"resultats":pr_results,
+       "joints_de_bribe_dimensionnes":False,"debattement_avec_masses_teste":False}
+    print("A25_PR",json.dumps(report["fixations"]["PR_2x4"],ensure_ascii=False),flush=True)
+
+    # 5. XVF3800 / PRIORITY : relative triangle of hole centers derived
+    # from measured side distances 62,62,42. ABSOLUTE CENTER/ROTATION
+    # relative to USB and 4 microphones remain unmeasured.
+    # Geometry: circumcenter of isosceles 62/62/42 triangle.
+    height=math.sqrt(62**2-21**2)
+    y_base=-(height*height-21**2)/(2*height)
+    holes_local=[(-21.,y_base),(21.,y_base),(0.,height+y_base)]
+    tri_side=[round(math.dist(holes_local[i],holes_local[(i+1)%3]),4) for i in range(3)]
+    xvfs=[]
+    # Five connector scenarios from A24; only first was clear of caisson.
+    for angle in (0.,30.,60.,90.,120.,150.,180.,210.,240.,270.,300.,330.):
+        testing=shell0
+        holes=[]
+        t=math.radians(angle)
+        for x,y in holes_local:
+            xx=x*math.cos(t)-y*math.sin(t)
+            yy=x*math.sin(t)+y*math.cos(t)+v6.TOP_CENTER_Y
+            holes.append((xx,yy))
+            # Mount PCB lies at z=BODY_TOP+4.8 ; back of PCB 1.1mm higher.
+            pcb_top=v6.BODY_TOP+4.8+1.1
+            ceiling=v6.BODY_TOP+v6.TOP_H
+            support=zc(3.2,(ceiling-.3)-pcb_top,xx,yy,pcb_top)
+            testing=testing.union(support)
+            # M2 self-tap blind pilot up to 0.9mm below outside roof face.
+            pilot=zc(.80,(ceiling-.9)-(pcb_top-.1),xx,yy,pcb_top-.1)
+            testing=testing.cut(pilot)
+        # extra post material cannot block the already-placed caisson;
+        # board PCB disc has holes physically, so no support-PCB proxy
+        # penetration is expected except deliberate contact.
+        xvfs.append(dict(rotation_hypothese_deg=angle,positionnement_xy=[
+                         [round(x,3),round(y,3)] for x,y in holes],
+           coque_valide=valid(testing),
+           collision_nouvelle_caisson_mm3=hit(testing,caisson0),
+           ecart_min_au_centre_mm=round(min(math.hypot(x,y-v6.TOP_CENTER_Y) for x,y in holes),3),
+           hauteur_sous_toit_mm=round(ceiling-(v6.BODY_TOP+4.8),3)))
+        if xvfs[-1]["coque_valide"] and xvfs[-1]["collision_nouvelle_caisson_mm3"]<.05 and len(xvfs)==1:
+            export(testing,"01_A25_COQUE_3_COLONNETTES_XVF_ROT0_ETUDE")
+    report["fixations"]["XVF3800_PRIORITAIRE"]={
+       "trous_Ø2_releves_triangles_mm":[62,62,42],
+       "coordonnees_relatives_hypothese_concentrique":holes_local,
+       "points_reels_orientes_par_rapport_USB_inconnus":True,
+       "points_micros_XY_inconnus":True,
+       "descente_nappe_branchee_mm":20,
+       "prise_XY_mesuree_mm":[33,8],
+       "fixation_vis_M2_pilote_mm":1.6,
+       "variants_12_angles":xvfs,
+       "etat":"MONTAGES_PARAMETRIQUES_NON_VALIDES_PHYSIQUEMENT"}
+    print("A25_XVF",json.dumps(report["fixations"]["XVF3800_PRIORITAIRE"],ensure_ascii=False),flush=True)
+
+    # 6. WAVESHARE: correct measured 29.5 horizontal, 38.5 sides.
+    # old side height = 35.85 and pitch 29.7. keep bottom pair y +14.85.
+    upper_delta=math.sqrt(38.5**2-14.75**2)
+    new_m2=((0.,14.85-upper_delta),(-14.75,14.85),(14.75,14.85))
+    old_m2=v6.SCREEN_M2_MOUNTS
+    try:
+        v6.SCREEN_M2_MOUNTS=new_m2
+        retainer=a1.screen_retainer()
+    finally:
+        v6.SCREEN_M2_MOUNTS=old_m2
+    report["fixations"]["ecran_Waveshare"]={
+       "nouveau_triangle_3M2":[list(q) for q in new_m2],
+       "espacement_bas_mm":29.5,"espacement_cote_mm":38.5,
+       "support_solide_valide":valid(retainer),
+       "chevauchement_caisson_mm3":hit(retainer,caisson0),
+       "profondeur_ecran_mesuree_mm":8.2,
+       "support_arriere_encore_ancien_calage_axial":True,
+       "rebord_verre_inferieur_continu_interdit":True}
+    export(retainer,"02_A25_SUPPORT_ECRAN_ENTRAXES_REELS_ETUDE")
+
+    # 7. ESP cradle as a REMOVABLE separate support prototype. A full
+    # backplate would occupy 0.65 mm caisson gap, so use narrow side rails,
+    # bottom ledge. Not mounted to caisson until physical retention proven.
+    esp_cradle=(B(-15.9,54.5,65.,2.,13.4,64.7)
+            .union(B(15.9,54.5,65.,2.,13.4,64.7))
+            .union(B(0.,54.5,31.95,33.8,13.4,2.)))
+    report["fixations"]["ESP32"]={
+       "berceau_separe_CA0_valide":valid(esp_cradle),
+       "interference_coque_mm3":hit(esp_cradle,sh),
+       "interference_caisson_mm3":hit(esp_cradle,ca),
+       "interference_HP_mm3":hit(esp_cradle,hp),
+       "jeu_ESP_nu_coque_A22_mm":gap(board,sh),
+       "jeu_ESP_nu_caisson_A22_mm":gap(board,ca),
+       "support_vraiment_ancre":False,
+       "fils_et_branchements_non_modelises":True}
+    export(esp_cradle,"03_A25_BERCEAU_ESP_VERTICAL_NON_FIXE")
+
+    # 8. BME holder standalone near a ventilation opening to be located
+    # after checking actual wall and air route. One measured Ø3 hole.
+    bme_support=(B(0,0,1.0,21.,17.,2.)
+       .cut(zc(1.55,2.3,-8.0,-6.0,-.1)))
+    report["fixations"]["BME280"]={
+       "support_separe_crée":True,
+       "carte_mesuree_mm":[13.5,10.5,19],
+       "un_trou_physique_Ø3":True,
+       "support_implante_dans_coque":False,
+       "ventilation_exterieure_validee":False}
+    export(bme_support,"04_A25_PLATINE_BME_SEPAREE_NON_IMPLANTEE")
+
+    # 9. External snug shell/base locating groove: ring cut into base
+    # at near outer edge; no change of external silhouette. Prototype
+    # requires checking against every screw & support.
+    groove=None
+    try:
+        p=v6.PROFILE
+        r_outer=p.buffer(-2.1)
+        r_inner=p.buffer(-3.45)
+        ring=r_outer.difference(r_inner)
+        groove=a1.solid(ring,3.55,1.55)
+        # Cut ring, taking care not to remove screw seats under countersinks
+        for x,y in a1.SCREWS:
+            groove=groove.cut(zc(4.8,2.,x,y,3.2))
+        if additional:
+            for x,y in additional["positions"]:
+                groove=groove.cut(zc(4.8,2.,x,y,3.2))
+        ba_with_groove=ba.cut(groove)
+        report["fixations"]["rainure_assemblage"]={
+           "type":"affleurante sans extension de l'enveloppe",
+           "largeur_nominale_mm":1.35,
+           "profondeur_mm":1.45,
+           "profondeur_restante_sous_rainure_mm":3.55,
+           "base_solide_valide":valid(ba_with_groove),
+           "coque_tenon_complementaire_genere":False}
+        if valid(ba_with_groove): ba=ba_with_groove
+    except Exception as e:
+        report["fixations"]["rainure_assemblage"]={"echec":str(e)}
+
+    # Summary: ensure output is always honest.
+    artifacts={}
+    for name,obj in [
+      ("00_A25_COQUE_CANDIDAT_SIX_VIS",sh),
+      ("00_A25_SOCLE_HP_CORRIGE_ET_VIS",ba),
+      ("00_A25_CAISSON_PILOTES_ET_PR",ca)]:
+        artifacts[name]=export(obj,name)
+    report["CA0_validite"]={
+       "coque":valid(sh),"base":valid(ba),"caisson":valid(ca),
+       "volume_caisson_solid_mm3":round(V(ca),2),
+       "conflit_caisson_coque_mm3":hit(ca,sh),
+       "HP_caisson_mm3":hit(hp,ca),
+       "HP_caisson_jeu_mm":gap(hp,ca),
+       "PR_gauche_caisson_proxy_mm3":hit(prs[0],ca),
+       "PR_droit_caisson_proxy_mm3":hit(prs[1],ca),
+       "ESP_caisson_mm3":hit(board,ca),
+       "ESP_coque_mm3":hit(board,sh),
+       "ESP_caisson_jeu_mm":gap(board,ca),
+       "ESP_coque_jeu_mm":gap(board,sh)}
+    report["exports"]=artifacts
+    report["blocages_a_lever"]=[
+      "XVF : trous relatifs déduits du triangle 62/62/42, centre/rotation absolus à mesurer; 4 conduits micro NON percés",
+      "XVF : vérifier position réelle de la prise 33x8x20, du câble, des boutons, USB-C et LED",
+      "HP : trou 55x55 rectifié mais section axiale Ø69 derrière ouverture Ø63.8 non contrôlée; jeu caisson 0.15",
+      "PR : fixations pilotes n'impliquent pas joints ni débattement réel; contact brides 166.5mm3 à qualifier",
+      "ESP : 0.65/0.85 mm de jeux carte nue; cradle pas encore relié et câbles absents",
+      "BME : support non positionné, ventilation à faire",
+      "LCD : recalage XY des M2 mais profondeur verre et nappes à refaire",
+      "Coque/socle : rainure sans languette complémentaire, essais vis plastique et tolérances FDM manquants",
+      "Caisson : joint continu, traversée câble étanche et tolérance d'insertion non validés",
+      "Passage des outils et montage électrique complet non encore testés"]
+    report["statut_final"]="A25_PREVISUALISATION_FIXATIONS_ET_ECHECS_NON_IMPRIMABLE"
+    (OUT/"AUDIT_A25.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+    print("A25_FINAL",json.dumps({
+       "final_status":report["statut_final"],"validite":report["CA0_validite"],
+       "screws_coque":report["fixations"]["coque_socle"]["vis_existantes"]+report["fixations"]["coque_socle"]["vis_laterales_ajoutees"],
+       "screws_caisson":report["fixations"]["caisson_socle"]["vis_candidates_retendues"],
+       "screws_PR":report["fixations"]["PR_2x4"]["bossages_candidates"],
+       "xvf_angles":len(xvfs),
+       "export":artifacts},ensure_ascii=False),flush=True)
+
+if __name__=="__main__":run()
