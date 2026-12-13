@@ -240,3 +240,15 @@
 - CI 49148817958 : calcul terminé, publication ÉCHEC sur conflit git rebase du journal (pas un échec du calcul). Logs job 151190703545 : les six bossages passent statiquement (avant 5,52 mm, arrière 2,50 mm, latéraux 1,509 mm ; garde radiale 0,3 mm sans collision). Axes, têtes et outil hypothétiques sans intersection socle. Longueur réelle et serrage non validés.
 - Descente du caisson nu : 0 à 2 mm sans collision ; à 3 mm intersection coque 28,50803 mm³, puis jusqu'à 1124,2322 mm³ à 60 mm, 101,24659 mm³ à 90 mm ; à 100 mm sortie libre. Support écran sans collision à toutes les positions échantillonnées (minimum 0,9976 mm). **Montage vertical A26 rejeté.** La localisation exacte de tous les obstacles reste à identifier ; étude corrective A29 en cours.
 - Le JSON A28 et les éventuels exports n'ont pas été publiés sur la branche ; ne pas prétendre avoir vérifié la correction du socle à partir de ce rapport manquant. Aucune géométrie modifiée par cette lecture.
+
+
+## A29 — résultats récupérés, base de travail retenue
+
+- CI 49149586930 : calcul et exports réussis, publication initiale échouée par conflit de rebase. Artefacts A28/A29 récupérés via CI 49150255538 ; JSON A29 consulté sur la branche. Candidat arrière marge nominale 0,5 mm : zéro intersection coque et support écran aux 63 positions échantillonnées du caisson nu ; aucun nouveau recouvrement avec les gabarits de composants. STEP valide et exporté. Perte de volume air proxy supplémentaire 5,8504 − 1,8548 = 3,9956 ml. Coque A26 inchangée.
+- Socle : dégagement local radial 0,3 mm sur la lèvre, zéro intersection avec caisson A29 et coque, boîte englobante inchangée, export valide. Le test A28 sur socle seul confirme conservation de la portée de joint côté socle (100 %), à revérifier avec caisson A29.
+- [Rapport A29](audit_a29_montage/AUDIT_A29.json). Retenir les deux pièces candidates A29 comme nouvelle base de montage, conserver toutes versions précédentes ; ne pas libérer impression.
+
+## A30 — contrôle de la séquence réelle de montage
+
+- Script [auditer_a30_ordre_montage.py](auditer_a30_ordre_montage.py), commit dc8fd2d1ebe3dfa883124b1c65ca42d617397366. Ordre : XVF (insertion par dessous), ESP, écran depuis façade et support, caisson A29 avec 2 PR montés, socle A29 puis HP/vis dessous. Contrôle trajectoires échantillonnées de chaque composant et du caisson en présence des autres, interface joint, ouverture HP et gabarits d'après relevés réels. Pas de nouvelle optimisation acoustique. Tests géométriques limités aux gabarits réellement disponibles ; le Ø maximal HP seul ne décrit pas son profil axial, et le disque XVF maximal avec prises n'est qu'un test conservateur.
+- Workflow A30 commit 1b10d25be348ed1b93721489870b6e24fa7a846c ; publie rapport et mesures sans éditer le journal pour éviter les conflits antérieurs. Calcul non encore vérifié, aucune géométrie A26/A29 écrasée ; aucune déclaration d'imprimabilité.
