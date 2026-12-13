@@ -73,3 +73,18 @@
 - **Critères exploratoires :** absence de nouvelle collision de gabarits ; ESP/coque ≥0,8 mm ; HP/caisson ≥0,5 mm ; paroi locale ≥3,0 mm. Ces seuils ne suffisent pas à certifier les tolérances FDM.
 - **Statut vérifié à cette étape : SCRIPT ET WORKFLOW CRÉÉS ; résultat CAO non encore récupéré.** Aucun STEP A23 déclaré imprimable ; conserver A22 comme seule référence présélectionnée.
 - **Prise arrière toujours différée.**
+
+## 13 décembre 2026 — A23 : résultats GitHub Actions CONFIRMÉS
+
+- **CI : SUCCESS** ; GitHub Actions [exécution 49140268709](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49140268709). Les 13 variantes ont été calculées et le STEP de la meilleure variante au sens du classement du script est disponible comme **artefact d'essai**, pas comme pièce imprimable.
+- **Résultat global : 0/13 variantes** ne satisfont simultanément nos trois contraintes exploratoires HP/caisson ≥0,50 mm ; ESP nu/coque ≥0,80 mm ; paroi locale ≥3,00 mm.
+- **A22 témoin** (ESP X0/Y54,5/Z65 ; paroi 3,2) : jeu HP/caisson **0,15 mm**, jeu ESP/coque **0,85 mm**, volume net théorique **381,75 ml**.
+- **Paroi 3,1 mm** (ESP centré) : jeu HP **0,25 mm**, ESP/coque **0,85 mm** ; **échec** du seuil HP.
+- **Paroi 3,0 mm** (ESP centré) : jeu HP **0,35 mm**, ESP/coque **0,85 mm** ; **échec** du seuil HP.
+- **Paroi 2,9 mm** (ESP centré) : jeu HP **0,45 mm**, ESP/coque **0,85 mm** ; **échec** du seuil HP et épaisseur.
+- **Paroi 2,8 mm** (ESP centré) : jeu HP **0,55 mm**, ESP/coque **0,85 mm**, net théorique **381,943 ml** ; gabarits sans nouvelles collisions, **mais échec épaisseur mini 3,0 mm**. Meilleure variante *géométrique* du balayage, **NON RETENUE POUR IMPRESSION**.
+- **Décalage ESP à ±3 mm** : jeu ESP/coque **0,294 mm**, **échec** même sans collisions volumétriques.
+- **Décalage ESP à ±6 mm** : collision ESP/coque **38,649 mm³**, **échec**.
+- **PR** : chacun conserve un chevauchement préexistant **166,504 mm³** de bride/gabarit avec le caisson, inchangé ; les interfaces physiques restent non validées.
+- **Décision** : conserver **A22 +2 mm, paroi 3,2 mm** comme référence. Le compromis A23 à 2,8 mm montre la direction mais ne respecte pas le minimum de paroi fixé ; chercher un dégagement local sans amincir davantage ou modifier la silhouette, et contrôler le vrai HP. **Prise arrière reportée**, sans la déclarer validée.
+- **Lien source** : [script A23](etude_a23_jeux_hp_caisson.py). Le fichier `AUDIT_A23.json` et le STEP d'essai sont dans l'artefact de la [CI A23](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49140268709). Le journal conserve les échecs pour éviter de répéter les mêmes essais.
