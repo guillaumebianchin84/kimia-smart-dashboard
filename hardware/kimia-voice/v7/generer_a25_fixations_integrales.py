@@ -203,6 +203,11 @@ def run():
                 except Exception as e:
                     pr_results.append(dict(sign=sign,centre_YZ=[fy,fz],success=False,error=str(e)))
     print("A25_CA_BEFORE_XVF",json.dumps({"valid":valid(ca),"OCC_valid":bool(ca.val().isValid()),"solids":len(ca.solids().vals())}),flush=True)
+    # Preserve the last OCC-valid caisson before read-only envelope checks:
+    # some sequential boolean audit operations can invalidate the working
+    # shape despite each candidate passing. This independent copy is what
+    # gets exported as the PR / caisson prototype.
+    ca_checked=cq.Workplane("XY").newObject([ca.val().copy()])
     report["fixations"]["PR_2x4"]={
        "vis_demandees":8,"bossages_candidates":sum(r.get("success",False) for r in pr_results),
        "perçages_mesures_YZ_mm":[46,46],"resultats":pr_results,
@@ -361,13 +366,14 @@ def run():
     for name,obj in [
       ("00_A25_COQUE_CANDIDAT_SIX_VIS",sh),
       ("00_A25_SOCLE_HP_CORRIGE_ET_VIS",ba),
-      ("00_A25_CAISSON_PILOTES_ET_PR",ca)]:
+      ("00_A25_CAISSON_PILOTES_ET_PR",ca_checked)]:
         artifacts[name]=export(obj,name)
     report["CA0_validite"]={
-       "coque":valid(sh),"base":valid(ba),"caisson":valid(ca),
-       "caisson_OCC_valid":bool(ca.val().isValid()),
-       "caisson_solid_count":len(ca.solids().vals()),
-       "volume_caisson_solid_mm3":round(V(ca),2),
+       "coque":valid(sh),"base":valid(ba),"caisson":valid(ca_checked),
+       "caisson_post_audits_valid":valid(ca),
+       "caisson_OCC_valid":bool(ca_checked.val().isValid()),
+       "caisson_solid_count":len(ca_checked.solids().vals()),
+       "volume_caisson_solid_mm3":round(V(ca_checked),2),
        "conflit_caisson_coque_mm3":hit(ca,sh),
        "HP_caisson_mm3":hit(hp,ca),
        "HP_caisson_jeu_mm":gap(hp,ca),
