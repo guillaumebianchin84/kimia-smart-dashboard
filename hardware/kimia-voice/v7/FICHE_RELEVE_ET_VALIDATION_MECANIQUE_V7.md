@@ -311,3 +311,21 @@ La recherche conserve les **36 candidats** qui passent dans la coque et hors du 
 
 **Règle qualité :** la réussite du workflow A4 valide seulement les recouvrements géométriques explicitement testés, pas la fixation, l'insertion, la marge thermique/électrique, les vibrations ou le branchement des câbles.
 
+
+### 10.12 Connecteur XVF réellement relevé — photo de face arrière, 13/12/2026
+
+**Relevé utilisateur :** longueur connecteur nappe **33 mm**, largeur **8 mm** ; centre du connecteur à **environ 18 mm du centre du disque XVF3800**. La profondeur sous le PCB précédemment mesurée reste **20 mm** (ce n'est **pas** la largeur du connecteur). Orientation observée sur photo : USB-C à droite de l'image, nappe en bas ; en réorientant USB-C vers +Y, la longueur de 33 mm longe environ l'axe Y et le centre du connecteur se trouve du côté X, signe à confirmer selon vue arrière/avant.
+
+**Contrôle 3D GitHub Actions exécuté et réussi :** [run #49122820359](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49122820359), avec une garde XY de **3 mm** et la carte ESP32 nue **64 × 28 × 13 mm** (+ support provisoire 2 mm). Ce modèle simule une emprise de connecteur **8 mm sur X × 33 mm sur Y**, centred à X=±18 mm et Y=0.
+
+| Centre connecteur (hypothèse repère CAO) | Candidats ESP en XY sans chevauchement avec connecteur supposé |
+|---|---|
+| X+18, Y0 | **12**, tous à X−5, Y de −30 à +25 par pas 5 |
+| X−18, Y0 (miroir) | **12**, tous à X+5, Y de −30 à +25 par pas 5 |
+| X±15, Y0 | **0** |
+| X±21, Y0 | **24** |
+
+**Conclusion :** la disposition ESP à plat reste **plausible du côté opposé au connecteur**, mais **non robuste** vis-à-vis de l'incertitude de mesure ±3 mm : si le centre du connecteur est à 15 mm plutôt que 18 mm, aucun candidat de la grille ne passe avec la marge imposée. L'emplacement X opposé ±5/Y≈0 est uniquement une **position d'étude**, pas la fixation finale. Il faut prendre en compte la nappe et son faisceau réels au-delà du corps de connecteur, les pins/connecteurs ESP, fixations et chemin d'insertion. Un calcul zéro intersection n'est pas une garantie de jeu suffisant.
+
+**Règle de conservation :** extérieur V7 A3, caisson, volume acoustique, grilles et deux radiateurs passifs **inchangés**. Ni la CAO A1/A2/A3 ni les STL existants n'ont été modifiés par ce test.
+
