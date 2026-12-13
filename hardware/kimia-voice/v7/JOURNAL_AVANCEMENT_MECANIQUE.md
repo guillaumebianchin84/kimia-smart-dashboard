@@ -97,3 +97,13 @@
 - **Transformations de visualisation uniquement :** coque +120 mm en Z, caisson à sa position d'origine, socle -35 mm en Z ; triangles inchangés dans le STL éclaté ; deux vues PNG à surfaces pleines.
 - **Contrôle CI : RÉUSSI**, [GitHub Actions — rendu](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49140975391).
 - **Validation :** RENDU 3D OK ; **aucune modification mécanique, aucune validation d'impression**. A22 +2 mm reste la référence ; A23 n'a fourni aucune solution respectant tous les seuils.
+
+
+## 13 décembre 2026 — A24 audit global de TOUS les composants, lancement
+
+- **Demande :** reprendre l'A22 +2 mm et confronter les mesures de tous les éléments, leurs connecteurs, fixations, passages de câbles, collisions et épaisseurs de parois.
+- **Script isolé créé :** [audit_a24_integration_complete.py](audit_a24_integration_complete.py), [workflow A24](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/workflows/kimia-v7-a24-integration.yml). Référence A22/A3/V6 **inchangée**.
+- **Contrôles prévus :** coque + caisson + socle, CE70PR, 2 × ND65-PR, ESP 64×28×13, XVF Ø100,5 avec hypothèses de fiche 33×8×20, Waveshare Ø55 profondeur 8,2, BME280 13,5×10,5×19, grilles/pieds, nombre de vis, joints, accès et parois nominales. Distinction expresse entre dimension réelle mesurée, modèle simplifié, hypothèse et composant non modélisé.
+- **Blocages déjà documentés avant exécution :** HP/caisson 0,15 mm ; PCD du HP incohérent avec 55×55 ; PR 166,5 mm³ de superposition chacun ; 2 vis coque et 4 vis caisson manquantes ; pas de supports finaux ESP, BME, XVF ni joints. **Un programme qui finit sans erreur ne signifiera pas que l'assemblage physique passe.**
+- **Résultats de la CI et rapport :** en attente à cette entrée du journal ; compléter à la fin, y compris si échec du script.
+- **Prise arrière :** choix toujours différé.
