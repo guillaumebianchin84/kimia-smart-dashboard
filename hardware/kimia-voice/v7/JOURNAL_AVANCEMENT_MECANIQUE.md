@@ -207,3 +207,8 @@
 - Joint plat candidat : contour des bossages extérieurs, largeur 1,4 mm, retrait 0,15 mm, aire 638,4295 mm², couverture des deux portées 100 % dans le modèle, intersection vis 0 mm² ; gabarit exporté. À tester en compression/étanchéité physique. Aucun usinage de gorge ni changement A26.
 - Restent à qualifier les recouvrements socle/caisson 36,64048 mm³, coque/écran proxy 462,32802 mm³, socle/HP proxy 1121,3915 mm³ et PR/caisson 166,50441 mm³ chacun ; ne pas assimiler sans contrôle à des contacts acceptables. Impression non libérée.
 - Vues éclatées réelles des 3 STL A26 avec compléments, générateur [generer_vues_eclatees_a27.py](generer_vues_eclatees_a27.py), [CI 49147968563](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49147968563), publication prévue dans preview_a27_vue_eclatee/ (avant, arrière, dessous et STL de visualisation). Au moment de cette entrée, CI vues en attente ; aucun modèle A26 modifié.
+
+
+## A27 — correction du rendu éclaté
+
+- CI 49147968563 : ÉCHEC, chemin source A22 résiduel dans le générateur. Correction commit 50e79e8fce3fc0b220c99f38db9c53f128147f73 : source preview_a26_consolidation_FIXATIONS et sortie preview_a27_vue_eclatee. Aucun STL ni STEP de conception modifié. Nouveau rendu déclenché, résultat à vérifier.
