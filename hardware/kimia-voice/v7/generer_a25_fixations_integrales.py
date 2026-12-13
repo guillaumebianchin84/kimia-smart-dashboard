@@ -23,7 +23,7 @@ from shapely.geometry import Point, LineString
 import etude_a22_allonger_arriere_esp as a22
 
 a1,a19,a3,v6=a22.a1,a22.a19,a22.a3,a22.v6
-OUT=Path(__file__).parent/"etude_a25_fixations_integrales"
+OUT=Path(__file__).parent/"preview_a25_fixations_XVF_plan_seeed"
 OUT.mkdir(exist_ok=True)
 def V(a): return a.val().Volume()
 def hit(a,b): return round(V(a.intersect(b)),3)
@@ -397,6 +397,21 @@ def run():
       "Passage des outils et montage électrique complet non encore testés"]
     report["statut_final"]="A25_PREVISUALISATION_FIXATIONS_ET_ECHECS_NON_IMPRIMABLE"
     (OUT/"AUDIT_A25.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+    (OUT/"README.md").write_text(
+      "# KIMIA A25 — fixation XVF et autres modules, PROTOTYPE\n\n"
+      "**Non prêt à imprimer.** Vérifier l'audit JSON et les échecs.\n\n"
+      "Fixations 3 × M2 XVF et 4 orifices micro cotées sur le [plan Seeed]"
+      "(https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/"
+      "respeaker_xvf3800_2d_mechanical_drawing.pdf).\n"
+      "Le modèle **01_A25_COQUE_3_COLONNETTES_XVF_ROT0_ETUDE**"
+      " est la variante d'orientation 0° (USB en bas dans la vue fabricant),"
+      " et inclut les 6 vis coque/socle de l'essai.\n\n"
+      "Les autres pièces comprennent le socle, le caisson, l'écran,"
+      " le berceau ESP et la platine BME, certains encore non intégrables.\n"
+      "La carte XVF doit encore être montée avec sa vraie nappe"
+      " et son orientation validée avant impression.\n",
+      encoding="utf-8"
+    )
     print("A25_FINAL",json.dumps({
        "final_status":report["statut_final"],"validite":report["CA0_validite"],
        "screws_coque":report["fixations"]["coque_socle"]["vis_existantes"]+report["fixations"]["coque_socle"]["vis_laterales_ajoutees"],
