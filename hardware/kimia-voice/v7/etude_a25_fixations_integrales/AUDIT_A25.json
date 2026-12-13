@@ -200,7 +200,7 @@
           "support_contact_mm3": 198.886,
           "piece_valide": true,
           "collision_coque_new_mm3": 0.0,
-          "percement_air_preexistant_mm3": 9.29,
+          "percement_air_preexistant_mm3": 1.592,
           "success": true
         },
         {
@@ -212,7 +212,7 @@
           "support_contact_mm3": 198.873,
           "piece_valide": true,
           "collision_coque_new_mm3": 0.0,
-          "percement_air_preexistant_mm3": 9.291,
+          "percement_air_preexistant_mm3": 1.593,
           "success": true
         },
         {
@@ -224,7 +224,7 @@
           "support_contact_mm3": 198.611,
           "piece_valide": true,
           "collision_coque_new_mm3": 0.0,
-          "percement_air_preexistant_mm3": 9.291,
+          "percement_air_preexistant_mm3": 1.592,
           "success": true
         },
         {
@@ -236,7 +236,7 @@
           "support_contact_mm3": 198.608,
           "piece_valide": true,
           "collision_coque_new_mm3": 0.0,
-          "percement_air_preexistant_mm3": 9.291,
+          "percement_air_preexistant_mm3": 1.593,
           "success": true
         },
         {
@@ -248,7 +248,7 @@
           "support_contact_mm3": 198.878,
           "piece_valide": true,
           "collision_coque_new_mm3": 0.0,
-          "percement_air_preexistant_mm3": 9.291,
+          "percement_air_preexistant_mm3": 1.592,
           "success": true
         },
         {
@@ -260,7 +260,7 @@
           "support_contact_mm3": 198.873,
           "piece_valide": true,
           "collision_coque_new_mm3": 0.0,
-          "percement_air_preexistant_mm3": 9.291,
+          "percement_air_preexistant_mm3": 1.593,
           "success": true
         },
         {
@@ -272,7 +272,7 @@
           "support_contact_mm3": 198.619,
           "piece_valide": true,
           "collision_coque_new_mm3": 0.0,
-          "percement_air_preexistant_mm3": 9.29,
+          "percement_air_preexistant_mm3": 1.592,
           "success": true
         },
         {
@@ -284,7 +284,7 @@
           "support_contact_mm3": 198.608,
           "piece_valide": true,
           "collision_coque_new_mm3": 0.0,
-          "percement_air_preexistant_mm3": 9.291,
+          "percement_air_preexistant_mm3": 1.593,
           "success": true
         }
       ],
@@ -634,7 +634,9 @@
     "coque": true,
     "base": true,
     "caisson": false,
-    "volume_caisson_solid_mm3": 161799.18,
+    "caisson_OCC_valid": false,
+    "caisson_solid_count": 1,
+    "volume_caisson_solid_mm3": 161860.77,
     "conflit_caisson_coque_mm3": 0.0,
     "HP_caisson_mm3": 0.0,
     "HP_caisson_jeu_mm": 0.15,
