@@ -193,6 +193,6 @@ def run():
     }
     (OUT/'AUDIT_A15.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
     print('A15_SUMMARY',json.dumps({'selected':best,'volume':next(
-        r['air_net_estime_ml'] for r in evaluations if r['nom']==best),
-        'pcb_clear':next(r['pcb_pass'] for r in evaluations if r['nom']==best)},ensure_ascii=False),flush=True)
+        r['air_net_estime_ml'] for r in evaluations if r['nom']==best['name']),
+        'pcb_clear':next(r['pcb_pass'] for r in evaluations if r['nom']==best['name'])},ensure_ascii=False),flush=True)
 if __name__=='__main__':run()
