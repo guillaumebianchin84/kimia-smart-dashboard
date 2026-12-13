@@ -147,3 +147,14 @@
 - **BME280** : platine séparée conçue mais pas encore implantée/ventilée ; **NON fixé**.
 - **Caisson** : une vérification d'intégrité OCC après plusieurs opérations d'audit avait échoué dans le premier essai malgré des contrôles individuels OK. Une copie géométrique est maintenant préservée avant tests supplémentaires : ne pas considérer la pièce validée avant vérification du STEP réimporté.
 - **Publication des STL/STEP** : après un conflit de commits concurrents, le générateur et sa CI publient une variante **dans un dossier distinct** `preview_a25_fixations_XVF_plan_seeed`. Statut de cette nouvelle publication à compléter après le run.
+
+
+## 13 décembre 2026 — A26 CONSOLIDATION sur A22 +2mm (nouveau générateur)
+
+- **Décision utilisateur :** conserver A22 +2mm à l'arrière, silhouette / façade / grille / positions HP et PR inchangées. Corriger l'intégration et les fixations, ne pas introduire de nouveau connecteur d'alimentation.
+- **Script :** [`generer_a26_consolidation.py`](generer_a26_consolidation.py). [CI A26](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/workflows/kimia-v7-a26-consolidation.yml). **Sorties séparées** `preview_a26_consolidation_FIXATIONS` ; A22, A25, V6 et les sources A3 inchangées.
+- **Modifications prévues et exécutables :** 6 vis coque/socle (2 latérales X±55/Y−10), 4 pilotages caisson/socle, perçages HP relevés 55×55, 8 bossages PR 46×46 avec avant-trous borgnes, 3 colonnettes XVF suivant plan Seeed et 4 trous micros provisoires, support Waveshare aux entraxes mesurés, rainure périphérique + tenon complémentaire sans agrandissement.
+- **Corrections vs A25 :** le mauvais `copy()` OCC, qui donnait un caisson STEP invalide malgré le solide original encore valide, est supprimé ; les **STEP sont réimportés** et contrôlés. Le berceau ESP de grande hauteur qui croisait le caisson sur 2 407,664 mm³ est abandonné : balayage de petits arrêts de carte hors coque/caisson. Recherche de boîtiers BME tournés à proximité du pourtour pour ne pas conclure depuis seulement 24 positions.
+- **XVF prioritaire :** tester 12 rotations des trois vis et quatre microphones + deux signes possibles de l'emprise de nappe **33×8×20 mm** décalée de 18 mm du centre ; mesurer toutes les superpositions avec le caisson, la coque et l'ESP. La géométrie du dessin fabricant n'est pas une confirmation du sens de la nappe de la carte reçue.
+- **État à la création : calcul A26 en cours.** La réussite de CI est une réussite de calcul, pas un certificat d'impression. Remplir ici les résultats (éventuels échecs) après l'exécution.
+- **Bloquants non supprimés par des promesses :** HP/caisson 0,15 mm avant modification physique de son vrai panier, le profil axial Ø69 n'est pas coté ; passage câble et joint caisson/HP/PR, démontage électronique, fixation définitive ESP/BME, pression des joints, tests FDM et microphones.
