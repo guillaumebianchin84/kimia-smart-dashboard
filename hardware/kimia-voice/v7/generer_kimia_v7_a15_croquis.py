@@ -94,9 +94,10 @@ def build(opt):
     air=air.cut(socket_guard)
     chamber=chamber.cut(socket_cut)
 
-    # Re-cut all proposed cavity, but unlike A14 preserve wall material
-    # outside air via original solid: the air model is a nominal air envelope.
-    # This prototype has no chamber sealing guarantee.
+    # Carve the proposed air from the actual chamber solid, rather than
+    # counting a virtual air volume hidden inside plastic. The air envelope
+    # has been excluded from both rear and socket safety zones.
+    chamber=chamber.cut(air).cut(slot).cut(socket_cut)
     return chamber,air,slot
 
 def run():
@@ -136,6 +137,9 @@ def run():
             'caisson/ecran':volume(ch.intersect(screen)),
             'caisson/support_ecran':volume(ch.intersect(screen_support)),
         }
+        # A check for false volume accounting: theoretical air should not
+        # intersect the chamber solid after all boolean operations.
+        nominal_air_solid_overlap=volume(air.intersect(ch))
         net=(volume(air)-volume(air.intersect(occupied)))/1000.
         row={
             'nom':opt['name'],'toit_central_z_mm':opt['roof_z'],
@@ -151,6 +155,7 @@ def run():
                 label:round(max(0.,intersections[label]-inherited[label]),3)
                 for label in ('caisson/HP','caisson/PR_gauche','caisson/PR_droit',
                               'caisson/XVF_connecteur')},
+            'air_volume_inside_solid_mm3':round(nominal_air_solid_overlap,3),
             'pcb_pass':all(v<.05 for v in pcb_hits.values()),
             'print_ready':False,
         }
