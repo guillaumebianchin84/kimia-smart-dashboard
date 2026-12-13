@@ -14,8 +14,8 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE / "preview_a22_allonge_arriere"
-OUT = HERE / "preview_a22_vue_eclatee"
+SRC = HERE / "preview_a26_consolidation_FIXATIONS"
+OUT = HERE / "preview_a27_vue_eclatee"
 OUT.mkdir(exist_ok=True)
 PARTS = [
     ("complements/05_A26_COQUE_SUPPORT_ESP_SUSPENDU_ESSAI.stl", "1. Coque extérieure", 120.0, "#e6e9ed"),
