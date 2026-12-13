@@ -1,0 +1,53 @@
+name: KIMIA V7 - audit integration A3 et fixations reelles
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - '.github/workflows/kimia-v7-a3-audit-integration.yml'
+      - 'hardware/kimia-voice/v7/audit_integration_a3_r1.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/kimia-voice-v7-acoustique
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer la CAO
+        run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Auditer la vraie A3 et les cotes physiques
+        run: python hardware/kimia-voice/v7/audit_integration_a3_r1.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A3-ETUDE-INTEGRATION-R1
+          path: hardware/kimia-voice/v7/audit_a3_integration_r1/
+          if-no-files-found: warn
+      - name: Publier le rapport et assemblage de reference
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import pathlib,shutil
+          p=pathlib.Path('hardware/kimia-voice/v7')
+          src=p/'audit_a3_integration_r1'
+          dst=p/'audit_a3_integration_publie'
+          dst.mkdir(exist_ok=True)
+          for name in ['AUDIT_INTEGRATION_A3_R1.json',
+                       'RAPPORT_CONTROLE_A3_R1.md',
+                       '00_A3_ASSEMBLAGE_GABARITS_R1.stl']:
+              shutil.copy2(src/name,dst/name)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/audit_a3_integration_publie/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(v7): publier le contrôle de passage mécanique source A3"
+          git fetch origin feature/kimia-voice-v7-acoustique
+          git rebase origin/feature/kimia-voice-v7-acoustique
+          git push origin HEAD:feature/kimia-voice-v7-acoustique
