@@ -313,8 +313,10 @@ def run():
         p=v6.PROFILE
         r_outer=p.buffer(-2.1)
         r_inner=p.buffer(-3.45)
-        ring=r_outer.difference(r_inner)
-        groove=a1.solid(ring,3.55,1.55)
+        # v6.solid_from_profile ignores interior holes in Shapely Polygon.
+        # Build the annulus as solid boolean difference, never as polygon.
+        groove=a1.solid(r_outer,3.55,1.55).cut(
+            a1.solid(r_inner,3.45,1.75))
         # Cut ring, taking care not to remove screw seats under countersinks
         for x,y in a1.SCREWS:
             groove=groove.cut(zc(4.8,2.,x,y,3.2))
