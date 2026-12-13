@@ -187,8 +187,9 @@ def run():
                 face=sign*a1.PR_X
                 start=face-5.8 if sign==1 else face
                 support=xc(4.25,5.8,start,fy,fz)
-                borestart=face-5.25 if sign==1 else face
-                bore=xc(1.3,5.25,borestart,fy,fz)
+                borestart=face-3.8 if sign==1 else face
+                # Blind bore: keep at least 2.0mm behind the 5.8mm pad.
+                bore=xc(1.3,3.8,borestart,fy,fz)
                 try:
                     pad_contact=hit(ca,support)
                     trial=ca.union(support).cut(bore)
@@ -201,6 +202,7 @@ def run():
                     pr_results.append(row)
                 except Exception as e:
                     pr_results.append(dict(sign=sign,centre_YZ=[fy,fz],success=False,error=str(e)))
+    print("A25_CA_BEFORE_XVF",json.dumps({"valid":valid(ca),"OCC_valid":bool(ca.val().isValid()),"solids":len(ca.solids().vals())}),flush=True)
     report["fixations"]["PR_2x4"]={
        "vis_demandees":8,"bossages_candidates":sum(r.get("success",False) for r in pr_results),
        "perçages_mesures_YZ_mm":[46,46],"resultats":pr_results,
@@ -218,7 +220,7 @@ def run():
     xvfs=[]
     # Five connector scenarios from A24; only first was clear of caisson.
     for angle in (0.,30.,60.,90.,120.,150.,180.,210.,240.,270.,300.,330.):
-        testing=shell0
+        testing=sh
         holes=[]
         t=math.radians(angle)
         for x,y in holes_local:
@@ -344,6 +346,8 @@ def run():
         artifacts[name]=export(obj,name)
     report["CA0_validite"]={
        "coque":valid(sh),"base":valid(ba),"caisson":valid(ca),
+       "caisson_OCC_valid":bool(ca.val().isValid()),
+       "caisson_solid_count":len(ca.solids().vals()),
        "volume_caisson_solid_mm3":round(V(ca),2),
        "conflit_caisson_coque_mm3":hit(ca,sh),
        "HP_caisson_mm3":hit(hp,ca),
