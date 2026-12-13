@@ -107,3 +107,18 @@
 - **Blocages déjà documentés avant exécution :** HP/caisson 0,15 mm ; PCD du HP incohérent avec 55×55 ; PR 166,5 mm³ de superposition chacun ; 2 vis coque et 4 vis caisson manquantes ; pas de supports finaux ESP, BME, XVF ni joints. **Un programme qui finit sans erreur ne signifiera pas que l'assemblage physique passe.**
 - **Résultats de la CI et rapport :** en attente à cette entrée du journal ; compléter à la fin, y compris si échec du script.
 - **Prise arrière :** choix toujours différé.
+
+
+## 13 décembre 2026 — A24 VALIDÉ COMME AUDIT, A25 EN COURS DE GÉNÉRATION
+
+### A24 : résultats contrôlés
+- Exécution du calcul A24 **réussie** : [GitHub Actions 49141550560](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49141550560), [rapport](audit_a24_integration_complete/RAPPORT_A24_INTEGRATION.md) et [JSON](audit_a24_integration_complete/AUDIT_INTEGRATION_A24.json).
+- **VERDICT A24 : REFUS D'IMPRESSION**, malgré succès d'exécution. Jeux gabarits ESP/coque **0,850 mm**, ESP/caisson **0,650 mm**, HP/caisson **0,150 mm** ; HP/socle proxy **1121,391 mm³** ; PR/caisson **166,504 mm³ par PR** (portée de bride non qualifiée) ; trous HP en écart radial **0,609 mm** par rapport aux entraxes mesurés 55×55 ; 0 BME libre sur 24 boîtes grossièrement échantillonnées.
+- XVF : prise branchée 33×8×20 ; hypothèse centrale devant à 0 mm³ d'interférence, quatre autres orientations donnent **772 à 990 mm³** de recouvrement caisson. Aucun scénario ne détermine l'orientation réelle du module.
+
+### A25 : premières fixations CAO (non validées)
+- **Fichier générateur :** [generer_a25_fixations_integrales.py](generer_a25_fixations_integrales.py), [CI A25](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/workflows/kimia-v7-a25-fixations.yml).
+- Prototypes prévus : 2 vis latérales supplémentaires coque/socle (6 au total) ; 4 ancrages aveugles caisson/socle ; 4 perçages HP corrigés sur 55×55 ; 8 bossages pilotes pour 2 PR avec trous 46×46 ; 3 colonnettes XVF Ø2 M2 sur triangle 62/62/42 avec 12 angles d'orientation ; 3 supports écran M2 sur 29,5/38,5 ; berceau ESP séparé ; platine BME séparée ; rainure en bordure de socle. Le script essaie de générer les géométries et inscrit les conflits.
+- **Statut à cette entrée : A25 lancé, résultat non encore contrôlé.** A22 reste référence. Toute pièce A25 qui ne peut être placée sans collision doit être enregistrée ÉCHEC/NON FIXÉ, pas déclarée prête.
+- **Point XVF critique :** le PDF mécanique public Seeed 2D (https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_2d_mechanical_drawing.pdf) semble montrer **quatre trous à entraxes 66×66**, contrairement aux **trois trous mesurés 62/62/42** sur le module de Guillaume. Le PDF ne doit pas écraser le relevé physique ; identifier la variante exacte du PCB avant de figer les trous XY, la rotation du connecteur et les 4 ports microphones.
+- **Prise d'alimentation arrière : REPORTÉE**, aucune empreinte figée.
