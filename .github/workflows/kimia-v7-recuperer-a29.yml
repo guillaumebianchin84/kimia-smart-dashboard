@@ -1,0 +1,40 @@
+name: KIMIA - recuperer preuves A28 A29
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths: ['.github/workflows/kimia-v7-recuperer-a29.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: KIMIA-A28-MONTAGE
+          run-id: 49148817958
+          github-token: ${{ github.token }}
+          path: hardware/kimia-voice/v7/audit_a28_montage/
+      - uses: actions/download-artifact@v4
+        with:
+          name: KIMIA-A29-MONTAGE
+          run-id: 49149586930
+          github-token: ${{ github.token }}
+          path: hardware/kimia-voice/v7/audit_a29_montage/
+      - name: Publier fichiers calcules sans toucher au journal
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/audit_a28_montage/ hardware/kimia-voice/v7/audit_a29_montage/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(v7): recuperer artefacts A28 et A29 calcules"
+          for i in 1 2 3; do
+            git fetch origin feature/kimia-voice-v7-acoustique
+            git rebase origin/feature/kimia-voice-v7-acoustique
+            if git push origin HEAD:feature/kimia-voice-v7-acoustique; then exit 0; fi
+          done
+          exit 1
