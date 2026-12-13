@@ -20,6 +20,15 @@ ESP_HEIGHT = 13.0       # hauteur jusqu'aux pins; cable exclu
 ESP_SUPPORT_T = 2.0     # HYPOTHESE support/jeu: pas une mesure
 XVF_UNDERSIDE = 20.0    # mesure PCB XVF -> bout connecteur fiche branchee
 XVF_CONNECTOR_XY = None # PAS DE COORDONNEES MESUREES: aucun faux test de collision
+# Analyse de sensibilite SEULEMENT: projection XY supposee de la fiche et de
+# sa sortie de cable. Ces dimensions/positions ne viennent PAS des mesures.
+CONNECTOR_SCENARIOS = {
+    'hypothese_connecteur_vers_avant_y_moins_25': (0., -25., 20., 20.),
+    'hypothese_connecteur_central_y_0': (0., 0., 20., 20.),
+    'hypothese_connecteur_vers_arriere_y_plus_25': (0., 25., 20., 20.),
+}
+CONNECTOR_MARGIN_XY = 3.0  # garde theorique suppl. autour fiche
+
 
 # Cotes du generateur A1/A3 (repere en mm).
 SHELF_TOP = a1.LOW_TOP
@@ -36,6 +45,14 @@ def block(x, y, orientation):
               else (ESP_LENGTH, ESP_WIDTH))
     return (cq.Workplane('XY').box(sx, sy, ESP_HEIGHT)
             .translate((x,y,(BOARD_BOTTOM+BOARD_TOP)/2)))
+
+def connector_xy_overlap(x, y, orientation, scenario):
+    """Collision de projections XY, uniquement si les volumes Z se recouvrent."""
+    cx,cy,cw,ch = scenario
+    bx,by = ((ESP_WIDTH,ESP_LENGTH) if orientation == 'longitudinal_y'
+             else (ESP_LENGTH,ESP_WIDTH))
+    return (abs(x-cx) < (bx+cw)/2 + CONNECTOR_MARGIN_XY and
+            abs(y-cy) < (by+ch)/2 + CONNECTOR_MARGIN_XY)
 
 def evaluate():
     # Coque/caisson physiques CAO; on ne touche ni aux générateurs ni aux STL.
@@ -57,6 +74,18 @@ def evaluate():
                         'chamber_intersection_mm3':round(hit_chamber,3),
                         'connector_xy_status':'NON VERIFIE',
                     })
+    # Les scénarios ne fournissent aucune preuve de la position réelle
+    # de la fiche : ils délimitent les mesures nécessaires.
+    sensitivity={}
+    for name,scenario in CONNECTOR_SCENARIOS.items():
+        viable=[c for c in candidates if not connector_xy_overlap(
+            *c['centre_xy_mm'],c['orientation'],scenario)]
+        sensitivity[name]={
+            'connector_proxy_xy_mm':list(scenario),
+            'margin_each_side_mm':CONNECTOR_MARGIN_XY,
+            'viable_positions_if_proxy_true':len(viable),
+            'viable_centres_xy_mm':[c['centre_xy_mm'] for c in viable],
+        }
     report = {
         'scope':'A4 ESP32 nu; coque V7 A3 sans modification',
         'dimensions_exterieures_mm':[132.135,133.857,117.0],
@@ -69,6 +98,7 @@ def evaluate():
         'z_overlap_if_same_xy_mm':round(max(0,min(BOARD_TOP,XVF_PCB_BOTTOM)-max(BOARD_BOTTOM,XVF_CONNECTOR_BOTTOM)),3),
         'xvf_connector_xy_not_measured':True,
         'candidates_clear_shell_and_chamber':candidates,
+        'connector_sensitivity_NOT_MEASURED':sensitivity,
         'status':'GEOMETRIC_SCREENING_ONLY_NOT_PRINT_VALIDATED',
         'pending':[
             'position XY et largeur du connecteur XVF le plus bas, prise branchee',
@@ -84,6 +114,9 @@ def evaluate():
     print(json.dumps({k:v for k,v in report.items() if k != 'candidates_clear_shell_and_chamber'},
                      indent=2,ensure_ascii=False))
     print('POSITIONS CANDIDATES (SANS TEST CONNECTEUR XVF):',len(candidates))
+    for label,info in sensitivity.items():
+        print('SCENARIO',label,':',info['viable_positions_if_proxy_true'],
+              'positions restantes', info['viable_centres_xy_mm'])
     print('Sortie:',out)
     return report
 
