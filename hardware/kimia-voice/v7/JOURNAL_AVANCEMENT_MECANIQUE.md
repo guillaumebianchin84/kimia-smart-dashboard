@@ -252,3 +252,10 @@
 
 - Script [auditer_a30_ordre_montage.py](auditer_a30_ordre_montage.py), commit dc8fd2d1ebe3dfa883124b1c65ca42d617397366. Ordre : XVF (insertion par dessous), ESP, écran depuis façade et support, caisson A29 avec 2 PR montés, socle A29 puis HP/vis dessous. Contrôle trajectoires échantillonnées de chaque composant et du caisson en présence des autres, interface joint, ouverture HP et gabarits d'après relevés réels. Pas de nouvelle optimisation acoustique. Tests géométriques limités aux gabarits réellement disponibles ; le Ø maximal HP seul ne décrit pas son profil axial, et le disque XVF maximal avec prises n'est qu'un test conservateur.
 - Workflow A30 commit 1b10d25be348ed1b93721489870b6e24fa7a846c ; publie rapport et mesures sans éditer le journal pour éviter les conflits antérieurs. Calcul non encore vérifié, aucune géométrie A26/A29 écrasée ; aucune déclaration d'imprimabilité.
+
+
+## A31 — ESP32 parallèle au XVF, étude indépendante uniquement
+
+- Demande Guillaume : étudier ESP à plat, PCB parallèles, sans abandonner A29 ni ses fixations. Dimensions extérieures maximales figées 132,14 × 135,86 × 117 mm. A29 et A30 intacts.
+- A30 publié : caisson nu et socle A29 passent aux positions testées ; XVF PCB nu passe, enveloppe périphérique extrême non ; trajectoire ESP vertical 69,14389 mm³ d'intersection, PR équipés 79,77696 chacun contre coque, écran depuis façade 269,12001 (gabarit), support écran 0,72203. Joint A27 sur A29 couvert à 100 % des deux côtés. Aucun montage complet libéré.
+- Script [etudier_a31_esp_horizontal.py](etudier_a31_esp_horizontal.py), commit d51b88cfd171b28ff298a6364126e52e53746784 : ESP mesuré 64×28×13, réserve 70×34×15 ; scan XY par pas 3 mm et orientations 15°, trois hauteurs, deux hypothèses de connecteur et marge 5 mm. Compare caisson A29 et coque A26 avec/sans clips verticaux existants (lecture seule), quantifie éventuel conflit de toit et contrôle CAO des finalistes. Aucun STEP modifié, aucun nouveau support fabriqué. Résultat à vérifier avant toute décision.
