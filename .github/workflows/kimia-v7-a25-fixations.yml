@@ -1,0 +1,45 @@
+name: KIMIA A25 - fixations intégrales et XVF
+on:
+  push:
+    branches:
+      - feature/kimia-voice-v7-acoustique
+    paths:
+      - '.github/workflows/kimia-v7-a25-fixations.yml'
+      - 'hardware/kimia-voice/v7/generer_a25_fixations_integrales.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit-a25:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/kimia-voice-v7-acoustique
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer la CAO
+        run: python -m pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Générer les fixations A25 (avec XVF prioritaire)
+        run: python hardware/kimia-voice/v7/generer_a25_fixations_integrales.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A25-FIXATIONS-PROTOTYPES-NON-IMPRIMABLES
+          path: hardware/kimia-voice/v7/etude_a25_fixations_integrales/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Publier le rapport et les STEP d'étude
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/etude_a25_fixations_integrales/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(v7): publier A25 fixations et audit des collisions"
+          git fetch origin feature/kimia-voice-v7-acoustique
+          git rebase origin/feature/kimia-voice-v7-acoustique
+          git push origin HEAD:feature/kimia-voice-v7-acoustique
