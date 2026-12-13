@@ -219,3 +219,10 @@
 - CI 49148203008 SUCCESS : les PNG avant/arrière/dessous et le STL de visualisation des 3 pièces A26 avec compléments sont publiés dans [preview_a27_vue_eclatee](preview_a27_vue_eclatee/README.md). Ce STL éclaté n'est pas à imprimer.
 - Lecture détaillée de AUDIT_A27 : jeu HP proxy / chacun des PR proxy **0,0665 mm** ; HP proxy / caisson **0,15 mm** ; ESP nu / coque 0,5 mm et / caisson 0,65 mm ; prise XVF à 90° sans intersection pour les deux hypothèses de position, avec jeu caisson 2,8 mm et coque 3 mm. Les hypothèses HP Ø69 / aimant Ø59 entraînent des recouvrements variables avec le caisson et un recouvrement socle dans les 4 variantes ; le profil axial mesuré est nécessaire. Le BME bas profil reste hypothétique et son support touche le proxy HP sans intersection volumique. Les recouvrements écran/coque, socle/caisson et PR/caisson restent à qualifier. Les jeux très faibles ne sont pas acceptés comme marge d'impression ou de débattement.
 - **VERDICT : NON LIBÉRÉ POUR IMPRESSION DÉFINITIVE**. Aucune validation slicer, trajet d'insertion, câble réel, serrage, excursion membranes ou étanchéité physique complète. Priorité : distinguer contacts d'appui des collisions, régler HP et PR avec géométrie réelle, vérifier montage/démontage et épaisseurs ; conserver A22+2.
+
+
+## A28 — six vis coque/socle, démontabilité et correction lèvre
+
+- Conserver A22+2/A26 et les vues A27. Bossages coque d'origine 12 mm ; dégagement des vis arrière du caisson jusqu'à Z=19,5 mm ; A27 coque/caisson sans intersection, mais jeu minimal 0,05 mm.
+- Nouveau script [auditer_a28_montage.py](auditer_a28_montage.py), commit dc6db6361afb03a4a2c68b107915c7919328571a : contrôle indépendant des six axes, têtes/outil hypothétiques, bossages et marge 0,3 mm ; descente verticale discrète du caisson devant support écran ; essais de dégagement local de lèvre du socle aux quatre bossages caisson en conservant la portée du joint et la silhouette.
+- **Calcul non encore vérifié**, aucune modification des fichiers A26. Toute correction candidate est exportée séparément. HP/PR réels, câble, écran, maintien BME/ESP, tolérances, étanchéité et impression restent à qualifier.
