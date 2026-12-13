@@ -280,3 +280,16 @@ Ne pas fusionner automatiquement la branche ; les STL de prévisualisation ne co
 
 **Décision provisoire :** chercher d'abord l'ESP nu à plat au-dessus de la tablette centrale avec sa grande longueur dans l'axe Y, et décaler si nécessaire hors de la zone exacte de la nappe XVF. Conserver intégralement les dimensions extérieures et le dessin A3 ; ne pas changer de volume acoustique tant que la recherche n'a pas été menée.
 
+
+### 10.10 Résultat d'exécution effective du contrôle ESP32 A4 — 13 décembre 2026
+
+**Exécution réussie** dans GitHub Actions : [run #49121360513](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49121360513). Le rapport JSON complet est publié dans l'artefact `KIMIA-V7-A4-ESP32-CHECK` (ID 16679251547).
+
+**Résultat du balayage : 36 positions candidates**, dans l'enveloppe simplifiée **64 × 28 × 13 mm** avec support supposé **2 mm**, sans intersection volumique avec la **coque A3** ou le **caisson A1/A2**. Toutes les positions validées par ces seuls critères ont la longueur **64 mm alignée suivant Y (avant-arrière)**, et leurs centres sont :
+- X = **−5, 0 ou +5 mm** ;
+- Y = **−30, −25, −20, −15, −10, −5, 0, +5, +10, +15, +20 ou +25 mm**.
+- Aucune position avec les 64 mm orientés suivant X n'a satisfait le criblage grossier dans la grille testée.
+- Position centrale de travail **(X0,Y0)** : **candidate seulement**, car l'empreinte XY de la nappe et de la fiche du XVF n'est pas renseignée.
+
+**Avertissement :** zéro intersection coque/caisson ≠ zéro intersection avec les véritables prises XVF/ESP, leurs câbles, les fixations, les joints, ni preuve de passage lors de l'insertion. Le connecteur branché XVF descend **20 mm** depuis son PCB : si même emprise XY, la carte au-dessus du toit du caisson chevauche ce connecteur en Z. Il faut relever l'implantation XY (prise + nappe branchée) et construire ensuite **une fixation réelle démontable**, testée avec espace de travail. Ne pas générer d'impression finale sur ce seul résultat.
+
