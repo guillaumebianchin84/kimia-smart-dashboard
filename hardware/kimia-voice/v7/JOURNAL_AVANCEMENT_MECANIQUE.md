@@ -212,3 +212,10 @@
 ## A27 — correction du rendu éclaté
 
 - CI 49147968563 : ÉCHEC, chemin source A22 résiduel dans le générateur. Correction commit 50e79e8fce3fc0b220c99f38db9c53f128147f73 : source preview_a26_consolidation_FIXATIONS et sortie preview_a27_vue_eclatee. Aucun STL ni STEP de conception modifié. Nouveau rendu déclenché, résultat à vérifier.
+
+
+## A27 — vues éclatées publiées et critères avant impression
+
+- CI 49148203008 SUCCESS : les PNG avant/arrière/dessous et le STL de visualisation des 3 pièces A26 avec compléments sont publiés dans [preview_a27_vue_eclatee](preview_a27_vue_eclatee/README.md). Ce STL éclaté n'est pas à imprimer.
+- Lecture détaillée de AUDIT_A27 : jeu HP proxy / chacun des PR proxy **0,0665 mm** ; HP proxy / caisson **0,15 mm** ; ESP nu / coque 0,5 mm et / caisson 0,65 mm ; prise XVF à 90° sans intersection pour les deux hypothèses de position, avec jeu caisson 2,8 mm et coque 3 mm. Les hypothèses HP Ø69 / aimant Ø59 entraînent des recouvrements variables avec le caisson et un recouvrement socle dans les 4 variantes ; le profil axial mesuré est nécessaire. Le BME bas profil reste hypothétique et son support touche le proxy HP sans intersection volumique. Les recouvrements écran/coque, socle/caisson et PR/caisson restent à qualifier. Les jeux très faibles ne sont pas acceptés comme marge d'impression ou de débattement.
+- **VERDICT : NON LIBÉRÉ POUR IMPRESSION DÉFINITIVE**. Aucune validation slicer, trajet d'insertion, câble réel, serrage, excursion membranes ou étanchéité physique complète. Priorité : distinguer contacts d'appui des collisions, régler HP et PR avec géométrie réelle, vérifier montage/démontage et épaisseurs ; conserver A22+2.
