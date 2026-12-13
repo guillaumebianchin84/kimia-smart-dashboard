@@ -226,3 +226,10 @@
 - Conserver A22+2/A26 et les vues A27. Bossages coque d'origine 12 mm ; dégagement des vis arrière du caisson jusqu'à Z=19,5 mm ; A27 coque/caisson sans intersection, mais jeu minimal 0,05 mm.
 - Nouveau script [auditer_a28_montage.py](auditer_a28_montage.py), commit dc6db6361afb03a4a2c68b107915c7919328571a : contrôle indépendant des six axes, têtes/outil hypothétiques, bossages et marge 0,3 mm ; descente verticale discrète du caisson devant support écran ; essais de dégagement local de lèvre du socle aux quatre bossages caisson en conservant la portée du joint et la silhouette.
 - **Calcul non encore vérifié**, aucune modification des fichiers A26. Toute correction candidate est exportée séparément. HP/PR réels, câble, écran, maintien BME/ESP, tolérances, étanchéité et impression restent à qualifier.
+
+
+## A29 — correction ciblée de la démontabilité (étude)
+
+- Guillaume a donné les dimensions ; responsabilité intégration et vérification CAO à notre charge. Conserver l'extérieur A22+2, composants et fixes A26, ne pas demander de nouvelles cotes déjà disponibles.
+- Script [etudier_a29_montage.py](etudier_a29_montage.py), commit a5343139b8b4bf57574232d978ea65912d119a9c : contrôle de la descente du caisson, correction uniquement si collision, canaux arrière ou six axes avec marges 0,5/0,8 mm et renfort local côté air nominal 3,2 mm ; rejet si nouvelle collision avec gabarits ; correction de la lèvre du socle ; exports séparés. Contrôle du joint, des épaisseurs, du montage complet et du volume net nécessaire avant impression.
+- Calcul A29 non encore vérifié, aucune géométrie A26 écrasée ; ne pas annoncer un résultat de montage avant réception du rapport.
