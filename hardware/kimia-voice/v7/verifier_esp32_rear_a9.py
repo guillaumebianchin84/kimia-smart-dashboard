@@ -33,13 +33,18 @@ def run():
                     if z-dims[2]/2<5 or z+dims[2]/2>103:
                         continue
                     board=a1.B(x,y,z,*dims).val()
-                    hits={k:round(board.intersect(shape).Volume(),2)
-                          for k,shape in pieces.items()}
-                    without_chamber={k:v for k,v in hits.items() if k!='caisson_A3'}
-                    if not any(v>.05 for v in without_chamber.values()):
-                        mechanical.append({'xyz':[x,y,z],'chamber_overlap_mm3':hits['caisson_A3']})
-                        if hits['caisson_A3']<=.05:
-                            matches.append([x,y,z])
+                    # Fast reject: only inspect chamber after all other
+                    # components (particularly CE70PR) have been cleared.
+                    collides=False
+                    for typ,shape in pieces.items():
+                        if typ=='caisson_A3':continue
+                        if board.intersect(shape).Volume()>.05:
+                            collides=True
+                            break
+                    if collides: continue
+                    chamber_hit=round(board.intersect(ch).Volume(),2)
+                    mechanical.append({'xyz':[x,y,z],'chamber_overlap_mm3':chamber_hit})
+                    if chamber_hit<=.05:matches.append([x,y,z])
         results[name]={
             'dimensions_xyz':list(dims),
             'clear_of_all_existing_parts':matches,
