@@ -27,9 +27,9 @@ def run():
     results={}
     for name,dims in orientations.items():
         matches=[];mechanical=[]
-        for x in (-10,0,10):
-            for y in (20,25,30,35,40,45,50):
-                for z in (35,45,55,65,75,85):
+        for x in (0,):
+            for y in (25,35,45):
+                for z in (45,55,65):
                     if z-dims[2]/2<5 or z+dims[2]/2>103:
                         continue
                     board=a1.B(x,y,z,*dims).val()
