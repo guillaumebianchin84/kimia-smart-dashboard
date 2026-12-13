@@ -88,3 +88,12 @@
 - **PR** : chacun conserve un chevauchement préexistant **166,504 mm³** de bride/gabarit avec le caisson, inchangé ; les interfaces physiques restent non validées.
 - **Décision** : conserver **A22 +2 mm, paroi 3,2 mm** comme référence. Le compromis A23 à 2,8 mm montre la direction mais ne respecte pas le minimum de paroi fixé ; chercher un dégagement local sans amincir davantage ou modifier la silhouette, et contrôler le vrai HP. **Prise arrière reportée**, sans la déclarer validée.
 - **Lien source** : [script A23](etude_a23_jeux_hp_caisson.py). Le fichier `AUDIT_A23.json` et le STEP d'essai sont dans l'artefact de la [CI A23](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49140268709). Le journal conserve les échecs pour éviter de répéter les mêmes essais.
+
+
+## 13 décembre 2026 — Aperçu visuel A22, trois pièces démontées
+
+- **Demande :** montrer la coque, le caisson acoustique et le socle séparés en 3D.
+- **Livrables publiés :** [STL éclaté interactif + vues avant/arrière](preview_a22_vue_eclatee/README.md), générés depuis les **trois STL A22 existants** par [le script de rendu](generer_vues_eclatees_a22.py).
+- **Transformations de visualisation uniquement :** coque +120 mm en Z, caisson à sa position d'origine, socle -35 mm en Z ; triangles inchangés dans le STL éclaté ; deux vues PNG à surfaces pleines.
+- **Contrôle CI : RÉUSSI**, [GitHub Actions — rendu](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49140975391).
+- **Validation :** RENDU 3D OK ; **aucune modification mécanique, aucune validation d'impression**. A22 +2 mm reste la référence ; A23 n'a fourni aucune solution respectant tous les seuils.
