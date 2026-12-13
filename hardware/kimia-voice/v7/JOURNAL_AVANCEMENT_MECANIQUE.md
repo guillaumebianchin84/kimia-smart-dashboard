@@ -64,3 +64,12 @@
 ## Entrée en cours
 
 **13 décembre 2026 — Préparation A23 :** reprendre à partir d'A22 +2 mm, chercher à augmenter le jeu réel HP/caisson **sans déplacer la silhouette, la façade ni le HP**, et sans perdre le dégagement de la carte. **Statut : analyse en cours, aucun essai A23 déclaré PASS à ce stade.**
+
+## 13 décembre 2026 — A23 : essai paramétrique créé
+
+- **Objet :** sans modifier les fichiers A22, conserver la coque +2 mm, le HP à sa place, la façade et l'écran ; tester l'épaisseur locale de paroi et un léger décalage latéral de l'ESP32 nu.
+- **Script :** [`etude_a23_jeux_hp_caisson.py`](etude_a23_jeux_hp_caisson.py), ajouté sur la branche V7 ; [workflow CAD A23](../../../.github/workflows/kimia-v7-a23-jeux-hp.yml) (lien au workflow depuis la racine du dépôt si nécessaire).
+- **Variantes définies :** paroi locale 3,2 / 3,1 / 3,0 / 2,9 / 2,8 mm au centre ; ESP X ±3 et ±6 mm pour paroi 3,2 et 3,0 mm, avec centre Y54,5 / Z65. **Rien ne valide ces variantes avant le retour d'exécution.**
+- **Critères exploratoires :** absence de nouvelle collision de gabarits ; ESP/coque ≥0,8 mm ; HP/caisson ≥0,5 mm ; paroi locale ≥3,0 mm. Ces seuils ne suffisent pas à certifier les tolérances FDM.
+- **Statut vérifié à cette étape : SCRIPT ET WORKFLOW CRÉÉS ; résultat CAO non encore récupéré.** Aucun STEP A23 déclaré imprimable ; conserver A22 comme seule référence présélectionnée.
+- **Prise arrière toujours différée.**
