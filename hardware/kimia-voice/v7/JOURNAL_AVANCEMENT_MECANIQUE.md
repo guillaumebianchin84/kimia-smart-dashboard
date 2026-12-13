@@ -1,0 +1,66 @@
+# KIMIA Voice — journal d'avancement mécanique (V7 / A22+)
+
+**DOCUMENT DE RÉFÉRENCE À OUVRIR EN PREMIER.** Écrit sur la branche `feature/kimia-voice-v7-acoustique` (PR #40). Ce fichier doit être **complété à chaque itération**, y compris lorsque le test échoue, avant de déclarer l'étape terminée. Ne jamais effacer les essais précédents.
+
+**STATUT GLOBAL : ÉTUDE CAO EN COURS — AUCUNE IMPRESSION DÉFINITIVE AUTORISÉE.**
+
+## Référence active (13 décembre 2026)
+
+- **A22 allongement arrière +2 mm, présélection CAO** ; A3 original sauvegardé et inchangé, V6/firmware inchangés.
+- Dimensions extérieures : **132,135 × 135,857 × 117 mm** (avec pieds). Façade, écran, hauteur, largeur et positions HP/PR inchangés.
+- ESP32 nu, vertical, gabarit 28(X) × 13(Y) × 64(Z) mm, centre **X0/Y54,5/Z65 mm**. **Ne pas confondre carte nue avec carte connectée et câblée.**
+- Caisson : paroi **3,2 mm très localement**, ailleurs **3,5 mm** ; toit central fermé à **Z80**, aucune encoche inventée sous le XVF.
+- Jeux CAO : **ESP32 / coque 0,85 mm** ; **HP / caisson 0,15 mm : insuffisant pour valider l'impression**.
+- Volume acoustique théorique net **381,75 ml**, contre 376,14 ml pour A3 (+5,61 ml). Estimation avec enveloppes simplifiées, pas volume physique garanti.
+- **Prise d'alimentation : décision différée à la demande de Guillaume.** Conserver le signalement de conflit d'enveloppe (1400 mm³) sans inventer ni figer un connecteur.
+
+## Historique des essais — ne pas supprimer
+
+| Étape | Intervention | Résultat et décision |
+| --- | --- | --- |
+| A3 | Silhouette et architecture audio : CE70PR, 2 × ND65-PR, écran, coque et caisson. | **Référence esthétique seulement**, assemblage physique non validé. 4 vis coque modélisées au lieu de 6 ; 0 des 4 fixations indépendantes du caisson. |
+| A18 | Vis arrière réservées seulement en bas, ESP32 vertical 64 mm ; caisson sans entaille XVF. | Étude intermédiaire, ne pas promouvoir en version finale. |
+| A19 | Réduction ponctuelle de paroi à 2,1 mm pour passer ESP/HP. | Gabarits sans nouvelles collisions, mais jeux ESP/coque trop faibles (environ 0,12–0,60 mm) et paroi trop mince. **Non retenu.** |
+| A20 | Avancer le HP de 0,5 mm en tenant compte des entraxes mesurés 55 × 55 mm. | Essai exploratoire, sans amélioration globale démontrée ni montage final étanche validé. **Non retenu.** |
+| A21 | Incliner le HP (avant relevé de 1 à 3°) et avancer jusqu'à 2 mm. | **Aucune variante sans nouvelles interférences** dans les contrôles retenus ; base plane non compatible avec fixation inclinée sans refaire le siège. **Non retenu.** |
+| A22 +1 mm | Étendre uniquement les flancs arrière d'1 mm. | Jeu ESP/coque 0,113 mm. **Rejeté : trop faible.** |
+| **A22 +2 mm** | Étendre uniquement l'arrière de 2 mm ; ESP vertical Y54,5 ; paroi localement 3,2 mm. | **Meilleure présélection** : jeu ESP/coque 0,850 mm ; HP/caisson seulement 0,15 mm, volume théorique 381,75 ml. **À améliorer et tester**, pas imprimable. |
+| A22 +2 mm, paroi 3,5 mm | Variante sans amincissement, Y54,78–54,80. | Jeu coque 0,809 à 0,790 mm, jeu HP/caisson 0,13 à 0,15 mm. **Non retenu.** |
+
+## Ce qui marche (au sens strict des contrôles CAO)
+
+- La déformation progressive des flancs et du fond arrière de +2 mm préserve les grandes dimensions non modifiées et la façade ; les STL/STEP A22 de **coque**, **socle** et **caisson** ont été exportés.
+- La variante +2 mm / paroi 3,2 mm / ESP Y54,5 est **sans nouvelles intersections des gabarits** coque, caisson, ESP nu, HP, écran et XVF ; caisson CAO valide et d'un seul solide.
+- On évite l'évidement du caisson sur toute sa hauteur pour les **2 vis arrière**, qui ne nécessitent un dégagement qu'en partie basse.
+- **Ce ne sont pas des preuves d'imprimabilité, d'assemblabilité ni d'étanchéité.**
+
+## Ce qui ne marche pas / blocages encore ouverts
+
+1. **Jeu HP–caisson seulement 0,15 mm** : rechercher une retouche locale côté HP avec paroi continue étanche et marge FDM réelle, **sans déplacer le HP ni la façade au départ**.
+2. **Radiateurs passifs** : chevauchements de gabarits de bride préexistants, environ 166,504 mm³ par PR ; reprendre appuis/joints, masses, débattement et 4 fixations par PR.
+3. **HP CE70PR** : entraxes réels 55 × 55 mm / trous Ø4 ; l'ancien gabarit de perçage PCD79 du socle est incorrect (cible théorique PCD77,782) ; ouverture et profil axial du panier à contrôler.
+4. **ESP32** : support définitif, dégagement des connecteurs/fils, chemin de démontage ; les 0,85 mm concernent la carte nue seulement.
+5. **XVF3800** : orientation/coordonnées des 3 trous Ø2, des microphones et du connecteur à reconstituer avant supports ; ne percer aucune encoche hypothétique.
+6. **Écran et BME280** : reprendre supports d'après les mesures réelles et garantir le passage des nappes et l'isolation thermique.
+7. **Assemblage** : obtenir 6 vis coque/socle, 4 fixations caisson/socle, rainure de centrage, accès tournevis, joints et traversée de câble acoustiquement étanche.
+8. **Alimentation arrière** : étude reportée. L'enveloppe d'ouverture théorique recouvre l'ESP ; prise réelle inconnue, ne pas interpréter comme collision physique prouvée.
+9. **Étanchéité, insertion et marges FDM** : pas encore validées en assemblage réel.
+
+## Règles des prochains essais
+
+- Partir de la variante **A22 +2 mm**, préserver A3 et V6. Chaque variante nouvelle est dans un fichier / dossier distinct (`A23`, `A24`...) ; ne jamais écraser une référence sans preuve.
+- **Écrire ici à chaque fois** : date, nom de la variante, objectif, changement exact, test lancé, résultats chiffrés, statut PASS/ÉCHEC/NON TESTÉ, limite et décision. Ajouter le lien vers le code, l'audit et la CI.
+- Distinguer « généré », « audit CAO passé », « géométrie à revoir », « impression testée » et « montage physique validé ».
+- Aucune mise en production ou fusion de PR40 avant validation physique explicite.
+
+## Documents et liens
+
+- [PR #40 V7 Audio Premium](https://github.com/guillaumebianchin84/kimia-smart-dashboard/pull/40)
+- [A22 — résumé et STL/STEP](preview_a22_allonge_arriere/README.md)
+- [Audit détaillé des mesures](FICHE_RELEVE_ET_VALIDATION_MECANIQUE_V7.md)
+- [Script source A22](etude_a22_allonger_arriere_esp.py)
+- [A21 — audit inclinaison HP](audit_a21_inclinaison_hp_publie/RAPPORT_A21_INCLINAISON_HP.md)
+
+## Entrée en cours
+
+**13 décembre 2026 — Préparation A23 :** reprendre à partir d'A22 +2 mm, chercher à augmenter le jeu réel HP/caisson **sans déplacer la silhouette, la façade ni le HP**, et sans perdre le dégagement de la carte. **Statut : analyse en cours, aucun essai A23 déclaré PASS à ce stade.**
