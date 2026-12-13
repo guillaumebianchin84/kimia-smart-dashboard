@@ -3,7 +3,7 @@ on:
   push:
     branches: [feature/kimia-voice-v7-acoustique]
     paths:
-      - '.github/workflows/kimia-v7-a17-vertical.yml'
+      - '.github/workflows/kimia-v7-a17-vertical-optimise.yml'
       - 'hardware/kimia-voice/v7/generer_kimia_v7_a17_esp_vertical_optimise.py'
   workflow_dispatch:
 permissions:
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
-      - run: python hardware/kimia-voice/v7/generer_kimia_v7_a17_vertical_simple.py
+      - run: python hardware/kimia-voice/v7/generer_kimia_v7_a17_esp_vertical_optimise.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
