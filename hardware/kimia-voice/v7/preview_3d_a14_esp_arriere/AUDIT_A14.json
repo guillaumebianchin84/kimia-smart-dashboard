@@ -1,0 +1,206 @@
+{
+  "status": "ETUDE_3D_SEULEMENT_NON_IMPRIMABLE",
+  "exterior_A3_unchanged": true,
+  "architecture": "ESP32 vertical derrière la paroi arrière localement échancrée, externe au volume acoustique, toit central rehaussé",
+  "candidates": [
+    {
+      "centre_esp_xyz_mm": [
+        0.0,
+        35.0,
+        65.0
+      ],
+      "roof_central_z_mm": 93.0,
+      "air_net_ml_estimated": 339.0,
+      "baseline_same_method_ml": 376.14,
+      "difference_ml": -37.14,
+      "pcb_intersections_mm3": {
+        "shell": 0.0,
+        "chamber": 0.0,
+        "hp": 0.0,
+        "pr_left": 0.0,
+        "pr_right": 0.0,
+        "screen": 0.0,
+        "xvf_conn": 0.0
+      },
+      "chamber_intersections_mm3": {
+        "shell": 0.0,
+        "hp": 0.0,
+        "pr_left": 166.5,
+        "pr_right": 166.5,
+        "screen": 0.0,
+        "xvf_board": 0.0,
+        "xvf_conn": 990.0
+      },
+      "additional_intersections_over_baseline_mm3": {
+        "shell": 0.0,
+        "hp": 0.0,
+        "pr_left": 0.0,
+        "pr_right": 0.0,
+        "xvf_conn": 0.0
+      },
+      "pcb_clear_envelope": true,
+      "final_mfg_valid": false
+    },
+    {
+      "centre_esp_xyz_mm": [
+        0.0,
+        39.0,
+        65.0
+      ],
+      "roof_central_z_mm": 93.0,
+      "air_net_ml_estimated": 349.92,
+      "baseline_same_method_ml": 376.14,
+      "difference_ml": -26.22,
+      "pcb_intersections_mm3": {
+        "shell": 0.0,
+        "chamber": 0.0,
+        "hp": 0.0,
+        "pr_left": 0.0,
+        "pr_right": 0.0,
+        "screen": 0.0,
+        "xvf_conn": 0.0
+      },
+      "chamber_intersections_mm3": {
+        "shell": 0.0,
+        "hp": 0.0,
+        "pr_left": 166.5,
+        "pr_right": 166.5,
+        "screen": 0.0,
+        "xvf_board": 0.0,
+        "xvf_conn": 990.0
+      },
+      "additional_intersections_over_baseline_mm3": {
+        "shell": 0.0,
+        "hp": 0.0,
+        "pr_left": 0.0,
+        "pr_right": 0.0,
+        "xvf_conn": 0.0
+      },
+      "pcb_clear_envelope": true,
+      "final_mfg_valid": false
+    },
+    {
+      "centre_esp_xyz_mm": [
+        0.0,
+        43.0,
+        65.0
+      ],
+      "roof_central_z_mm": 93.0,
+      "air_net_ml_estimated": 360.12,
+      "baseline_same_method_ml": 376.14,
+      "difference_ml": -16.02,
+      "pcb_intersections_mm3": {
+        "shell": 5.5,
+        "chamber": 0.0,
+        "hp": 0.0,
+        "pr_left": 0.0,
+        "pr_right": 0.0,
+        "screen": 0.0,
+        "xvf_conn": 0.0
+      },
+      "chamber_intersections_mm3": {
+        "shell": 0.0,
+        "hp": 0.0,
+        "pr_left": 166.5,
+        "pr_right": 166.5,
+        "screen": 0.0,
+        "xvf_board": 0.0,
+        "xvf_conn": 990.0
+      },
+      "additional_intersections_over_baseline_mm3": {
+        "shell": 0.0,
+        "hp": 0.0,
+        "pr_left": 0.0,
+        "pr_right": 0.0,
+        "xvf_conn": 0.0
+      },
+      "pcb_clear_envelope": false,
+      "final_mfg_valid": false
+    },
+    {
+      "centre_esp_xyz_mm": [
+        0.0,
+        47.0,
+        65.0
+      ],
+      "roof_central_z_mm": 93.0,
+      "air_net_ml_estimated": 370.17,
+      "baseline_same_method_ml": 376.14,
+      "difference_ml": -5.97,
+      "pcb_intersections_mm3": {
+        "shell": 552.96,
+        "chamber": 0.0,
+        "hp": 0.0,
+        "pr_left": 0.0,
+        "pr_right": 0.0,
+        "screen": 0.0,
+        "xvf_conn": 0.0
+      },
+      "chamber_intersections_mm3": {
+        "shell": 0.0,
+        "hp": 0.0,
+        "pr_left": 166.5,
+        "pr_right": 166.5,
+        "screen": 0.0,
+        "xvf_board": 0.0,
+        "xvf_conn": 990.0
+      },
+      "additional_intersections_over_baseline_mm3": {
+        "shell": 0.0,
+        "hp": 0.0,
+        "pr_left": 0.0,
+        "pr_right": 0.0,
+        "xvf_conn": 0.0
+      },
+      "pcb_clear_envelope": false,
+      "final_mfg_valid": false
+    },
+    {
+      "centre_esp_xyz_mm": [
+        0.0,
+        51.0,
+        65.0
+      ],
+      "roof_central_z_mm": 93.0,
+      "air_net_ml_estimated": 379.5,
+      "baseline_same_method_ml": 376.14,
+      "difference_ml": 3.35,
+      "pcb_intersections_mm3": {
+        "shell": 1843.65,
+        "chamber": 0.0,
+        "hp": 0.0,
+        "pr_left": 0.0,
+        "pr_right": 0.0,
+        "screen": 0.0,
+        "xvf_conn": 0.0
+      },
+      "chamber_intersections_mm3": {
+        "shell": 0.0,
+        "hp": 0.0,
+        "pr_left": 166.5,
+        "pr_right": 166.5,
+        "screen": 0.0,
+        "xvf_board": 0.0,
+        "xvf_conn": 990.0
+      },
+      "additional_intersections_over_baseline_mm3": {
+        "shell": 0.0,
+        "hp": 0.0,
+        "pr_left": 0.0,
+        "pr_right": 0.0,
+        "xvf_conn": 0.0
+      },
+      "pcb_clear_envelope": false,
+      "final_mfg_valid": false
+    }
+  ],
+  "best_export_y": 39.0,
+  "limitations": [
+    "gabarits HP/PR simplifiés et collisions héritées A1",
+    "câbles ESP et XVF non modélisés",
+    "jeu et fixation carte non fabriqués",
+    "étanchéité CAO non validée",
+    "sous-assemblages/insertion non vérifiés",
+    "gabarits mécanique et transducteurs à confirmer avant impression"
+  ]
+}
