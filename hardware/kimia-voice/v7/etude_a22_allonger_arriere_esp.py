@@ -62,10 +62,11 @@ def run():
     # is not the physical connector; PCB overlaps its occupied volume.
     rear_port_space=a1.B(0.,65.,39.,20.,22.,10.)
     trials=[
-        (1.,54.,3.2),(1.,54.5,3.2),(1.,54.7,3.2),
-        (1.,54.7,3.5),
-        (2.,54.,3.2),(2.,54.3,3.2),(2.,54.5,3.2),
-        (2.,54.5,3.5),(2.,54.7,3.5),(2.,54.9,3.5)
+        (1.,54.5,3.2), # seul essai +1 sans collision mais trop serre
+        (2.,54.5,3.2), # premiere option retenable (>=.8 mm PCB)
+        (2.,54.7,3.5), # paroi 3.5 non amincie
+        (2.,54.78,3.5),(2.,54.80,3.5),(2.,54.82,3.5),
+        (2.,54.85,3.5)  # cherche le meilleur compromis HP/coque
     ]
     outputs=[]
     selected=None
@@ -160,7 +161,7 @@ def run():
         if name in ('01_A22_COQUE_A3_ALLONGEE.stl',
                     '02_A22_CAISSON_ESP_VERTICAL.stl',
                     '03_A22_SOCLE_ALLONGE.stl'):
-            cq.exporters.export(obj,str(OUT/name[:-4]+'.step'))
+            cq.exporters.export(obj,str(OUT/(name[:-4]+'.step')))
     report={
         'version':'A22 allonge arrière 1/2 mm',
         'source':'A3 originale, mais extension arrière paramétrique; A3 source ne change pas',
