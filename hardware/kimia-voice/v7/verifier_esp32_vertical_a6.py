@@ -12,7 +12,7 @@ def run():
     chamber=a1.chamber()[0].val()
     screen=a1.screen_retainer().val()
     hp,prs,_,screenenv,xvf,_=a1.envelopes()
-    pieces={'shell':shell,'chamber':chamber,'screen':screen,'screen_env':screenenv,
+    pieces={'shell':shell,'chamber':chamber,'screen':screen,'screen_env':screenenv.val(),
             'PR_l':prs[0].val(),'PR_r':prs[1].val(),'xvf_board_nominal':xvf.val()}
     good=[];near=[];counts={n:0 for n in pieces}
     # y>0 is rear from screen (front negative Y); if y too close to
