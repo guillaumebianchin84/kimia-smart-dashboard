@@ -381,3 +381,16 @@ La recherche conserve les **36 candidats** qui passent dans la coque et hors du 
 5. Contrôler enveloppes réelles, marges de montage, démontage et joint continu par simulation de déplacement, puis seulement **optimiser le volume du caisson**.
 
 **Statut :** A3 = référence esthétique, **PAS assemblage mécanique imprimable validé**. R1 = audit des dimensions et gabarits, **PAS autorisation d'impression**.
+
+
+### 10.17 Constat sur les deux vis arrière (audit CAD sur A3, 13/12/2026)
+
+**Constat important à intégrer avant toute refonte du caisson :** les vis de fermeture coque/socle arrière sont **X=±18, Y=54 mm**. Dans `generer_coque_monobloc_v6.py`, leurs bossages sont générés uniquement de **Z=5 à Z=17 mm** (`linked_post(..., v6.BODY_Z,12,...)`). Vérification volumétrique sur la **coque A3 assemblée**, par cubes de contrôle 4×4×2 mm aux centres ±18,54 : matériau présent à Z=12 et 16, **absent à Z=20,30,40,60,80**.
+
+Pourtant, `generer_kimia_v7_audio_a1.py` applique à l'empreinte `F` du caisson **un évitement de rayon 7,5 mm et un couloir de 5 mm jusqu'au bord**, pour **toutes les quatre vis**, puis extrude cette même empreinte sur presque toute sa hauteur. Résultat : **deux évidements superflus en hauteur** autour des vis arrière, susceptibles de gaspiller du volume et de gêner l'optimisation de l'espace ESP.
+
+**Important :** ce constat **ne prouve pas** que les vis sont la cause directe de la collision avec l'ESP. La vraie carte verticale a été modélisée de **Z=33 à Z=97**, donc **au-dessus des bossages qui s'arrêtent à Z=17**. Ce sont les **détours permanents du caisson**, pas la vis elle-même, qui sont inutilement contraignants.
+
+**Contrôle complémentaire sur la coque A3 issue de STEP + HP proxy A1, sans caisson :** une carte verticale 28×13×64 centrée en (X0,Y51,Z65) ou (X0,Y53,Z65) n'a **aucune intersection volumique avec la coque ou le HP proxy**. Cela ne valide pas les ports et câbles. Les volumes (X±8,Y51,Z65) sont aussi libres pour la coque et le HP. Ces positions ne passent pas dans le **caisson A3 d'origine** sans réduction locale de sa paroi arrière, et elles sont proches de la **prise arrière Y65/Z39**, dont le corps réel reste non modélisé.
+
+**Règle de refonte :** avant de déplacer les vis arrière, envisager de **ne réserver leurs passages qu'en partie basse (jusqu'à ~Z19/20 avec marge)**. Au-dessus, la paroi acoustique peut être redressée et raccordée de façon **continue, étanche, imprimable**, tout en préservant un **retrait étroit seulement pour l'ESP**. Le contrôle final exige les surfaces réelles du HP, de l'alimentation, la connectique et les fixations, avant toute annonce de gain en millilitres. Ne pas modifier A3 validée.
