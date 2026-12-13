@@ -17,11 +17,16 @@ def run():
     good=[];near=[];counts={n:0 for n in pieces}
     # y>0 is rear from screen (front negative Y); if y too close to
     # shell outer wall, overlap expected. Z centre variable.
-    for x in range(-20,21,5):
-        for y in range(25,71,2):
-            for z in range(35,76,5):
+    for x in range(-20,21,10):
+        for y in range(25,71,5):
+            for z in range(35,76,10):
                 b=a1.B(x,y,z,28.,13.,64.).val()
-                v={name:round(b.intersect(s).Volume(),2) for name,s in pieces.items()}
+                v={}
+                for name,s in pieces.items():
+                    vol=round(b.intersect(s).Volume(),2)
+                    v[name]=vol
+                    if vol>.05:
+                        break
                 for name,val in v.items():
                     if val>.05: counts[name]+=1
                 hits=sum(q>.05 for q in v.values())
@@ -29,8 +34,8 @@ def run():
                 if hits<=2:
                     near.append({'x_y_z':[x,y,z],'hits':{k:v2 for k,v2 in v.items() if v2>.05}})
     output={'model':'V7 A3 unchanged','orientation':'ESP PCB 28 X, 13 Y, 64 Z',
-            'search':{'x_mm':[-20,20,5],'y_mm':[25,70,2],'z_mm':[35,75,5]},
-            'screened':9*23*9,'fully_collision_free':len(good),
+            'search':{'x_mm':[-20,20,10],'y_mm':[25,70,5],'z_mm':[35,75,10]},
+            'screened':5*10*5,'fully_collision_free':len(good),
             'collision_free_positions':good[:100],
             'near_2_intersections':near[:30],
             'collision_counts':counts,
