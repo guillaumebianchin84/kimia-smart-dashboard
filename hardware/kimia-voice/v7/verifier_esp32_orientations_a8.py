@@ -17,9 +17,9 @@ def run():
             'pr_right':prs[1].val(),'screen':screen.val(),'xvf':xvf.val()}
     inner=a1.P.buffer(-4.)
     cases=[
-        ('vertical_64Z', (28.,13.,64.), range(-20,21,5),range(15,61,3),range(42,76,3)),
-        ('vertical_64X', (64.,13.,28.), range(-12,13,4),range(10,61,4),range(44,91,4)),
-        ('vertical_64Y', (13.,64.,28.), range(-20,21,5),range(-5,36,5),range(45,96,5)),
+        ('vertical_64Z', (28.,13.,64.), range(-10,11,5),range(25,56,5),range(45,76,5)),
+        ('vertical_64X', (64.,13.,28.), range(-8,9,4),range(15,56,5),range(50,91,5)),
+        ('vertical_64Y', (13.,64.,28.), range(-10,11,5),range(0,36,5),range(55,96,5)),
     ]
     outputs={}
     for name,dims,xs,ys,zs in cases:
