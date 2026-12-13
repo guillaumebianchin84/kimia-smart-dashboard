@@ -1,4 +1,13 @@
-# V7 — optimisation acoustique à encombrement strictement identique
+# KIMIA Voice V7 — point de reprise mécanique
+
+**👉 [JOURNAL D'AVANCEMENT MÉCANIQUE — À OUVRIR EN PREMIER](./JOURNAL_AVANCEMENT_MECANIQUE.md)**
+
+**Référence actuelle : A22 +2 mm à l'arrière (132,135 × 135,857 × 117 mm), ESP32 vertical, jeu ESP/coque 0,85 mm, jeu HP/caisson 0,15 mm : non prêt à imprimer.** Consulter le journal pour les essais A3 à A22, les échecs, les décisions et les prochaines étapes. PR #40 en brouillon.
+
+---
+
+## Note de conception initiale (historique, antérieure à A22)
+
 Correction de l'étude précédente: aucun agrandissement extérieur. V6 monobloc reste intacte.
 - Coque V6 originale, 124,7 × 126,3 × 113 mm, pieds 10 mm.
 - Seuls le caisson acoustique et son socle (ouverture HP, perçages et rebord interne) changent. Fixations coque, écran, XVF et BME conservées.
