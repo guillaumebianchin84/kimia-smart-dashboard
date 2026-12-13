@@ -1,0 +1,107 @@
+{
+  "revision": "A26 / complements de fixation sans changement exterieur",
+  "source_A26_STEPS_valides": true,
+  "origine_A22_plus2_conservee": true,
+  "complements": {
+    "ESP32": {
+      "solution": "2 clips suspendus sous le toit sans empiéter sur l'entrefer 0,65mm",
+      "essais": [
+        {
+          "post_x": 17.0,
+          "guide_x": 15.3,
+          "zguide": 91.0,
+          "shell_valid": true,
+          "collisions": {
+            "caisson_mm3": 0.0,
+            "ESP_PCB_mm3": 16.416,
+            "ecran_mm3": 0.0
+          },
+          "on_roof_contact_mm3": 297.104,
+          "clearance_board_mm": 0.0,
+          "candidate": false
+        },
+        {
+          "post_x": 17.0,
+          "guide_x": 15.3,
+          "zguide": 86.0,
+          "shell_valid": true,
+          "collisions": {
+            "caisson_mm3": 0.0,
+            "ESP_PCB_mm3": 46.816,
+            "ecran_mm3": 0.0
+          },
+          "on_roof_contact_mm3": 297.104,
+          "clearance_board_mm": 0.0,
+          "candidate": false
+        },
+        {
+          "post_x": 18.0,
+          "guide_x": 15.3,
+          "zguide": 91.0,
+          "shell_valid": true,
+          "collisions": {
+            "caisson_mm3": 2.66,
+            "ESP_PCB_mm3": 16.416,
+            "ecran_mm3": 0.0
+          },
+          "on_roof_contact_mm3": 311.164,
+          "clearance_board_mm": 0.0,
+          "candidate": false
+        },
+        {
+          "post_x": 18.0,
+          "guide_x": 15.3,
+          "zguide": 86.0,
+          "shell_valid": true,
+          "collisions": {
+            "caisson_mm3": 6.46,
+            "ESP_PCB_mm3": 46.816,
+            "ecran_mm3": 0.0
+          },
+          "on_roof_contact_mm3": 311.164,
+          "clearance_board_mm": 0.0,
+          "candidate": false
+        },
+        {
+          "post_x": 19.0,
+          "guide_x": 15.3,
+          "zguide": 91.0,
+          "shell_valid": true,
+          "collisions": {
+            "caisson_mm3": 29.26,
+            "ESP_PCB_mm3": 16.416,
+            "ecran_mm3": 0.0
+          },
+          "on_roof_contact_mm3": 325.224,
+          "clearance_board_mm": 0.0,
+          "candidate": false
+        }
+      ],
+      "candidat_retenu": null,
+      "maintien_reel_en_translation_ou_vibration_teste": false,
+      "rayon_courbure_cables_et_demontage_valides": false
+    },
+    "BME280": {
+      "gabarit_materiel_reel_xyz_mm": [
+        13.5,
+        10.5,
+        19
+      ],
+      "alternative_non_automatiquement_compatible": "connectique coudée ou 4 fils directs, enveloppe hypothétique hauteur 6mm",
+      "emplacements_sans_intersection": [],
+      "support_ancre_et_air_ambiant_valide": false,
+      "choix_definitif_non_fait": true
+    },
+    "joint_caisson": {
+      "anneau_retrait_mm": 1.4,
+      "profondeur_mm": 0.55,
+      "intersections_avec_gabarit_4_vis_mm3": 6.908,
+      "caisson_1_solide_valide_apres_rainure": true,
+      "etancheite_acoustique_reelle_testee": false,
+      "gorge_continue_sans_vis": false,
+      "decision": "NON_RETENU - chemin de joint a contourner autour des 4 vis, ne pas couper la paroi"
+    }
+  },
+  "aucune_validation_physique_finale": true,
+  "etat_general": "PROTOTYPES_CA0_NON_PRETS_A_IMPRIMER"
+}
