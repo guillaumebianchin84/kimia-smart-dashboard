@@ -132,3 +132,18 @@
 - **A25 mis à jour** : [générateur](generer_a25_fixations_integrales.py) utilise désormais les XY officiels des 3 vis M2 et des 4 micros, ajoute quatre passages acoustiques **Ø2 mm PROVISOIRES** sur la coque d'essai, avec rotation paramétrique. Le diamètre acoustique, les joints micro, leur isolation du HP et le dégagement câblage restent à tester.
 - **XVF sortie nappe réelle 33×8×20 mm** : vérifier orientation fonctionnelle avec connecteur et nappe installés, puisque quatre hypothèses en A24 recouvrent le caisson de 772–990 mm³.
 - **Statut : correctif de CAO soumis à CI**, résultats à ajouter. Aucun modèle prétendu prêt pour impression finale.
+
+
+## 13 décembre 2026 — A25 : premiers résultats des fixations et reprise XVF constructeur
+
+- **Essai A25 initial calculé** : [Actions 49142216767](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49142216767) ; **l'exécution CAO a réussi, mais le prototype n'est PAS imprimable**.
+- **Coque/socle** : 4 vis existantes + **2 vis latérales X±55/Y−10**, sans recouvrement caisson au gabarit. Avant-trous Ø2,5 dans plastique provisoires ; aucune confirmation de tenue au couple. Rainure d'alignement modélisée en essai, contre-tenon à faire.
+- **Caisson/socle** : quatre points d'ancrage proposés (X±41,738/Y29,225 et X±47,079/Y−32,965), sans recouvrement nominal coque, HP, PR ; trous pilotes aveugles, joints et compression à définir.
+- **HP CE70PR** : quatre perçages corrigés aux entraxes mesurés **55 ×55 mm**, centres X±27,5 et Y−14,5/40,5 ; trou central Ø63,8 inchangé car Ø69 max du panier réel est à caractériser axialement. Jeu caisson/HP toujours seulement **0,15 mm : non validé**.
+- **PR** : huit bossages prototypes sur carrés **46×46 mm**, aux Y−43/+3, Z41/87 de chaque côté ; pas de conflit supplémentaire avec coque dans l'essai. **Perçages aveugles raccourcis à 3,8 mm**, fond de bossage nominal 2 mm. Contrôler absence réelle de percement vers l'air, joints, masses et débattement.
+- **XVF** : les 3 colonnettes M2 sont générées et toutes les rotations d'essai ne croisent pas le caisson dans la CAO. **Après examen du PDF officiel**, coordonnées des 3 trous X±21,355/Y+24,50 et X0/Y−34 ; 4 micro-ports aux X/Y±33. Ces coordonnées, avec orientation variable et perçage acoustique Ø2 provisoire, sont intégrées dans le [générateur A25](generer_a25_fixations_integrales.py). Le plan officiel et le relevé matériel sont cohérents ; **orientation USB/nappe finale et joints microphones non contrôlés**.
+- **Écran** : support 3 M2 recalé sur mesures 29,5/38,5 ; dégagement axial réel et verre encore à tester.
+- **ESP** : berceau vertical séparé *collisionne* avec caisson sur **2 407,664 mm³** ; **rejeté, pas fixé**.
+- **BME280** : platine séparée conçue mais pas encore implantée/ventilée ; **NON fixé**.
+- **Caisson** : une vérification d'intégrité OCC après plusieurs opérations d'audit avait échoué dans le premier essai malgré des contrôles individuels OK. Une copie géométrique est maintenant préservée avant tests supplémentaires : ne pas considérer la pièce validée avant vérification du STEP réimporté.
+- **Publication des STL/STEP** : après un conflit de commits concurrents, le générateur et sa CI publient une variante **dans un dossier distinct** `preview_a25_fixations_XVF_plan_seeed`. Statut de cette nouvelle publication à compléter après le run.
