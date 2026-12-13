@@ -391,11 +391,10 @@ def run():
     # vertical. Restricted 3D grid near peripheral ventilation zones.
     bme_free=[]
     tested=0
-    for dims in ((13.5,19.,10.5),(19.,13.5,10.5),
-                 (10.5,19.,13.5),(13.5,10.5,19.)):
-      for bx in (-49.,-43.,-35.,35.,43.,49.):
-        for by in (-44.,-33.,-9.,12.,32.,49.):
-          for bz in (18.,29.,91.,96.):
+    for dims in ((13.5,19.,10.5),(19.,13.5,10.5)):
+      for bx in (-49.,-43.,43.,49.):
+        for by in (-43.,-24.,24.,46.):
+          for bz in (23.,92.):
             # Reject if XY PCB section goes outside the shell inner cavity.
             fxy=Point(bx,by)
             if not v6.PROFILE.buffer(-5.).contains(
