@@ -209,13 +209,17 @@ def run():
        "joints_de_bribe_dimensionnes":False,"debattement_avec_masses_teste":False}
     print("A25_PR",json.dumps(report["fixations"]["PR_2x4"],ensure_ascii=False),flush=True)
 
-    # 5. XVF3800 / PRIORITY : relative triangle of hole centers derived
-    # from measured side distances 62,62,42. ABSOLUTE CENTER/ROTATION
-    # relative to USB and 4 microphones remain unmeasured.
-    # Geometry: circumcenter of isosceles 62/62/42 triangle.
-    height=math.sqrt(62**2-21**2)
-    y_base=-(height*height-21**2)/(2*height)
-    holes_local=[(-21.,y_base),(21.,y_base),(0.,height+y_base)]
+    # 5. XVF3800 / PRIORITY : exact XY from Seeed 2D mechanical PDF:
+    # front view with USB-C at BOTTOM (local -Y):
+    # 3 PCB mounting holes: upper X=+-42.71/2,Y=+24.50,
+    # lower X=0,Y=-34.00; mics at corners X=+-33,Y=+-33.
+    # Source: files.seeedstudio.com/wiki/respeaker_xvf3800_usb/
+    #         respeaker_xvf3800_2d_mechanical_drawing.pdf
+    # This agrees with physical 3-hole triangle approx 62/62/42.
+    # Rotation relative enclosure/USB access and PCB variant must still
+    # be checked, screw/bore type and LED gasket are provisional.
+    holes_local=[(-42.71/2,24.5),(42.71/2,24.5),(0.,-34.)]
+    mics_local=[(-33.,-33.),(-33.,33.),(33.,-33.),(33.,33.)]
     tri_side=[round(math.dist(holes_local[i],holes_local[(i+1)%3]),4) for i in range(3)]
     xvfs=[]
     # Five connector scenarios from A24; only first was clear of caisson.
@@ -235,10 +239,21 @@ def run():
             # M2 self-tap blind pilot up to 0.9mm below outside roof face.
             pilot=zc(.80,(ceiling-.9)-(pcb_top-.1),xx,yy,pcb_top-.1)
             testing=testing.cut(pilot)
-        # extra post material cannot block the already-placed caisson;
-        # board PCB disc has holes physically, so no support-PCB proxy
-        # penetration is expected except deliberate contact.
-        xvfs.append(dict(rotation_hypothese_deg=angle,positionnement_xy=[
+        # Four acoustic inlets at Seeed's 66x66 mm microphone centres.
+        # Diameter Ø2.0 mm is a preliminary design decision, not a
+        # manufacturer toleranced microphone-port diameter.
+        mic_points=[]
+        for mx,my in mics_local:
+            micx=mx*math.cos(t)-my*math.sin(t)
+            micy=mx*math.sin(t)+my*math.cos(t)+v6.TOP_CENTER_Y
+            mic_points.append([round(micx,3),round(micy,3)])
+            testing=testing.cut(zc(1.0,2.25,micx,micy,ceiling-2.15))
+        # Verify shell integrity after adding 3 pilots and 4 inlets;
+        # actual silicone microphone ducts and noise isolation pending.
+        xvfs.append(dict(rotation_hypothese_deg=angle,
+           quatre_micro_ports_XY_mecanique=mic_points,
+           diametre_micro_percage_provisoire_mm=2.0,
+           positionnement_xy=[
                          [round(x,3),round(y,3)] for x,y in holes],
            coque_valide=valid(testing),
            collision_nouvelle_caisson_mm3=hit(testing,caisson0),
@@ -248,9 +263,13 @@ def run():
             export(testing,"01_A25_COQUE_3_COLONNETTES_XVF_ROT0_ETUDE")
     report["fixations"]["XVF3800_PRIORITAIRE"]={
        "trous_Ø2_releves_triangles_mm":[62,62,42],
-       "coordonnees_relatives_hypothese_concentrique":holes_local,
-       "points_reels_orientes_par_rapport_USB_inconnus":True,
-       "points_micros_XY_inconnus":True,
+       "coordonnees_montage_XY_officielles_face_USB_vers_moinsY":holes_local,
+       "quatre_micros_XY_officiels_carre_66x66":mics_local,
+       "source_dessin_officiel":"https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_2d_mechanical_drawing.pdf",
+       "points_reels_orientes_par_rapport_USB_inconnus":False,
+       "orientation_finale_dans_boîtier_non_confirmee":True,
+       "points_micros_XY_inconnus":False,
+       "micros_ports_provisoires_sans_joints_etancheite":True,
        "descente_nappe_branchee_mm":20,
        "prise_XY_mesuree_mm":[33,8],
        "fixation_vis_M2_pilote_mm":1.6,
@@ -360,7 +379,7 @@ def run():
        "ESP_coque_jeu_mm":gap(board,sh)}
     report["exports"]=artifacts
     report["blocages_a_lever"]=[
-      "XVF : trous relatifs déduits du triangle 62/62/42, centre/rotation absolus à mesurer; 4 conduits micro NON percés",
+      "XVF : trous XY et micros XY relevés sur dessin Seeed 2D; rotation dans boîtier encore à confirmer; quatre conduits Ø2 percés PROVISOIREMENT (joints/étanchéité à faire)",
       "XVF : vérifier position réelle de la prise 33x8x20, du câble, des boutons, USB-C et LED",
       "HP : trou 55x55 rectifié mais section axiale Ø69 derrière ouverture Ø63.8 non contrôlée; jeu caisson 0.15",
       "PR : fixations pilotes n'impliquent pas joints ni débattement réel; contact brides 166.5mm3 à qualifier",
