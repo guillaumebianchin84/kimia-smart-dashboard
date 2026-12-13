@@ -1,0 +1,645 @@
+{
+  "version": "A28",
+  "origine": "A26 compléments / A27",
+  "alimentation": "reportée",
+  "six_vis": [
+    {
+      "xy": [
+        -29.68,
+        -59.36
+      ],
+      "fixation": "insert M3",
+      "axe_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.2,
+        "seuil_etude_sans_collision": true
+      },
+      "tete_hypothese_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.1,
+        "seuil_etude_sans_collision": true
+      },
+      "outil_depuis_dessous": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.75,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 5.52,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_marge_0p3_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 5.22,
+        "seuil_etude_sans_collision": true
+      },
+      "vis_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 8.82,
+        "seuil_etude_sans_collision": true
+      },
+      "alesage_coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "longueur_vis_reelle_non_confirmee": true
+    },
+    {
+      "xy": [
+        29.68,
+        -59.36
+      ],
+      "fixation": "insert M3",
+      "axe_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.2,
+        "seuil_etude_sans_collision": true
+      },
+      "tete_hypothese_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.1,
+        "seuil_etude_sans_collision": true
+      },
+      "outil_depuis_dessous": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.75,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 5.52,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_marge_0p3_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 5.22,
+        "seuil_etude_sans_collision": true
+      },
+      "vis_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 8.82,
+        "seuil_etude_sans_collision": true
+      },
+      "alesage_coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "longueur_vis_reelle_non_confirmee": true
+    },
+    {
+      "xy": [
+        -18.0,
+        54.0
+      ],
+      "fixation": "insert M3",
+      "axe_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.2,
+        "seuil_etude_sans_collision": true
+      },
+      "tete_hypothese_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.1,
+        "seuil_etude_sans_collision": true
+      },
+      "outil_depuis_dessous": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.75,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.5,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_marge_0p3_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.391,
+        "seuil_etude_sans_collision": true
+      },
+      "vis_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 5.991,
+        "seuil_etude_sans_collision": true
+      },
+      "alesage_coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "longueur_vis_reelle_non_confirmee": true
+    },
+    {
+      "xy": [
+        18.0,
+        54.0
+      ],
+      "fixation": "insert M3",
+      "axe_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.2,
+        "seuil_etude_sans_collision": true
+      },
+      "tete_hypothese_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.1,
+        "seuil_etude_sans_collision": true
+      },
+      "outil_depuis_dessous": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.75,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.5,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_marge_0p3_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.391,
+        "seuil_etude_sans_collision": true
+      },
+      "vis_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 5.991,
+        "seuil_etude_sans_collision": true
+      },
+      "alesage_coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "longueur_vis_reelle_non_confirmee": true
+    },
+    {
+      "xy": [
+        -55.0,
+        -10.0
+      ],
+      "fixation": "pilote plastique",
+      "axe_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.1,
+        "seuil_etude_sans_collision": true
+      },
+      "tete_hypothese_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "outil_depuis_dessous": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.6,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.509,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_marge_0p3_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.209,
+        "seuil_etude_sans_collision": true
+      },
+      "vis_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 4.209,
+        "seuil_etude_sans_collision": true
+      },
+      "alesage_coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "longueur_vis_reelle_non_confirmee": true
+    },
+    {
+      "xy": [
+        55.0,
+        -10.0
+      ],
+      "fixation": "pilote plastique",
+      "axe_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.1,
+        "seuil_etude_sans_collision": true
+      },
+      "tete_hypothese_socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "outil_depuis_dessous": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.6,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.509,
+        "seuil_etude_sans_collision": true
+      },
+      "bossage_marge_0p3_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.209,
+        "seuil_etude_sans_collision": true
+      },
+      "vis_caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 4.209,
+        "seuil_etude_sans_collision": true
+      },
+      "alesage_coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "longueur_vis_reelle_non_confirmee": true
+    }
+  ],
+  "montage_vertical": [
+    {
+      "descente_mm": 0,
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 0.25,
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.3,
+        "seuil_etude_sans_collision": true
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 0.5,
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.4875,
+        "seuil_etude_sans_collision": true
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 1,
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.4875,
+        "seuil_etude_sans_collision": true
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 2,
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.4875,
+        "seuil_etude_sans_collision": true
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 3,
+      "coque": {
+        "intersection_mm3": 28.50803,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 4,
+      "coque": {
+        "intersection_mm3": 85.5241,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 5,
+      "coque": {
+        "intersection_mm3": 142.54017,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 6,
+      "coque": {
+        "intersection_mm3": 199.55624,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 8,
+      "coque": {
+        "intersection_mm3": 313.58837,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 10,
+      "coque": {
+        "intersection_mm3": 426.45279,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 12,
+      "coque": {
+        "intersection_mm3": 528.80775,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 14,
+      "coque": {
+        "intersection_mm3": 631.16271,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 16,
+      "coque": {
+        "intersection_mm3": 684.0302,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 18,
+      "coque": {
+        "intersection_mm3": 767.9648,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 20,
+      "coque": {
+        "intersection_mm3": 851.8994,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 24,
+      "coque": {
+        "intersection_mm3": 999.26622,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 28,
+      "coque": {
+        "intersection_mm3": 1088.98039,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 32,
+      "coque": {
+        "intersection_mm3": 1088.98039,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 40,
+      "coque": {
+        "intersection_mm3": 1088.98039,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.1415,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 50,
+      "coque": {
+        "intersection_mm3": 1088.98039,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.4199,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 60,
+      "coque": {
+        "intersection_mm3": 1124.2322,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 7.4708,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 70,
+      "coque": {
+        "intersection_mm3": 755.18954,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 8.5976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 80,
+      "coque": {
+        "intersection_mm3": 438.98892,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 10.1637,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 90,
+      "coque": {
+        "intersection_mm3": 101.24659,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 16.7583,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "descente_mm": 100,
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 6.6127,
+        "seuil_etude_sans_collision": true
+      },
+      "support_ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 25.1942,
+        "seuil_etude_sans_collision": true
+      }
+    }
+  ],
+  "socle_correction": {
+    "avant": {
+      "intersection_mm3": 36.64048,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": false
+    },
+    "essais": [
+      {
+        "jeu_radial_mm": 0.3,
+        "valide": true,
+        "bbox_conservee": true,
+        "caisson": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "coque": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "HP_proxy": {
+          "intersection_mm3": 1121.3915,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": false
+        },
+        "volume_retire_mm3": 45.4916,
+        "couverture_portee_joint": 1.0,
+        "candidat": true,
+        "export": true
+      }
+    ]
+  },
+  "liberation_impression": false,
+  "limites": [
+    "trajectoire verticale discrète sans HP ni PR montés, sans câbles",
+    "têtes vis outil et profondeur engagement à confirmer matériel",
+    "le jeu statique ne prouve ni assemblage ni tolérances FDM",
+    "HP/PR profil réel, joints, écran, clips et BME restent non validés"
+  ]
+}
