@@ -233,3 +233,10 @@
 - Guillaume a donné les dimensions ; responsabilité intégration et vérification CAO à notre charge. Conserver l'extérieur A22+2, composants et fixes A26, ne pas demander de nouvelles cotes déjà disponibles.
 - Script [etudier_a29_montage.py](etudier_a29_montage.py), commit a5343139b8b4bf57574232d978ea65912d119a9c : contrôle de la descente du caisson, correction uniquement si collision, canaux arrière ou six axes avec marges 0,5/0,8 mm et renfort local côté air nominal 3,2 mm ; rejet si nouvelle collision avec gabarits ; correction de la lèvre du socle ; exports séparés. Contrôle du joint, des épaisseurs, du montage complet et du volume net nécessaire avant impression.
 - Calcul A29 non encore vérifié, aucune géométrie A26 écrasée ; ne pas annoncer un résultat de montage avant réception du rapport.
+
+
+## A28 — résultat confirmé dans les logs malgré échec de publication
+
+- CI 49148817958 : calcul terminé, publication ÉCHEC sur conflit git rebase du journal (pas un échec du calcul). Logs job 151190703545 : les six bossages passent statiquement (avant 5,52 mm, arrière 2,50 mm, latéraux 1,509 mm ; garde radiale 0,3 mm sans collision). Axes, têtes et outil hypothétiques sans intersection socle. Longueur réelle et serrage non validés.
+- Descente du caisson nu : 0 à 2 mm sans collision ; à 3 mm intersection coque 28,50803 mm³, puis jusqu'à 1124,2322 mm³ à 60 mm, 101,24659 mm³ à 90 mm ; à 100 mm sortie libre. Support écran sans collision à toutes les positions échantillonnées (minimum 0,9976 mm). **Montage vertical A26 rejeté.** La localisation exacte de tous les obstacles reste à identifier ; étude corrective A29 en cours.
+- Le JSON A28 et les éventuels exports n'ont pas été publiés sur la branche ; ne pas prétendre avoir vérifié la correction du socle à partir de ce rapport manquant. Aucune géométrie modifiée par cette lecture.
