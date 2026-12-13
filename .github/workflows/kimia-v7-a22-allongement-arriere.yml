@@ -1,0 +1,71 @@
+name: KIMIA V7 - A22 longueur arriere 1 ou 2 mm
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - '.github/workflows/kimia-v7-a22-allongement-arriere.yml'
+      - 'hardware/kimia-voice/v7/etude_a22_allonger_arriere_esp.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/kimia-voice-v7-acoustique
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Tester extension de la coque et place ESP
+        run: python hardware/kimia-voice/v7/etude_a22_allonger_arriere_esp.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A22-ALLONGE-ARRIERE-ESP
+          path: hardware/kimia-voice/v7/etude_a22_allonge_arriere/
+          if-no-files-found: warn
+      - name: Publier aperçu A22 pour examen
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, shutil
+          parent=pathlib.Path('hardware/kimia-voice/v7')
+          src=parent/'etude_a22_allonge_arriere'
+          dst=parent/'preview_a22_allonge_arriere'
+          dst.mkdir(exist_ok=True)
+          names=['00_A22_ASSEMBLAGE.stl',
+                 '01_A22_COQUE_A3_ALLONGEE.stl',
+                 '01_A22_COQUE_A3_ALLONGEE.step',
+                 '02_A22_CAISSON_ESP_VERTICAL.stl',
+                 '02_A22_CAISSON_ESP_VERTICAL.step',
+                 '03_A22_SOCLE_ALLONGE.stl',
+                 '03_A22_SOCLE_ALLONGE.step',
+                 '04_A22_ESP32_VERTICAL.stl',
+                 '05_A22_HP_RESTE_A_PLAT.stl',
+                 'AUDIT_A22.json']
+          for name in names:shutil.copy2(src/name,dst/name)
+          data=json.loads((dst/'AUDIT_A22.json').read_text())
+          best=data['meilleure_option_SELON_CRITERES_LIMITES']
+          (dst/'README.md').write_text(
+              '# A22 - plus 1 ou plus 2 mm derriere\n\n'
+              '**ETUDE NON PRETE A IMPRIMER.**\n\n'
+              'Comparaison de +1 ou +2 mm sur la seule partie arriere de '
+              'la carrosserie A3. Socle allonge de la meme facon, '
+              'facade, ecran, HP, PR et hauteur conserves.\n\n'
+              'Meilleure hypothese selon les criteres :\n'
+              '\`'+str(best)+'\`\n\n'
+              'La prise arriere et ses cables NE SONT PAS modelises. '
+              'Ne pas utiliser les STL pour une fabrication definitive.\n')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/preview_a22_allonge_arriere
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(v7): publier l'etude A22 carrosserie arriere +1/+2 mm"
+          git fetch origin feature/kimia-voice-v7-acoustique
+          git rebase origin/feature/kimia-voice-v7-acoustique
+          git push origin HEAD:feature/kimia-voice-v7-acoustique
