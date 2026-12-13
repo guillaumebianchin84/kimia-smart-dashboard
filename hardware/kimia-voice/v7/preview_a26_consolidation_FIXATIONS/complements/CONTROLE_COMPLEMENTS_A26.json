@@ -9,75 +9,34 @@
         {
           "post_x": 17.0,
           "guide_x": 15.3,
-          "zguide": 91.0,
+          "zguide": 96.0,
           "shell_valid": true,
           "collisions": {
             "caisson_mm3": 0.0,
-            "ESP_PCB_mm3": 16.416,
+            "ESP_PCB_mm3": 0.0,
             "ecran_mm3": 0.0
           },
-          "on_roof_contact_mm3": 297.104,
-          "clearance_board_mm": 0.0,
-          "candidate": false
-        },
-        {
-          "post_x": 17.0,
-          "guide_x": 15.3,
-          "zguide": 86.0,
-          "shell_valid": true,
-          "collisions": {
-            "caisson_mm3": 0.0,
-            "ESP_PCB_mm3": 46.816,
-            "ecran_mm3": 0.0
-          },
-          "on_roof_contact_mm3": 297.104,
-          "clearance_board_mm": 0.0,
-          "candidate": false
-        },
-        {
-          "post_x": 18.0,
-          "guide_x": 15.3,
-          "zguide": 91.0,
-          "shell_valid": true,
-          "collisions": {
-            "caisson_mm3": 2.66,
-            "ESP_PCB_mm3": 16.416,
-            "ecran_mm3": 0.0
-          },
-          "on_roof_contact_mm3": 311.164,
-          "clearance_board_mm": 0.0,
-          "candidate": false
-        },
-        {
-          "post_x": 18.0,
-          "guide_x": 15.3,
-          "zguide": 86.0,
-          "shell_valid": true,
-          "collisions": {
-            "caisson_mm3": 6.46,
-            "ESP_PCB_mm3": 46.816,
-            "ecran_mm3": 0.0
-          },
-          "on_roof_contact_mm3": 311.164,
-          "clearance_board_mm": 0.0,
-          "candidate": false
-        },
-        {
-          "post_x": 19.0,
-          "guide_x": 15.3,
-          "zguide": 91.0,
-          "shell_valid": true,
-          "collisions": {
-            "caisson_mm3": 29.26,
-            "ESP_PCB_mm3": 16.416,
-            "ecran_mm3": 0.0
-          },
-          "on_roof_contact_mm3": 325.224,
-          "clearance_board_mm": 0.0,
-          "candidate": false
+          "on_roof_contact_mm3": 310.878,
+          "clearance_board_mm": 0.5,
+          "candidate": true,
+          "step_export_valide": true
         }
       ],
-      "candidat_retenu": null,
+      "candidat_retenu": {
+        "post_x": 17.0,
+        "guide_x": 15.3,
+        "zguide": 96.0,
+        "shell_valid": true,
+        "collisions": {
+          "caisson_mm3": 0.0,
+          "ESP_PCB_mm3": 0.0,
+          "ecran_mm3": 0.0
+        },
+        "on_roof_contact_mm3": 310.878,
+        "clearance_board_mm": 0.5,
+        "candidate": true,
+        "step_export_valide": true
+      },
       "maintien_reel_en_translation_ou_vibration_teste": false,
       "rayon_courbure_cables_et_demontage_valides": false
     },
@@ -90,7 +49,175 @@
       "alternative_non_automatiquement_compatible": "connectique coudée ou 4 fils directs, enveloppe hypothétique hauteur 6mm",
       "emplacements_sans_intersection": [],
       "support_ancre_et_air_ambiant_valide": false,
-      "choix_definitif_non_fait": true
+      "choix_definitif_non_fait": true,
+      "sous_socle_candidats": [
+        {
+          "centre": [
+            38.0,
+            43.0,
+            -5.0
+          ],
+          "validite_base": true,
+          "base_total_Zmin_mm": -10.0,
+          "base_total_XY_mm": [
+            132.135,
+            135.857
+          ],
+          "pcb_hit": {
+            "HP": 0.0,
+            "coque": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "supports": 0.0
+          },
+          "fixation_hit": {
+            "HP": 106.03,
+            "coque": 0.0,
+            "caisson": 0.0
+          },
+          "cage_ancrage_socle_mm3": 84.342,
+          "candidate": false
+        },
+        {
+          "centre": [
+            -38.0,
+            43.0,
+            -5.0
+          ],
+          "validite_base": true,
+          "base_total_Zmin_mm": -10.0,
+          "base_total_XY_mm": [
+            132.135,
+            135.857
+          ],
+          "pcb_hit": {
+            "HP": 0.0,
+            "coque": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "supports": 0.0
+          },
+          "fixation_hit": {
+            "HP": 106.03,
+            "coque": 0.0,
+            "caisson": 0.0
+          },
+          "cage_ancrage_socle_mm3": 84.342,
+          "candidate": false
+        },
+        {
+          "centre": [
+            32.0,
+            48.0,
+            -5.0
+          ],
+          "validite_base": true,
+          "base_total_Zmin_mm": -10.0,
+          "base_total_XY_mm": [
+            132.135,
+            135.857
+          ],
+          "pcb_hit": {
+            "HP": 0.0,
+            "coque": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "supports": 0.0
+          },
+          "fixation_hit": {
+            "HP": 124.589,
+            "coque": 0.0,
+            "caisson": 0.0
+          },
+          "cage_ancrage_socle_mm3": 91.815,
+          "candidate": false
+        },
+        {
+          "centre": [
+            -32.0,
+            48.0,
+            -5.0
+          ],
+          "validite_base": true,
+          "base_total_Zmin_mm": -10.0,
+          "base_total_XY_mm": [
+            132.135,
+            135.857
+          ],
+          "pcb_hit": {
+            "HP": 0.0,
+            "coque": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "supports": 0.0
+          },
+          "fixation_hit": {
+            "HP": 124.589,
+            "coque": 0.0,
+            "caisson": 0.0
+          },
+          "cage_ancrage_socle_mm3": 91.815,
+          "candidate": false
+        },
+        {
+          "centre": [
+            44.0,
+            35.0,
+            -5.0
+          ],
+          "validite_base": true,
+          "base_total_Zmin_mm": -10.0,
+          "base_total_XY_mm": [
+            132.135,
+            135.857
+          ],
+          "pcb_hit": {
+            "HP": 0.0,
+            "coque": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "supports": 0.0
+          },
+          "fixation_hit": {
+            "HP": 0.0,
+            "coque": 0.0,
+            "caisson": 0.0
+          },
+          "cage_ancrage_socle_mm3": 70.087,
+          "candidate": true,
+          "step_export_valide": true
+        }
+      ],
+      "solution_sous_socle_choisie": {
+        "centre": [
+          44.0,
+          35.0,
+          -5.0
+        ],
+        "validite_base": true,
+        "base_total_Zmin_mm": -10.0,
+        "base_total_XY_mm": [
+          132.135,
+          135.857
+        ],
+        "pcb_hit": {
+          "HP": 0.0,
+          "coque": 0.0,
+          "caisson": 0.0,
+          "socle": 0.0,
+          "supports": 0.0
+        },
+        "fixation_hit": {
+          "HP": 0.0,
+          "coque": 0.0,
+          "caisson": 0.0
+        },
+        "cage_ancrage_socle_mm3": 70.087,
+        "candidate": true,
+        "step_export_valide": true
+      },
+      "profondeur_connector_19mm_d_origine_incompatible": true,
+      "ventilation_et_tenue_reelles_validees": false
     },
     "joint_caisson": {
       "anneau_retrait_mm": 1.4,
@@ -99,7 +226,14 @@
       "caisson_1_solide_valide_apres_rainure": true,
       "etancheite_acoustique_reelle_testee": false,
       "gorge_continue_sans_vis": false,
-      "decision": "NON_RETENU - chemin de joint a contourner autour des 4 vis, ne pas couper la paroi"
+      "decision": "NON_RETENU - chemin de joint a contourner autour des 4 vis, ne pas couper la paroi",
+      "bande_silicone_sans_rainure": {
+        "largeur_bande_mm": 0.75,
+        "conflit_vis_enveloppe_mm3": 0.286,
+        "modele_bande_valide": true,
+        "depose_silicone_reelle_et_tenue_vibratoire_testees": false,
+        "candidate": false
+      }
     }
   },
   "aucune_validation_physique_finale": true,
