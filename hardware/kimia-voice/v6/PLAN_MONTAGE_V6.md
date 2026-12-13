@@ -72,3 +72,23 @@ Le script [auditer_assemblage_v6.py](./auditer_assemblage_v6.py) est lancé dans
 - **Service** : imprimer d'abord des échantillons de clips et du support USB ; ne pas lancer le boîtier complet avant montage à blanc des vrais modules et évaluation des jeux FDM.
 
 **Statut : CAO auditable, assemblage réel à valider.** Ne pas déclarer « prêt à imprimer en définitif » avant ces contrôles.
+
+## Relevé réel — Haut-parleur Dayton CE70PR (13 décembre 2026)
+
+**Statut : mesures relevées au pied à coulisse sur la pièce physique, confirmées par Guillaume ; géométrie CAO non modifiée.**
+
+| Caractéristique | Mesure réelle |
+| --- | ---: |
+| Largeur et longueur de la platine carrée | 70 × 70 mm |
+| Entraxes des 4 trous de fixation (horizontal et vertical) | 55 × 55 mm |
+| Diamètre des trous de fixation | Ø4 mm |
+| Diamètre extérieur de la partie ronde / saladier (mesure communiquée) | Ø69 mm |
+| Diamètre extérieur de l'aimant | Ø59 mm |
+| Profondeur totale, face avant de la platine → fond de l'aimant | 42,5 mm |
+| Épaisseur de la platine au niveau des trous | 1 mm |
+
+**Écart avec la conception existante :** les fixations de l'ancien Visaton FR7 sont décrites plus haut avec un cercle de perçage Ø74 mm et une ouverture Ø61 mm. Elles ne sont **pas validées** pour ce haut-parleur Dayton : les 4 centres sont désormais disposés sur un carré de 55 × 55 mm (diagonale théorique ≈77,8 mm).
+
+**À contrôler avant de modifier la CAO et d'imprimer :** encombrement réel dans le caisson, ouverture utile côté membrane, centrage et accessibilité des vis, joint d'étanchéité, passage des fils et jeu sous la membrane. Aucune fixation n'est à considérer comme validée sur la seule base de ce relevé.
+
+**Décision :** conserver l'extérieur de la V6 inchangé. Les modifications éventuelles concerneront uniquement les supports et fixations intérieurs, après validation avec les composants réels.
