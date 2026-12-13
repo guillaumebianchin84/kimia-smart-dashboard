@@ -499,6 +499,21 @@ def run():
        "ESP_coque_mm3":hit(board,sh),
        "ESP_caisson_jeu_mm":gap(board,ca),
        "ESP_coque_jeu_mm":gap(board,sh)}
+    # Reimport every exported STEP and check OCC validity. This catches
+    # invalid exports that a mere "script completed" would not reveal.
+    report["reimport_STEP"]={}
+    for stem,success in artifacts.items():
+        try:
+            if not success: raise RuntimeError("Export STEP echoue")
+            reread=cq.importers.importStep(str(OUT/(stem+".step")))
+            report["reimport_STEP"][stem]=dict(
+                is_valid=bool(reread.val().isValid()),
+                solides=len(reread.solids().vals()),
+                boite_mm=[round(reread.val().BoundingBox().xlen,3),
+                         round(reread.val().BoundingBox().ylen,3),
+                         round(reread.val().BoundingBox().zlen,3)])
+        except Exception as e:
+            report["reimport_STEP"][stem]=dict(is_valid=False,error=str(e))
     report["exports"]=artifacts
     report["blocages_a_lever"]=[
       "XVF : trous XY et micros XY relevés sur dessin Seeed 2D; rotation dans boîtier encore à confirmer; quatre conduits Ø2 percés PROVISOIREMENT (joints/étanchéité à faire)",
@@ -515,24 +530,29 @@ def run():
     report["critere_impression"]={
        "aucun_mouvement_de_l_exterieur_A22":True,
        "caisson_occ_solide_valide":valid(ca_checked),
+       "tous_exports_step_reimportes_valides":all(
+         r.get("is_valid",False) for r in report["reimport_STEP"].values()),
        "fixation_xvf_avec_fiche_reelle_validee":False,
        "ESP_support_ancre_et_cables_valides":False,
        "BME_implante_et_ventile":False,
        "joint_air_et_gabarit_HP_valide":False,
        "liberation_pour_impression":False
     }
-    (OUT/"AUDIT_A25.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+    (OUT/"AUDIT_A26.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     (OUT/"README.md").write_text(
       "# KIMIA A26 — consolidation de l'A22 +2mm, PROTOTYPE\n\n"
       "**Non prêt à imprimer.** Vérifier l'audit JSON et les échecs.\n\n"
       "Fixations 3 × M2 XVF et 4 orifices micro cotées sur le [plan Seeed]"
       "(https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/"
       "respeaker_xvf3800_2d_mechanical_drawing.pdf).\n"
-      "Le modèle **01_A26_COQUE_3_COLONNETTES_XVF_ROT0_ETUDE**"
-      " est la variante d'orientation 0° (USB en bas dans la vue fabricant),"
-      " et inclut les 6 vis coque/socle de l'essai.\n\n"
+      "La coque retenue est **00_A26_COQUE_6VIS_XVF_MICROS_RAINURE**,"
+      " accompagnée d'un essai particulier de fixation XVF "
+      "**01_A26_COQUE_XVF_3M2_4MICROS_ORIENTATION_HYPOTHESE**"
+      " lorsqu'une orientation sans recouvrement de fiche a été trouvée."
+      " Ces essais ne préjugent pas de l'orientation réelle dans KIMIA.\n\n"
       "Les autres pièces comprennent le socle, le caisson, l'écran,"
-      " le berceau ESP et la platine BME, certains encore non intégrables.\n"
+      " des arrêts ESP éventuels et une platine BME séparée."
+      " Voir AUDIT_A26.json pour les résultats et les échecs.\n"
       "La carte XVF doit encore être montée avec sa vraie nappe"
       " et son orientation validée avant impression.\n",
       encoding="utf-8"
