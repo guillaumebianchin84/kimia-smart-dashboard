@@ -1,0 +1,66 @@
+name: KIMIA V7 A16 - vrai ESP vertical et caisson optimise
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - '.github/workflows/kimia-v7-a16-vertical.yml'
+      - 'hardware/kimia-voice/v7/generer_kimia_v7_a16_vertical_simple.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/kimia-voice-v7-acoustique
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - run: python hardware/kimia-voice/v7/generer_kimia_v7_a16_vertical_simple.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A16-ESP64-VERTICAL
+          path: hardware/kimia-voice/v7/audio_a16_esp_vertical/
+          if-no-files-found: warn
+      - name: Publish A16 mechanical study STL
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, shutil
+          parent=pathlib.Path('hardware/kimia-voice/v7')
+          src=parent/'audio_a16_esp_vertical'
+          report=json.loads((src/'AUDIT_A16.json').read_text())
+          dst=parent/'preview_3d_a16_esp_vertical'
+          dst.mkdir(exist_ok=True)
+          names=['00_KIMIA_A16_ASSEMBLAGE.stl',
+                 '01_CAISSON_A16.stl',
+                 '02_ESP32_VERTICAL_64MM.stl',
+                 '03_COQUE_A3_IDENTIQUE.stl',
+                 '08_CONNECTEUR_XVF_HYPOTHESE.stl',
+                 'AUDIT_A16.json']
+          for name in names: shutil.copy2(src/name,dst/name)
+          best=report['selected']
+          (dst/'README.md').write_text(
+              '# A16 — correction de l’orientation ESP32 selon le croquis\n\n'
+              'ESP32-S3 nu **64 mm vertical Z, 28 mm large X, 13 mm épais Y** '
+              'contre la paroi arrière. Volume acoustique étendu en haut, '
+              'sans trou de connecteur XVF. **Coque A3 strictement inchangée.**\n\n'
+              'Volume nominal estimé '+str(best['air_net_ml'])+' ml '
+              '(ancien modèle '+str(best['baseline_net_ml'])+' ml). '
+              '**Aperçu de conception uniquement : non prêt à imprimer.** '
+              'Gabarits HP/PR simplifiés, étanchéité et fixations à valider.\n',
+              encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/preview_3d_a16_esp_vertical
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish A16 real vertical ESP acoustic chamber study"
+          git fetch origin feature/kimia-voice-v7-acoustique
+          git rebase origin/feature/kimia-voice-v7-acoustique
+          git push origin HEAD:feature/kimia-voice-v7-acoustique
