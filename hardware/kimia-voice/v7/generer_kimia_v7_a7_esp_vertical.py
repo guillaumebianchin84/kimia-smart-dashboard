@@ -19,11 +19,11 @@ OUT.mkdir(exist_ok=True)
 ROOF_Z = 94.0  # old central roof: 80
 CAP = 3.5
 WALL = 3.5
-ESP_X, ESP_Y, ESP_Z = 0., 47., 56.
+ESP_X, ESP_Y, ESP_Z = 0., 57., 56.
 ESP_DIM = (28., 13., 64.)
 ESP_STANDOFF_GAP = 3.5  # study only, measured fixing holes unavailable
 # Remove the acoustic wall beyond this rear plane, inside the outer shell.
-NOTCH_FRONT_Y = 34.0
+NOTCH_FRONT_Y = 47.0
 NOTCH_HALF_X = 19.0
 # Connector body is +X in model hypothesis, may be mirrored
 CONNECTOR_SIGN = 1
@@ -32,7 +32,7 @@ CONNECTOR_CY = v6.TOP_CENTER_Y
 CONNECTOR_L = 33.
 CONNECTOR_W = 8.
 CONNECTOR_REAR_Z = v6.BODY_TOP + 4.8 - 20.0  # 82.8
-CONNECTOR_POCKET_TOP = ROOF_Z + 1.
+CONNECTOR_POCKET_TOP = a1.HIGH_TOP + 1.
 CONNECTOR_POCKET_BOTTOM = 79.0  # 3.8 mm below measured bottom
 CONNECTOR_POCKET_MARGIN = 3.0
 CLEARANCE_SUPPORT = 2.
@@ -51,16 +51,24 @@ def connector():
 
 def chamber():
     z=v6.BASE_H
-    c=a1.solid(FNEW,z,ROOF_Z-z)
+    # Retain low roof and side lobes; only central strip is extended.
+    c=a1.solid(FNEW,z,a1.LOW_TOP-z)
     sides=[FNEW.intersection(box(a,-100.,b,100.)) for a,b in
            [(-100.,-a1.SIDE_START),(a1.SIDE_START,100.)]]
+    centre=FNEW.intersection(box(-19.,-100.,19.,100.))
+    c=c.union(a1.solid(centre,a1.LOW_TOP-.3,ROOF_Z-a1.LOW_TOP+.3))
     for side in sides:
-        if not side.is_empty: c=c.union(a1.solid(side,ROOF_Z-.3,a1.HIGH_TOP-ROOF_Z+.3))
-    air=a1.solid(INEW,z-.2,ROOF_Z-CAP-z+.2)
+        if not side.is_empty: c=c.union(a1.solid(side,a1.LOW_TOP-.3,
+                                               a1.HIGH_TOP-a1.LOW_TOP+.3))
+    air=a1.solid(INEW,z-.2,a1.LOW_TOP-CAP-z+.2)
+    inner_centre=INEW.intersection(box(-15.5,-100.,15.5,100.))
+    air=air.union(a1.solid(inner_centre,a1.LOW_TOP-CAP-.3,
+                            ROOF_Z-CAP-(a1.LOW_TOP-CAP)+.3))
     for side in sides:
         q=side.buffer(-WALL)
         if not q.is_empty:
-            air=air.union(a1.solid(q,ROOF_Z-CAP-.3,a1.HIGH_TOP-CAP-(ROOF_Z-CAP)+.3))
+            air=air.union(a1.solid(q,a1.LOW_TOP-CAP-.3,
+                                    a1.HIGH_TOP-CAP-(a1.LOW_TOP-CAP)+.3))
     # Rebuild passive basket pockets and their air cavity as in A1.
     for sign in (-1,1):
         def inward(r,depth,offset=0):
