@@ -260,3 +260,23 @@ Ne pas fusionner automatiquement la branche ; les STL de prévisualisation ne co
 3. Étudier l'ouverture centrale et les brides de HP, le trajet des PR, leur pose et l'assemblage de leurs deux paires de vis ; ne pas déduire le comportement en excursion des 38 mm au repos.
 4. Redessiner seulement les **éléments internes** : support ESP/BME, entretoises écran, trois ancrages XVF, caisson étanche et fixation sur le socle, rainure et six vis de coque, prise arrière ; conserver le nid d'abeille et l'écran A3.
 5. Contrôler les dégagements de câbles et d'outils, le montage par-dessous et le démontage, puis recalculer volume net et accord acoustique ; ensuite seulement imprimer des coupons/gabarits de validation.
+
+
+### 10.9 ESP32 nu : contrôle de profondeur XVF (13/12/2026)
+
+**Décision Guillaume :** ne pas utiliser la carte d'adaptation à borniers 84,5 × 74 × 19 mm ; garder seulement **l'ESP32-S3 nu 64 × 28 mm**. Les deux côtés du caisson sont réservés aux **deux radiateurs passifs ND65-PR** ; ne pas prévoir d'implantation latérale qui réduit leur débattement.
+
+**Nouvelle mesure physique avec fiche branchée sur le XVF3800 : 20 mm** depuis le PCB du XVF jusqu'à l'extrémité basse du connecteur. La précédente estimation 15 mm est obsolète. La photo montre notamment une nappe sous le XVF ; l'encombrement XY précis du connecteur et du départ de nappe reste non coté.
+
+**Bilan vertical d'après le code A1/A3 (valeurs théoriques) :**
+- Toit de tablette centrale du caisson : `LOW_TOP = Z80 mm`.
+- Cote nominale de l'enveloppe PCB XVF : `BODY_TOP+4.8 = Z102.8 mm`.
+- Extrémité basse du connecteur XVF branché : `Z82.8 mm` (102,8 - 20).
+- Entre toit du caisson et connecteur, **2,8 mm** de jeu vertical dans la zone où les emprises XY se superposent.
+- ESP nu hauteur mesurée **13 mm** (jusqu'aux pins), hors câbles. Avec **2 mm de support hypothétique**, carte dans `Z82..95` : **recouvrement vertical théorique de 12,2 mm** avec l'intervalle de descente du connecteur si la carte est juste sous celui-ci (calcul 95 - 82,8). Ceci **ne prouve pas une collision** tant que les coordonnées XY du connecteur et de la carte ne sont pas confrontées.
+- Deux lobes latéraux du caisson atteignent `HIGH_TOP=97.8 mm`, ce qui interdit de placer librement la carte au-dessus des passifs.
+
+**Action réalisée :** nouveau script de diagnostic [`verifier_esp32_reel_a4.py`](verifier_esp32_reel_a4.py) enregistré sur la branche V7 pour rechercher les positions non intersectantes avec la coque et le caisson selon les cotes 64 × 28 × 13 mm. Ce script **exclut volontairement** la collision XY du connecteur XVF car sa position et ses dimensions de prise branchée ne sont pas encore mesurées. **Le script n'est pas encore exécuté et les positions candidates ne sont pas validées.** Ne pas interpréter la seule absence de collision coque/caisson comme l'assurance que l'ESP passe.
+
+**Décision provisoire :** chercher d'abord l'ESP nu à plat au-dessus de la tablette centrale avec sa grande longueur dans l'axe Y, et décaler si nécessaire hors de la zone exacte de la nappe XVF. Conserver intégralement les dimensions extérieures et le dessin A3 ; ne pas changer de volume acoustique tant que la recherche n'a pas été menée.
+
