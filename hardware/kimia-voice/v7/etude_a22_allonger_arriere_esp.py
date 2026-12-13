@@ -21,7 +21,7 @@ def vol(obj):return obj.val().Volume()
 def hit(a,b):return round(vol(a.intersect(b)),3)
 def distance(a,b):
     if hit(a,b)>0.05:return 0.
-    return round(a.val().distToShape(b.val())[0],3)
+    return round(a.val().distance(b.val()),3)
 
 def rebuild_profile(extension):
     # Smooth rearward push from y=10 mm, zero on the visible front/side area.
