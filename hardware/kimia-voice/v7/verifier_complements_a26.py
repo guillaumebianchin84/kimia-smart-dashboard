@@ -48,20 +48,16 @@ def main():
     # Two top-hung narrow PCB catches. The 64mm vertical PCB leaves
     # only 0.65/0.85mm in Y; no thick cradle is permitted at the back.
     catches=[]
-    for post_x,guide_x,zguide in [(17.0,15.3,91.0),(17.0,15.3,86.0),
-                                  (18.0,15.3,91.0),(18.0,15.3,86.0),
-                                  (19.0,15.3,91.0)]:
+    for post_x,guide_x,zguide in [(17.0,15.3,96.0),(18.0,15.3,96.0),
+                                  (19.0,15.3,96.0)]:
         units=[]
         for sign in (-1,1):
             post=cyl(2.15,8.8,sign*post_x,54.5,98.2)
-            guide=box(sign*guide_x,54.5,zguide,1.5,3.,8.)
-            # Bridge overlaps BOTH the guide top and roof post bottom.
-            # A too-short bridge creates a disconnected second solid.
-            guide_top=zguide+4.
-            bridge_z=(guide_top+99.)/2.
-            bridge_h=99.-guide_top+1.4
-            bridge=box(sign*(post_x+guide_x)/2,54.5,bridge_z,
-                       abs(post_x-guide_x)+4.2,3.8,bridge_h)
+            guide=box(sign*guide_x,54.5,zguide,1.5,3.,6.)
+            # Move the crossbar ABOVE PCB top Z=97, while intersecting
+            # guide top Z=99 and post Z>=98.2; clearance Z at least .5.
+            bridge=box(sign*(post_x+guide_x)/2,54.5,99.0,
+                       abs(post_x-guide_x)+4.2,3.8,3.)
             units.append(post.union(bridge).union(guide))
         # No tool or component intersection; actual contact with roof
         # must fuse each guide into ONE valid solid with the shell.
@@ -115,6 +111,43 @@ def main():
       "choix_definitif_non_fait":True}
     print("A26C_BME",json.dumps(log["complements"]["BME280"],ensure_ascii=False),flush=True)
 
+    # Fallback: put a LOW PROFILE BME on the hidden underside of the
+    # rear plinth, away from the floor-facing CE70PR, above the 10mm feet.
+    # This REQUIRES a right-angle pin header or 4 direct I2C wires.
+    # The current 19mm straight connector will not fit.
+    under=[]
+    for bx,by in ((38.,43.),(-38.,43.),(32.,48.),(-32.,48.),
+                  (44.,35.),(-44.,35.),(24.,53.),(-24.,53.)):
+        pcb=box(bx,by,-5.0,13.5,10.5,6.)  # z -8..-2, above feet -10
+        # Rail edges clear PCB x+-6.75 by at least 0.55mm.
+        plate=box(bx,by,-.55,18.,15.,1.9) # z -1.50..+.40 (fused into base)
+        rails=[box(bx+sgn*8.15,by,-4.75,1.65,13.0,6.6) for sgn in (-1,1)]
+        cage=plate.union(rails[0]).union(rails[1])
+        candidate_base=ba.union(cage)
+        pcb_hits=dict(HP=hit(pcb,hp),coque=hit(pcb,sh),
+          caisson=hit(pcb,ca),socle=hit(pcb,ba),
+          supports=hit(pcb,cage))
+        cage_hits=dict(HP=hit(cage,hp),coque=hit(cage,sh),
+          caisson=hit(cage,ca))
+        bbox=candidate_base.val().BoundingBox()
+        row=dict(centre=[bx,by,-5.],validite_base=valid(candidate_base),
+            base_total_Zmin_mm=round(bbox.zmin,3),
+            base_total_XY_mm=[round(bbox.xlen,3),round(bbox.ylen,3)],
+            pcb_hit=pcb_hits,fixation_hit=cage_hits,
+            cage_ancrage_socle_mm3=hit(plate,ba))
+        # Keep the outline and 10mm foot clearance; at least 2mm floor
+        # clearance, no contact with down-firing HP, board or chamber.
+        row["candidate"]=valid(candidate_base) and bbox.zmin>=-10.01 and           bbox.xlen<=132.14 and bbox.ylen<=135.86 and           max(pcb_hits.values())<.05 and           max(cage_hits.values())<.05 and row["cage_ancrage_socle_mm3"]>1.
+        under.append(row)
+        if row["candidate"]:
+            row["step_export_valide"]=export("07_A26_SOCLE_PORTE_BME_SOUS_FACE_BASSE_CONNEXION_COUDEE",candidate_base)
+            break
+    log["complements"]["BME280"]["sous_socle_candidats"]=under
+    log["complements"]["BME280"]["solution_sous_socle_choisie"]=next((r for r in under if r["candidate"]),None)
+    log["complements"]["BME280"]["profondeur_connector_19mm_d_origine_incompatible"]=True
+    log["complements"]["BME280"]["ventilation_et_tenue_reelles_validees"]=False
+    print("A26C_BME_UNDER",json.dumps(log["complements"]["BME280"]["solution_sous_socle_choisie"],ensure_ascii=False),flush=True)
+
     # Gasket contact seat on the acoustic chamber bottom wall.
     # Restrict to a 1.4mm wide, 0.55mm deep continuous recess.
     # If screw bores intersect the seat, REJECT rather than break seal.
@@ -137,6 +170,22 @@ def main():
     else:
         log["complements"]["joint_caisson"]["decision"]="NON_RETENU - chemin de joint a contourner autour des 4 vis, ne pas couper la paroi"
     print("A26C_JOINT",json.dumps(log["complements"]["joint_caisson"],ensure_ascii=False),flush=True)
+
+    # If a 1.4mm groove crosses screws, keep the solid A26 and study a
+    # continuous thin SILICONE BEAD on the outer edge (no cut in plastic).
+    # Fallback is optional, not a certified acoustic seal.
+    thin=a1.solid(F.buffer(-.15),5.0,.4).cut(
+         a1.solid(F.buffer(-.90),4.90,.6))
+    guard=sum(hit(thin,cyl(1.6,.8,x,y,4.8)) for x,y in screws)
+    log["complements"]["joint_caisson"]["bande_silicone_sans_rainure"]={
+       "largeur_bande_mm":.75,
+       "conflit_vis_enveloppe_mm3":round(guard,3),
+       "modele_bande_valide":valid(thin),
+       "depose_silicone_reelle_et_tenue_vibratoire_testees":False,
+       "candidate":valid(thin) and guard<.05}
+    if valid(thin) and guard<.05:
+        log["complements"]["joint_caisson"]["bande_silicone_sans_rainure"]["STEP_exporte"]=export(
+          "08_A26_TRACAGE_JOINT_SILICONE_EXTERIEUR_NON_IMPRIMABLE",thin)
 
     log["etat_general"]="PROTOTYPES_CA0_NON_PRETS_A_IMPRIMER"
     (OUT/"CONTROLE_COMPLEMENTS_A26.json").write_text(json.dumps(log,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
