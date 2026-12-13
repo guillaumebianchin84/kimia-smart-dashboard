@@ -92,3 +92,65 @@ Le script [auditer_assemblage_v6.py](./auditer_assemblage_v6.py) est lancé dans
 **À contrôler avant de modifier la CAO et d'imprimer :** encombrement réel dans le caisson, ouverture utile côté membrane, centrage et accessibilité des vis, joint d'étanchéité, passage des fils et jeu sous la membrane. Aucune fixation n'est à considérer comme validée sur la seule base de ce relevé.
 
 **Décision :** conserver l'extérieur de la V6 inchangé. Les modifications éventuelles concerneront uniquement les supports et fixations intérieurs, après validation avec les composants réels.
+
+
+## Campagne de mesures réelles — composants KIMIA V6 (13 décembre 2026)
+
+Relevés communiqués au pied à coulisse sur les pièces physiques. **Données de conception et d'implantation à confronter à la CAO.** Ne pas modifier la silhouette extérieure validée, ne pas considérer les fixations comme validées physiquement. La hauteur du XVF côté connecteurs est une **valeur prévisionnelle**, pas une mesure au pied à coulisse.
+
+### Haut-parleur Dayton CE70PR (relevé déjà indiqué ci-dessus)
+- Platine 70 × 70 mm ; trous Ø4 mm ; entraxes rectangulaires 55 × 55 mm.
+- Partie ronde/saladier Ø69 mm ; aimant Ø59 mm.
+- Profondeur totale 42,5 mm de la face avant de la platine au fond de l'aimant ; platine épaisseur 1 mm.
+- À confronter aux fixations d'origine Visaton FR7 (PCD Ø74). **Ne pas réutiliser les anciens perçages sans recalcul.**
+
+### Radiateur passif Dayton ND65-PR
+- Platine non exactement carrée : dimension extérieure maximale **64 mm**, **62 mm aux extrémités** (forme à vérifier sur la pièce).
+- Quatre trous Ø4 mm ; entraxes annoncés **46 mm** (interprétés 46 × 46 mm, à valider si nécessaire).
+- Partie ronde / saladier Ø54 mm.
+- Profondeur totale **38 mm**, avec vis et masses arrière installées.
+- Épaisseur de la platine au niveau des trous **1 mm**.
+- Prendre en compte le débattement de la membrane, les masses et l'accessibilité au vissage ; implantation dans la V6 à vérifier.
+
+### ESP32-S3 N16R8 et carte d'adaptation à borniers
+- **ESP32-S3 nu :** PCB **64 × 28 mm** ; hauteur observée **13 mm au niveau des pins**, hauteur finale avec fiches/câbles non encore établie.
+- **Adaptateur à borniers avec ESP32 enfiché :** **84,5 × 74 × 19 mm**.
+- Préférence de conception : essayer l'intégration de l'adaptateur **uniquement s'il rentre sans modifier l'extérieur ni compromettre les dégagements**. Sinon ESP32 nu avec connecteurs et départs de câbles latéraux.
+- Les fixations CAO actuelles supposent un ESP32 **57 × 28 mm** : longueur à adapter selon implantation définitive.
+- Chaque module doit rester débranchable indépendamment, sans mélanger les faisceaux de l'écran et du XVF3800. Repérer les broches ; ne pas ajouter de carte de distribution pour cette version.
+
+### ReSpeaker XVF3800 (ancien exemplaire utilisé pour le relevé)
+- Diamètre maximal du PCB **100,5 mm** ; épaisseur PCB **1,1 mm**.
+- **Trois trous traversants Ø2 mm** entourés sur les photos ; entraxes **62 / 62 / 42 mm** (triangle isocèle selon mesures). Trois entretoises vissées **à étudier** à la place des clips de bord, à condition de confirmer l'usage mécanique des trous et l'absence de composants/pistes gênants. Ne pas agrandir les trous.
+- Un trou de référence est aligné avec l'USB-C ; centre du jack à **17 mm à gauche de l'axe du trou de référence** (orientation indiquée par l'utilisateur).
+- Quatre microphones ; entraxe annoncé de **65 mm entre micros**. **Position/axes exacts des quatre ouvertures à relever sur le nouveau module avant de percer le plexiglas** ; ne pas supposer qu'un unique entraxe définit toutes les coordonnées.
+- Sous le PCB : hauteur maximale de conception **15 mm**, estimée avec connecteurs HP et COM (non mesurée précisément).
+- Sur la face côté plexiglas : LEDs **1 mm** de haut au-dessus du PCB.
+- Dépassements du contour : USB-C **4 mm**, jack **4 mm**, deux boutons **2 mm**.
+- Orienter si possible le jack vers un **angle intérieur du boîtier** et laisser une marge suffisante pour **insérer une fiche jack**, non seulement pour le connecteur nu. Prévoir accès USB-C et actionnement des boutons sans collision.
+- Dessus en plexiglas noir fumé, ouvertures de micros à aligner sur la pièce réelle. Conserver extérieur V6 inchangé. Les anciennes poches/clips conçus pour une carte 1,6 mm doivent être revus.
+
+### Capteur BME280 — module marqué GYBMEP
+- PCB **13,5 × 10,5 mm** ; épaisseur **1,5 mm**.
+- Hauteur totale avec connecteur **19 mm**.
+- Un trou Ø3 mm dans un angle ; **centre à 2,5 mm de chacun des deux bords adjacents** (confirmé après correction).
+- Support existant V6 dimensionné provisoirement pour **20 × 15 mm** : ajustement nécessaire.
+- Conserver l'emplacement ventilé derrière les ouïes latérales, en limitant l'influence thermique de l'électronique.
+
+### Écran Waveshare tactile rond 1,85 pouce
+- **Montage obligatoirement depuis l'extérieur de la façade**, comme prévu pour la V6.
+- Verre rond Ø**55 mm**, épaisseur du verre **1 mm**.
+- Épaisseur totale **8,2 mm** de la face avant du verre au sommet des entretoises en laiton.
+- Trois entretoises filetées M2 à l'arrière : **4 mm** de hauteur depuis le PCB.
+- Triangle de fixation : entraxe entre les **deux fixations inférieures 29,5 mm** ; distance de chacune des deux fixations inférieures à la fixation supérieure **38,5 mm**.
+- **Nappe sort sur le côté** : réserver la place sans la pincer.
+- Géométrie critique du bord arrière : **le PCB est en retrait de ~2 mm par rapport au bord de la vitre sur la majeure partie de la circonférence, JUSQU'AUX deux entretoises inférieures** ; **sur l'arc inférieur compris ENTRE ces deux entretoises, le PCB arrive presque à ras du verre et il n'y a pas de rebord de 2 mm**.
+- Conséquence : ne pas concevoir d'appui/épaulement circulaire continu qui suppose 2 mm de retrait sur 360°. Prévoir le dégagement sur l'arc inférieur, sans modifier la façade extérieure ; support arrière à trois fixations M2 à ajuster aux vraies cotes.
+- Comparaison aux hypothèses précédentes : entraxe inférieur CAO **29,7 mm** vs mesuré **29,5 mm** ; profondeur de référence CAO **9,1 mm** vs mesurée **8,2 mm**. Ajuster le support/colonnettes après vérification de l'assise réelle, sans forcer le verre.
+
+### Statut et prochaines étapes
+- **Mesures documentées, CAO NON modifiée par ce relevé.**
+- Comparer les pièces réelles et toutes les cotes au modèle 3D existant (coque, caisson, support écran, fixations électroniques, HP et radiateur passif).
+- Préserver intégralement la **silhouette extérieure, dimensions et position de la façade de la V6** validées.
+- Ne corriger que les fixations/éléments internes nécessaires, après contrôle de collisions, jeux d'impression et accessibilité au montage/démontage.
+- Valider les fichiers révisés ensemble avant transmission des plans d'impression.
