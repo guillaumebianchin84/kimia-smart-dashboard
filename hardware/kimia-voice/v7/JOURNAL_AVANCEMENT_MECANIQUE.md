@@ -191,3 +191,11 @@
 - Reprise après interruption de conversation sur les STEP A26 exportés, coque avec clips ESP et socle avec support BME simultanément, plus caisson et support écran. A22+2, A26 et toutes variantes historiques restent intacts. Pas de changement extérieur, HP ni connecteur alimentation.
 - Nouveau script [auditer_a27_assemblage.py](auditer_a27_assemblage.py), commit d53fb15739afe0cb227a481ab1c0b1e8aae3d6f3 : matrice des intersections et distances de toutes les pièces et gabarits ; contrôle des ajouts ESP/BME contre l'ensemble ; prise XVF à 90° pour deux signes ; contrôle du fond des 8 pilotes PR sur STEP réel ; sensibilité HP aux diamètres réels et transition axiale inconnue ; recherche de tracé joint plat continu contournant vis et reposant sur les deux portées. Export assemblage non fusionné et éventuel gabarit de joint séparé.
 - **Statut : script créé, calcul A27 non encore vérifié.** Les recouvrements intentionnels aux interfaces devront être interprétés et non déclarés automatiquement conformes. Les gabarits connecteurs/HP/BME restent hypothétiques, et aucun test physique ne peut être considéré acquis. L'A26 reste non libérée pour impression définitive.
+
+
+## A27 — calcul terminé (lecture des résultats requise)
+
+- [CI A27](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49147529923) ; [audit complet](audit_a27_assemblage/AUDIT_A27.json).
+- Fonds pilotes PR avec couverture locale complète aux quatre tranches : 8/8 (ne prouve pas une étanchéité complète).
+- Joint plat : {'mode': 'bossages_exterieurs', 'largeur_mm': 1.4, 'retrait_mm': 0.15, 'aire_mm2': 638.4295, 'conflit_vis_mm2': 0.0, 'couverture_socle': 1.0, 'couverture_caisson': 1.0, 'export_gabarit_non_imprimable': True}.
+- Matrice des paires et contrôles après calcul disponibles dans le JSON. Les contacts d'interface intentionnels et les gabarits doivent être interprétés ; aucune libération impression, aucun STEP A26 écrasé.
