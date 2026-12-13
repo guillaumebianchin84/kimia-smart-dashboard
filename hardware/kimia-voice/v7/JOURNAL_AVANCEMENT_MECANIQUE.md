@@ -199,3 +199,11 @@
 - Fonds pilotes PR avec couverture locale complète aux quatre tranches : 8/8 (ne prouve pas une étanchéité complète).
 - Joint plat : {'mode': 'bossages_exterieurs', 'largeur_mm': 1.4, 'retrait_mm': 0.15, 'aire_mm2': 638.4295, 'conflit_vis_mm2': 0.0, 'couverture_socle': 1.0, 'couverture_caisson': 1.0, 'export_gabarit_non_imprimable': True}.
 - Matrice des paires et contrôles après calcul disponibles dans le JSON. Les contacts d'interface intentionnels et les gabarits doivent être interprétés ; aucune libération impression, aucun STEP A26 écrasé.
+
+
+## A27 — lecture du contre-audit et vues éclatées
+
+- CI 49147529923 terminée SUCCESS. Les 4 STEP importés restent valides après les calculs. Clips ESP : jeu caisson 0,9 mm, PCB 0,5 mm, XVF PCB 10,8217 mm. Support BME hypothèse 6 mm : jeu carte 0,5 mm ; contact sans volume avec gabarit HP à qualifier. Les 8 fonds PR sont couverts aux quatre tranches sondées (pas une preuve complète d'étanchéité).
+- Joint plat candidat : contour des bossages extérieurs, largeur 1,4 mm, retrait 0,15 mm, aire 638,4295 mm², couverture des deux portées 100 % dans le modèle, intersection vis 0 mm² ; gabarit exporté. À tester en compression/étanchéité physique. Aucun usinage de gorge ni changement A26.
+- Restent à qualifier les recouvrements socle/caisson 36,64048 mm³, coque/écran proxy 462,32802 mm³, socle/HP proxy 1121,3915 mm³ et PR/caisson 166,50441 mm³ chacun ; ne pas assimiler sans contrôle à des contacts acceptables. Impression non libérée.
+- Vues éclatées réelles des 3 STL A26 avec compléments, générateur [generer_vues_eclatees_a27.py](generer_vues_eclatees_a27.py), [CI 49147968563](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/49147968563), publication prévue dans preview_a27_vue_eclatee/ (avant, arrière, dessous et STL de visualisation). Au moment de cette entrée, CI vues en attente ; aucun modèle A26 modifié.
