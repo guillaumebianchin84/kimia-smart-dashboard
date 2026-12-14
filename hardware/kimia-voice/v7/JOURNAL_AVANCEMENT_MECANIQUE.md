@@ -305,3 +305,13 @@
 ## A35 — résultats combinés
 
 - CI 49266420697 SUCCESS ; [audit](audit_a35_assemblage_complet/AUDIT_A35.json). Zéro intersection statique sur 55 paires et sur les dix trajectoires échantillonnées, joint 100 % des deux côtés, excursion PR extérieure 2 mm. Quatre pièces valides, enveloppe 132,1346 × 135,8568 × 117 mm. XVF nu seulement, prises hypothétiques, BME 6 mm hypothétique (réel 19 mm avec connecteur), vis et câbles non modélisés. Jeu coque/caisson 0,05 mm trop faible pour garantir montage FDM. A36 localise les zones de contact sous déplacements XY de 0,1 à 0,5 mm avant toute correction, sans modifier la géométrie. Pas de libération impression.
+
+
+## A37 — résultat confirmé et étude corrective A38
+
+- CI 49326598340 SUCCESS ; [audit complet](audit_a37_contre_audit/AUDIT_A37.json), [vue éclatée avec gabarits](audit_a37_contre_audit/A37_VUE_ECLATEE_COMPOSANTS_GABARITS.stl). A37 ne modifie pas les STEP d'origine. Le premier calcul a expiré ; version optimisée terminée.
+- Jeu 0,05 mm localisé entre toit caisson Z97,8 et coque Z97,85 (298 solutions de distance). Translation +Z de 0,1 mm : intersection 67,99856 mm³ ; rotations X/Y ±0,25° : 79–84 mm³. Translations XY ±0,5 mm et retrait vertical nominal sans intersection aux positions testées.
+- XVF : huit hypothèses, PCB et prise 33×8×20 passent ; gabarits USB/jack en conflit coque, jack également avec caisson/PR. Largeurs/profondeurs et positions des prises simplifiées, pas de découpe autorisée sur ce seul résultat. Reprendre repère de la carte et géométrie des connecteurs avant modification.
+- BME branché 13,5×10,5×19 : 188 positions testées près des ouïes, zéro candidat. La vue éclatée affiche donc encore le proxy bas profil sous socle. Chercher support latéral bas profil avec connexion coudée/fils ou implantation élargie, sans agrandir coque.
+- PR conservateurs : zéro intersection et jeu HP 3,1655 mm chacun. Aucune validation physique.
+- A38 : [script](etudier_a38_toit_caisson.py) commit fa7220b2be309a52122a5f6bea71d0d78a27ccf4, workflow 08b155d55b084fbd31f4501c786511885df03453. Trois variantes d'abaissement du volume supérieur 0,45/0,75/1 mm, contrôle interfaces, joint et retrait, inclinaisons. Épaisseur et continuité acoustique réelles encore à vérifier. Aucune modification définitive ni libération impression, résultats A38 à relire.
