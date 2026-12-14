@@ -329,3 +329,11 @@
 
 - Guillaume propose le dessous côté avant. Cette implantation devient prioritaire pour éviter la chaleur ESP et cacher le module. Étude indépendante A40 sur socle A32 : centres X0 puis ±8/16/24, Y−39 à −54, rotations 0/90 ; cache 24×18 mm, garde nominale table 2 mm, retrait périphérique 7 mm minimum. Passage fils devant le caisson (Y max < −44,5), contrôles des vis/pieds/HP/joint, module bas profil conditionnel 6 mm. Ni hauteur ni silhouette modifiées. Les anciennes ouïes restent jusqu'à validation de la nouvelle implantation, puis suppression à étudier. A38/A39 inchangées.
 - [Script A40](etudier_a40_bme_avant.py), commit 4637b7a2f26160f417394cb46d141f82e8ec0b81 ; workflow 8da54f4222d915f1d0736397c5137c475274c5a0. Calcul lancé, aucun résultat ni emplacement définitif encore validé.
+
+
+## A38/A39/A40 — résultats et A41 diagnostic avant compact
+
+- A38 : [rapport](audit_a38_toit_caisson/AUDIT_A38.json), CI 49340153296 réussie. Trois variantes solides valides, jeu global 0,4875 mm, insertion nominale sans collision et portée joint 100 %. Variantes 0,75/1 mm passent inclinaisons ±0,5° ; 0,45 mm collision 0,499 mm³ dans une inclinaison. Aucun export car seuil de jeu script 0,49 mm non atteint (écart 0,0025). Préférence 0,75 mm, vérifier épaisseur de toit et origine du nouveau minimum ; pas de pièce retenue ni libérée.
+- A39 : [rapport](audit_a39_bme_cache_xvf/AUDIT_A39.json), CI 49341263919 réussie. Quinze emplacements latéraux bas profil 6 mm libres sur gabarit (sans support). Aucune solution dessous complète. USB/jack/boutons/XIAO gabarits en conflit coque, jack avec caisson 10,57 mm³. Toujours approximations, orientations 90/270 seules. Aucun dégagement réalisé.
+- A40 : [rapport](audit_a40_bme_avant/AUDIT_A40.json), CI 49342028059 réussie mais zéro candidat complet ; rejets non enregistrés avant validation finale. Ne pas déduire impossibilité du BME lui-même.
+- A41 : [script](etudier_a41_bme_avant_compact.py) commit a70e62627e56ed637570db82c87ea7e2759dd43d, workflow 0f7d0575f7535aa85824a659367c2d257e23216c. Balayage avant fin de 4 empreintes 24×18 à 16,5×13,5, retrait ≥5 mm, garde table 2 mm, journalisation obstacles et passages de fils séparés. Aucune pièce modifiée ni export de fixation. Résultats à vérifier. Conserver anciennes ouïes jusqu'à solution effective.
