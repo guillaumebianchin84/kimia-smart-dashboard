@@ -1,0 +1,20 @@
+# Contre-audit A35/A36 — 14 décembre 2026
+
+Audit documentaire des scripts et résultats publiés, sans nouveau calcul CAO ni modification des STEP/STL. Base inspectée : 4fbd28fea00e59cd3e87f57204d68cb81c6d3d29. Conserver A22+2, A29 et les quatre pièces A32/A34. Dimensions 132,135 × 135,857 × 117 mm. Alimentation volontairement reportée.
+
+## Résultats et points à corriger
+- A35 : 4 solides valides, 55 paires sous le seuil 0,001 mm³ et dix trajets échantillonnés sans intersection signalée. Ne pas assimiler à une validation physique.
+- A36 est un diagnostic sans changement de géométrie. Le minimum 0,05 mm ne varie pas sur 16 translations XY ±0,1 à ±0,5 mm. Une portée parallèle à XY pourrait expliquer cette invariance. Vérifier les points les plus proches (OCP BRepExtrema_DistShapeShape), localiser les faces, séparer les appuis intentionnels des zones de glissement, tester Z et petits angles, vérifier les jeux durant l'intégralité des trajets critiques. Chercher 0,3–0,5 mm de marge locale sur surfaces de glissement FDM, selon calibration, sans couper les appuis, paroi acoustique ou bossages à l'aveugle.
+- XVF : le disque Ø100,5×1,1 et deux prises hypothétiques 33×8×20 ne représentent pas les dépassements USB-C/jack 4 mm, boutons 2 mm, LEDs 1 mm, carte peuplée, fiches et câbles. Les mesures du 13/12 indiquent 15 mm sous carte estimés, et jack décalé de 17 mm de l'axe du trou de référence. Aligner trous M2 et quatre ports micro dans le même repère que les connecteurs ; comparer les deux rotations 90/270 avec insertion du module équipé, rayon de courbure et accès outil. Ne pas percer le plexi avant alignement réel.
+- BME : sous-socle A26/A35 ne reçoit qu'une hypothèse 6 mm, pas le module branché réel 19 mm. Revenir aux ouïes latérales, recherche de position/orientation du module 13,5×10,5×19, trou Ø3 à 2,5 mm des bords, fixation démontable, éloignement thermique et circulation d'air ambiant. Conserver la variante dessous jusqu'à réussite. Ne pas supposer que le capteur se monte sans modification du connecteur.
+- ESP : conserver vertical, trajectoire avancée 12 mm validée sur gabarit nu 28×13×64 ; 0,5/0,65 mm côté coque/caisson. Ajouter enveloppes locales fiches et faisceaux, passage/maintien positif démontable, accès USB. A31 horizontal non concluant avec réserve uniforme ; ne pas relancer une refonte avant résolution.
+- HP : ouverture socle Ø64,6, profil axial approximatif, jeu caisson 0,55 mm et PR 3,7308 mm. Tester bornes, câble, joint et tolérance du profil (Ø69 mesuré à localiser, aimant Ø59 mesuré / enveloppe Ø61,2). Ne pas déplacer le HP sans preuve de conflit.
+- PR : ouvertures Ø53 ; A32 a testé une enveloppe conservatrice Ø54 derrière la gorge, mais A35 reprend les proxies nominaux. Intégrer vis réelles, masses et excursion intérieure/extérieure au contrôle complet ; inclure fils et HP. Recontrôler 8 fonds pilotes et étanchéité.
+- Écran : conserver verre 1 mm, triangle 29,5/38,5 et retrait 0,65 mm. A34 support 0,2 mm coque, contact nominal entretoises, variante appuis -0,15 mm avec calage. Modéliser nappe latérale (et non seulement passage bas hérité), accès trois vis M2 et deux vis support, serrage sans précontrainte du verre. Prototype local support conseillé.
+- Socle : préserver six vis coque, quatre caisson, quatre HP et huit PR, portée joint 100 % calculée, vérifier accès outils, longueur vis, compression joint, rainure et épaisseurs locales. Recalculer volume d'air net avec géométrie actuelle et volumes déplacés, sans optimiser avant intégration.
+- Prochaine preuve visuelle : export éclaté séparé des quatre pièces avec gabarits identifiés des modules, vis et câbles ; distinguer géométrie mesurée et hypothèses. Ne pas confondre STL de visualisation et pièces fabricables.
+
+## Priorité
+1. Localiser le jeu A36 et vérifier les mouvements hors XY ; 2. XVF équipé et alignement micros ; 3. BME latéral avec connecteur réel ; 4. câblage/vis/HP/PR/écran et joint ; 5. audit combiné sur nouveaux exports, épaisseurs et préparation d'éprouvettes locales avant prototype complet.
+
+Aucune modification de géométrie réalisée par ce contre-audit. Pas de libération impression.
