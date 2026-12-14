@@ -1,0 +1,200 @@
+{
+  "revision": "A55",
+  "source": "A42 untouched",
+  "paths": {
+    "(False, -1)": {
+      "max": {
+        "caisson": 0
+      },
+      "collisions": [],
+      "n": 17,
+      "ok": true
+    },
+    "(False, 1)": {
+      "max": {
+        "caisson": 0
+      },
+      "collisions": [],
+      "n": 17,
+      "ok": true
+    },
+    "(True, -1)": {
+      "max": {
+        "caisson": 84.0376
+      },
+      "collisions": [
+        {
+          "offset": [
+            -3,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            -4,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            -5,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            -6,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            -8,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            -10,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            -12,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            -16,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        }
+      ],
+      "n": 17,
+      "ok": false
+    },
+    "(True, 1)": {
+      "max": {
+        "caisson": 84.0376
+      },
+      "collisions": [
+        {
+          "offset": [
+            3,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            4,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            5,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            6,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            8,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            10,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            12,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        },
+        {
+          "offset": [
+            16,
+            0,
+            0
+          ],
+          "hits": {
+            "caisson": 84.0376
+          }
+        }
+      ],
+      "n": 17,
+      "ok": false
+    }
+  }
+}
