@@ -290,3 +290,8 @@
 
 - Source relue : main, hardware/kimia-voice/v6/PLAN_MONTAGE_V6.md, relevé du 13 décembre : verre Ø55 épaisseur **1 mm** (ce n'est plus une incertitude), hauteur totale 8,2 mm, entretoises laiton 4 mm, entraxes 29,5/38,5. A33 nominal .7 mm insuffisant. Conserver retrait façade .65 mm : dégager la portée intérieure de .3 mm (arrière verre à 1.65 mm au lieu de 1.35), avec essais de jeu axial 0/.05/.10 mm. Gabarit laiton Ø5 hypothétique, arrière remplacé par trois entretoises distinctes plutôt qu'un disque plein. Prolongement des trois appuis M2 d'environ .9 mm, variantes de jeu, contrôle de l'insertion écran et support ainsi que des obstacles et de la portée de verre. Pas de modification A29/A32/A33 ni de silhouette extérieure.
 - Script [etudier_a34_fixation_ecran.py](etudier_a34_fixation_ecran.py), commit 20a846cd5e838e30689365f61f2da22be7785ad9. Exports séparés uniquement si conditions géométriques remplies. Calcul non encore vérifié ; pas de validation physique, nappe/vis/serrage et accès restant à confirmer. Éviter doublon du suivi automatique.
+
+
+## A34 — résultats
+
+- CI 49259722487 SUCCESS ; [rapport](etude_a34_fixation_ecran/AUDIT_A34.json). Verre réel 1 mm, retrait .65, portée 73.175 %, 81 positions sans collision. Appuis M2 prolongés .9 mm : jeu nominal nul sans intersection, variante .75 mm jeu .15 également acceptable avec calage. Coque/support .2 mm, support/caisson .9976 mm. Deux STEP/STL candidats publiés, A29 conservée. Le jeu nul ne prouve pas le serrage ; diamètre laiton, nappe, vis et accès restent à vérifier. Prochaine priorité : contrôle combiné des pièces A34/A32 et trajectoire caisson équipé, avant toute nouvelle modification. Pas de libération impression.
