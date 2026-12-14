@@ -429,3 +429,10 @@
 ## A48 — vue éclatée trois pièces demandée par Guillaume
 
 - [Vue éclatée mécanique A48](preview_a48_vue_eclatee/KIMIA_A48_VUE_ECLATEE_3_PIECES.stl) : maillages STL réels A46 coque, A42 caisson et A47 socle, concaténés sans modifier leur géométrie, translations Z +130 / 0 / -45 mm, 59734 triangles. Contrôle structure STL et séparation des trois pièces en Z. Vue sans composants, ni support écran ni cache BME séparés. A45 non intégrée à cette vue. Validation combinée encore nécessaire ; pas de libération impression.
+
+
+## A49 — renfort écran en Y et contrôle de l'ouverture ronde (14/12/2026)
+
+- Guillaume demande de relier les trois fixations intégrées A46 au centre, selon son croquis en Y, et signale un méplat visible en bas de l'écran. Conserver les ancrages externes et les trois axes M2, ne pas recréer le support latéral encombrant.
+- [Script A49](etudier_a49_ecran_y.py), commit c2605570bff2a05d10a007a6810949ebffd7685b ; workflow 1994beaf95df01583de71b7cb05e3ae556ad1688. Candidat indépendant A46, socle A47 et caisson A42. Essais de trois nervures reliées par un moyeu, largeurs 4,5/5,5/3,5 mm, profondeurs 3/2,5/2 mm, positions du moyeu ajustables. Contrôler recouvrement des bossages, perçages et accès arrière M2, validité monobloc, collisions, insertion écran par l'avant et descente relative coque équipée/caisson. Ouverture visible circulaire nominale Ø55,4 mm jusqu'à la face arrière du verre ; ne pas supprimer le dégagement inférieur nécessaire au PCB en arrière, ni réduire la portée restante du verre. Audit de la matière périphérique par secteurs : une surdécoupe antérieure éventuelle doit être diagnostiquée, pas masquée. Vue éclatée trois pièces exportée uniquement si les tests de géométrie passent.
+- Calcul non encore vérifié ; contrôler visuellement le contour et le méplat sur STL, vérifier la rigidité physique, la nappe et l'imprimabilité. A46/A47/A43 conservées ; aucune libération impression. Reprendre cette demande avant toute optimisation A45 qui dépend de l'enveloppe de fixation écran.
