@@ -1,0 +1,1615 @@
+{
+  "revision": "A42",
+  "liberation_impression": false,
+  "roof": {
+    "delta": 0.75,
+    "valid": true,
+    "interfaces": {
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.4875,
+        "seuil_etude_sans_collision": true
+      },
+      "support": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9976,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "HP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.55,
+        "seuil_etude_sans_collision": true
+      },
+      "PR1": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "PR2": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "ESP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.65,
+        "seuil_etude_sans_collision": true
+      },
+      "XVF": {
+        "intersection_mm3": 0,
+        "jeu_mm": 5.75,
+        "seuil_etude_sans_collision": true
+      },
+      "prise1": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.8,
+        "seuil_etude_sans_collision": true
+      },
+      "prise2": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.8,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    "joint": 1.0,
+    "lower_changed_mm3": -0.0,
+    "cap_samples": [
+      {
+        "xy": [
+          -42,
+          -36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -42,
+          -30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -42,
+          -24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -42,
+          -18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -42,
+          -12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -42,
+          -6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -42,
+          0
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -42,
+          6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -42,
+          12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -42,
+          18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -42,
+          24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          -36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          -30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          -24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          -18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          -12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          -6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          0
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -36,
+          30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          -36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          -30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          -24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          -18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          -12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          -6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          0
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -30,
+          42
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          -36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          -30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          -24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          -18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          -12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          -6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          0
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          -24,
+          42
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          -36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          -30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          -24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          -18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          -12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          -6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          0
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          24,
+          42
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          -36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          -30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          -24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          -18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          -12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          -6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          0
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          30,
+          42
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          -36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          -30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          -24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          -18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          -12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          -6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          0
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          36,
+          30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          -36
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          -30
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          -24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          -18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          -12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          -6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          0
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          6
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          12
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          18
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      },
+      {
+        "xy": [
+          42,
+          24
+        ],
+        "cap_fraction": 1.0,
+        "air_below_mm3": 0
+      }
+    ],
+    "cap_sample_min_fraction": 1.0,
+    "path": {
+      "max": {
+        "coque": 0,
+        "support": 0
+      },
+      "collisions": [],
+      "n": 14,
+      "ok": true
+    },
+    "tilts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": true,
+    "export": true
+  },
+  "XVF": {
+    "trials": [
+      {
+        "mirrors": [
+          -1
+        ],
+        "valid": true,
+        "bbox_preserved": true,
+        "removed_mm3": 558.197914,
+        "components_static": {
+          "-1_USB": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "-1_jack": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "-1_bouton1": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "-1_bouton2": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "-1_XIAO": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          }
+        },
+        "mounts_removed_mm3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "PCB_and_plugs": {
+          "PCB": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "part_intersections": {
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "routes": {
+          "-1_USB": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "-1_jack": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "-1_bouton1": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "-1_bouton2": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "-1_XIAO": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          }
+        },
+        "PCB_route": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 14,
+          "ok": true
+        },
+        "candidate": true,
+        "export": true
+      },
+      {
+        "mirrors": [
+          1
+        ],
+        "valid": true,
+        "bbox_preserved": true,
+        "removed_mm3": 558.197914,
+        "components_static": {
+          "1_USB": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "1_jack": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "1_bouton1": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "1_bouton2": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "1_XIAO": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          }
+        },
+        "mounts_removed_mm3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "PCB_and_plugs": {
+          "PCB": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "part_intersections": {
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "routes": {
+          "1_USB": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "1_jack": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "1_bouton1": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "1_bouton2": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "1_XIAO": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          }
+        },
+        "PCB_route": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 14,
+          "ok": true
+        },
+        "candidate": true,
+        "export": true
+      },
+      {
+        "mirrors": [
+          -1,
+          1
+        ],
+        "valid": true,
+        "bbox_preserved": true,
+        "removed_mm3": 768.246104,
+        "components_static": {
+          "-1_USB": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "-1_jack": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "-1_bouton1": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "-1_bouton2": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "-1_XIAO": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "1_USB": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "1_jack": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "1_bouton1": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "1_bouton2": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          },
+          "1_XIAO": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0,
+            "socle": 0,
+            "HP": 0,
+            "PR1": 0,
+            "PR2": 0,
+            "ESP": 0
+          }
+        },
+        "mounts_removed_mm3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "PCB_and_plugs": {
+          "PCB": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "part_intersections": {
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "routes": {
+          "-1_USB": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "-1_jack": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "-1_bouton1": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "-1_bouton2": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "-1_XIAO": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "1_USB": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "1_jack": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "1_bouton1": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "1_bouton2": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          },
+          "1_XIAO": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 19,
+            "ok": true
+          }
+        },
+        "PCB_route": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 14,
+          "ok": true
+        },
+        "candidate": true,
+        "export": true
+      }
+    ],
+    "selection": {
+      "mirrors": [
+        -1,
+        1
+      ],
+      "valid": true,
+      "bbox_preserved": true,
+      "removed_mm3": 768.246104,
+      "components_static": {
+        "-1_USB": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "-1_jack": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "-1_bouton1": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "-1_bouton2": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "-1_XIAO": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "1_USB": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "1_jack": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "1_bouton1": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "1_bouton2": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "1_XIAO": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        }
+      },
+      "mounts_removed_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "PCB_and_plugs": {
+        "PCB": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "part_intersections": {
+        "caisson": 0,
+        "support": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0
+      },
+      "routes": {
+        "-1_USB": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 19,
+          "ok": true
+        },
+        "-1_jack": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 19,
+          "ok": true
+        },
+        "-1_bouton1": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 19,
+          "ok": true
+        },
+        "-1_bouton2": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 19,
+          "ok": true
+        },
+        "-1_XIAO": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 19,
+          "ok": true
+        },
+        "1_USB": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 19,
+          "ok": true
+        },
+        "1_jack": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 19,
+          "ok": true
+        },
+        "1_bouton1": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 19,
+          "ok": true
+        },
+        "1_bouton2": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 19,
+          "ok": true
+        },
+        "1_XIAO": {
+          "max": {
+            "coque": 0
+          },
+          "collisions": [],
+          "n": 19,
+          "ok": true
+        }
+      },
+      "PCB_route": {
+        "max": {
+          "coque": 0
+        },
+        "collisions": [],
+        "n": 14,
+        "ok": true
+      },
+      "candidate": true,
+      "export": true
+    }
+  },
+  "limits": [
+    "roof sample checks not exhaustive or physical leak test",
+    "XVF components approximate; mating cable and true positions not measured",
+    "no outer dimensions or microphone holes intentionally changed",
+    "BME unresolved separately A41",
+    "A2 integrated top has no plexiglass; remove erroneous proxy from next visualization"
+  ]
+}
