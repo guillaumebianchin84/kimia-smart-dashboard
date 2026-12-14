@@ -300,3 +300,8 @@
 ## A35 — contre-audit de l'assemblage combiné A32/A34
 
 - Guillaume autorise la poursuite. Reprendre les quatre STEP candidats publiés, sans modifier la géométrie ni écraser A29. Script [auditer_a35_assemblage_complet.py](auditer_a35_assemblage_complet.py), commit c1ccdc31f8bd381c18a0f9e4d2771bc1b4bb2e45. Matrice d'intersections et distances, chemins insertion du XVF nu, ESP, écran et support, caisson avec les deux PR, socle équipé HP et BME hypothétique bas profil. Vérifier également portées joint, excursion PR et jeux faibles. Export assemblage de visualisation non imprimable d'un bloc. Les prises de bord XVF, câbles et vis réelles, maintien électronique et tolérances restent à valider. Calcul non encore vérifié ; aucune libération impression.
+
+
+## A35 — résultats combinés
+
+- CI 49266420697 SUCCESS ; [audit](audit_a35_assemblage_complet/AUDIT_A35.json). Zéro intersection statique sur 55 paires et sur les dix trajectoires échantillonnées, joint 100 % des deux côtés, excursion PR extérieure 2 mm. Quatre pièces valides, enveloppe 132,1346 × 135,8568 × 117 mm. XVF nu seulement, prises hypothétiques, BME 6 mm hypothétique (réel 19 mm avec connecteur), vis et câbles non modélisés. Jeu coque/caisson 0,05 mm trop faible pour garantir montage FDM. A36 localise les zones de contact sous déplacements XY de 0,1 à 0,5 mm avant toute correction, sans modifier la géométrie. Pas de libération impression.
