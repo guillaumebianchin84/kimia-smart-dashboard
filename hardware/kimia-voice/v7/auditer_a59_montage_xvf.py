@@ -103,6 +103,30 @@ def main():
     # Search a real insertion path, without changing board final location.
     # Nominal vertical trajectory from A58 has small mid-height contacts.
     # At d<=8mm the PCB returns gradually to its final X/Y axes.
+    # Reproduce the discrepancy on fresh STEP imports using identical
+    # positions and record actual collision locations, not just volumes.
+    # No shell is altered in this diagnostic.
+    base_shells={"A42":"audit_a42_toit_xvf/A42_COQUE_XVF_m1_1_ESSAI.step","A49":"audit_a49_ecran_y/A49_COQUE_ECRAN_Y_ESSAI.step"}
+    r["XVF_reference_comparison"]={}
+    critical=(0,16,24,32,40,52)
+    # Export/reimport the corrected candidate before comparing paths:
+    # avoid transient Boolean history effects from the global matrix.
+    temporary=OUT/"_candidate_diagnostic.step"
+    cq.exporters.export(sh,str(temporary))
+    fresh=a.load(temporary)
+    temporary.unlink()
+    for name,file in base_shells.items():
+        w=a.load(a.HERE/file)
+        r["XVF_reference_comparison"][name]=[]
+        for d in critical:
+            inter=xv.translate((0,0,-d)).val().intersect(w.val())
+            r["XVF_reference_comparison"][name].append({"offset_z":-d,"mm3":round(volume(inter),6),"solids":[{"volume_mm3":round(t.Volume(),6),"bbox": [round(getattr(t.BoundingBox(),k),4) for k in ("xmin","ymin","zmin","xmax","ymax","zmax")]} for t in inter.Solids()]})
+    r["XVF_reference_comparison"]["A59_fresh"]=[]
+    for d in critical:
+        inter=xv.translate((0,0,-d)).val().intersect(fresh.val())
+        r["XVF_reference_comparison"]["A59_fresh"].append({"offset_z":-d,"mm3":round(volume(inter),6),"solids":[{"volume_mm3":round(t.Volume(),6),"bbox":[round(getattr(t.BoundingBox(),k),4) for k in ("xmin","ymin","zmin","xmax","ymax","zmax")]} for t in inter.Solids()]})
+    sh=fresh
+    save(r)
     r["XVF_route_search"]=[]
     def route_offsets(dx,dy):
         ds=sorted(set([0,.25,.5,1,2,3,4,5,6,7,8,10,12,16,20,24,28,32,36,40,44,48,52,60,70,80,90,100,108]))
