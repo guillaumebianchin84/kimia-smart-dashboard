@@ -1,0 +1,1260 @@
+{
+  "revision": "A37",
+  "liberation_impression": false,
+  "pieces": {
+    "coque": {
+      "sha256": "c3dfef4613078a38b3572e90823928134f56b7b2642af263505381d3a3be41e6",
+      "valid": true,
+      "bbox": [
+        -66.0673,
+        -67.7976,
+        3.8,
+        66.0673,
+        68.0592,
+        107.0
+      ]
+    },
+    "support_ecran": {
+      "sha256": "caf1030be22e55e5ab12fc251003964a0b2610875857f4ee7843d265e6770be8",
+      "valid": true,
+      "bbox": [
+        -35.5,
+        -58.9476,
+        18.697,
+        35.5,
+        -51.5976,
+        89.0
+      ]
+    },
+    "caisson": {
+      "sha256": "97b8f35fc426091acb21a21a32dc3ffd5d8784de81d00d95b1225df2bdc2f611",
+      "valid": true,
+      "bbox": [
+        -51.2793,
+        -60.0,
+        5.0,
+        51.2793,
+        60.0,
+        97.8
+      ]
+    },
+    "socle": {
+      "sha256": "d49d8a8a42fb90b4283e5832eedaa84185a2d9a52c392b34ce641d6183ef5830",
+      "valid": true,
+      "bbox": [
+        -66.0673,
+        -67.7976,
+        -10.0,
+        66.0673,
+        68.0592,
+        7.0
+      ]
+    }
+  },
+  "jeu_coque_caisson": {
+    "nominal": {
+      "distance_mm": 0.05,
+      "n": 298,
+      "points": [
+        {
+          "p1": [
+            -47.76274,
+            23.53694,
+            97.85
+          ],
+          "p2": [
+            -47.76274,
+            23.53694,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -44.92402,
+            29.05034,
+            97.85
+          ],
+          "p2": [
+            -44.92402,
+            29.05034,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -41.77784,
+            34.441,
+            97.85
+          ],
+          "p2": [
+            -41.77784,
+            34.441,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -38.32345,
+            39.65957,
+            97.85
+          ],
+          "p2": [
+            -38.32345,
+            39.65957,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -34.55576,
+            44.66962,
+            97.85
+          ],
+          "p2": [
+            -34.55576,
+            44.66962,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -30.46857,
+            49.4402,
+            97.85
+          ],
+          "p2": [
+            -30.46857,
+            49.4402,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -26.05412,
+            53.94591,
+            97.85
+          ],
+          "p2": [
+            -26.05412,
+            53.94591,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.91112,
+            56.78767,
+            97.85
+          ],
+          "p2": [
+            -22.91112,
+            56.78767,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.89173,
+            56.0395,
+            97.85
+          ],
+          "p2": [
+            -22.89173,
+            56.0395,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.06808,
+            55.55021,
+            97.85
+          ],
+          "p2": [
+            -23.06808,
+            55.55021,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.19562,
+            55.04598,
+            97.85
+          ],
+          "p2": [
+            -23.19562,
+            55.04598,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.27313,
+            54.53169,
+            97.85
+          ],
+          "p2": [
+            -23.27313,
+            54.53169,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.29985,
+            54.01227,
+            97.85
+          ],
+          "p2": [
+            -23.29985,
+            54.01227,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.27553,
+            53.49274,
+            97.85
+          ],
+          "p2": [
+            -23.27553,
+            53.49274,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.20041,
+            52.97809,
+            97.85
+          ],
+          "p2": [
+            -23.20041,
+            52.97809,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.0752,
+            52.47328,
+            97.85
+          ],
+          "p2": [
+            -23.0752,
+            52.47328,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.90112,
+            51.98317,
+            97.85
+          ],
+          "p2": [
+            -22.90112,
+            51.98317,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.67983,
+            51.51249,
+            97.85
+          ],
+          "p2": [
+            -22.67983,
+            51.51249,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.41348,
+            51.06576,
+            97.85
+          ],
+          "p2": [
+            -22.41348,
+            51.06576,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.10462,
+            50.6473,
+            97.85
+          ],
+          "p2": [
+            -22.10462,
+            50.6473,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -21.75624,
+            50.26112,
+            97.85
+          ],
+          "p2": [
+            -21.75624,
+            50.26112,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -21.37167,
+            49.91095,
+            97.85
+          ],
+          "p2": [
+            -21.37167,
+            49.91095,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -20.95464,
+            49.60015,
+            97.85
+          ],
+          "p2": [
+            -20.95464,
+            49.60015,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -20.50915,
+            49.33173,
+            97.85
+          ],
+          "p2": [
+            -20.50915,
+            49.33173,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -20.0395,
+            49.10827,
+            97.85
+          ],
+          "p2": [
+            -20.0395,
+            49.10827,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -39.99141,
+            -43.0,
+            97.85
+          ],
+          "p2": [
+            -39.99141,
+            -43.0,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -40.00169,
+            -59.68431,
+            97.85
+          ],
+          "p2": [
+            -40.00169,
+            -59.68431,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -40.04133,
+            -59.81499,
+            97.85
+          ],
+          "p2": [
+            -40.04133,
+            -59.81499,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -40.12796,
+            -59.92055,
+            97.85
+          ],
+          "p2": [
+            -40.12796,
+            -59.92055,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -40.2484,
+            -59.98493,
+            97.85
+          ],
+          "p2": [
+            -40.2484,
+            -59.98493,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -48.18015,
+            -60.0,
+            97.85
+          ],
+          "p2": [
+            -48.18015,
+            -60.0,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -49.02102,
+            -59.74124,
+            97.85
+          ],
+          "p2": [
+            -49.02102,
+            -59.74124,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -49.12757,
+            -59.69382,
+            97.85
+          ],
+          "p2": [
+            -49.12757,
+            -59.69382,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -49.22885,
+            -59.5968,
+            97.85
+          ],
+          "p2": [
+            -49.22885,
+            -59.5968,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -49.2839,
+            -59.46782,
+            97.85
+          ],
+          "p2": [
+            -49.2839,
+            -59.46782,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -49.28913,
+            20.20523,
+            97.85
+          ],
+          "p2": [
+            -49.28913,
+            20.20523,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            26.05412,
+            53.94591,
+            97.85
+          ],
+          "p2": [
+            26.05412,
+            53.94591,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            30.46857,
+            49.4402,
+            97.85
+          ],
+          "p2": [
+            30.46857,
+            49.4402,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            34.55576,
+            44.66962,
+            97.85
+          ],
+          "p2": [
+            34.55576,
+            44.66962,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            38.32345,
+            39.65957,
+            97.85
+          ],
+          "p2": [
+            38.32345,
+            39.65957,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        }
+      ]
+    },
+    "tests": [
+      {
+        "type": "translation",
+        "parameters": [
+          -0.1,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.1,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          -0.1
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "intersection_mm3": 67.99856,
+        "regions": [
+          {
+            "bbox": [
+              34.5948,
+              -60.0,
+              97.85,
+              49.291,
+              -18.0897,
+              97.9
+            ],
+            "volume": 15.003561736193241
+          },
+          {
+            "bbox": [
+              -49.291,
+              -60.0,
+              97.85,
+              -34.5948,
+              -18.0897,
+              97.9
+            ],
+            "volume": 15.003561736195518
+          },
+          {
+            "bbox": [
+              -49.291,
+              6.4897,
+              97.85,
+              -20.0,
+              56.7877,
+              97.9
+            ],
+            "volume": 18.99571838476473
+          },
+          {
+            "bbox": [
+              20.0,
+              6.4897,
+              97.85,
+              49.291,
+              56.7877,
+              97.9
+            ],
+            "volume": 18.995718384769393
+          }
+        ]
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          -0.25,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.25,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          -0.25,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.25,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          -0.25
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          0.25
+        ],
+        "intersection_mm3": 270.698829,
+        "regions": [
+          {
+            "bbox": [
+              34.5948,
+              -60.0,
+              97.85,
+              49.291,
+              -18.0897,
+              98.05
+            ],
+            "volume": 60.01424694477724
+          },
+          {
+            "bbox": [
+              -49.291,
+              -60.0,
+              97.85,
+              -34.5948,
+              -18.0897,
+              98.05
+            ],
+            "volume": 60.01424694478634
+          },
+          {
+            "bbox": [
+              -49.291,
+              6.4897,
+              97.85,
+              -20.0,
+              56.7877,
+              98.05
+            ],
+            "volume": 75.3351673992481
+          },
+          {
+            "bbox": [
+              20.0,
+              6.4897,
+              97.85,
+              49.291,
+              56.7877,
+              98.05
+            ],
+            "volume": 75.33516739925655
+          }
+        ]
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          -0.5,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.5,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          -0.5,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.5,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          -0.5
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "intersection_mm3": 607.453099,
+        "regions": [
+          {
+            "bbox": [
+              34.5948,
+              -60.0,
+              97.85,
+              49.291,
+              -18.0897,
+              98.3
+            ],
+            "volume": 135.03205562574766
+          },
+          {
+            "bbox": [
+              -49.291,
+              -60.0,
+              97.85,
+              -34.5948,
+              -18.0897,
+              98.3
+            ],
+            "volume": 135.0320556257683
+          },
+          {
+            "bbox": [
+              -49.291,
+              6.4897,
+              97.85,
+              -20.0,
+              56.7877,
+              98.3
+            ],
+            "volume": 168.6944939735238
+          },
+          {
+            "bbox": [
+              20.0,
+              6.4897,
+              97.85,
+              49.291,
+              56.7877,
+              98.3
+            ],
+            "volume": 168.69449397354356
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            1,
+            0,
+            0
+          ],
+          -0.25
+        ],
+        "intersection_mm3": 84.458074,
+        "regions": [
+          {
+            "bbox": [
+              34.811,
+              -59.7979,
+              97.85,
+              49.291,
+              -18.0897,
+              98.0614
+            ],
+            "volume": 42.22903751821479
+          },
+          {
+            "bbox": [
+              -49.291,
+              -59.7979,
+              97.85,
+              -34.811,
+              -18.0897,
+              98.0614
+            ],
+            "volume": 42.22903640801315
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            1,
+            0,
+            0
+          ],
+          0.25
+        ],
+        "intersection_mm3": 81.688505,
+        "regions": [
+          {
+            "bbox": [
+              -49.291,
+              11.3579,
+              97.85,
+              -20.0,
+              56.5855,
+              98.0473
+            ],
+            "volume": 40.84425249988076
+          },
+          {
+            "bbox": [
+              20.0,
+              11.3579,
+              97.85,
+              49.291,
+              56.5855,
+              98.0473
+            ],
+            "volume": 40.84425263711284
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            1,
+            0,
+            0
+          ],
+          -0.5
+        ],
+        "intersection_mm3": 196.710646,
+        "regions": [
+          {
+            "bbox": [
+              35.0239,
+              -59.5969,
+              97.85,
+              49.291,
+              -18.0897,
+              98.3218
+            ],
+            "volume": 98.35532291655242
+          },
+          {
+            "bbox": [
+              -49.291,
+              -59.5969,
+              97.85,
+              -35.0239,
+              -18.0897,
+              98.3218
+            ],
+            "volume": 98.3553229117642
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            1,
+            0,
+            0
+          ],
+          0.5
+        ],
+        "intersection_mm3": 197.213407,
+        "regions": [
+          {
+            "bbox": [
+              -49.291,
+              6.4897,
+              97.85,
+              -20.0,
+              56.3845,
+              98.2938
+            ],
+            "volume": 98.60670326314634
+          },
+          {
+            "bbox": [
+              20.0,
+              6.4897,
+              97.85,
+              49.291,
+              56.3845,
+              98.2938
+            ],
+            "volume": 98.60670365664224
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            1,
+            0
+          ],
+          -0.25
+        ],
+        "intersection_mm3": 79.021606,
+        "regions": [
+          {
+            "bbox": [
+              34.5948,
+              -60.0,
+              97.85,
+              49.0888,
+              -18.874,
+              98.0146
+            ],
+            "volume": 42.77062595642601
+          },
+          {
+            "bbox": [
+              19.7974,
+              7.274,
+              97.85,
+              49.0888,
+              56.7877,
+              98.0146
+            ],
+            "volume": 36.250980297514346
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            1,
+            0
+          ],
+          0.25
+        ],
+        "intersection_mm3": 79.021612,
+        "regions": [
+          {
+            "bbox": [
+              -49.0888,
+              -60.0,
+              97.85,
+              -34.5948,
+              -18.874,
+              98.0146
+            ],
+            "volume": 42.770631360994514
+          },
+          {
+            "bbox": [
+              -49.0888,
+              7.274,
+              97.85,
+              -19.7974,
+              56.7877,
+              98.0146
+            ],
+            "volume": 36.25098020020093
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            1,
+            0
+          ],
+          -0.5
+        ],
+        "intersection_mm3": 186.338915,
+        "regions": [
+          {
+            "bbox": [
+              34.5948,
+              -60.0,
+              97.85,
+              48.8875,
+              -19.6076,
+              98.2284
+            ],
+            "volume": 98.4557502280745
+          },
+          {
+            "bbox": [
+              19.5943,
+              8.0076,
+              97.85,
+              48.8875,
+              56.7877,
+              98.2284
+            ],
+            "volume": 87.88316512133213
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            1,
+            0
+          ],
+          0.5
+        ],
+        "intersection_mm3": 186.338926,
+        "regions": [
+          {
+            "bbox": [
+              -48.8875,
+              -60.0,
+              97.85,
+              -34.5948,
+              -19.6076,
+              98.2284
+            ],
+            "volume": 98.45576115455977
+          },
+          {
+            "bbox": [
+              -48.8875,
+              8.0076,
+              97.85,
+              -19.5943,
+              56.7877,
+              98.2284
+            ],
+            "volume": 87.88316438045335
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            0,
+            1
+          ],
+          -0.25
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            0,
+            1
+          ],
+          0.25
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            0,
+            1
+          ],
+          -0.5
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            0,
+            1
+          ],
+          0.5
+        ],
+        "intersection_mm3": 0
+      }
+    ]
+  }
+}
