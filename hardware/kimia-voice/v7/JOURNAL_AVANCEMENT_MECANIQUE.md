@@ -337,3 +337,11 @@
 - A39 : [rapport](audit_a39_bme_cache_xvf/AUDIT_A39.json), CI 49341263919 réussie. Quinze emplacements latéraux bas profil 6 mm libres sur gabarit (sans support). Aucune solution dessous complète. USB/jack/boutons/XIAO gabarits en conflit coque, jack avec caisson 10,57 mm³. Toujours approximations, orientations 90/270 seules. Aucun dégagement réalisé.
 - A40 : [rapport](audit_a40_bme_avant/AUDIT_A40.json), CI 49342028059 réussie mais zéro candidat complet ; rejets non enregistrés avant validation finale. Ne pas déduire impossibilité du BME lui-même.
 - A41 : [script](etudier_a41_bme_avant_compact.py) commit a70e62627e56ed637570db82c87ea7e2759dd43d, workflow 0f7d0575f7535aa85824a659367c2d257e23216c. Balayage avant fin de 4 empreintes 24×18 à 16,5×13,5, retrait ≥5 mm, garde table 2 mm, journalisation obstacles et passages de fils séparés. Aucune pièce modifiée ni export de fixation. Résultats à vérifier. Conserver anciennes ouïes jusqu'à solution effective.
+
+
+## A42 — correction réelle candidate du toit et de la coque XVF
+
+- Guillaume demande d'aller jusqu'à la finalisation. L'A41 BME avant reste en calcul, ne pas déduire une implantation de données non publiées.
+- [Script A42](etudier_a42_toit_xvf.py) commit 898bd7f54314311856a9a97f3e5bee8c59b73270, workflow 724bbbed6a3e5bcc7415221bbf4b365a8be65a8f. Toit abaissé de 0,75 mm, seuil candidat 0,48 mm (A38 mesuré 0,4875), épaisseur 4 mm contrôlée sur échantillons, géométrie basse et joint, inclinaisons ±0,5°, trajectoire et interfaces. Export STEP/STL seulement si tous ces tests passent. Aucun ancien fichier écrasé.
+- XVF : évidements intérieurs des gabarits A39 pour orientation 90°, miroir ±, garde 0,35 mm, limite peau externe 2,5 mm et protection des trois supports existants. Contrôles de collision statique, insertion et conservation de bbox. Export candidat seulement si aucun conflit résiduel. Dimensions connecteurs encore approximatives, câblage et accès à vérifier. Aucune découpe extérieure automatique.
+- Rectification visuelle : la V7 A2/A3 a un dessus intégré translucide, sans disque plexiglas séparé ; la vue A37 contenait un proxy hérité erroné, à retirer des prochaines vues. Résultats A42 non encore disponibles, pas de libération impression.
