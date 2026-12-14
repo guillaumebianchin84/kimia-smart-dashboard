@@ -386,3 +386,9 @@
 - Guillaume demande confirmation du connecteur XVF et volume du caisson. A42/A43 : deux gabarits de prise de nappe 33×8×20 mm sans collision, jeu caisson/prise 2,8 mm dans A42, trajectoires contrôlées dans A43. Cheminement réel de nappe et connecteurs physiques encore à valider.
 - Dernier volume de référence A22 : 381,75 ml net théorique. Il ne faut pas le présenter comme volume A43, car les renforts, fixations et toit ont changé. A29 indiquait une perte supplémentaire de 3,9956 ml par rapport à son propre témoin. A44 recalcule sans modifier la géométrie à partir du STEP A42 repris dans A43, avec deux méthodes (air nominal corrigé, et extraction de cavité par fermeture virtuelle). Déduction des gabarits HP/PR conservateurs ; volume physique non garanti.
 - [Script A44](calculer_volume_a44.py) commit 49d6deb569f5c4d7ea46cab3f2b72cff3ba5ebb7, workflow 32dab0689eac3570053f04d87b1d5ea377b80a9b. Calcul lancé, valeur A43 non encore publiée. A43 reste référence candidate ; aucune libération impression.
+
+
+## A45 — étude de récupération de volume à l'avant (sans modifier A43)
+
+- Demande Guillaume : voir si un gain acoustique est possible à l'avant sans gêner l'écran. A43 conservée comme référence candidate. Aucun changement de coque, socle, écran ou fixation existante.
+- [Script A45](etudier_a45_gain_avant.py) commit 533d6d5b28347f877d3abe3e2365663be48cb034, workflow 085dd4005cdfdb339b4a772ae28c7d7f1b248d98. Cartographie locale derrière écran, essais de lobes avant sous/au-dessus/latéraux, largeurs 24/40/56 mm (latéraux 16 mm), avancées 2/4/6/8 mm, parois et caps nominaux 3,5 mm. Maintenir 2 mm supplémentaires de marge sur volume ajouté face écran/support et 0,5 mm face coque, vérifier connexion à air existant, joint, collisions, gain net incrémental et insertion après écran. Câble écran réel et accès outils à contrôler ultérieurement. Export uniquement candidat répondant aux tests. Aucun résultat encore vérifié, aucune libération impression.
