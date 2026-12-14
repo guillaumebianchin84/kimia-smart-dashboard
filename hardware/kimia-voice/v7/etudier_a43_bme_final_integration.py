@@ -79,7 +79,7 @@ def main():
         # parts at the internal exit. Existing actual front cavity is used.
         wire=None
         row["wire_trials"]=[]
-        for wx,wy in ((0,-(sy/2-2.45)),(0,sy/2-2.45),(-6.,-(sy/2-2.45)),(6.,-(sy/2-2.45)),(-8.6,4.8),(8.6,4.8)):
+        for wx,wy in ((0,-(sy/2-2.525)),(0,sy/2-2.525),(-6.,-(sy/2-2.525)),(6.,-(sy/2-2.525)),(-8.6,4.8),(8.6,4.8)):
           for rad in (1.2,1.35):
             q=L(Z(rad,9,wx,wy,-2.5))
             h=hits(q,dict(obs,module=module,**guards))
@@ -175,17 +175,18 @@ def main():
     for mirror in (-1,1):
         xm={"USB":radbox(0,10,8,54.25,3.41),"jack":radbox(mirror*math.degrees(math.asin(17/50.25)),9.5,13,54.25,5.1),"bouton1":radbox(90,5,4,52.25,3.7),"bouton2":radbox(-90,5,4,52.25,3.7),"XIAO":radbox(180,18.5,23,50.25,4.56)}
         rr={"mirror":mirror,"static":{n:hits(w,{k:q for k,q in models.items() if k!="XVF"}) for n,w in xm.items()},
+            "caisson_equipped_path":{n:a.path(w,xm,[(0,0,-i) for i in (0,.25,.5,1,2,4,6,8,12,16,24,40,60,80,100,108)]) for n,w in (("caisson",ca),("PR_gauche",prs[0]),("PR_droit",prs[1]))},
             "insertion":{n:a.path(w,{"coque":sh},[(0,0,-i) for i in (0,.25,.5,1,2,4,8,12,24,40,60,80,100,108)]) for n,w in xm.items()}}
         r["assembly"]["XVF"].append(rr)
         if mirror==1:display_xm=xm
-    r["assembly"]["geom_candidate"]=bool(selected) and not r["assembly"]["interferences"] and all(q["ok"] for q in r["assembly"]["routes"].values()) and all(all(clean(h) for h in m["static"].values()) and all(q["ok"] for q in m["insertion"].values()) for m in r["assembly"]["XVF"])
+    r["assembly"]["geom_candidate"]=bool(selected) and not r["assembly"]["interferences"] and all(q["ok"] for q in r["assembly"]["routes"].values()) and all(all(clean(h) for h in m["static"].values()) and all(q["ok"] for q in m["insertion"].values()) and all(q["ok"] for q in m["caisson_equipped_path"].values()) for m in r["assembly"]["XVF"])
     save(r)
     # Actual four/five printed candidates and proxy components. No plexi.
     offsets={"coque":(0,0,155),"support_ecran":(0,-95,0),"caisson":(0,0,0),"socle":(0,0,-55),"HP":(0,0,-120),"PR_gauche":(-78,0,0),"PR_droit":(78,0,0),"ESP":(0,85,0),"XVF":(0,0,115),"ecran":(0,-145,0),"BME":(0,0,-80),"cache_BME":(0,0,-95)}
     vis=[w.translate(offsets[n]).val() for n,w in models.items()]
     vis.extend(w.translate(offsets["XVF"]).val() for w in display_xm.values())
     cq.exporters.export(cq.Compound.makeCompound(vis),str(OUT/"A43_VUE_ECLATEE_CANDIDATS.stl"),tolerance=.15,angularTolerance=.15)
-    cq.exporters.export(cq.Compound.makeCompound([w.val() for w in models.values()]),str(OUT/"A43_ASSEMBLAGE_CANDIDATS.stl"),tolerance=.15,angularTolerance=.15)
+    cq.exporters.export(cq.Compound.makeCompound([w.val() for w in models.values()]+[w.val() for w in display_xm.values()]),str(OUT/"A43_ASSEMBLAGE_CANDIDATS.stl"),tolerance=.15,angularTolerance=.15)
     r["limits"]=["BME 6mm requires compact cable modification; heat/ventilation untested","actual cable paths and screws not fully modelled; power inlet deferred","XVF edge shapes remain proxies; assembly paths sampled","no slicer or physical validation; no print release","if BME fails, visualization uses old A32 base and no BME proxy"]
     save(r)
     (OUT/"README.md").write_text("# A43 — assemblage candidats\n\n[Vue éclatée](A43_VUE_ECLATEE_CANDIDATS.stl) · [Vue montée](A43_ASSEMBLAGE_CANDIDATS.stl) · [Audit](AUDIT_A43.json).\n\nSTL de visualisation, non imprimables en bloc. BME représenté seulement si candidat obtenu. Aucun plexiglas séparé. Voir limites du JSON.\n",encoding="utf-8")
