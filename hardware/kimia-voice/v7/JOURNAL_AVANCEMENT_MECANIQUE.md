@@ -295,3 +295,8 @@
 ## A34 — résultats
 
 - CI 49259722487 SUCCESS ; [rapport](etude_a34_fixation_ecran/AUDIT_A34.json). Verre réel 1 mm, retrait .65, portée 73.175 %, 81 positions sans collision. Appuis M2 prolongés .9 mm : jeu nominal nul sans intersection, variante .75 mm jeu .15 également acceptable avec calage. Coque/support .2 mm, support/caisson .9976 mm. Deux STEP/STL candidats publiés, A29 conservée. Le jeu nul ne prouve pas le serrage ; diamètre laiton, nappe, vis et accès restent à vérifier. Prochaine priorité : contrôle combiné des pièces A34/A32 et trajectoire caisson équipé, avant toute nouvelle modification. Pas de libération impression.
+
+
+## A35 — contre-audit de l'assemblage combiné A32/A34
+
+- Guillaume autorise la poursuite. Reprendre les quatre STEP candidats publiés, sans modifier la géométrie ni écraser A29. Script [auditer_a35_assemblage_complet.py](auditer_a35_assemblage_complet.py), commit c1ccdc31f8bd381c18a0f9e4d2771bc1b4bb2e45. Matrice d'intersections et distances, chemins insertion du XVF nu, ESP, écran et support, caisson avec les deux PR, socle équipé HP et BME hypothétique bas profil. Vérifier également portées joint, excursion PR et jeux faibles. Export assemblage de visualisation non imprimable d'un bloc. Les prises de bord XVF, câbles et vis réelles, maintien électronique et tolérances restent à valider. Calcul non encore vérifié ; aucune libération impression.
