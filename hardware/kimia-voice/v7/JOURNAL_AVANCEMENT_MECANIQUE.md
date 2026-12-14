@@ -370,3 +370,12 @@
 
 - CI 49345910729 interrompue au timeout ; les trois premières tailles ont terminé et sont attestées dans les logs du job 151853535460. L'artefact ZIP 16789749185 contient le JSON intermédiaire, non publié sur la branche. 24×18 : 189 enveloppes libres, 189 avec passage de fil ; 20×16 : 229 et 229 ; 18×15 : 233 et 224. La quatrième taille n'a pas terminé. Ces nombres comptent les orientations/positions échantillonnées, pas des supports validés.
 - Les résultats confirment l'existence de place sous le socle avant. Ne pas réduire arbitrairement le capteur : poursuivre A43 avec un logement compact, fixation et passage fil séparé, puis fermeture des anciennes ouïes si les tests passent. A43 en cours, aucune libération impression.
+
+
+## A43 — assemblage candidat réussi (14/12/2026)
+
+- Workflow 49355383424 terminé avec succès ; résultats publiés par commit 1b01ec6d3e71900b8a878754c61c0d32526ed72b. [Audit intégral](audit_a43_integration/AUDIT_A43.json). 
+- BME sous socle avant : centre X0 Y−50 mm, rotation 0°, logement 24×18 mm, retrait périphérique 8,7976 mm, garde table 2 mm. Passage de fils Ø2,4 mm, position locale X0 Y−6,475 mm. Socle et cache valides et exportés, aucun conflit détecté avec pièces/gabarits, accès outils contrôlés, joint 100 %, retrait module et cache sans collision aux positions échantillonnées. Condition : gabarit bas profil 6 mm nécessitant connectique adaptée (19 mm d'origine non compatible).
+- Fermeture des anciennes ouïes BME : coque candidate valide, bbox inchangée, 291,808763 mm³ restaurés, zéro intersection avec les éléments testés, export réussi.
+- Audit combiné : geom_candidate=true, matrice statique sans intersection >=0,001 mm³, sept trajectoires (caisson, PR gauche/droit, socle, HP, BME, cache) passent ; deux hypothèses miroir XVF passent contrôles statiques, insertion des cinq gabarits connecteurs et passage caisson/PR. Vues [montée](audit_a43_integration/A43_ASSEMBLAGE_CANDIDATS.stl) et [éclatée](audit_a43_integration/A43_VUE_ECLATEE_CANDIDATS.stl) publiées, sans faux plexiglas.
+- **A43 = référence candidate d'intégration, pas libération impression définitive**. Restent vérification câblage et vis réelles, connectique XVF et BME, ventilation/thermique, étanchéité physique, tolérances FDM et slicer ; alimentation reportée. Ne pas interpréter zéro collision sur gabarits et trajets discrétisés comme preuve physique. Prochaines étapes : audit ciblé des vis/outils, assemblage en ordre réel, épaisseurs/printabilité, essais locaux avant impression complète. Aucun ancien fichier écrasé.
