@@ -516,3 +516,8 @@
 
 - A60 CI 49385558426 en échec sur validité des solides des raccords bas avant contrôle des collisions. Aucun STL ni rapport A60 publié ; ne pas assimiler l'échec du loft à un manque de place.
 - [A61](etudier_a61_finition_caisson.py) commit 37133d5a61feb7bef1a81f6a2a49c3f32e97786c, workflow 9bfc84b1f6cbdca51bb09deb6387879c639fe795. Remplacer les lofts fragiles par congés natifs du prisme arrondi, rayons 3/2/1 mm si solides valides ; sinon garder profil XY arrondi R2 et noter explicitement absence de congé haut/bas. Vérifier confinement de la cavité, gain minimal 17,5 ml et marge coque 1 mm, fixations et trajets identiques à A60. Congé avant R5, tentative R3 en façade. Aucun ancien fichier écrasé. Contrôle esthétique et physique toujours nécessaires.
+
+
+## A61 résultat — finition caisson validée numériquement
+
+- CI 49386843838 SUCCESS, [audit A61](audit_a61_finition_caisson/AUDIT_A61.json), [vue éclatée vérifiée présente](audit_a61_finition_caisson/A61_VUE_ECLATEE_3_PIECES.stl). Congés avant R5, tentative R3 en façade (application effective à confirmer visuellement), profils inférieurs R2 et congés natifs R1 des deux côtés. Volume net proxy 433,29808 ml, perte de 0,02731 ml vs A57. Zéro collision statique, insertion nominale PR et trajet caisson conformes, aucun contact nouveau avec gabarit conservateur PR (interférence de référence inchangée). Marge ajout/coque 1,5 mm, écran 10,0342 mm, joint et fixations préservés. A49/A47 inchangés : insertion XVF A59 non résolue, correction écran A58 non intégrée. Contrôle esthétique et étanchéité physique encore nécessaires. Pas de libération impression.
