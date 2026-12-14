@@ -392,3 +392,9 @@
 
 - Demande Guillaume : voir si un gain acoustique est possible à l'avant sans gêner l'écran. A43 conservée comme référence candidate. Aucun changement de coque, socle, écran ou fixation existante.
 - [Script A45](etudier_a45_gain_avant.py) commit 533d6d5b28347f877d3abe3e2365663be48cb034, workflow 085dd4005cdfdb339b4a772ae28c7d7f1b248d98. Cartographie locale derrière écran, essais de lobes avant sous/au-dessus/latéraux, largeurs 24/40/56 mm (latéraux 16 mm), avancées 2/4/6/8 mm, parois et caps nominaux 3,5 mm. Maintenir 2 mm supplémentaires de marge sur volume ajouté face écran/support et 0,5 mm face coque, vérifier connexion à air existant, joint, collisions, gain net incrémental et insertion après écran. Câble écran réel et accès outils à contrôler ultérieurement. Export uniquement candidat répondant aux tests. Aucun résultat encore vérifié, aucune libération impression.
+
+
+## A44 — volume mesuré sur géométrie candidate, résultats
+
+- CI 49358419417 terminée SUCCESS. [Rapport A44](audit_a44_volume/VOLUME_A44.json). Méthode de référence air nominal corrigé par STEP : A32 brut 619,6524 ml, déplacement gabarits HP/PR 203,0183 ml, net 416,6342 ml ; A43 brut 616,9425 ml, déplacement 203,0158 ml, net 413,9267 ml (≈0,414 L). Différence A32→A43 −2,7075 ml (−0,65 %). Ne pas comparer directement avec 381,75 ml A22 : géométrie et gabarits de déplacement différents.
+- Méthode indépendante par complément et obturation virtuelle : aucune cavité principale isolée, volume intérieur toujours connecté à extérieur dans ce modèle de calcul. Cause à diagnostiquer (obturations virtuelles incomplètes ou fuite modélisée) avant affirmation d'étanchéité ou de volume exact. Le résultat net est un proxy, pas une mesure physique. A45 en cours, ne pas modifier la référence A43 sans validation du gain et de l'étanchéité.
