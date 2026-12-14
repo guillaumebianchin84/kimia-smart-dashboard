@@ -36,6 +36,17 @@ def main():
     r={"revision":"A39","liberation_impression":False,
        "user_constraint":"BME entirely concealed; no protrusion beyond perimeter or feet; preserve exterior",
        "BME":{"trials":[],"selection":None},"XVF":{"cases":[]}}
+    # First try concealed low-profile side placement behind existing vents.
+    # This is an envelope study; support and airflow are not yet proven.
+    side=[]; tested=0
+    sobs={"coque":sh,"caisson":ca,"socle":ba,"support":ret,"HP":hp,"PR1":prs[0],"PR2":prs[1],"ESP":esp}
+    for dims in sorted(set(itertools.permutations((13.5,10.5,6.)))):
+        for bx,by,bz in itertools.product((-54.,-51.,-48.,-45.,-42.),(-6.,2.,10.),(26.,32.,38.,44.)):
+            if not v.PROFILE.buffer(-1).contains(a.a1.box(bx-dims[0]/2,by-dims[1]/2,bx+dims[0]/2,by+dims[1]/2)):continue
+            w=B(bx,by,bz,*dims);tested+=1
+            if clear(w,sobs):side.append({"center":[bx,by,bz],"dims":list(dims),"distance_vent_proxy":abs(bx+54)+abs(by-2)+min(abs(bz-z) for z in (26,32,38))})
+    side.sort(key=lambda q:q["distance_vent_proxy"])
+    r["BME"]["side_low_profile"]={"tested":tested,"candidates":side,"holder_not_validated":True};save(r)
     # Remove ONLY added legacy cage by comparison with the A26 base
     # before BME support. Current A32 HP opening and lip relief retained.
     p=a.HERE/"preview_a26_consolidation_FIXATIONS"
@@ -96,6 +107,9 @@ def main():
         cover=B(0,0,-8.55,24,18,1.3)
         for x in (-9.1,9.1):
             cover=cover.cut(Z(1.15,2,x,0,-9.5))
+            # Flush M2 countersunk head proxy: 4.2 mm diameter on lower face.
+            cs=cq.Workplane("XY").newObject([cq.Solid.makeCone(2.1,1.15,.95,cq.Vector(x,0,-9.2),cq.Vector(0,0,1))])
+            cover=cover.cut(cs)
         for yy in (-4.2,0,4.2):
             cover=cover.cut(B(0,yy,-8.55,9.5,1.6,2))
         cover=local(cover)
@@ -119,7 +133,7 @@ def main():
                 vis=cq.Compound.makeCompound([w.val() for w in (newbase,cover,module)])
                 cq.exporters.export(vis,str(OUT/"A39_BME_ASSEMBLAGE_GABARIT.stl"))
                 break
-    r["BME"]["limits"]=["6mm cable target not verified on real module","cover opaque sides, bottom ventilation; no optical/thermal test","0.8mm nominal table clearance below cover; check screws do not project","if no candidate retain A32 and investigate side vents; never expose sensor outside"]
+    r["BME"]["limits"]=["6mm cable target not verified on real module","cover opaque sides, bottom ventilation; no optical/thermal test","0.8mm nominal table clearance below cover; flush countersunk screw proxy, actual screw and airflow to check","if no candidate retain A32 and investigate side vents; never expose sensor outside"]
     save(r)
     print("A39 BME",r["BME"]["selection"],flush=True)
     # XVF layout from manufacturer drawing (USB at local -Y, jack tilted
