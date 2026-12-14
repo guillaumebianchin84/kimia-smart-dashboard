@@ -1,0 +1,346 @@
+{
+  "revision": "A49",
+  "source": "A46+A47+A42",
+  "liberation_impression": false,
+  "trials": [
+    {
+      "rib_width_mm": 4.5,
+      "rib_depth_mm": 3.0,
+      "hub_z": 53.5,
+      "overlap_boss_mm3": [
+        47.14146,
+        47.14146,
+        47.14146
+      ],
+      "rib_hits": {
+        "caisson": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "BME": 0,
+        "ecran": 0
+      },
+      "valid": true,
+      "bbox_preserved": true,
+      "solids": 1,
+      "new_plastic_mm3": 679.71078,
+      "final_hits": {
+        "caisson": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "BME": 0,
+        "ecran": 0
+      },
+      "tool_hits": [
+        0,
+        0,
+        0
+      ],
+      "screen_path": {
+        "max": {
+          "coque": 0
+        },
+        "collisions": [],
+        "n": 81,
+        "ok": true
+      },
+      "assembly_path": {
+        "max": {
+          "coque": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 16,
+        "ok": true
+      },
+      "export": true
+    }
+  ],
+  "selection": {
+    "rib_width_mm": 4.5,
+    "rib_depth_mm": 3.0,
+    "hub_z": 53.5,
+    "overlap_boss_mm3": [
+      47.14146,
+      47.14146,
+      47.14146
+    ],
+    "rib_hits": {
+      "caisson": 0,
+      "socle": 0,
+      "HP": 0,
+      "PR1": 0,
+      "PR2": 0,
+      "ESP": 0,
+      "XVF": 0,
+      "prise1": 0,
+      "prise2": 0,
+      "BME": 0,
+      "ecran": 0
+    },
+    "valid": true,
+    "bbox_preserved": true,
+    "solids": 1,
+    "new_plastic_mm3": 679.71078,
+    "final_hits": {
+      "caisson": 0,
+      "socle": 0,
+      "HP": 0,
+      "PR1": 0,
+      "PR2": 0,
+      "ESP": 0,
+      "XVF": 0,
+      "prise1": 0,
+      "prise2": 0,
+      "BME": 0,
+      "ecran": 0
+    },
+    "tool_hits": [
+      0,
+      0,
+      0
+    ],
+    "screen_path": {
+      "max": {
+        "coque": 0
+      },
+      "collisions": [],
+      "n": 81,
+      "ok": true
+    },
+    "assembly_path": {
+      "max": {
+        "coque": 0,
+        "ecran": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 16,
+      "ok": true
+    },
+    "export": true
+  },
+  "mounts": [
+    [
+      0,
+      74.2124450790437
+    ],
+    [
+      -14.75,
+      38.65
+    ],
+    [
+      14.75,
+      38.65
+    ]
+  ],
+  "face": {
+    "diametre_visible_mm": 55.4,
+    "profondeur_arriere_mm": 1.65,
+    "removed_mm3": 0.0,
+    "ring_before": [
+      {
+        "depth": 0.1,
+        "coverage": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "depth": 0.65,
+        "coverage": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "depth": 1.1,
+        "coverage": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "ring_after": [
+      {
+        "depth": 0.1,
+        "coverage": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "depth": 0.65,
+        "coverage": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "depth": 1.1,
+        "coverage": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "seat_before": 0.73175,
+    "seat_after": 0.73175
+  },
+  "limits": [
+    "visual circularity to confirm on actual STL and ring report; rear lower PCB relief retained",
+    "Y ribs nominal, physical stiffness and FDM printing not proven",
+    "screen flex and screw engagement not modeled",
+    "paths discrete; no print release; A46/A47 untouched"
+  ]
+}
