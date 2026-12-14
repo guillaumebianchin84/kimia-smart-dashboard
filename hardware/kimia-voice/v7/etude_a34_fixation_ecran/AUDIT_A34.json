@@ -1,0 +1,231 @@
+{
+  "revision": "A34",
+  "source": "main PLAN_MONTAGE_V6 releve 13/12: verre 1 mm, profondeur 8.2, entretoises 4",
+  "liberation_impression": false,
+  "ancien_conserve": true,
+  "tests": [
+    {
+      "axial_clear_mm": 0.0,
+      "seat_fraction": 0.73175,
+      "route": {
+        "max": {
+          "coque": 0
+        },
+        "collisions": [],
+        "n": 81,
+        "ok": true
+      },
+      "valid": true,
+      "bbox_same": true,
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "supports": [
+        {
+          "shim_mm": 0.0,
+          "extension_mm": 0.9,
+          "valid": true,
+          "final": {
+            "screen": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.2,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.9976,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6793,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 99.5976,
+              "seuil_etude_sans_collision": true
+            },
+            "XVF": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "support_route": {
+            "max": {
+              "coque": 0,
+              "XVF": 0,
+              "ESP": 0
+            },
+            "collisions": [],
+            "n": 22,
+            "ok": true
+          },
+          "screen_route_with_support": {
+            "max": {
+              "coque": 0,
+              "support": 0
+            },
+            "collisions": [],
+            "n": 81,
+            "ok": true
+          },
+          "candidate": true
+        },
+        {
+          "shim_mm": 0.15,
+          "extension_mm": 0.75,
+          "valid": true,
+          "final": {
+            "screen": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.15,
+              "seuil_etude_sans_collision": true
+            },
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.2,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.9976,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6793,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 99.5976,
+              "seuil_etude_sans_collision": true
+            },
+            "XVF": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "support_route": {
+            "max": {
+              "coque": 0,
+              "XVF": 0,
+              "ESP": 0
+            },
+            "collisions": [],
+            "n": 22,
+            "ok": true
+          },
+          "screen_route_with_support": {
+            "max": {
+              "coque": 0,
+              "support": 0
+            },
+            "collisions": [],
+            "n": 81,
+            "ok": true
+          },
+          "candidate": true
+        },
+        {
+          "shim_mm": 0.3,
+          "extension_mm": 0.6,
+          "valid": true,
+          "final": {
+            "screen": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.3,
+              "seuil_etude_sans_collision": true
+            },
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.2,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.9976,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6793,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 99.5976,
+              "seuil_etude_sans_collision": true
+            },
+            "XVF": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "support_route": {
+            "max": {
+              "coque": 0,
+              "XVF": 0,
+              "ESP": 0
+            },
+            "collisions": [],
+            "n": 22,
+            "ok": true
+          },
+          "screen_route_with_support": {
+            "max": {
+              "coque": 0,
+              "support": 0
+            },
+            "collisions": [],
+            "n": 81,
+            "ok": true
+          },
+          "candidate": false
+        }
+      ]
+    }
+  ],
+  "fixations_xy": [
+    [
+      0,
+      74.2124450790437
+    ],
+    [
+      -14.75,
+      38.65
+    ],
+    [
+      14.75,
+      38.65
+    ]
+  ],
+  "old_tip_relative_mm": 9.75,
+  "new_tip_relative_mm": 8.85,
+  "exports": [
+    "A34_COQUE_ECRAN_1MM_ESSAI",
+    "A34_SUPPORT_ECRAN_3M2_ESSAI"
+  ],
+  "limites": [
+    "diametre entretoises laiton 5 mm approxime, composants et nappe non modelises",
+    "assise et serrage verre a tester physiquement; jeu axial nominal n'est pas une force de serrage",
+    "vis longueur engagement et acces outil non valides",
+    "pas de liberation impression"
+  ]
+}
