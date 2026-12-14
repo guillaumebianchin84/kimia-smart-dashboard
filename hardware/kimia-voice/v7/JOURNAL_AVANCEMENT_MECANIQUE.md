@@ -398,3 +398,9 @@
 
 - CI 49358419417 terminée SUCCESS. [Rapport A44](audit_a44_volume/VOLUME_A44.json). Méthode de référence air nominal corrigé par STEP : A32 brut 619,6524 ml, déplacement gabarits HP/PR 203,0183 ml, net 416,6342 ml ; A43 brut 616,9425 ml, déplacement 203,0158 ml, net 413,9267 ml (≈0,414 L). Différence A32→A43 −2,7075 ml (−0,65 %). Ne pas comparer directement avec 381,75 ml A22 : géométrie et gabarits de déplacement différents.
 - Méthode indépendante par complément et obturation virtuelle : aucune cavité principale isolée, volume intérieur toujours connecté à extérieur dans ce modèle de calcul. Cause à diagnostiquer (obturations virtuelles incomplètes ou fuite modélisée) avant affirmation d'étanchéité ou de volume exact. Le résultat net est un proxy, pas une mesure physique. A45 en cours, ne pas modifier la référence A43 sans validation du gain et de l'étanchéité.
+
+
+### A45 — contrainte de montage écran explicitée par Guillaume
+
+- L'écran et son support sont fixés sur la coque externe AVANT de descendre cette coque sur le caisson acoustique. Ne jamais valider un gain avant uniquement en position finale. Conserver le couloir vertical balayé par l'ensemble écran/support (et réserve de nappe à vérifier) au-dessus de sa position finale. Priorité au volume sous l'écran, puis aux côtés hors couloir balayé.
+- Le script A45 en cours teste déjà le mouvement relatif inverse (caisson descendu face à coque, écran et support fixes) sur 16 positions de 0 à 108 mm : équivalent géométriquement à la descente de coque équipée sur caisson fixe. Il vérifie 2 mm de marge sur le volume ajouté en position finale, mais seulement les intersections aux positions discrètes du trajet. Avant de retenir un candidat, contrôler la marge sur le trajet entier et le montage de la coque équipée, nappe comprise si son enveloppe est disponible. Ne pas supprimer le retrait haut pour gagner du volume si cela compromet l'emboîtement. A43 conservée.
