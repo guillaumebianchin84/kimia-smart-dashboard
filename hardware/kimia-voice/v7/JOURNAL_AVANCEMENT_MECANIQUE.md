@@ -364,3 +364,9 @@
 - Si BME candidat obtenu, fermeture des anciennes ouïes latérales par restauration locale de la paroi dans les volumes de découpe historiques, avec contrôle bbox et intersections. Sinon conservation de l'ancienne coque A42 et socle A32. Ne pas supprimer les ouïes prématurément.
 - Audit combiné sur pièces exportées : matrice statique, insertion caisson avec PR et socle équipé, contrôle des deux hypothèses de connecteurs XVF et retrait caisson/PR face à ces gabarits. Deux STL de visualisation (monté et éclaté), sans faux plexiglas de la V6. Le BME n'y figure que si l'implantation candidate passe. Les vis/câbles réels, étanchéité physique, tolérances, thermique et slicer restent à valider.
 - **Calcul lancé, résultat non encore vérifié, aucune libération impression.**
+
+
+## A41 — résultats partiels récupérés après interruption
+
+- CI 49345910729 interrompue au timeout ; les trois premières tailles ont terminé et sont attestées dans les logs du job 151853535460. L'artefact ZIP 16789749185 contient le JSON intermédiaire, non publié sur la branche. 24×18 : 189 enveloppes libres, 189 avec passage de fil ; 20×16 : 229 et 229 ; 18×15 : 233 et 224. La quatrième taille n'a pas terminé. Ces nombres comptent les orientations/positions échantillonnées, pas des supports validés.
+- Les résultats confirment l'existence de place sous le socle avant. Ne pas réduire arbitrairement le capteur : poursuivre A43 avec un logement compact, fixation et passage fil séparé, puis fermeture des anciennes ouïes si les tests passent. A43 en cours, aucune libération impression.
