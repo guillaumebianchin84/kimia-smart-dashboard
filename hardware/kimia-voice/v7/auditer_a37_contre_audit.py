@@ -43,6 +43,9 @@ def rotpart(w,deg):return w.rotate((0,v.TOP_CENTER_Y,0),(0,v.TOP_CENTER_Y,1),deg
 def localbox(x,y,z,sx,sy,sz,deg):
     return rotpart(a.B(x,y+v.TOP_CENTER_Y,z,sx,sy,sz),deg)
 
+def checkpoint(r,name):
+    (OUT/(name+".json")).write_text(json.dumps(r,indent=2,ensure_ascii=False)+"\n")
+
 def main():
     a.a22.rebuild_profile(2.);a.a19.LOCAL_WALL=3.2;a.a19.BOARD_CLEAR=.65
     paths={"coque":"etude_a34_fixation_ecran/A34_COQUE_ECRAN_1MM_ESSAI.step",
@@ -74,18 +77,20 @@ def main():
             center=(0,0,51.4);end=tuple(x+y for x,y in zip(center,axis))
             variations.append(("rotation",[list(axis),deg],ca.rotate(center,end,deg)))
     for typ,params,q in variations:
-        m=measure(sh,q);row={"type":typ,"parameters":params,"measure":m}
-        if m["intersection_mm3"]<.001:row["nearest"]=nearest(sh,q)
-        else:
+        iv=hit(sh,q);row={"type":typ,"parameters":params,"intersection_mm3":round(iv,6)}
+        if iv>=.001:
             row["regions"]=[{"bbox":bbox(cq.Workplane("XY").newObject([s])),"volume":s.Volume()}
               for s in sh.val().intersect(q.val()).Solids() if s.Volume()>1e-6]
         r["jeu_coque_caisson"]["tests"].append(row)
+        print("A37 perturbation",typ,params,round(iv,6),flush=True)
+    checkpoint(r,"01_JEU_ET_PERTURBATIONS")
     # Clearance during insertion: nominal tests only, not a continuous sweep.
     r["jeu_trajet_caisson"]=[]
     for dz in [0,.25,.5,1,2,3,5,8,12,16,20,30,40,50,60,70,80,90,100]:
         q=moved(ca,(0,0,-dz))
-        m=measure(sh,q)
-        r["jeu_trajet_caisson"].append({"descente_mm":dz,"measure":m})
+        iv=hit(sh,q)
+        r["jeu_trajet_caisson"].append({"descente_mm":dz,"intersection_mm3":round(iv,6)})
+    checkpoint(r,"02_TRAJET_CAISSON")
     print("A37 clearance",r["jeu_coque_caisson"]["nominal"],flush=True)
     # XVF edge geometry: measured protrusion 4 mm USB/jack, 2 mm buttons.
     # USB centred on local -Y, jack offset +/-17 mm ambiguity (view side).
@@ -122,6 +127,7 @@ def main():
                      "button_sensitivity":button_sensitivity,
                      "insertion_shell":{n:route(w,{"coque":sh},[(0,0,-d) for d in (0,.25,.5,1,2,3,5,8,12,16,20,30,40,50,60,70,80,90,100,108)]) for n,w in items.items()}}
                 r["XVF"]["cases"].append(row)
+                checkpoint(r,"03_XVF")
     print("A37 XVF cases",len(r["XVF"]["cases"]),flush=True)
     # BME exact connected bounding box, scan near inherited left vents
     # x=-64,y=2,z=26/32/38. Keep inside outer profile and away from PRs.
@@ -142,6 +148,7 @@ def main():
     candidates.sort(key=lambda c:(not c["route"]["ok"],c["score_vent_proximity"]))
     r["BME"]={"vent_centers":[[-64,2,z] for z in (26,32,38)],"connected_dims":[13.5,10.5,19],
              "tested":tested,"candidates":candidates,"holder_not_designed":True,"airflow_not_proven":True}
+    checkpoint(r,"04_BME")
     print("A37 BME",tested,len(candidates),flush=True)
     # Full size PR sensitivity and movement inside the chamber. Existing
     # high-envelope includes conservative 5mm rear travel but not screw heads.
