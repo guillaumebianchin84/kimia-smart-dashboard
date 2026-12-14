@@ -315,3 +315,11 @@
 - BME branché 13,5×10,5×19 : 188 positions testées près des ouïes, zéro candidat. La vue éclatée affiche donc encore le proxy bas profil sous socle. Chercher support latéral bas profil avec connexion coudée/fils ou implantation élargie, sans agrandir coque.
 - PR conservateurs : zéro intersection et jeu HP 3,1655 mm chacun. Aucune validation physique.
 - A38 : [script](etudier_a38_toit_caisson.py) commit fa7220b2be309a52122a5f6bea71d0d78a27ccf4, workflow 08b155d55b084fbd31f4501c786511885df03453. Trois variantes d'abaissement du volume supérieur 0,45/0,75/1 mm, contrôle interfaces, joint et retrait, inclinaisons. Épaisseur et continuité acoustique réelles encore à vérifier. Aucune modification définitive ni libération impression, résultats A38 à relire.
+
+
+## A39 — BME invisible, XVF affiné (14/12)
+
+- Guillaume demande explicitement que le BME ne soit pas visible/dépassant ; dessous autorisé en dernier recours. Conserver silhouette A22+2 et pieds existants. La vue éclatée A37 déporte intentionnellement le BME ; le proxy sous socle 6mm n'est pas une implantation validée.
+- [Étude A39](etudier_a39_bme_cache_xvf.py) : gabarit bas profil 13,5×10,5×6 mm à fils directs/connexion coudée (hypothèse), recherche derrière ouïes puis socle avec retrait périphérique ≥7 mm, parois opaques, cache ventilé vers le bas démontable, deux vis M2 à tête affleurante, trou PCB Ø3, passage fils uniquement hors volume acoustique/joint et axes de vis. Vérifier encombrement total, HP/PR, accès, fixation, joint et table. La connectique droite 19mm ne rentre pas dans les 10mm sous socle. Si aucun candidat, ne pas forcer ni exposer le capteur ; poursuivre recherche.
+- XVF : plan Seeed officiel relu graphiquement, USB au -Y local, jack incliné près de l'USB, deux boutons sur ±X, XIAO opposé. Épaisseurs totales dessin 4,51/6,20/4,80/5,66 mm ; enveloppes approximatives issues du plan et dépassements mesurés. Refaire contrôle statique et insertion, 90/270 et miroir ; aucun évidement de coque sur une hypothèse non confirmée. A38 toit en cours indépendamment, A32/A34 conservés.
+- Script commits 266e67c66ff6a5b8ae21e3446af57a68e16ed7c5 et 5789dc37a8ec7ee1c39f70983338a879f06e398d, workflow 3ef8dfc3e1780d646264998be709a89ed4867ea2. Calcul non encore vérifié ; aucune géométrie finale validée.
