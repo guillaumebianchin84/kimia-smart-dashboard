@@ -1,0 +1,479 @@
+{
+  "revision": "A74",
+  "diagnostic_only": true,
+  "source": "A73 exact exported STEP",
+  "parts": {
+    "rear_add_mm3": 1078.38631,
+    "front_add_mm3": 148085.54161
+  },
+  "collision_locations": [
+    {
+      "caisson_offset_z_mm": -16.0,
+      "whole_mm3": 145.913236,
+      "baseline_mm3": 0,
+      "rear_mm3": 145.913236,
+      "front_mm3": 0,
+      "contacts": [
+        {
+          "mm3": 72.9566,
+          "bbox_shell_xyz": [
+            -16.65,
+            49.3938,
+            13.15,
+            -13.2,
+            58.0777,
+            16.4
+          ],
+          "bbox_caisson_xyz": [
+            -16.65,
+            49.3938,
+            29.15,
+            -13.2,
+            58.0777,
+            32.4
+          ]
+        },
+        {
+          "mm3": 72.95664,
+          "bbox_shell_xyz": [
+            13.2,
+            49.3938,
+            13.15,
+            16.65,
+            58.0777,
+            16.4
+          ],
+          "bbox_caisson_xyz": [
+            13.2,
+            49.3938,
+            29.15,
+            16.65,
+            58.0777,
+            32.4
+          ]
+        }
+      ]
+    },
+    {
+      "caisson_offset_z_mm": -24.0,
+      "whole_mm3": 131.194428,
+      "baseline_mm3": 0,
+      "rear_mm3": 131.194428,
+      "front_mm3": 0,
+      "contacts": [
+        {
+          "mm3": 65.59719,
+          "bbox_shell_xyz": [
+            -16.65,
+            49.3938,
+            5.15,
+            -13.2,
+            58.0777,
+            8.4
+          ],
+          "bbox_caisson_xyz": [
+            -16.65,
+            49.3938,
+            29.15,
+            -13.2,
+            58.0777,
+            32.4
+          ]
+        },
+        {
+          "mm3": 65.59723,
+          "bbox_shell_xyz": [
+            13.2,
+            49.3938,
+            5.15,
+            16.65,
+            58.0777,
+            8.4
+          ],
+          "bbox_caisson_xyz": [
+            13.2,
+            49.3938,
+            29.15,
+            16.65,
+            58.0777,
+            32.4
+          ]
+        }
+      ]
+    }
+  ],
+  "seal_tests": {
+    "A73_actual_base_joint_HP_PR_wire": {
+      "regions": [
+        {
+          "i": 0,
+          "vol_ml": 3442.96487,
+          "nominal_overlap_ml": 411.48983,
+          "contains_seed": true,
+          "bbox": [
+            -90.0,
+            -90.0,
+            -8.0,
+            90.0,
+            90.0,
+            112.0
+          ]
+        },
+        {
+          "i": 1,
+          "vol_ml": 0.02018,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            45.491,
+            -44.3,
+            39.7,
+            49.291,
+            -41.7,
+            42.3
+          ]
+        },
+        {
+          "i": 2,
+          "vol_ml": 0.02018,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            -49.291,
+            -44.3,
+            39.7,
+            -45.491,
+            -41.7,
+            42.3
+          ]
+        },
+        {
+          "i": 3,
+          "vol_ml": 0.02018,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            45.491,
+            -44.3,
+            85.7,
+            49.291,
+            -41.7,
+            88.3
+          ]
+        },
+        {
+          "i": 4,
+          "vol_ml": 0.02018,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            45.491,
+            1.7,
+            39.7,
+            49.291,
+            4.3,
+            42.3
+          ]
+        },
+        {
+          "i": 5,
+          "vol_ml": 0.02018,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            -49.291,
+            -44.3,
+            85.7,
+            -45.491,
+            -41.7,
+            88.3
+          ]
+        },
+        {
+          "i": 6,
+          "vol_ml": 0.02018,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            -49.291,
+            1.7,
+            39.7,
+            -45.491,
+            4.3,
+            42.3
+          ]
+        },
+        {
+          "i": 7,
+          "vol_ml": 0.02018,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            45.491,
+            1.7,
+            85.7,
+            49.291,
+            4.3,
+            88.3
+          ]
+        },
+        {
+          "i": 8,
+          "vol_ml": 0.02018,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            -49.291,
+            1.7,
+            85.7,
+            -45.491,
+            4.3,
+            88.3
+          ]
+        }
+      ],
+      "seed_in_bounded_region": false
+    },
+    "A73_actual_with_ideal_joint_and_PR_interfaces": {
+      "regions": [
+        {
+          "i": 0,
+          "vol_ml": 3442.79047,
+          "nominal_overlap_ml": 411.48983,
+          "contains_seed": true,
+          "bbox": [
+            -90.0,
+            -90.0,
+            -8.0,
+            90.0,
+            90.0,
+            112.0
+          ]
+        },
+        {
+          "i": 1,
+          "vol_ml": 0.01699,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            45.491,
+            -44.3,
+            85.7,
+            48.691,
+            -41.7,
+            88.3
+          ]
+        },
+        {
+          "i": 2,
+          "vol_ml": 0.01699,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            -48.691,
+            -44.3,
+            85.7,
+            -45.491,
+            -41.7,
+            88.3
+          ]
+        },
+        {
+          "i": 3,
+          "vol_ml": 0.01699,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            45.491,
+            -44.3,
+            39.7,
+            48.691,
+            -41.7,
+            42.3
+          ]
+        },
+        {
+          "i": 4,
+          "vol_ml": 0.01699,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            -48.691,
+            -44.3,
+            39.7,
+            -45.491,
+            -41.7,
+            42.3
+          ]
+        },
+        {
+          "i": 5,
+          "vol_ml": 0.01699,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            45.491,
+            1.7,
+            85.7,
+            48.691,
+            4.3,
+            88.3
+          ]
+        },
+        {
+          "i": 6,
+          "vol_ml": 0.01699,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            45.491,
+            1.7,
+            39.7,
+            48.691,
+            4.3,
+            42.3
+          ]
+        },
+        {
+          "i": 7,
+          "vol_ml": 0.01699,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            -48.691,
+            1.7,
+            85.7,
+            -45.491,
+            4.3,
+            88.3
+          ]
+        },
+        {
+          "i": 8,
+          "vol_ml": 0.01699,
+          "nominal_overlap_ml": 0.00159,
+          "contains_seed": false,
+          "bbox": [
+            -48.691,
+            1.7,
+            39.7,
+            -45.491,
+            4.3,
+            42.3
+          ]
+        }
+      ],
+      "seed_in_bounded_region": false
+    },
+    "A73_old_virtual_caps": {
+      "regions": [
+        {
+          "i": 0,
+          "vol_ml": 3673.9554,
+          "nominal_overlap_ml": 607.72196,
+          "contains_seed": true,
+          "bbox": [
+            -90.0,
+            -90.0,
+            -8.0,
+            90.0,
+            90.0,
+            112.0
+          ]
+        },
+        {
+          "i": 1,
+          "vol_ml": 0.02577,
+          "nominal_overlap_ml": 0.00303,
+          "contains_seed": false,
+          "bbox": [
+            -42.9878,
+            27.9751,
+            5.9,
+            -40.4878,
+            30.4751,
+            11.15
+          ]
+        },
+        {
+          "i": 2,
+          "vol_ml": 0.02577,
+          "nominal_overlap_ml": 0.00303,
+          "contains_seed": false,
+          "bbox": [
+            40.4878,
+            27.9751,
+            5.9,
+            42.9878,
+            30.4751,
+            11.15
+          ]
+        },
+        {
+          "i": 3,
+          "vol_ml": 0.0241,
+          "nominal_overlap_ml": 0.0,
+          "contains_seed": false,
+          "bbox": [
+            45.8293,
+            -34.2153,
+            5.9,
+            48.3293,
+            -31.7153,
+            11.15
+          ]
+        },
+        {
+          "i": 4,
+          "vol_ml": 0.0241,
+          "nominal_overlap_ml": 0.0,
+          "contains_seed": false,
+          "bbox": [
+            -48.3293,
+            -34.2153,
+            5.9,
+            -45.8293,
+            -31.7153,
+            11.15
+          ]
+        }
+      ],
+      "seed_in_bounded_region": false
+    }
+  },
+  "interface_checks": {
+    "joint_contact_caisson": 1.0,
+    "base_HP": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "PR_mount_gap": [
+      {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      }
+    ],
+    "base_joint": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "base_caisson": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    }
+  },
+  "limits": [
+    "Exact A73 and A49 CAD, nominal rigid component proxies, no physical FDM leak proof",
+    "Ideal wire plug models sealant, not actual cable",
+    "No geometry modified"
+  ]
+}
