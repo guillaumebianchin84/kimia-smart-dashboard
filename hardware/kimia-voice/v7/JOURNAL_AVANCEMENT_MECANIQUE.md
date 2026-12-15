@@ -635,3 +635,5 @@
 - A75 CI 49628197120 SUCCESS : sélection raccord_avant, solide valide, statique zéro, fermeture 20 positions sans collision, HP 13 positions et PR 17 par côté OK, joint et huit fonds borgnes 100 %, HP 0,55 mm et ESP 0,60 mm. Cavité assemblée isolée 432,31194 ml, bouchons virtuels isolés, STEP réimporté confirmé. Export A75_CA0_NUMERIQUE_NON_LIBERE. Étanchéité physique et insertion indépendante XVF restent à vérifier.
 
 - A76 : recherche de trajectoire XVF inclinée jusqu'à 65°, translations et redressement progressifs, deux hypothèses connecteur, vérification CAD des trajectoires trouvées. A75 et coque A49 inchangés. Script 15f78a966499d27778482882a161ced9fea20a0b, CI 0471c8b20ecafba8063618cad90a1446b0cc1919. Résultats à vérifier.
+
+- A76 terminé SUCCESS (49630366822) : trajectoire identique pour les deux hypothèses connecteur, 201862 poses de présélection, inclinaison maximale 25° puis 20° sur l'autre axe, translation Y maximale 4 mm, aucune collision volumique aux poses CAD vérifiées. Jeu minimal pratiquement nul (contact), enveloppes connecteurs approximatives : montage physique à confirmer. Coque A49 et caisson A75 inchangés.
