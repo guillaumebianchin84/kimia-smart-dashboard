@@ -599,3 +599,8 @@
 ## A71 — fermeture directe du trou visible sur la capture de Guillaume
 
 - Capture A67 : ouverture arrière au bas du logement ESP, visible à travers le modèle. Fermer directement par une paroi plastique continue, suivant les contours arrière existants et reliée aux transitions horizontales ; épaisseur 3,2 mm, variante 2,4 mm uniquement si nécessaire. Préserver ESP, HP, coque, socle, avant A67. Script `etudier_a71_fermeture_visible.py` commit b37a37e57f2573f4eec54d6376d4372d84644875 ; workflow 4f675e4c0958a192c222e7aa348c61ed34c3c536. Export STL candidat pour inspection dès validation statique, même si étanchéité globale non démontrée, avec quatre coupes avant/après. Aucun résultat encore vérifié, aucune libération impression.
+
+
+## A71 résultat — visuels disponibles, candidat non retenu
+
+- CI 49615810172 SUCCESS, [rapport](audit_a71_fermeture_visible/AUDIT_A71.json). Paroi 3,2 mm : 435,30971 ml proxy, statique zéro, HP 0,55 et ESP 0,60 mm, joint 100 %. Passage HP/PR inchangé. Collision nouvelle matière/coque pendant fermeture max 809,47692 mm³ ; variante 2,4 mm 588,38106 mm³. Cavité non isolée aux deux épaisseurs. Aucune sélection, A67 conservée. Visuels [A71 3,2 mm](audit_a71_fermeture_visible/A71_3p2_VISUEL_NON_LIBERE_CAISSON.stl), [A70 fond seul](visuel_a70_etancheite_esp/A70_VISUEL_NON_VALIDE_CAISSON.stl) publiés pour inspection. Ne pas adopter la paroi arrière entière : identifier précisément le trou et respecter le balayage des bossages de coque.
