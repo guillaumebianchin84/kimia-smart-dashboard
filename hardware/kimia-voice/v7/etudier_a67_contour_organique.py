@@ -101,7 +101,7 @@ def main():
     # Use actual mounted shell and screen to derive the available FRONT
     # footprint over the vertical insertion range (upper roof excluded).
     # Projection of solid triangles after clipping, not bbox blocks.
-    front_scope=B(0,-62.,46.,140.,50.,90.)
+    front_scope=B(0,-62.,51.5,140.,50.,85.)
     projected=[]
     for name,w in (("coque",sh),("ecran",screen),("BME",bme),("socle",ba)):
         clipped=w.intersect(front_scope)
