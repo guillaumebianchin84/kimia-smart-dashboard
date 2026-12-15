@@ -619,3 +619,8 @@
 - A73 CI 49621565232 : échec à `assert valid(cleaned)` lors du retrait des tiges. La première découpe s'arrêtait à Z79,95 et pouvait laisser des fragments. Correctif 95b8707adbfd3f90c9b9220aeb13a895f5735234 : découpe complète jusqu'à Z81, diagnostic des solides, retrait des seuls fragments confinés aux enveloppes des tiges, rejet si volume retiré hors plage. Aucun changement de la correction avant ni des autres pièces. Calcul à vérifier.
 
 - A73 CI 49623268729 SUCCESS : suppression des tiges 133,09067 mm³, solide unique valide, aucune collision statique, joint 100 %, huit fonds borgnes intacts, HP/PR insertion OK, volume proxy 435,82232 ml. La fermeture coque échoue aux offsets −16 et −24 mm (145,91324 et 131,19443 mm³). Cavité non isolée, y compris STEP réimporté. Le correctif avant ne réduit pas le recouvrement air nominal extérieur : ne pas considérer la fuite comme fermée. [STL A73 non libéré](audit_a73_nettoyage_cible/A73_CAISSON_NON_LIBERE.stl), [rapport](audit_a73_nettoyage_cible/AUDIT_A73.json). Aucune libération impression.
+
+
+## A74 — contrôle assemblé demandé par Guillaume
+
+- A73 utilisait une plaque basse virtuelle (Z3,9–5,9), deux bouchons PR et un bouchon de câble ; HP, socle et joint réels n'étaient pas assemblés dans ce test. Ne pas conclure à une fuite physique sur ce seul résultat. A74 charge le STEP A73 publié et assemble socle A47, joint A27, HP, deux PR et bouchon du câble, compare interfaces nominales et idéalisées. Localise les intersections coque aux déplacements −16/−24, sépare les ajouts arrière A70 et avant A73, exporte les zones de contact exactes en STL et PNG. Aucun changement de géométrie. Script 9438ae37d4cda0adea014dc4f64354436397d924, CI e746a23df8d1c2b90af6fbcb22ab40a0fa246909. Résultats à vérifier.
