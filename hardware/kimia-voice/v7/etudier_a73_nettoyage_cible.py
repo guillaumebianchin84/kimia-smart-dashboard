@@ -77,11 +77,37 @@ def main():
     # slivers identified in A72 (not the adjacent primary walls).
     q=ca.union(solid(footprint,z0-3.2,3.25)).clean()
     assert abs(V(q.cut(ca))-981.42998)<.1
-    rods=a.union([B(sign*15.3,59.15,56.175,1.7,2.1,47.55) for sign in (-1,1)])
-    cleaned=q.cut(rods).clean()
-    r={"revision":"A73","source":"A70 exact + two local corrections","liberation_impression":False,"removed_rods_mm3":round(V(q)-V(cleaned),5),"cleaned_valid":valid(cleaned)}
+    # Remove the full vertical slivers, including their top ends.
+    # Previous cut stopped at Z79.95, leaving detached fragments.
+    # Work on the local envelope only; preserve the primary walls.
+    r={"revision":"A73","source":"A70 exact + two local corrections","liberation_impression":False,"rod_cut_attempts":[]}
+    cleaned=None
+    for zlo in (32.4,32.35,32.2):
+        zhi=81.
+        trial=q
+        for sign in (-1,1):
+            trial=trial.cut(B(sign*15.3,59.15,(zlo+zhi)/2,1.9,2.4,zhi-zlo))
+        trial=trial.clean()
+        solids=sorted(trial.val().Solids(),key=lambda z:z.Volume(),reverse=True)
+        row={"zlo":zlo,"zhi":zhi,"solids":[{"volume_mm3":round(z.Volume(),6),"bbox":bbox(cq.Workplane("XY").newObject([z])),"valid":z.isValid()} for z in solids]}
+        r["rod_cut_attempts"].append(row)
+        if not solids:continue
+        # Drop only detached fragments proven to lie entirely in the
+        # two sliver envelopes; never silently discard useful geometry.
+        def residual(z):
+            b=z.BoundingBox()
+            return (min(abs(b.xmin),abs(b.xmax))>=14.3 and max(abs(b.xmin),abs(b.xmax))<=16.4
+                    and b.ymin>=57.7 and b.ymax<=60.6 and b.zmin>=32.1 and b.zmax<=81.1)
+        if len(solids)>1 and not all(residual(z) for z in solids[1:]):save();continue
+        candidate=cq.Workplane("XY").newObject([solids[0]]).clean()
+        if valid(candidate) and 0<V(q)-V(candidate)<250:
+            cleaned=candidate;break
+        save()
+    if cleaned is None:
+        r["reject"]="rod_cleanup_invalid";save();return
+    r["removed_rods_mm3"]=round(V(q)-V(cleaned),5)
+    r["cleaned_valid"]=valid(cleaned)
     save()
-    assert valid(cleaned)
     # Close the Z9 front transition identified by A72. Use the actual
     # upper section's outer boundary, not an invented rectangle.
     # Preserve the old lower wall/footprint below Z9 and overlap it
