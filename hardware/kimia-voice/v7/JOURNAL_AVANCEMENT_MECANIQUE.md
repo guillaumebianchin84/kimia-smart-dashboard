@@ -604,3 +604,8 @@
 ## A71 résultat — visuels disponibles, candidat non retenu
 
 - CI 49615810172 SUCCESS, [rapport](audit_a71_fermeture_visible/AUDIT_A71.json). Paroi 3,2 mm : 435,30971 ml proxy, statique zéro, HP 0,55 et ESP 0,60 mm, joint 100 %. Passage HP/PR inchangé. Collision nouvelle matière/coque pendant fermeture max 809,47692 mm³ ; variante 2,4 mm 588,38106 mm³. Cavité non isolée aux deux épaisseurs. Aucune sélection, A67 conservée. Visuels [A71 3,2 mm](audit_a71_fermeture_visible/A71_3p2_VISUEL_NON_LIBERE_CAISSON.stl), [A70 fond seul](visuel_a70_etancheite_esp/A70_VISUEL_NON_VALIDE_CAISSON.stl) publiés pour inspection. Ne pas adopter la paroi arrière entière : identifier précisément le trou et respecter le balayage des bossages de coque.
+
+
+## A72 — inspection arrière sans nouvelle géométrie
+
+- Guillaume signale un petit orifice et deux tiges verticales de part et d'autre du logement ESP32. L'orifice Ø4 mm à X0 Z68, Y35→55 est le passage de fils prévu par A19, à confirmer sur le visuel. Les deux tiges peuvent être des restes de parois de l'encoche ESP ou des dégagements de vis A29 ; ne pas supposer leur fonction. A71 écartée. Comparaison des véritables modèles A26, A29, A67 et A70 à caméra identique, coupes arrière aux deux transitions et au droit des tiges, repérage de la réservation de vis, recherche du trajet résiduel après réparation A70. Aucun ajout ou retrait de matière supplémentaire. Script auditer_a72_diagnostic_arriere.py, commit f452cf6409b8de381340cb60d685f209d8d820dd ; CI 2e12dc1d33ff0e101299f44fe3c425664d5cad52. Résultats non encore vérifiés.
