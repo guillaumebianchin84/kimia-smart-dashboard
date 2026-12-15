@@ -609,3 +609,9 @@
 ## A72 — inspection arrière sans nouvelle géométrie
 
 - Guillaume signale un petit orifice et deux tiges verticales de part et d'autre du logement ESP32. L'orifice Ø4 mm à X0 Z68, Y35→55 est le passage de fils prévu par A19, à confirmer sur le visuel. Les deux tiges peuvent être des restes de parois de l'encoche ESP ou des dégagements de vis A29 ; ne pas supposer leur fonction. A71 écartée. Comparaison des véritables modèles A26, A29, A67 et A70 à caméra identique, coupes arrière aux deux transitions et au droit des tiges, repérage de la réservation de vis, recherche du trajet résiduel après réparation A70. Aucun ajout ou retrait de matière supplémentaire. Script auditer_a72_diagnostic_arriere.py, commit f452cf6409b8de381340cb60d685f209d8d820dd ; CI 2e12dc1d33ff0e101299f44fe3c425664d5cad52. Résultats non encore vérifiés.
+
+
+## A72 résultat et A73 correction locale
+
+- CI 49618560851 SUCCESS : les sections A29/A67/A70 montrent deux îlots de 1,398 mm² chacun X±14,65–15,9237 Y58,1067–59,8227, Z32,5 à 75 au moins, absents comme îlots distincts en A26. Résidus du dégagement A29, non supports ESP dédiés. Trajet voxel A70 différent de A67 : sortie nominale X21 Y−40 Z10 puis vers l'avant à Z8,5 ; la fuite arrière initiale n'est plus le trajet trouvé. Le raccord inférieur avant au démarrage des extensions Z9 est suspect. Ne pas conclure à l'étanchéité globale.
+- A73 : reprendre A70 exact, couper seulement les deux îlots, reconstituer le fond du raccord avant depuis la section réelle à Z10,5, épaisseur 3,2 mm à partir de Z9 avec recouvrement intérieur, conserver joint sous Z9. Contrôles de collision, montage, fonds borgnes et cavité. Script e47513fdb87382664454b703a7f22ddbb36ed277 ; CI 0baf549e9bb06d1381106793539469e11692992c. Aucun changement de coque, aucun résultat encore vérifié, aucune libération impression.
