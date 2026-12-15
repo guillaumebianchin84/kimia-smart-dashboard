@@ -592,3 +592,5 @@
 ## A70 résultat — fond ESP réparé en essai, étanchéité non validée
 
 - CI 49610821102 SUCCESS, [rapport](audit_a70_etancheite_esp/AUDIT_A70.json). Six essais géométriquement valides, zéro collision statique, joint 100 %, huit fonds borgnes intacts. Fond ESP 3,2 mm : 981,43 mm³ ajoutés, proxy net 435,82232 ml, HP 0,55 mm, ESP 0,60 mm, ajout/coque 3,5 mm. Toutes variantes, y compris deuxième transition Z19,5, échouent à isoler la cavité dans le test global. Aucune sélection/export A70. A67 reste la référence. Avant d'ajouter davantage de matière, localiser le trajet résiduel après reconstruction et vérifier séparément que les bouchons virtuels correspondent exactement aux ouvertures fonctionnelles. Ne pas conclure à une deuxième fuite physique sans localisation. XVF non modifié.
+
+- Guillaume demande à inspecter la géométrie lui-même : export visuel séparé de l'essai A70 fond ESP 3,2 mm, non validé, sans nouvelle modification. Script `visualiser_a70_non_valide.py`, workflow a875d97e96e3eac9d25d18f1b99c4ebd6ab1b111. Contrôle de reproduction de la matière ajoutée 981,43 mm³ ; aucune libération impression.
