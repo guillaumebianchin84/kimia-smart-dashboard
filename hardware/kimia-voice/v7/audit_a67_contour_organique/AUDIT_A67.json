@@ -91,6 +91,7 @@
         "PR_vis_1_23.0_23.0": 1.0
       },
       "net_proxy_ml": 436.75363,
+      "visual_preview_only": true,
       "path": {
         "max": {
           "coque": 0,
