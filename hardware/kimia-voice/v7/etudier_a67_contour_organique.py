@@ -192,6 +192,19 @@ def main():
             # Nominal cavity proxy, not a seal proof; no volume threshold.
             air=old_nom_air.cut(region).union(new_air.intersect(region))
             row["net_proxy_ml"]=round(V(air.cut(q).cut(occupied))/1000.,5)
+            # Visual review requested: publish only a clearly labelled
+            # non-released preview of the 9mm candidate, before the
+            # stricter insertion gate. Do not mark as a selected part.
+            if depth==9.:
+                preview=OUT/"VISUEL_A67_NON_VALIDE_CAISSON.stl"
+                cq.exporters.export(q,str(preview),tolerance=.10,angularTolerance=.15)
+                for name,objs in (
+                    ("VISUEL_A67_NON_VALIDE_ECLATE",[sh.translate((0,0,130)),q,ba.translate((0,0,-45))]),
+                    ("VISUEL_A67_NON_VALIDE_INTERIEUR_EQUIPE",[ba,q,hp,*prs,esp,xv,bme,screen]),
+                    ("VISUEL_A67_NON_VALIDE_ASSEMBLE",[sh,ba,q,hp,*prs,esp,xv,bme,screen])):
+                    cq.exporters.export(cq.Compound.makeCompound([w.val() for w in objs]),str(OUT/(name+".stl")),tolerance=.10,angularTolerance=.15)
+                row["visual_preview_only"]=True
+                save(r)
             offsets=[(0,0,-d) for d in (0,.25,.5,1,2,4,6,8,12,16,24,40,60,80,100,108)]
             fixed=dict(coque=sh,ecran=screen,ESP=esp,XVF=xv,prise1=plugs[0],prise2=plugs[1])
             row["path"]=a.path(q,fixed,offsets)
