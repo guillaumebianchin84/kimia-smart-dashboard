@@ -1,0 +1,227 @@
+{
+  "revision": "A75",
+  "source": "exact A73 STEP; restore A29 screw clearance; actual A67 profile seam",
+  "trials": [
+    {
+      "label": "fond_esp_seul",
+      "valid": true,
+      "static": {
+        "coque": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0,
+        "BME": 0
+      },
+      "joint_coverage": 1.0,
+      "HP_gap_mm": 0.55,
+      "ESP_gap_mm": 0.6,
+      "material_change_vs_A73_ml": -0.1832,
+      "pilot_backing": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "closure": {
+        "max": {
+          "coque": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 20,
+        "ok": true
+      },
+      "HP_insertion": {
+        "max": {
+          "caisson": 0
+        },
+        "collisions": [],
+        "n": 13,
+        "ok": true
+      },
+      "PR_insertion": [
+        {
+          "max": {
+            "caisson": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        },
+        {
+          "max": {
+            "caisson": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        }
+      ],
+      "mounting_ok": true,
+      "seal_assembled": {
+        "isolated": false,
+        "region_index": 0,
+        "vol_ml": 3442.97367,
+        "bbox": [
+          -90.0,
+          -90.0,
+          -8.0,
+          90.0,
+          90.0,
+          112.0
+        ]
+      },
+      "seal_caps": {
+        "isolated": false,
+        "region_index": 0,
+        "vol_ml": 3674.1386,
+        "bbox": [
+          -90.0,
+          -90.0,
+          -8.0,
+          90.0,
+          90.0,
+          112.0
+        ]
+      }
+    },
+    {
+      "label": "raccord_avant",
+      "valid": true,
+      "static": {
+        "coque": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0,
+        "BME": 0
+      },
+      "joint_coverage": 1.0,
+      "HP_gap_mm": 0.55,
+      "ESP_gap_mm": 0.6,
+      "material_change_vs_A73_ml": 0.21264,
+      "pilot_backing": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "closure": {
+        "max": {
+          "coque": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 20,
+        "ok": true
+      },
+      "HP_insertion": {
+        "max": {
+          "caisson": 0
+        },
+        "collisions": [],
+        "n": 13,
+        "ok": true
+      },
+      "PR_insertion": [
+        {
+          "max": {
+            "caisson": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        },
+        {
+          "max": {
+            "caisson": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        }
+      ],
+      "mounting_ok": true,
+      "seal_assembled": {
+        "isolated": true,
+        "region_index": 1,
+        "vol_ml": 432.31194,
+        "bbox": [
+          -48.691,
+          -56.5,
+          0.0,
+          48.691,
+          56.5,
+          93.8
+        ]
+      },
+      "seal_caps": {
+        "isolated": true,
+        "region_index": 1,
+        "vol_ml": 627.89912,
+        "bbox": [
+          -48.291,
+          -56.5,
+          5.9,
+          48.291,
+          56.5,
+          93.8
+        ]
+      },
+      "reimport_seal": {
+        "isolated": true,
+        "region_index": 1,
+        "vol_ml": 432.31194,
+        "bbox": [
+          -48.691,
+          -56.5,
+          -0.0226,
+          48.691,
+          56.5,
+          93.8
+        ]
+      }
+    }
+  ],
+  "selection": "raccord_avant",
+  "liberation_impression": false,
+  "rear_valid": true,
+  "rear_removed_mm3": 183.19753,
+  "profiles": {
+    "front_seam_mm2": 656.3781296936079,
+    "lower_transition_mm2": 183.5231597784565
+  },
+  "export": "A75_CA0_NUMERIQUE_NON_LIBERE",
+  "limits": [
+    "No change to shell, electronics, driver holes or joint",
+    "Physical FDM/gasket/wire sealing still required",
+    "Conservative PR actual fit and independent XVF insertion not certified"
+  ]
+}
