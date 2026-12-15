@@ -1,0 +1,990 @@
+{
+  "revision": "A64",
+  "source": "A42+A49+A47",
+  "liberation_impression": false,
+  "trials": [
+    {
+      "inner_x": 24.0,
+      "outer_x": 49.291,
+      "extension": 10.0,
+      "z": [
+        9.0,
+        94.0
+      ],
+      "front_y": -53.0,
+      "central_corridor_mm": 48.0,
+      "front_profile_bounds": [
+        [
+          -49.291,
+          -60.0,
+          -24.0,
+          -35.3
+        ],
+        [
+          24.0,
+          -60.0,
+          49.291,
+          -35.3
+        ]
+      ],
+      "front_void_inside_outer": 1.0,
+      "front_air_overlap_mm3": 14762.10441,
+      "local_shell_reliefs": [
+        {
+          "offset": 0,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            47.828923566901395,
+            38.7,
+            -54.7976,
+            59.171076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 0,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            47.828923566901395,
+            -33.573491142000954,
+            -54.7976,
+            59.171076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 0.25,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            48.078923566901395,
+            38.7,
+            -54.7976,
+            59.421076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 0.25,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            48.078923566901395,
+            -33.573491142000954,
+            -54.7976,
+            59.421076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 0.5,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            48.328923566901395,
+            38.7,
+            -54.7976,
+            59.671076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 0.5,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            48.328923566901395,
+            -33.573491142000954,
+            -54.7976,
+            59.671076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 1,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            48.828923566901395,
+            38.7,
+            -54.7976,
+            60.171076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 1,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            48.828923566901395,
+            -33.573491142000954,
+            -54.7976,
+            60.171076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 2,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            49.828923566901395,
+            38.7,
+            -54.7976,
+            61.171076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 2,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            49.828923566901395,
+            -33.573491142000954,
+            -54.7976,
+            61.171076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 4,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            51.828923566901395,
+            38.7,
+            -54.7976,
+            63.171076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 4,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            51.828923566901395,
+            -33.573491142000954,
+            -54.7976,
+            63.171076433098605
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 6,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            53.828923566901395,
+            38.7,
+            -54.7976,
+            65.1710764330986
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 6,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            53.828923566901395,
+            -33.573491142000954,
+            -54.7976,
+            65.1710764330986
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 8,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            55.828923566901395,
+            38.7,
+            -54.7976,
+            67.1710764330986
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 8,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            55.828923566901395,
+            -33.573491142000954,
+            -54.797599999999996,
+            67.1710764330986
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 12,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            59.828923566901395,
+            38.7,
+            -54.7976,
+            71.1710764330986
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 12,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            59.828923566901395,
+            -33.573491142000954,
+            -54.797599999999996,
+            71.1710764330986
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 16,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            63.828923566901395,
+            38.7,
+            -54.7976,
+            75.1710764330986
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 16,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            63.828923566901395,
+            -33.573491142000954,
+            -54.797599999999996,
+            75.1710764330986
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 24,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            71.8289235669014,
+            38.7,
+            -54.7976,
+            83.1710764330986
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 24,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            71.8289235669014,
+            -33.573491142000954,
+            -54.797599999999996,
+            83.1710764330986
+          ],
+          "volume_mm3": 110.1985
+        },
+        {
+          "offset": 40,
+          "bbox": [
+            33.573491142000954,
+            -59.321409463583414,
+            87.8289235669014,
+            38.7,
+            -54.7976,
+            94.00000000000037
+          ],
+          "volume_mm3": 62.7913
+        },
+        {
+          "offset": 40,
+          "bbox": [
+            -38.7,
+            -59.321409463583414,
+            87.8289235669014,
+            -33.573491142000954,
+            -54.7976,
+            94.00000000000053
+          ],
+          "volume_mm3": 62.7913
+        }
+      ],
+      "relieved_void_inside_outer": 1.0,
+      "PR_hits_before_preserving_bores": {
+        "PR1": 316.477491,
+        "PR2": 316.477491
+      },
+      "bore_intrusion_before": {
+        "-1": 333.875016,
+        "1": 333.875016
+      },
+      "added_hits": {
+        "coque": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0,
+        "BME": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "bore_intrusion_after": {
+        "-1": 0,
+        "1": 0
+      },
+      "lower_outer_skin": {
+        "-1": {
+          "required_mm3": 1655.24213,
+          "missing_mm3": 0
+        },
+        "1": {
+          "required_mm3": 1655.07718,
+          "missing_mm3": 0
+        }
+      },
+      "bore_after": {
+        "-1": 0,
+        "1": 0
+      },
+      "pilot_before": {
+        "PR_vis_-1_-23.0_-23.0": 0,
+        "PR_vis_-1_-23.0_23.0": 0,
+        "PR_vis_-1_23.0_-23.0": 0,
+        "PR_vis_-1_23.0_23.0": 0,
+        "PR_vis_1_-23.0_-23.0": 0,
+        "PR_vis_1_-23.0_23.0": 0,
+        "PR_vis_1_23.0_-23.0": 0,
+        "PR_vis_1_23.0_23.0": 0
+      },
+      "pilot_after": {
+        "PR_vis_-1_-23.0_-23.0": 0,
+        "PR_vis_-1_-23.0_23.0": 0,
+        "PR_vis_-1_23.0_-23.0": 0,
+        "PR_vis_-1_23.0_23.0": 0,
+        "PR_vis_1_-23.0_-23.0": 0,
+        "PR_vis_1_-23.0_23.0": 0,
+        "PR_vis_1_23.0_-23.0": 0,
+        "PR_vis_1_23.0_23.0": 0
+      },
+      "pad_before": {
+        "PR_vis_-1_-23.0_-23.0": 308.945792,
+        "PR_vis_-1_-23.0_23.0": 308.945792,
+        "PR_vis_-1_23.0_-23.0": 308.945792,
+        "PR_vis_-1_23.0_23.0": 308.945792,
+        "PR_vis_1_-23.0_-23.0": 308.945792,
+        "PR_vis_1_-23.0_23.0": 308.945792,
+        "PR_vis_1_23.0_-23.0": 308.945792,
+        "PR_vis_1_23.0_23.0": 308.945792
+      },
+      "pad_after": {
+        "PR_vis_-1_-23.0_-23.0": 308.945792,
+        "PR_vis_-1_-23.0_23.0": 308.945792,
+        "PR_vis_-1_23.0_-23.0": 308.945792,
+        "PR_vis_-1_23.0_23.0": 308.945792,
+        "PR_vis_1_-23.0_-23.0": 308.945792,
+        "PR_vis_1_-23.0_23.0": 308.945792,
+        "PR_vis_1_23.0_-23.0": 308.945792,
+        "PR_vis_1_23.0_23.0": 308.945792
+      },
+      "outside_tool_added": {
+        "PR_vis_-1_-23.0_-23.0": 0,
+        "PR_vis_-1_-23.0_23.0": 0,
+        "PR_vis_-1_23.0_-23.0": 0,
+        "PR_vis_-1_23.0_23.0": 0,
+        "PR_vis_1_-23.0_-23.0": 0,
+        "PR_vis_1_-23.0_23.0": 0,
+        "PR_vis_1_23.0_-23.0": 0,
+        "PR_vis_1_23.0_23.0": 0
+      },
+      "pilot_backing": {
+        "PR_vis_-1_-23.0_-23.0": {
+          "baseline_fraction": 1.0,
+          "candidate_fraction": 1.0
+        },
+        "PR_vis_-1_-23.0_23.0": {
+          "baseline_fraction": 1.0,
+          "candidate_fraction": 1.0
+        },
+        "PR_vis_-1_23.0_-23.0": {
+          "baseline_fraction": 1.0,
+          "candidate_fraction": 1.0
+        },
+        "PR_vis_-1_23.0_23.0": {
+          "baseline_fraction": 1.0,
+          "candidate_fraction": 1.0
+        },
+        "PR_vis_1_-23.0_-23.0": {
+          "baseline_fraction": 1.0,
+          "candidate_fraction": 1.0
+        },
+        "PR_vis_1_-23.0_23.0": {
+          "baseline_fraction": 1.0,
+          "candidate_fraction": 1.0
+        },
+        "PR_vis_1_23.0_-23.0": {
+          "baseline_fraction": 1.0,
+          "candidate_fraction": 1.0
+        },
+        "PR_vis_1_23.0_23.0": {
+          "baseline_fraction": 1.0,
+          "candidate_fraction": 1.0
+        }
+      },
+      "valid": true,
+      "solids": 1,
+      "static": {
+        "coque": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0,
+        "BME": 0
+      },
+      "new_screw_hits": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "joint_coverage": 1.0,
+      "new_shell_gap": 0.8587,
+      "new_screen_gap": 8.9456,
+      "gain_net_proxy_ml": 34.20783,
+      "path": {
+        "max": {
+          "coque": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 16,
+        "ok": true
+      },
+      "added_path_margin": 8.9456,
+      "added_shell_path_margin": 0.8587,
+      "PR_lateral_paths": [
+        {
+          "max": {
+            "caisson": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        },
+        {
+          "max": {
+            "caisson": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        }
+      ],
+      "PR_conservative_reference": [
+        {
+          "max": {
+            "caisson": 84.0376
+          },
+          "collisions": [
+            {
+              "offset": [
+                -3,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -4,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -5,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -6,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -8,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -10,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -12,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -16,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            }
+          ],
+          "n": 17,
+          "ok": false
+        },
+        {
+          "max": {
+            "caisson": 84.0376
+          },
+          "collisions": [
+            {
+              "offset": [
+                3,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                4,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                5,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                6,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                8,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                10,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                12,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                16,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            }
+          ],
+          "n": 17,
+          "ok": false
+        }
+      ],
+      "PR_conservative_candidate": [
+        {
+          "max": {
+            "caisson": 84.0376
+          },
+          "collisions": [
+            {
+              "offset": [
+                -3,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -4,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -5,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -6,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -8,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -10,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -12,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -16,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            }
+          ],
+          "n": 17,
+          "ok": false
+        },
+        {
+          "max": {
+            "caisson": 84.0376
+          },
+          "collisions": [
+            {
+              "offset": [
+                3,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                4,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                5,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                6,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                8,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                10,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                12,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                16,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            }
+          ],
+          "n": 17,
+          "ok": false
+        }
+      ],
+      "PR_conservative_new_hits": [
+        {
+          "max": {
+            "new_material": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        },
+        {
+          "max": {
+            "new_material": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        }
+      ],
+      "reject": "shell_margin_or_PR_insertion"
+    }
+  ],
+  "selection": null,
+  "baseline_net_A44_ml": 413.9267,
+  "baseline_bore_material_mm3": {
+    "-1": 0,
+    "1": 0
+  },
+  "baseline_PR_hits": {
+    "PR1": 0,
+    "PR2": 0
+  },
+  "PR_bore_diameter_mm": 53.0,
+  "lower": {
+    "edge_radius_mm": [
+      0.0,
+      0.0
+    ],
+    "method": [
+      "same_symmetric_profile_no_cap_fillet",
+      "same_symmetric_profile_no_cap_fillet"
+    ],
+    "profile_rounding_mm": 2.0,
+    "setback": 5.5,
+    "z": [
+      9,
+      30
+    ],
+    "y": [
+      -53,
+      28
+    ],
+    "actual_bounds": [
+      [
+        -60.56672423124037,
+        -53.0,
+        -32.0,
+        28.0
+      ],
+      [
+        32.0,
+        -53.0,
+        60.54668432823852,
+        28.0
+      ]
+    ],
+    "air_overlap_mm3": [
+      9424.24595,
+      9424.09657
+    ],
+    "screw_axes": [
+      [
+        -29.68,
+        -59.36
+      ],
+      [
+        29.68,
+        -59.36
+      ],
+      [
+        -18.0,
+        54.0
+      ],
+      [
+        18.0,
+        54.0
+      ],
+      [
+        -55.0,
+        -10.0
+      ],
+      [
+        55.0,
+        -10.0
+      ]
+    ]
+  },
+  "pad_baseline_fresh": {
+    "PR_vis_-1_-23.0_-23.0": 308.945792,
+    "PR_vis_-1_-23.0_23.0": 308.945792,
+    "PR_vis_-1_23.0_-23.0": 308.945792,
+    "PR_vis_-1_23.0_23.0": 308.945792,
+    "PR_vis_1_-23.0_-23.0": 308.945792,
+    "PR_vis_1_-23.0_23.0": 308.945792,
+    "PR_vis_1_23.0_-23.0": 308.945792,
+    "PR_vis_1_23.0_23.0": 308.945792
+  },
+  "limits": [
+    "A64 new continuous front profile, targeted lower skin check; screenshot slot exact coordinates not established; visual review and physical seal required",
+    "rounded lower profile and optional native end fillets; nominal cavity offset preserved but local wall thickness and physical seal not certified",
+    "A59 XVF insertion remains unresolved independently; A49 shell and A47 base are unchanged",
+    "A49 face circularity unresolved",
+    "A54 front and A53 lower combined from A42, not stacked on A56; nominal insertion required and conservative pre-existing overlap reported; no physical acoustic seal or FDM release",
+    "volume incremental proxy, A44 seal diagnosis pending",
+    "PR excursion and cables approximate; no FDM release",
+    "A42/A49/A47 unchanged",
+    "PR blind pilots and pads from A26; A32 53mm bore explicitly preserved in added material; no collision test disabled",
+    "A52 constant collision cause is tested quantitatively before and after correction"
+  ]
+}
