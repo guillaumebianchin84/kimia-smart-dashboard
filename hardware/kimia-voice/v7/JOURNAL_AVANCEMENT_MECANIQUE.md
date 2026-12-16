@@ -676,3 +676,7 @@
 
 - Guillaume demande de fermer proprement l'ancien passage rectangulaire horizontal (capture annotée). Origine V6 monobloc : découpe 20 × 10 mm, X0/Y65/Z39. Restaurer uniquement la paroi d'origine (profil A22 +2 mm, épaisseur nominale 4 mm) dans cette zone, sans surépaisseur ni méplat. USB-C A78 et 3 ouïes A79 conservés ; caisson A75, socle A47 intacts. La fermeture supprime cette entrée d'air basse potentielle, grilles latérales inchangées ; efficacité thermique non validée.
 - Script f535f3ba537eb9a978e24c9cf5f03756e304b50d et CI 74eb1c91549806f3d989cfa627de1f8b394998cc. Comparaison exacte paroi témoin et profil, contrôle matière uniquement dans ancienne ouverture, collisions statiques et balayage continu caisson, borne géométrique passage XVF A76, maillage. Résultat à vérifier, pas de libération physique.
+
+### Résultat A80
+
+- CI 49733799243 SUCCESS, A80 retenue. Paroi témoin ref A49 et profil A22 en correspondance exacte ; 805,329577 mm³ restaurés exclusivement dans ancienne découpe, aucune matière manquante ni écart de volume. Zéro collision statique (caisson/socle/ESP/HP/PR) et volumes balayés contre caisson/HP/PR ; borne de séparation XVF A76 face au patch ≥10,097162 mm. Trois aérations et nouvelle prise USB-C sans matière ajoutée ; coque solide 1, bbox inchangée. STL 23 460 triangles, aucune arête ouverte/non-manifold, orientation correcte. A80 STEP/STL/éclaté dans audit_a80_arriere_ferme/. Réserves de tranchage, montage physique et refroidissement réels conservées.
