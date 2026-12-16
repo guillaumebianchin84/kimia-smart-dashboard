@@ -1,0 +1,50 @@
+{
+  "revision": "A80",
+  "selected": true,
+  "source": "A79/A75/A47",
+  "old_opening_mm": [
+    20,
+    10
+  ],
+  "wall_nominal_mm": 4.0,
+  "limits": [
+    "Closing the old opening removes that possible low air inlet; lateral grilles remain; actual circulation and temperatures unmeasured.",
+    "USB-C dimensions estimated, previous physical assembly/print reservations retained."
+  ],
+  "profile_witness_missing_mm3": 0.0,
+  "reference_witness_missing_mm3": 0.0,
+  "material_outside_old_hole_mm3": 0,
+  "restored_mm3": 805.329577,
+  "static": {
+    "caisson": 0,
+    "socle": 0,
+    "ESP": 0,
+    "HP": 0,
+    "PR1": 0,
+    "PR2": 0
+  },
+  "sweep": {
+    "caisson": 0,
+    "HP": 0,
+    "PR1": 0,
+    "PR2": 0
+  },
+  "XVF_patch_bound_gap_mm": 10.097162,
+  "valid": true,
+  "solids": 1,
+  "bounds_unchanged": true,
+  "restored_reference_missing_mm3": 0.0,
+  "added_volume_error_mm3": 0.0,
+  "opening_added_material_mm3": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "mesh": {
+    "triangles": 23460,
+    "degenerate_vertices": 0,
+    "bad_edges": 0,
+    "orientation_errors": 0
+  }
+}

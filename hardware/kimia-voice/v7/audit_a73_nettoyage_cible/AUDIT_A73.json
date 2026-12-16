@@ -1,0 +1,270 @@
+{
+  "revision": "A73",
+  "source": "A70 exact + two local corrections",
+  "liberation_impression": false,
+  "rod_cut_attempts": [
+    {
+      "zlo": 32.4,
+      "zhi": 81.0,
+      "solids": [
+        {
+          "volume_mm3": 146595.520961,
+          "bbox": [
+            -51.2793,
+            -60.0,
+            5.0,
+            51.2793,
+            60.0,
+            97.05
+          ],
+          "valid": true
+        }
+      ]
+    }
+  ],
+  "removed_rods_mm3": 133.09067,
+  "cleaned_valid": true,
+  "valid": true,
+  "static": {
+    "coque": 0,
+    "socle": 0,
+    "HP": 0,
+    "PR1": 0,
+    "PR2": 0,
+    "ESP": 0,
+    "XVF": 0,
+    "prise1": 0,
+    "prise2": 0,
+    "ecran": 0,
+    "BME": 0
+  },
+  "joint": 1.0,
+  "net_proxy_ml": 435.82232,
+  "seal": {
+    "bounded_main": false,
+    "isolated_fraction": 0.0,
+    "regions": [
+      {
+        "i": 0,
+        "vol_ml": 3673.9554,
+        "nominal_overlap_ml": 607.72196,
+        "bbox": [
+          -90.0,
+          -90.0,
+          -8.0,
+          90.0,
+          90.0,
+          112.0
+        ]
+      },
+      {
+        "i": 1,
+        "vol_ml": 0.02577,
+        "nominal_overlap_ml": 0.00303,
+        "bbox": [
+          -42.9878,
+          27.9751,
+          5.9,
+          -40.4878,
+          30.4751,
+          11.15
+        ]
+      },
+      {
+        "i": 2,
+        "vol_ml": 0.02577,
+        "nominal_overlap_ml": 0.00303,
+        "bbox": [
+          40.4878,
+          27.9751,
+          5.9,
+          42.9878,
+          30.4751,
+          11.15
+        ]
+      },
+      {
+        "i": 3,
+        "vol_ml": 0.0241,
+        "nominal_overlap_ml": 0.0,
+        "bbox": [
+          -48.3293,
+          -34.2153,
+          5.9,
+          -45.8293,
+          -31.7153,
+          11.15
+        ]
+      },
+      {
+        "i": 4,
+        "vol_ml": 0.0241,
+        "nominal_overlap_ml": 0.0,
+        "bbox": [
+          45.8293,
+          -34.2153,
+          5.9,
+          48.3293,
+          -31.7153,
+          11.15
+        ]
+      }
+    ]
+  },
+  "path_new_material": {
+    "max": {
+      "coque": 145.91324,
+      "ecran": 0,
+      "ESP": 0,
+      "XVF": 0,
+      "prise1": 0,
+      "prise2": 0
+    },
+    "collisions": [
+      {
+        "offset": [
+          0,
+          0,
+          -16
+        ],
+        "hits": {
+          "coque": 145.91324,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        }
+      },
+      {
+        "offset": [
+          0,
+          0,
+          -24
+        ],
+        "hits": {
+          "coque": 131.19443,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        }
+      }
+    ],
+    "n": 16,
+    "ok": false
+  },
+  "HP_path": {
+    "max": {
+      "ajout": 0
+    },
+    "collisions": [],
+    "n": 13,
+    "ok": true
+  },
+  "PR_path": [
+    {
+      "max": {
+        "ajout": 0
+      },
+      "collisions": [],
+      "n": 17,
+      "ok": true
+    },
+    {
+      "max": {
+        "ajout": 0
+      },
+      "collisions": [],
+      "n": 17,
+      "ok": true
+    }
+  ],
+  "pilot_backing": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "mounting_ok": false,
+  "seal_reimport": {
+    "bounded_main": false,
+    "isolated_fraction": 0.0,
+    "regions": [
+      {
+        "i": 0,
+        "vol_ml": 3673.9554,
+        "nominal_overlap_ml": 607.72196,
+        "bbox": [
+          -90.0,
+          -90.0,
+          -8.0,
+          90.0,
+          90.0,
+          112.0
+        ]
+      },
+      {
+        "i": 1,
+        "vol_ml": 0.02577,
+        "nominal_overlap_ml": 0.00303,
+        "bbox": [
+          -42.9878,
+          27.9751,
+          5.9,
+          -40.4878,
+          30.4751,
+          11.15
+        ]
+      },
+      {
+        "i": 2,
+        "vol_ml": 0.02577,
+        "nominal_overlap_ml": 0.00303,
+        "bbox": [
+          40.4878,
+          27.9751,
+          5.9,
+          42.9878,
+          30.4751,
+          11.15
+        ]
+      },
+      {
+        "i": 3,
+        "vol_ml": 0.0241,
+        "nominal_overlap_ml": 0.0,
+        "bbox": [
+          45.8293,
+          -34.2153,
+          5.9,
+          48.3293,
+          -31.7153,
+          11.15
+        ]
+      },
+      {
+        "i": 4,
+        "vol_ml": 0.0241,
+        "nominal_overlap_ml": 0.0,
+        "bbox": [
+          -48.3293,
+          -34.2153,
+          5.9,
+          -45.8293,
+          -31.7153,
+          11.15
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Sampled mounting paths and virtual caps only",
+    "No XVF change; physical FDM gasket and wiring validation pending"
+  ]
+}

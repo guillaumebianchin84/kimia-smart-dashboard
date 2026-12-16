@@ -1,0 +1,68 @@
+name: KIMIA V7 A15 - croquis ESP bas et caisson haut
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - '.github/workflows/kimia-v7-a15-croquis.yml'
+      - 'hardware/kimia-voice/v7/generer_kimia_v7_a15_croquis.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/kimia-voice-v7-acoustique
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Build caisson sketch study and collision audit
+        run: python hardware/kimia-voice/v7/generer_kimia_v7_a15_croquis.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A15-CROQUIS-ESP-ARRIERE
+          path: hardware/kimia-voice/v7/audio_a15_croquis/
+          if-no-files-found: warn
+      - name: Publish A15 study preview to GitHub branch
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, shutil
+          parent=pathlib.Path('hardware/kimia-voice/v7')
+          src=parent/'audio_a15_croquis'
+          report=json.loads((src/'AUDIT_A15.json').read_text())
+          assert report['status']=='ETUDE_NOMINALE_PAS_PRETE_IMPRESSION'
+          dst=parent/'preview_3d_a15_croquis'
+          dst.mkdir(exist_ok=True)
+          names=['00_KIMIA_A15_ASSEMBLAGE.stl',
+                 '01_CAISSON_A15.stl',
+                 '02_ESP32_VERTICAL.stl',
+                 '03_COQUE_A3_IDENTIQUE.stl',
+                 '08_CONNECTEUR_XVF.stl',
+                 'AUDIT_A15.json']
+          for name in names: shutil.copy2(src/name,dst/name)
+          chosen=report['selected']['name']
+          (dst/'README.md').write_text(
+              '# A15 — étude basée sur le croquis de Guillaume\n\n'
+              'ESP32 vertical en bas à l’arrière, dans l’espace électronique. '
+              'Caisson prolongé en partie supérieure, coque extérieure A3 inchangée.\n\n'
+              'Variante de toit choisie par balayage : '+chosen+'. '
+              '**Aperçu de conception uniquement, non prêt à imprimer.** '
+              'La forme des joints, les connexions réelles, l’insertion au montage, '
+              'la stabilité acoustique et les fixations restent à vérifier. '
+              'Les intersections nominales de l’audit JSON restent visibles.\n',
+              encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/preview_3d_a15_croquis
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish A15 sketch-inspired acoustic chamber preview (not print ready)"
+          git fetch origin feature/kimia-voice-v7-acoustique
+          git rebase origin/feature/kimia-voice-v7-acoustique
+          git push origin HEAD:feature/kimia-voice-v7-acoustique

@@ -1,0 +1,65 @@
+name: KIMIA V7 A14 - ESP rear partly recessed
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - '.github/workflows/kimia-v7-a14-rear-height.yml'
+      - 'hardware/kimia-voice/v7/generer_kimia_v7_a14_encoche_partielle.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Generate A14 mechanical preview
+        run: python hardware/kimia-voice/v7/generer_kimia_v7_a14_encoche_partielle.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A14-ESP-ARRIERE-CAISSON-HAUT
+          path: hardware/kimia-voice/v7/audio_a14_esp_arriere/
+          if-no-files-found: warn
+
+      - name: Publish A14 study preview in V7 folder (not print ready)
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import pathlib,shutil
+          base=pathlib.Path('hardware/kimia-voice/v7')
+          src=base/'audio_a14_esp_arriere'
+          dst=base/'preview_3d_a14_esp_arriere'
+          dst.mkdir(exist_ok=True)
+          names=['00_KIMIA_A14_ASSEMBLAGE.stl',
+                 '01_CAISSON_INTERNE_A14.stl',
+                 '02_ESP32_VERTICAL_GABARIT.stl',
+                 '03_COQUE_A3_NON_MODIFIEE.stl',
+                 '04_HP_CE70PR_GABARIT.stl',
+                 '05_PASSIF_GAUCHE.stl','06_PASSIF_DROIT.stl',
+                 '07_XVF3800_GABARIT.stl','AUDIT_A14.json']
+          for name in names:shutil.copy2(src/name,dst/name)
+          (dst/'README.md').write_text(
+           '# KIMIA V7 A14 - aperçu mécanique pour revue uniquement\n\n'
+           'ESP32 nu vertical derrière le caisson, encoche à mi-hauteur, toit central rehaussé. '
+           'Extérieur V7 A3 inchangé. '
+           '**NON VALIDÉ POUR IMPRESSION** : volume acoustique net encore inférieur à A3, '
+           'interférences héritées du modèle nominal (PR et connecteur XVF), '
+           'fixations/câblage/étanchéité/insertion non validés. '
+           'Le STL assemblé peut être ouvert dans le visualiseur 3D GitHub. '
+           'Gabarits électroniques et transducteurs simplifiés.\n',
+           encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/preview_3d_a14_esp_arriere
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish A14 ESP rear assembly study STL (not print-ready)"
+          git fetch origin feature/kimia-voice-v7-acoustique
+          git rebase origin/feature/kimia-voice-v7-acoustique
+          git push origin HEAD:feature/kimia-voice-v7-acoustique

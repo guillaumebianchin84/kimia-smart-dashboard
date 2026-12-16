@@ -1,0 +1,468 @@
+{
+  "revision": "A38",
+  "split_z": 93.7,
+  "old_gap": {
+    "intersection_mm3": 0,
+    "jeu_mm": 0.05,
+    "seuil_etude_sans_collision": true
+  },
+  "trials": [
+    {
+      "delta_z": 0.45,
+      "valid": true,
+      "bbox": [
+        -51.2793,
+        -60.0,
+        5.0,
+        51.2793,
+        60.0,
+        97.35
+      ],
+      "interfaces": {
+        "coque": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.4875,
+          "seuil_etude_sans_collision": true
+        },
+        "support": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.9976,
+          "seuil_etude_sans_collision": true
+        },
+        "socle": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "HP": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.55,
+          "seuil_etude_sans_collision": true
+        },
+        "ESP": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.65,
+          "seuil_etude_sans_collision": true
+        },
+        "XVF": {
+          "intersection_mm3": 0,
+          "jeu_mm": 5.45,
+          "seuil_etude_sans_collision": true
+        },
+        "PR_-1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "prise_-1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 2.8,
+          "seuil_etude_sans_collision": true
+        },
+        "PR_1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "prise_1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 2.8,
+          "seuil_etude_sans_collision": true
+        }
+      },
+      "joint_coverage": 1.0,
+      "solid_volume_change_mm3": -804.48482,
+      "path": {
+        "max": {
+          "coque": 0,
+          "support": 0
+        },
+        "collisions": [],
+        "n": 19,
+        "ok": true
+      },
+      "perturbations": [
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": -0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": 0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": -0.5,
+          "collision": 0.498748
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": 0.5,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": -0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": 0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": -0.5,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": 0.5,
+          "collision": 0
+        }
+      ],
+      "eligible_geometry_only": false
+    },
+    {
+      "delta_z": 0.75,
+      "valid": true,
+      "bbox": [
+        -51.2793,
+        -60.0,
+        5.0,
+        51.2793,
+        60.0,
+        97.05
+      ],
+      "interfaces": {
+        "coque": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.4875,
+          "seuil_etude_sans_collision": true
+        },
+        "support": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.9976,
+          "seuil_etude_sans_collision": true
+        },
+        "socle": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "HP": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.55,
+          "seuil_etude_sans_collision": true
+        },
+        "ESP": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.65,
+          "seuil_etude_sans_collision": true
+        },
+        "XVF": {
+          "intersection_mm3": 0,
+          "jeu_mm": 5.75,
+          "seuil_etude_sans_collision": true
+        },
+        "PR_-1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "prise_-1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 2.8,
+          "seuil_etude_sans_collision": true
+        },
+        "PR_1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "prise_1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 2.8,
+          "seuil_etude_sans_collision": true
+        }
+      },
+      "joint_coverage": 1.0,
+      "solid_volume_change_mm3": -1340.80803,
+      "path": {
+        "max": {
+          "coque": 0,
+          "support": 0
+        },
+        "collisions": [],
+        "n": 19,
+        "ok": true
+      },
+      "perturbations": [
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": -0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": 0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": -0.5,
+          "collision": 0
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": 0.5,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": -0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": 0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": -0.5,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": 0.5,
+          "collision": 0
+        }
+      ],
+      "eligible_geometry_only": false
+    },
+    {
+      "delta_z": 1.0,
+      "valid": true,
+      "bbox": [
+        -51.2793,
+        -60.0,
+        5.0,
+        51.2793,
+        60.0,
+        96.8
+      ],
+      "interfaces": {
+        "coque": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.4875,
+          "seuil_etude_sans_collision": true
+        },
+        "support": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.9976,
+          "seuil_etude_sans_collision": true
+        },
+        "socle": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "HP": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.55,
+          "seuil_etude_sans_collision": true
+        },
+        "ESP": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.65,
+          "seuil_etude_sans_collision": true
+        },
+        "XVF": {
+          "intersection_mm3": 0,
+          "jeu_mm": 6.0,
+          "seuil_etude_sans_collision": true
+        },
+        "PR_-1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "prise_-1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 2.8,
+          "seuil_etude_sans_collision": true
+        },
+        "PR_1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "prise_1": {
+          "intersection_mm3": 0,
+          "jeu_mm": 2.8,
+          "seuil_etude_sans_collision": true
+        }
+      },
+      "joint_coverage": 1.0,
+      "solid_volume_change_mm3": -1787.74404,
+      "path": {
+        "max": {
+          "coque": 0,
+          "support": 0
+        },
+        "collisions": [],
+        "n": 19,
+        "ok": true
+      },
+      "perturbations": [
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": -0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": 0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": -0.5,
+          "collision": 0
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "deg": 0.5,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": -0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": 0.25,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": -0.5,
+          "collision": 0
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "deg": 0.5,
+          "collision": 0
+        }
+      ],
+      "eligible_geometry_only": false
+    }
+  ],
+  "liberation_impression": false,
+  "limitations": [
+    "candidate only; roof cross-section and air tightness not certified",
+    "PR fixation/upper pocket profile, local wall thickness and net air volume still to check",
+    "XVF edge gabarits not cleared by this roof study",
+    "BME not solved"
+  ]
+}

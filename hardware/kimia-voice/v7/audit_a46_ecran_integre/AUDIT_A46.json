@@ -1,0 +1,160 @@
+{
+  "revision": "A46",
+  "source": "A43",
+  "liberation_impression": false,
+  "mounts": [
+    [
+      0,
+      74.2124450790437
+    ],
+    [
+      -14.75,
+      38.65
+    ],
+    [
+      14.75,
+      38.65
+    ]
+  ],
+  "trials": [
+    {
+      "arm_width_mm": 5.5,
+      "anchor_radius_mm": 32.0,
+      "arm_depth_mm": 3.0,
+      "anchor_overlap_mm3": [
+        64.33982,
+        64.33982,
+        64.33982
+      ],
+      "support_hits": {
+        "caisson": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0
+      },
+      "valid": true,
+      "bbox_preserved": true,
+      "added_mm3": 1355.20055,
+      "plastic_saved_vs_ring_mm3": 7924.61184,
+      "final_hits": {
+        "caisson": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0
+      },
+      "tool_hits": [
+        0,
+        0,
+        0
+      ],
+      "screen_path": {
+        "max": {
+          "coque": 0
+        },
+        "collisions": [],
+        "n": 81,
+        "ok": true
+      },
+      "assembly_path": {
+        "max": {
+          "coque": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 16,
+        "ok": true
+      },
+      "candidate": true,
+      "export": true
+    }
+  ],
+  "selection": {
+    "arm_width_mm": 5.5,
+    "anchor_radius_mm": 32.0,
+    "arm_depth_mm": 3.0,
+    "anchor_overlap_mm3": [
+      64.33982,
+      64.33982,
+      64.33982
+    ],
+    "support_hits": {
+      "caisson": 0,
+      "socle": 0,
+      "HP": 0,
+      "PR1": 0,
+      "PR2": 0,
+      "ESP": 0,
+      "XVF": 0,
+      "prise1": 0,
+      "prise2": 0,
+      "ecran": 0
+    },
+    "valid": true,
+    "bbox_preserved": true,
+    "added_mm3": 1355.20055,
+    "plastic_saved_vs_ring_mm3": 7924.61184,
+    "final_hits": {
+      "caisson": 0,
+      "socle": 0,
+      "HP": 0,
+      "PR1": 0,
+      "PR2": 0,
+      "ESP": 0,
+      "XVF": 0,
+      "prise1": 0,
+      "prise2": 0,
+      "ecran": 0
+    },
+    "tool_hits": [
+      0,
+      0,
+      0
+    ],
+    "screen_path": {
+      "max": {
+        "coque": 0
+      },
+      "collisions": [],
+      "n": 81,
+      "ok": true
+    },
+    "assembly_path": {
+      "max": {
+        "coque": 0,
+        "ecran": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 16,
+      "ok": true
+    },
+    "candidate": true,
+    "export": true
+  },
+  "baseline_retainer_mm3": 9279.8124,
+  "limitations": [
+    "three integrated radial arms, existing shell bosses not automatically removed",
+    "screen flex, brass insert engagement and FDM support/strength must be checked",
+    "no claim of extra acoustic volume until measured with new swept envelope",
+    "A43 remains candidate reference; no print release"
+  ]
+}

@@ -1,0 +1,1766 @@
+{
+  "revision": "A39",
+  "liberation_impression": false,
+  "user_constraint": "BME entirely concealed; no protrusion beyond perimeter or feet; preserve exterior",
+  "BME": {
+    "trials": [],
+    "selection": null,
+    "side_low_profile": {
+      "tested": 312,
+      "candidates": [
+        {
+          "center": [
+            -54.0,
+            -6.0,
+            26.0
+          ],
+          "dims": [
+            6.0,
+            10.5,
+            13.5
+          ],
+          "distance_vent_proxy": 8.0
+        },
+        {
+          "center": [
+            -54.0,
+            -6.0,
+            32.0
+          ],
+          "dims": [
+            6.0,
+            10.5,
+            13.5
+          ],
+          "distance_vent_proxy": 8.0
+        },
+        {
+          "center": [
+            -54.0,
+            -6.0,
+            38.0
+          ],
+          "dims": [
+            6.0,
+            10.5,
+            13.5
+          ],
+          "distance_vent_proxy": 8.0
+        },
+        {
+          "center": [
+            -54.0,
+            -6.0,
+            26.0
+          ],
+          "dims": [
+            6.0,
+            13.5,
+            10.5
+          ],
+          "distance_vent_proxy": 8.0
+        },
+        {
+          "center": [
+            -54.0,
+            -6.0,
+            32.0
+          ],
+          "dims": [
+            6.0,
+            13.5,
+            10.5
+          ],
+          "distance_vent_proxy": 8.0
+        },
+        {
+          "center": [
+            -54.0,
+            -6.0,
+            38.0
+          ],
+          "dims": [
+            6.0,
+            13.5,
+            10.5
+          ],
+          "distance_vent_proxy": 8.0
+        },
+        {
+          "center": [
+            -42.0,
+            2.0,
+            26.0
+          ],
+          "dims": [
+            6.0,
+            10.5,
+            13.5
+          ],
+          "distance_vent_proxy": 12.0
+        },
+        {
+          "center": [
+            -42.0,
+            2.0,
+            26.0
+          ],
+          "dims": [
+            6.0,
+            13.5,
+            10.5
+          ],
+          "distance_vent_proxy": 12.0
+        },
+        {
+          "center": [
+            -54.0,
+            -6.0,
+            44.0
+          ],
+          "dims": [
+            6.0,
+            10.5,
+            13.5
+          ],
+          "distance_vent_proxy": 14.0
+        },
+        {
+          "center": [
+            -54.0,
+            -6.0,
+            44.0
+          ],
+          "dims": [
+            6.0,
+            13.5,
+            10.5
+          ],
+          "distance_vent_proxy": 14.0
+        },
+        {
+          "center": [
+            -42.0,
+            -6.0,
+            26.0
+          ],
+          "dims": [
+            6.0,
+            10.5,
+            13.5
+          ],
+          "distance_vent_proxy": 20.0
+        },
+        {
+          "center": [
+            -42.0,
+            10.0,
+            26.0
+          ],
+          "dims": [
+            6.0,
+            10.5,
+            13.5
+          ],
+          "distance_vent_proxy": 20.0
+        },
+        {
+          "center": [
+            -42.0,
+            -6.0,
+            26.0
+          ],
+          "dims": [
+            6.0,
+            13.5,
+            10.5
+          ],
+          "distance_vent_proxy": 20.0
+        },
+        {
+          "center": [
+            -42.0,
+            -6.0,
+            32.0
+          ],
+          "dims": [
+            6.0,
+            13.5,
+            10.5
+          ],
+          "distance_vent_proxy": 20.0
+        },
+        {
+          "center": [
+            -42.0,
+            10.0,
+            26.0
+          ],
+          "dims": [
+            6.0,
+            13.5,
+            10.5
+          ],
+          "distance_vent_proxy": 20.0
+        }
+      ],
+      "holder_not_validated": true
+    },
+    "legacy_cage_removed_mm3": 723.9076,
+    "limits": [
+      "6mm cable target not verified on real module",
+      "cover opaque sides, bottom ventilation; no optical/thermal test",
+      "0.8mm nominal table clearance below cover; flush countersunk screw proxy, actual screw and airflow to check",
+      "if no candidate retain A32 and investigate side vents; never expose sensor outside"
+    ]
+  },
+  "XVF": {
+    "cases": [
+      {
+        "angle": 90,
+        "mirror": -1,
+        "static": {
+          "USB_C": {
+            "coque": 120.445994,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "jack": {
+            "coque": 165.721806,
+            "caisson": 10.573068,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "bouton_1": {
+            "coque": 27.204485,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "bouton_2": {
+            "coque": 27.204485,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "XIAO": {
+            "coque": 2.35921,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          }
+        },
+        "bounds": {
+          "USB_C": [
+            46.25,
+            -10.8,
+            99.39,
+            54.25,
+            -0.8,
+            102.8
+          ],
+          "jack": [
+            37.2107,
+            -28.6232,
+            97.7,
+            52.6581,
+            -15.2853,
+            102.8
+          ],
+          "bouton_1": [
+            -2.5,
+            42.45,
+            99.1,
+            2.5,
+            46.45,
+            102.8
+          ],
+          "bouton_2": [
+            -2.5,
+            -58.05,
+            99.1,
+            2.5,
+            -54.05,
+            102.8
+          ],
+          "XIAO": [
+            -50.25,
+            -15.05,
+            98.24,
+            -27.25,
+            3.45,
+            102.8
+          ]
+        },
+        "routes": {
+          "USB_C": {
+            "max": {
+              "coque": 120.44599
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 104.19815
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 33.55534
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "jack": {
+            "max": {
+              "coque": 165.72181
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 165.72181
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 148.98223
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 132.24265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 98.7635
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 31.8052
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "bouton_1": {
+            "max": {
+              "coque": 27.20449
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 21.69006
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 6.98494
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "bouton_2": {
+            "max": {
+              "coque": 27.20449
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 21.69006
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 6.98494
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "XIAO": {
+            "max": {
+              "coque": 2.35921
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 2.35921
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 2.3023
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 2.04361
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 1.52624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 0.4915
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          }
+        }
+      },
+      {
+        "angle": 90,
+        "mirror": 1,
+        "static": {
+          "USB_C": {
+            "coque": 120.445994,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "jack": {
+            "coque": 165.721806,
+            "caisson": 10.573068,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "bouton_1": {
+            "coque": 27.204485,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "bouton_2": {
+            "coque": 27.204485,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "XIAO": {
+            "coque": 2.35921,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          }
+        },
+        "bounds": {
+          "USB_C": [
+            46.25,
+            -10.8,
+            99.39,
+            54.25,
+            -0.8,
+            102.8
+          ],
+          "jack": [
+            37.2107,
+            3.6853,
+            97.7,
+            52.6581,
+            17.0232,
+            102.8
+          ],
+          "bouton_1": [
+            -2.5,
+            42.45,
+            99.1,
+            2.5,
+            46.45,
+            102.8
+          ],
+          "bouton_2": [
+            -2.5,
+            -58.05,
+            99.1,
+            2.5,
+            -54.05,
+            102.8
+          ],
+          "XIAO": [
+            -50.25,
+            -15.05,
+            98.24,
+            -27.25,
+            3.45,
+            102.8
+          ]
+        },
+        "routes": {
+          "USB_C": {
+            "max": {
+              "coque": 120.44599
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 104.19815
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 33.55534
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "jack": {
+            "max": {
+              "coque": 165.72181
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 165.72181
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 148.98223
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 132.24265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 98.7635
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 31.8052
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "bouton_1": {
+            "max": {
+              "coque": 27.20449
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 21.69006
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 6.98494
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "bouton_2": {
+            "max": {
+              "coque": 27.20449
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 21.69006
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 6.98494
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "XIAO": {
+            "max": {
+              "coque": 2.35921
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 2.35921
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 2.3023
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 2.04361
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 1.52624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 0.4915
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          }
+        }
+      },
+      {
+        "angle": 270,
+        "mirror": -1,
+        "static": {
+          "USB_C": {
+            "coque": 120.445994,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "jack": {
+            "coque": 165.721806,
+            "caisson": 10.573068,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "bouton_1": {
+            "coque": 27.204485,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "bouton_2": {
+            "coque": 27.204485,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "XIAO": {
+            "coque": 2.35921,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          }
+        },
+        "bounds": {
+          "USB_C": [
+            -54.25,
+            -10.8,
+            99.39,
+            -46.25,
+            -0.8,
+            102.8
+          ],
+          "jack": [
+            -52.6581,
+            3.6853,
+            97.7,
+            -37.2107,
+            17.0232,
+            102.8
+          ],
+          "bouton_1": [
+            -2.5,
+            -58.05,
+            99.1,
+            2.5,
+            -54.05,
+            102.8
+          ],
+          "bouton_2": [
+            -2.5,
+            42.45,
+            99.1,
+            2.5,
+            46.45,
+            102.8
+          ],
+          "XIAO": [
+            27.25,
+            -15.05,
+            98.24,
+            50.25,
+            3.45,
+            102.8
+          ]
+        },
+        "routes": {
+          "USB_C": {
+            "max": {
+              "coque": 120.44599
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 104.19815
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 33.55534
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "jack": {
+            "max": {
+              "coque": 165.72181
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 165.72181
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 148.98223
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 132.24265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 98.7635
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 31.8052
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "bouton_1": {
+            "max": {
+              "coque": 27.20449
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 21.69006
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 6.98494
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "bouton_2": {
+            "max": {
+              "coque": 27.20449
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 21.69006
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 6.98494
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "XIAO": {
+            "max": {
+              "coque": 2.35921
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 2.35921
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 2.3023
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 2.04361
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 1.52624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 0.4915
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          }
+        }
+      },
+      {
+        "angle": 270,
+        "mirror": 1,
+        "static": {
+          "USB_C": {
+            "coque": 120.445994,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "jack": {
+            "coque": 165.721806,
+            "caisson": 10.573068,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "bouton_1": {
+            "coque": 27.204485,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "bouton_2": {
+            "coque": 27.204485,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          },
+          "XIAO": {
+            "coque": 2.35921,
+            "caisson": 0,
+            "support": 0,
+            "ESP": 0,
+            "PR1": 0,
+            "PR2": 0
+          }
+        },
+        "bounds": {
+          "USB_C": [
+            -54.25,
+            -10.8,
+            99.39,
+            -46.25,
+            -0.8,
+            102.8
+          ],
+          "jack": [
+            -52.6581,
+            -28.6232,
+            97.7,
+            -37.2107,
+            -15.2853,
+            102.8
+          ],
+          "bouton_1": [
+            -2.5,
+            -58.05,
+            99.1,
+            2.5,
+            -54.05,
+            102.8
+          ],
+          "bouton_2": [
+            -2.5,
+            42.45,
+            99.1,
+            2.5,
+            46.45,
+            102.8
+          ],
+          "XIAO": [
+            27.25,
+            -15.05,
+            98.24,
+            50.25,
+            3.45,
+            102.8
+          ]
+        },
+        "routes": {
+          "USB_C": {
+            "max": {
+              "coque": 120.44599
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 120.44599
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 104.19815
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 33.55534
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "jack": {
+            "max": {
+              "coque": 165.72181
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 165.72181
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 148.98223
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 132.24265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 98.7635
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 31.8052
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "bouton_1": {
+            "max": {
+              "coque": 27.20449
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 21.69006
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 6.98494
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "bouton_2": {
+            "max": {
+              "coque": 27.20449
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 27.20449
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 21.69006
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 6.98494
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          },
+          "XIAO": {
+            "max": {
+              "coque": 2.35921
+            },
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 2.35921
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 2.3023
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 2.04361
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 1.52624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -4
+                ],
+                "hits": {
+                  "coque": 0.4915
+                }
+              }
+            ],
+            "n": 14,
+            "ok": false
+          }
+        }
+      }
+    ],
+    "limits": [
+      "drawing https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_2d_mechanical_drawing.pdf",
+      "edge widths estimated from scale; connector mating plug and cable still separate; no geometry changed from these proxies",
+      "270 degree would require three mounting posts reworked; not automatically approved"
+    ]
+  }
+}

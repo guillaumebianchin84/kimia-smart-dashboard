@@ -1,0 +1,67 @@
+name: KIMIA V7 - A20 vis basses ESP vertical
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - '.github/workflows/kimia-v7-a20-hp-05-esp.yml'
+      - 'hardware/kimia-voice/v7/etude_a20_hp_avance_0p5.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/kimia-voice-v7-acoustique
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Audit caisson et ESP
+        run: python hardware/kimia-voice/v7/etude_a20_hp_avance_0p5.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A20-VIS-BASSES-ESP-VERTICAL
+          path: hardware/kimia-voice/v7/etude_a20_vis_arriere/
+          if-no-files-found: warn
+      - name: Publier aperçu 3D et résultats
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, shutil
+          parent=pathlib.Path('hardware/kimia-voice/v7')
+          src=parent/'etude_a20_vis_arriere'
+          report=json.loads((src/'AUDIT_A20.json').read_text())
+          dst=parent/'preview_a20_vis_basses_esp_vertical'
+          dst.mkdir(exist_ok=True)
+          names=['00_A20_ASSEMBLAGE.stl','01_A20_CAISSON.stl',
+                 '01_A20_CAISSON.step','02_A20_ESP_VRAI_64Z.stl',
+                 '03_A3_COQUE_REF.stl','04_SOCLE_HP_DECALE_0P5.stl','AUDIT_A20.json']
+          for name in names: shutil.copy2(src/name,dst/name)
+          best=report['best']
+          (dst/'README.md').write_text(
+              '# A20 : vis arrière, caisson bas et ESP vertical\n\n'
+              '**Aperçu NON prêt à imprimer.** Coque extérieure A3 non modifiée.\n\n'
+              'Deux évidements des vis arrière limités à Z=19,5 mm ; '
+              'ESP 64 mm dans la hauteur, un retrait local dans le caisson '
+              'fermé, toit central Z=80 mm sans trou spécifique XVF.\n\n'
+              'Essai retenu ESP (X,Y,Z) = '+str(best['pcb_xyz'])+' mm.\n'
+              'Volume nominal calculé '+str(best['net_ml'])+' ml.\n'
+              'Gabarits sans nouveau conflit : '
+              +str(best['pass_gabarits_sans_nouveau_conflit'])+'.\n'
+              'Consulter AUDIT_A20.json pour les collisions, '
+              'hypothèses et limites.\n',
+              encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/preview_a20_vis_basses_esp_vertical
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(v7): publier l'étude A20 vis arrière basses et ESP debout"
+          git fetch origin feature/kimia-voice-v7-acoustique
+          git rebase origin/feature/kimia-voice-v7-acoustique
+          git push origin HEAD:feature/kimia-voice-v7-acoustique

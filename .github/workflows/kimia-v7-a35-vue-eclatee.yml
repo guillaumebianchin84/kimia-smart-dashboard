@@ -1,0 +1,57 @@
+name: KIMIA A35 - vue eclatee GitHub
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths: ['.github/workflows/kimia-v7-a35-vue-eclatee.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+          root=Path('hardware/kimia-voice/v7')
+          out=root/'preview_a35_vue_eclatee'
+          out.mkdir(exist_ok=True)
+          specs=[
+            ('etude_a34_fixation_ecran/A34_COQUE_ECRAN_1MM_ESSAI.stl',(0,0,120)),
+            ('etude_a34_fixation_ecran/A34_SUPPORT_ECRAN_3M2_ESSAI.stl',(0,-90,0)),
+            ('etude_a32_montage_cible/A32_CAISSON_OUVERTURES_PR_ESSAI.stl',(0,0,0)),
+            ('etude_a32_montage_cible/A32_SOCLE_OUVERTURE_HP_ESSAI.stl',(0,0,-40))]
+          chunks=[]
+          count=0
+          for p,shift in specs:
+              data=bytearray((root/p).read_bytes())
+              n=struct.unpack_from('<I',data,80)[0]
+              assert len(data)==84+50*n
+              for i in range(n):
+                  for k in range(3):
+                      off=84+50*i+12+12*k
+                      xyz=struct.unpack_from('<3f',data,off)
+                      struct.pack_into('<3f',data,off,*(x+d for x,d in zip(xyz,shift)))
+              chunks.append(data[84:])
+              count+=n
+          p=out/'KIMIA_A35_VUE_ECLATEE.stl'
+          p.write_bytes(b'KIMIA A35 - VISUALISATION ONLY'.ljust(80,b' ')+struct.pack('<I',count)+b''.join(chunks))
+          assert p.stat().st_size==84+50*count
+          (out/'README.md').write_text('# KIMIA A35 — vue éclatée\n\n[Ouvrir le modèle 3D interactif](KIMIA_A35_VUE_ECLATEE.stl)\n\nQuatre STL exacts issus de A32/A34, assemblage contrôlé A35. Coque +120 mm en Z, support écran -90 mm en Y, socle -40 mm en Z. Caisson immobile. Aucun changement de géométrie. Composants électroniques et acoustiques non représentés. STL de visualisation, **ne pas imprimer**. A36 non intégrée.\n',encoding='utf-8')
+          print(count,'triangles',p.stat().st_size,'bytes')
+          PY
+      - name: Publier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/preview_a35_vue_eclatee/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(v7): publier vue eclatee interactive A35"
+          for i in 1 2 3; do
+            git fetch origin feature/kimia-voice-v7-acoustique
+            git rebase origin/feature/kimia-voice-v7-acoustique
+            if git push origin HEAD:feature/kimia-voice-v7-acoustique; then exit 0; fi
+          done
+          exit 1

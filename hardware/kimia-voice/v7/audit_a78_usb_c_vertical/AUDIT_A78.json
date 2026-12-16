@@ -1,0 +1,181 @@
+{
+  "revision": "A78",
+  "selection": {
+    "sign": 1,
+    "port_center_mm": [
+      17.95,
+      31.0
+    ],
+    "static": {
+      "support": {
+        "caisson": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0
+      },
+      "PCB": {
+        "caisson": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0
+      },
+      "port": {
+        "caisson": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0
+      },
+      "cable": {
+        "caisson": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0
+      }
+    },
+    "attachment_mm3": 192.972918,
+    "sweep": {
+      "support": {
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      },
+      "PCB": {
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      },
+      "port": {
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      },
+      "cable": {
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    "valid": true,
+    "solids": 1,
+    "removed_mm3": 142.52858,
+    "shell_hits": {
+      "PCB": 0,
+      "port": 0,
+      "cable": 0
+    },
+    "bounds_unchanged": true,
+    "insertion": {
+      "max": {
+        "coque": 0
+      },
+      "collisions": [],
+      "n": 9,
+      "ok": true
+    }
+  },
+  "trials": [
+    {
+      "sign": 1,
+      "port_center_mm": [
+        17.95,
+        31.0
+      ],
+      "static": {
+        "support": {
+          "caisson": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "PCB": {
+          "caisson": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "port": {
+          "caisson": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        },
+        "cable": {
+          "caisson": 0,
+          "socle": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0,
+          "ESP": 0
+        }
+      },
+      "attachment_mm3": 192.972918,
+      "sweep": {
+        "support": {
+          "caisson": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0
+        },
+        "PCB": {
+          "caisson": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0
+        },
+        "port": {
+          "caisson": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0
+        },
+        "cable": {
+          "caisson": 0,
+          "HP": 0,
+          "PR1": 0,
+          "PR2": 0
+        }
+      },
+      "valid": true,
+      "solids": 1,
+      "removed_mm3": 142.52858,
+      "shell_hits": {
+        "PCB": 0,
+        "port": 0,
+        "cable": 0
+      },
+      "bounds_unchanged": true,
+      "insertion": {
+        "max": {
+          "coque": 0
+        },
+        "collisions": [],
+        "n": 9,
+        "ok": true
+      }
+    }
+  ],
+  "limits": [
+    "21.6x12.8x1.6 PCB from photo; vendor text contradictory; port geometry estimated",
+    "Vertical port, screw holes not modeled; PCB installed from inside before closure",
+    "Exact physical plug insertion and remaining wall thickness near pocket require verification; no print release",
+    "A75/A47 preserved"
+  ]
+}

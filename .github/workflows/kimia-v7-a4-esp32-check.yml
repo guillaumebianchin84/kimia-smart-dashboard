@@ -1,0 +1,28 @@
+name: KIMIA V7 A4 - ESP32 physical envelope check
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - '.github/workflows/kimia-v7-a4-esp32-check.yml'
+      - 'hardware/kimia-voice/v7/verifier_esp32_reel_a4.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  esp32_check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Screen ESP32 dimensions against V7 A3 shell and caisson
+        run: python hardware/kimia-voice/v7/verifier_esp32_reel_a4.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A4-ESP32-CHECK
+          path: hardware/kimia-voice/v7/AUDIT_ESP32_A4_RESULTAT.json
+          if-no-files-found: warn

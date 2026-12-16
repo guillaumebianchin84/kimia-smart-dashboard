@@ -1,0 +1,367 @@
+{
+  "revision": "A33",
+  "liberation_impression": false,
+  "front_y": -67.7976,
+  "screen_z": 53.5,
+  "tests": [
+    {
+      "inset": 0.65,
+      "glass_thickness": 0.7,
+      "clear": 0.2,
+      "glass_residual": [],
+      "pcb_residual": [],
+      "back_residual": [],
+      "route": {
+        "max": {
+          "coque": 0
+        },
+        "collisions": [],
+        "n": 81,
+        "ok": true
+      },
+      "retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.2,
+        "seuil_etude_sans_collision": true
+      },
+      "screen_retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9,
+        "seuil_etude_sans_collision": true
+      },
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "valid": true,
+      "bbox_same": true,
+      "seat_fraction": 0.73175,
+      "candidate": true
+    },
+    {
+      "inset": 0.65,
+      "glass_thickness": 0.7,
+      "clear": 0.35,
+      "glass_residual": [],
+      "pcb_residual": [],
+      "back_residual": [],
+      "route": {
+        "max": {
+          "coque": 0
+        },
+        "collisions": [],
+        "n": 81,
+        "ok": true
+      },
+      "retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.2,
+        "seuil_etude_sans_collision": true
+      },
+      "screen_retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9,
+        "seuil_etude_sans_collision": true
+      },
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "valid": true,
+      "bbox_same": true,
+      "seat_fraction": 0.67137,
+      "candidate": true
+    },
+    {
+      "inset": 0.4,
+      "glass_thickness": 1.0,
+      "clear": 0.2,
+      "glass_residual": [
+        {
+          "volume": 12.183997,
+          "bbox": [
+            -27.5,
+            -66.4476,
+            30.4187,
+            27.5,
+            -66.3976,
+            81.0
+          ]
+        }
+      ],
+      "pcb_residual": [],
+      "back_residual": [],
+      "route": {
+        "max": {
+          "coque": 12.184
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              0.0,
+              0
+            ],
+            "hits": {
+              "coque": 12.184
+            }
+          }
+        ],
+        "n": 81,
+        "ok": false
+      },
+      "retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.2,
+        "seuil_etude_sans_collision": true
+      },
+      "screen_retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.15,
+        "seuil_etude_sans_collision": true
+      },
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "valid": true,
+      "bbox_same": true,
+      "seat_fraction": 0.73175,
+      "candidate": false
+    },
+    {
+      "inset": 0.4,
+      "glass_thickness": 1.0,
+      "clear": 0.35,
+      "glass_residual": [
+        {
+          "volume": 11.178641,
+          "bbox": [
+            -27.5,
+            -66.4476,
+            30.5165,
+            27.5,
+            -66.3976,
+            81.0
+          ]
+        }
+      ],
+      "pcb_residual": [],
+      "back_residual": [],
+      "route": {
+        "max": {
+          "coque": 11.17864
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              0.0,
+              0
+            ],
+            "hits": {
+              "coque": 11.17864
+            }
+          }
+        ],
+        "n": 81,
+        "ok": false
+      },
+      "retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.2,
+        "seuil_etude_sans_collision": true
+      },
+      "screen_retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.15,
+        "seuil_etude_sans_collision": true
+      },
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "valid": true,
+      "bbox_same": true,
+      "seat_fraction": 0.67137,
+      "candidate": false
+    },
+    {
+      "inset": 0.65,
+      "glass_thickness": 1.0,
+      "clear": 0.2,
+      "glass_residual": [
+        {
+          "volume": 73.103984,
+          "bbox": [
+            -27.5,
+            -66.4476,
+            30.4187,
+            27.5,
+            -66.1476,
+            81.0
+          ]
+        }
+      ],
+      "pcb_residual": [],
+      "back_residual": [],
+      "route": {
+        "max": {
+          "coque": 73.10398
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              0.0,
+              0
+            ],
+            "hits": {
+              "coque": 73.10398
+            }
+          },
+          {
+            "offset": [
+              0,
+              -0.25,
+              0
+            ],
+            "hits": {
+              "coque": 12.184
+            }
+          }
+        ],
+        "n": 81,
+        "ok": false
+      },
+      "retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.2,
+        "seuil_etude_sans_collision": true
+      },
+      "screen_retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9,
+        "seuil_etude_sans_collision": true
+      },
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "valid": true,
+      "bbox_same": true,
+      "seat_fraction": 0.73175,
+      "candidate": false
+    },
+    {
+      "inset": 0.65,
+      "glass_thickness": 1.0,
+      "clear": 0.35,
+      "glass_residual": [
+        {
+          "volume": 67.071845,
+          "bbox": [
+            -27.5,
+            -66.4476,
+            30.5165,
+            27.5,
+            -66.1476,
+            81.0
+          ]
+        }
+      ],
+      "pcb_residual": [],
+      "back_residual": [],
+      "route": {
+        "max": {
+          "coque": 67.07185
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              0.0,
+              0
+            ],
+            "hits": {
+              "coque": 67.07185
+            }
+          },
+          {
+            "offset": [
+              0,
+              -0.25,
+              0
+            ],
+            "hits": {
+              "coque": 11.17864
+            }
+          }
+        ],
+        "n": 81,
+        "ok": false
+      },
+      "retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.2,
+        "seuil_etude_sans_collision": true
+      },
+      "screen_retainer": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.9,
+        "seuil_etude_sans_collision": true
+      },
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "valid": true,
+      "bbox_same": true,
+      "seat_fraction": 0.67137,
+      "candidate": false
+    }
+  ],
+  "export": "A33_COQUE_ECRAN_ESSAI.step",
+  "limites": [
+    "gabarit PCB et arc inferieur approches, profondeur 8.2 mesuree mais profil axial inconnu",
+    "calage axial entretoises, nappe et connecteur non valides",
+    "portee mesuree par temoin de .1 mm, pas validation mecanique du verre",
+    "aucune liberation impression"
+  ]
+}

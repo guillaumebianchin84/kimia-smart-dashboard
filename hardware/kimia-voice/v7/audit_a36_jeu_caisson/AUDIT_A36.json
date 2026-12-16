@@ -1,0 +1,219 @@
+{
+  "revision": "A36",
+  "nominal": {
+    "intersection_mm3": 0,
+    "jeu_mm": 0.05,
+    "seuil_etude_sans_collision": true
+  },
+  "tests": [
+    {
+      "offset": [
+        -0.1,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.0,
+        -0.1,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        -0.2,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.0,
+        -0.2,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.0,
+        -0.3,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.0,
+        -0.5,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    },
+    {
+      "offset": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "measure": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.05,
+        "seuil_etude_sans_collision": true
+      },
+      "regions": []
+    }
+  ],
+  "liberation_impression": false
+}
