@@ -1,0 +1,61 @@
+{
+  "revision": "A79",
+  "selected": true,
+  "source": "A78/A75/A47",
+  "slots": {
+    "centres_x_mm": [
+      -7,
+      0,
+      7
+    ],
+    "centre_z_mm": 86,
+    "width_mm": 3,
+    "height_mm": 18,
+    "radius_mm": 1.5,
+    "ligament_x_mm": 4,
+    "total_nominal_area_mm2": 156.206
+  },
+  "limits": [
+    "Cooling effect not measured; lower ESP access must remain sufficiently clear",
+    "No changes to chamber/base or A78 USB pocket",
+    "No physical print release"
+  ],
+  "removed_each_mm3": [
+    210.353472,
+    208.329624,
+    210.353472
+  ],
+  "cutter_hits": [
+    {
+      "caisson": 0,
+      "socle": 0,
+      "ESP": 0
+    },
+    {
+      "caisson": 0,
+      "socle": 0,
+      "ESP": 0
+    },
+    {
+      "caisson": 0,
+      "socle": 0,
+      "ESP": 0
+    }
+  ],
+  "valid": true,
+  "solids": 1,
+  "bounds_unchanged": true,
+  "remaining_in_slots_mm3": [
+    0,
+    0,
+    0
+  ],
+  "removed_total_mm3": 629.036569,
+  "removed_accounting_error_mm3": 1e-06,
+  "mesh": {
+    "triangles": 23640,
+    "degenerate_vertices": 0,
+    "bad_edges": 0,
+    "orientation_errors": 0
+  }
+}
