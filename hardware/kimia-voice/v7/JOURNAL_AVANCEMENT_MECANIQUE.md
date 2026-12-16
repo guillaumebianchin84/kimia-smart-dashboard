@@ -671,3 +671,8 @@
 ### Résultat A79
 
 - CI 49732170572 SUCCESS, A79 sélectionnée : coque valide, solide unique, dimensions extérieures inchangées. Trois ouvertures entièrement dégagées ; matière retirée 629,036569 mm³, aucune intersection des outils avec caisson/socle/ESP. STL 23 640 triangles, 0 arête ouverte/non-manifold, 0 sommet dégénéré, orientation cohérente. A75/A47/A78 préservées, USB-C non touché. Exports dans audit_a79_ventilation/. Ventilation passive non mesurée, tranchage et essais physiques restant à faire.
+
+## A80 — suppression ancienne ouverture arrière
+
+- Guillaume demande de fermer proprement l'ancien passage rectangulaire horizontal (capture annotée). Origine V6 monobloc : découpe 20 × 10 mm, X0/Y65/Z39. Restaurer uniquement la paroi d'origine (profil A22 +2 mm, épaisseur nominale 4 mm) dans cette zone, sans surépaisseur ni méplat. USB-C A78 et 3 ouïes A79 conservés ; caisson A75, socle A47 intacts. La fermeture supprime cette entrée d'air basse potentielle, grilles latérales inchangées ; efficacité thermique non validée.
+- Script f535f3ba537eb9a978e24c9cf5f03756e304b50d et CI 74eb1c91549806f3d989cfa627de1f8b394998cc. Comparaison exacte paroi témoin et profil, contrôle matière uniquement dans ancienne ouverture, collisions statiques et balayage continu caisson, borne géométrique passage XVF A76, maillage. Résultat à vérifier, pas de libération physique.
