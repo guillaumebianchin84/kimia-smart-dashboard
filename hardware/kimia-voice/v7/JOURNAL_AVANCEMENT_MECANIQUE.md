@@ -689,3 +689,8 @@
 ### Résultat A81
 
 - CI 49734810927 SUCCESS, première variante sélectionnée : fente centrale 7,5×1,5, deux latérales 5×1,3 mm, aire totale 23,041792 mm². Aucun recouvrement gardes avec caisson/coque/joint/portée/HP, aucune matière supprimée dans pied/lèvre, garde vis intacte et débouché numérique jusqu'à Z30 ; joint 100 % avant/après. Socle valide monobloc, bbox inchangée, STL 18 652 triangles sans dégénérescence ni arête ouverte/non-manifold. A81 exports dans audit_a81_socle_ventile/. Trio actuel : coque A80, caisson A75, socle A81. Trancher et vérifier ouverture effective des fentes étroites, thermique et montage physique ; réserves antérieures conservées.
+
+## A82 — sécurisation passage des radiateurs passifs mesurés Ø54
+
+- Guillaume valide le passage de Ø53 à Ø55 sur les deux entrées du caisson, sans déplacement des radiateurs ni vis. Contrôle du STL A75 : rétrécissement concentrique limité à une collerette axiale de 1 mm, logement derrière déjà Ø55,2 nominal. Découpe ciblée 1,4 mm de longueur, Ø55, rayon de jeu nominal 0,5 mm. Contrôler continûment le balayage axial Ø54 et sensibilité Ø54,4, portée circulaire, 8 fonds borgnes et gardes, joint bas, volume étanche virtuel avec le socle A81, validité STL. Coque A80 et socle A81 intacts.
+- Script bb74dafc8c421a7237f0380c3c1c4996279b59fe, CI 16f470d023533d60b48c7d94ee1bb9da41671185. Résultat à vérifier, pas de libération physique avant slicer et essais réels.
