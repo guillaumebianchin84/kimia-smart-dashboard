@@ -662,3 +662,8 @@
 
 - CI 49728163604 terminée avec succès. Première implantation X+17,95/Z31 retenue. Toutes les intersections statiques support/PCB/port/câbles vs caisson, socle, HP, PR1/2, ESP : 0 mm³. Volumes balayés continus de ces éléments contre caisson, HP et PR1/2 : 0 mm³. Insertion de la carte/port sur neuf poses : aucune collision. Coque valide, un seul solide, dimensions extérieures inchangées ; support soudé à la coque (volume d'intersection 192,972918 mm³). Exports A78 dans audit_a78_usb_c_vertical/.
 - Contrôle indépendant du STL exporté (blob 0853a6366c63c226832581c157f6db7cd4fd16a8) : 22 468 triangles, taille binaire 1 123 484 octets conforme, aucun triangle à sommets identiques, aucune arête ouverte ou non-manifold, orientation cohérente. A75/A47 inchangés. Validation numérique de l'implantation USB-C uniquement ; vérifier le tranchage, la paroi résiduelle et la fiche USB-C réelle avant libération définitive. Les réserves précédentes relatives à la monte PR majorée, XVF et essais physiques demeurent.
+
+## A79 — ventilation électronique arrière
+
+- Guillaume valide trois fentes traversantes verticales arrondies en partie haute de l'ESP32. Coque A78 seule modifiée, X -7/0/+7, Z86, fentes 3 × 18 mm, rayon 1,5, ligaments 4 mm, aire nominale cumulée 156,206 mm². Entrée basse via ouverture ESP existante si dégagée. Caisson A75, socle A47 et intégration USB-C intacts. Pas de gain thermique chiffré sans mesure.
+- Script 703cac1ab561e4ad0ae92b14f9fc1ba2f7412ef1, CI 31633c8d726c105da21b600f3e81e21ffa967d75. Vérification ciblée de matière retirée, volumes d'intersection, solidité topologique, dimensions et STL ; aucun balayage de positions. Résultat à contrôler. Pas de libération physique d'impression.
