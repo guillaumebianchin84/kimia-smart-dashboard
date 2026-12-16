@@ -650,3 +650,10 @@
 ## A77 — alimentation USB-C intégrée
 
 - Guillaume demande un support plastique plein à percer après réception et une ouverture USB-C dans la coque extérieure uniquement. PCB photo AliExpress 21,6 × 12,8 mm, texte contradictoire ; support 24 × 14 × 5 mm, ouverture provisoire 9,4 × 3,8 mm, réserve fils. Recherche emplacement arrière sur STEP A49 avec A75/A47 inchangés, contrôles statiques et fermeture. Script 2bb152b152a0975c0e63043373bdfd5f6fc5c7a7, CI 96eae504003ece0a54a76d84a724c64b1dea37ed. Résultat non encore vérifié ; pas de libération impression.
+
+### Résultat A77 et étude ciblée A78 — 16/12/2026
+
+- A77 actuel : 8 positions centrales X0, Z16 à 30, toutes évaluées et toutes en collision avec le caisson (meilleure intersection 644,53788 mm³ à Z26). Aucun STEP/STL USB-C sélectionné. Les trois fichiers A49/A75/A47 restent inchangés.
+- Contrôle indépendant sur les STL publiés : au centre arrière, coque Y64,059 à 68,059 et caisson jusqu'à Y60, soit seulement 4,059 mm de jeu ; incompatible avec une carte horizontale profondeur 12,8 mm sans toucher au caisson.
+- Variante A78 : USB-C vertical décalé à X+17,95, Z31, PCB 21,6 × 12,8 × 1,6, support plein sans avant-trous sur coque seule. Enveloppes présélectionnées par rayons sur maillage sur toute la hauteur du balayage vertical : marge caisson échantillonnée ≈ 0,7 mm PCB, 0,85 mm support, 6,82 mm port, 1,75 mm câble. Contrôle approché uniquement ; logement local dans la paroi nécessaire, épaisseur résiduelle et insertion de la fiche à vérifier. Port et implantation carte estimés sur photo AliExpress ; la description produit contredit les dimensions de la photo.
+- Script A78 70be85ad6531247a1323bb8b1b34664f7d69d974, CI 5456c39605b0a0d449f053d393b6ce68db49331f : une implantation ciblée et un miroir uniquement en cas d'échec, vérification BRep statique, volumes balayés continus et insertion PCB. Aucune modification du caisson, du socle ou du firmware. Aucun verdict d'impression définitive avant résultat et essai réel du connecteur.
