@@ -685,3 +685,7 @@
 
 - Guillaume valide des entrées d'air basses discrètes sous le logement électronique arrière après fermeture A80. Présélection sur STL A47/A75/A80 : marge très étroite entre pied/lèvre et coque. Trois fentes oblongues ciblées, centre 7,5×1,5 mm à X0 Y63, latérales 5×1,3 mm à X±7,8 Y62,5 avec rotation ±7° ; secours 4,5×1,2 mm si nécessaire. Préserver pied, lèvre, vis, joint, BME, caisson étanche et coque A80. Air sous socle vers électronique ; efficacité thermique non mesurée.
 - Script 8cb5decaf2b423c2e136d8c522324684350fc193 et CI 1075b74ce8afd11176c9ca8d9183d8bd86d42a6a. Contrôle BRep local, dégagement des fentes jusqu'à Z30, absence de coupe dans pied/lèvre, contrôle joint, vis, maillage. Résultat à vérifier ; pas de libération physique.
+
+### Résultat A81
+
+- CI 49734810927 SUCCESS, première variante sélectionnée : fente centrale 7,5×1,5, deux latérales 5×1,3 mm, aire totale 23,041792 mm². Aucun recouvrement gardes avec caisson/coque/joint/portée/HP, aucune matière supprimée dans pied/lèvre, garde vis intacte et débouché numérique jusqu'à Z30 ; joint 100 % avant/après. Socle valide monobloc, bbox inchangée, STL 18 652 triangles sans dégénérescence ni arête ouverte/non-manifold. A81 exports dans audit_a81_socle_ventile/. Trio actuel : coque A80, caisson A75, socle A81. Trancher et vérifier ouverture effective des fentes étroites, thermique et montage physique ; réserves antérieures conservées.
