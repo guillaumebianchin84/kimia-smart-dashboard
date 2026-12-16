@@ -667,3 +667,7 @@
 
 - Guillaume valide trois fentes traversantes verticales arrondies en partie haute de l'ESP32. Coque A78 seule modifiée, X -7/0/+7, Z86, fentes 3 × 18 mm, rayon 1,5, ligaments 4 mm, aire nominale cumulée 156,206 mm². Entrée basse via ouverture ESP existante si dégagée. Caisson A75, socle A47 et intégration USB-C intacts. Pas de gain thermique chiffré sans mesure.
 - Script 703cac1ab561e4ad0ae92b14f9fc1ba2f7412ef1, CI 31633c8d726c105da21b600f3e81e21ffa967d75. Vérification ciblée de matière retirée, volumes d'intersection, solidité topologique, dimensions et STL ; aucun balayage de positions. Résultat à contrôler. Pas de libération physique d'impression.
+
+### Résultat A79
+
+- CI 49732170572 SUCCESS, A79 sélectionnée : coque valide, solide unique, dimensions extérieures inchangées. Trois ouvertures entièrement dégagées ; matière retirée 629,036569 mm³, aucune intersection des outils avec caisson/socle/ESP. STL 23 640 triangles, 0 arête ouverte/non-manifold, 0 sommet dégénéré, orientation cohérente. A75/A47/A78 préservées, USB-C non touché. Exports dans audit_a79_ventilation/. Ventilation passive non mesurée, tranchage et essais physiques restant à faire.
