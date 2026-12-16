@@ -20,10 +20,11 @@ def main():
     save()
     # rear surface determined from actual STEP, not assumed flat.
     # prefer low central rear, then off-center if necessary.
-    for x,z in [(x,z) for z in (22,18,26,14,30,34,38,42,46,50,54,58,62,66,70,74,78,82) for x in (0,24,-24,32,-32,16,-16,40,-40)]:
+    for x,z in [(0,z) for z in (24,22,26,20,28,30,18,16)]:
         row=dict(x=x,z=z);r["trials"].append(row)
         try:
             ray=sh.intersect(B(x,55,z,.5,40,.5))
+            row["ray_mm3"]=V(ray)
             if V(ray)<.01:continue
             y=ray.val().BoundingBox().ymax
             # connector opening 9.4 x 3.8, rounded ends, axis Y.
@@ -33,13 +34,14 @@ def main():
             # use full width pad, 5 mm thick, 14 mm depth.
             pad=B(x,y-7.5,floor-2.5,24,14,5)
             # board and wire envelope, conservative 5mm behind board
-            board=B(x,y-7.2,floor+.8,22.2,13.4,1.6)
-            wire=B(x,y-16.5,floor+2.5,12,5,5)
+            board=B(x,y-9.5,floor+.8,22.2,13.4,1.6)
+            wire=B(x,y-19,floor+2.5,12,5,5)
             port=B(x,y-3.5,z,9.0,8,3.4)
             # exact slot with semicircular ends, cut through rear skin
             slot=B(x,y-3,z,5.6,14,3.8)
             for dx in (-2.8,2.8):slot=slot.union(a.yc(1.9,14,x+dx,y-10,z))
-            if hit(pad,sh)<10:continue
+            row["pad_overlap"]=hit(pad,sh)
+            if row["pad_overlap"]<10:continue
             # do not protrude outside existing shell envelope: clip to
             # local exterior profile using actual outer silhouette.
             if pad.val().BoundingBox().ymax>sh.val().BoundingBox().ymax:continue
@@ -49,7 +51,10 @@ def main():
                 for zz in (floor-.1,floor-4.9):
                     t=sh.intersect(B(x+dx,55,zz,.3,40,.3))
                     corners.append(t.val().BoundingBox().ymax if V(t)>.001 else -999)
-            if min(corners)<y-.5:continue
+            row["corners"]=corners
+            # Trim the pad against the real rear surface, preserving the outer skin.
+            if min(corners)<y-5:continue
+            pad=pad.intersect(B(x,min(corners)-7.5,floor-2.5,24,15,5))
             envelope=a.union([pad,board,wire,port])
             row["static"]={k:round(hit(envelope,q),5) for k,q in obs.items()}
             if max(row["static"].values())>.001:continue
