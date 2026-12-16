@@ -680,3 +680,8 @@
 ### Résultat A80
 
 - CI 49733799243 SUCCESS, A80 retenue. Paroi témoin ref A49 et profil A22 en correspondance exacte ; 805,329577 mm³ restaurés exclusivement dans ancienne découpe, aucune matière manquante ni écart de volume. Zéro collision statique (caisson/socle/ESP/HP/PR) et volumes balayés contre caisson/HP/PR ; borne de séparation XVF A76 face au patch ≥10,097162 mm. Trois aérations et nouvelle prise USB-C sans matière ajoutée ; coque solide 1, bbox inchangée. STL 23 460 triangles, aucune arête ouverte/non-manifold, orientation correcte. A80 STEP/STL/éclaté dans audit_a80_arriere_ferme/. Réserves de tranchage, montage physique et refroidissement réels conservées.
+
+## A81 — entrée d'air sous le socle
+
+- Guillaume valide des entrées d'air basses discrètes sous le logement électronique arrière après fermeture A80. Présélection sur STL A47/A75/A80 : marge très étroite entre pied/lèvre et coque. Trois fentes oblongues ciblées, centre 7,5×1,5 mm à X0 Y63, latérales 5×1,3 mm à X±7,8 Y62,5 avec rotation ±7° ; secours 4,5×1,2 mm si nécessaire. Préserver pied, lèvre, vis, joint, BME, caisson étanche et coque A80. Air sous socle vers électronique ; efficacité thermique non mesurée.
+- Script 8cb5decaf2b423c2e136d8c522324684350fc193 et CI 1075b74ce8afd11176c9ca8d9183d8bd86d42a6a. Contrôle BRep local, dégagement des fentes jusqu'à Z30, absence de coupe dans pied/lèvre, contrôle joint, vis, maillage. Résultat à vérifier ; pas de libération physique.
