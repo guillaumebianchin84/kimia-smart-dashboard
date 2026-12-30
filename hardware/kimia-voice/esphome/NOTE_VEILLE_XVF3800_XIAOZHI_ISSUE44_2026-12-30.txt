@@ -246,4 +246,23 @@ I. ORDRE CONSEILLÉ DES PROCHAINS ESSAIS (NON EXÉCUTÉS)
 
 Aucun code, YAML, firmware ni paramètre de carte déployée n'a été changé lors de cette veille. Les sources sont des références à comparer et non une correction déjà validée.
 
+
+J. COMPLÉMENT DE VEILLE DU 30/12/2026 — XMOS I2S 1.1.0 : PROVENANCE ET VALIDATION
+- Le 30/11/2026 formatBCE annonce avoir reçu le firmware 1.1.0 et le teste d'abord sur sa carte : aucune régression des fonctions principales signalée. Le 01/12/2026, un utilisateur confirme disparition des flashs aléatoires (repos et interaction) et de la LED rouge bloquée. Le 01/12/2026, PR #123 fusionnée, commit 77b981b62a8d0a1faacf5c06a08bc08800282762 et release 2026.12.0. La PR attribue le firmware à Seeed et le correctif des anomalies LED à Seeed. Il est toujours utilisé dans le package actuel 2026.12.6.
+- Au 30/12/2026, le dépôt officiel public respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/master et le changelog I2S présentent toujours 1.0.9 comme version actuelle ; aucun changelog officiel détaillé de 1.1.0 retrouvé. La documentation publique Seeed indique également 1.0.9. Ne pas traiter 1.1.0 comme une publication officiellement documentée par Seeed ; la provenance est rapportée par le mainteneur formatBCE. Ne pas supposer que le transport I2C, l'AEC, l'AGC, le gain, le DOA ou les erreurs de ring buffer ont été corrigés. Un utilisateur reproduisait les anomalies LED même avec les effets internes XMOS et sans trafic I2C du host ; cela renforce l'hypothèse d'un défaut côté XMOS spécifique aux LED, sans démontrer la cause des erreurs I2C de KIMIA.
+- Image exacte pour KIMIA : respeaker_xvf3800_i2s_master_v1.1.0_48k.bin (888832 octets, blob Git cdd72d476e0d4bf20ba249999295378edeb6e722). Le package au commit précité déclare le MD5 e0accab3328f26905ec904d448bdd475 (valeur lue dans hardware.yaml, non recalculée). Éviter les images ReSpeaker Lite, USB ou I2S slave 16 kHz. La 1.1.0 conserve le rôle XMOS maître des horloges I2S et 48 kHz ; le R21/R22 ESP32 reste indépendant. Ne pas remplacer le package KIMIA par la version 2026.12.6, dont les dépendances ESPHome diffèrent.
+- Repli : image Seeed officielle respeaker_xvf3800_i2s_master_v1.0.9_48k.bin (888832 octets, blob Git 3fadc2758b21e84ccb1c98bbaebd5a64f2c24fc9), conserver R21 et paramètres audio. Préférer une maintenance USB DFU documentée, hôte ESP silencieux si nécessaire, avec possibilité de retour arrière ; pas de DFU automatique ajouté à KIMIA. Idéalement utiliser la seconde carte (si disponible et équivalente), tester un firmware ESP identique avant/après, noter version, commandes/retries/échecs I2C par volume de transactions comparable, LED, DOA/VAD, mute, audio et AEC, wake word, lecture/TTS. Une session standard suffit pour la première comparaison, sans multiplier les essais manuels. R22 reste l'amélioration logicielle du transport indépendamment du DSP. Aucun flash effectué ni autorisé par cette veille.
+Sources :
+https://github.com/formatBCE/Respeaker-ESPHome-integration/pull/123
+https://github.com/formatBCE/Respeaker-ESPHome-integration/commit/77b981b62a8d0a1faacf5c06a08bc08800282762
+https://github.com/formatBCE/Respeaker-ESPHome-integration/releases/tag/2026.12.0
+https://github.com/formatBCE/Respeaker-ESPHome-integration/issues/115#issuecomment-7243134450
+https://github.com/formatBCE/Respeaker-ESPHome-integration/issues/115#issuecomment-7290730904
+https://github.com/formatBCE/Respeaker-ESPHome-integration/issues/115#issuecomment-7320060839
+https://github.com/formatBCE/Respeaker-ESPHome-integration/blob/77b981b62a8d0a1faacf5c06a08bc08800282762/respeaker_xvf3800_i2s_master_v1.1.0_48k.bin
+https://github.com/formatBCE/Respeaker-ESPHome-integration/blob/77b981b62a8d0a1faacf5c06a08bc08800282762/packages/xvf3800/hardware.yaml
+https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/xmos_firmwares/i2s
+https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/
+https://wiki.seeedstudio.com/respeaker_xvf3800_faq/
+
 FIN — Document de veille, aucune modification du code source ni conclusion définitive sur la cause des timeouts.
