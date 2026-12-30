@@ -1,10 +1,16 @@
-# R22-I2C-LED-GUARD - candidat A/B experimental, base R17-RETRY100-TRANSPORT intacte.
-# Garde de 0 a 30 ms apres CHAQUE tentative LED, reussie ou non.
-# Lecture DOA/AEC et diagnostic 100 essais differee sans delay() ni attente active.
-# Exactement le meme protocole, retries, backoff, audio, DSP, ecran et couleurs que la base.
-# Regler depuis HA: I2C XVF garde apres LED (0=temoin, 20=essai); defaut 20 ms, non persistant.
-# Le garde ne couvre pas les appels des composants natifs/codec ou des scripts Expert manuels.
-# Non compile/non flashe - comparer les mesures a charge identique, revenir a la base si besoin.
+# R22 - STABILISATION I2C XVF3800 sur R21-AUDIO-STOP confirmee par Guillaume.
+# Une seule version candidate. Garde fixe 20 ms apres chaque essai LED (ACK ou erreur).
+# 0x01 CTRL_WAIT et 0x40 RETRY: les relire sans utiliser le payload.
+# WAIT 0x01: prochain essai apres 100 ms; 0x40: pause 10 ms historique.
+# Les erreurs transport gardent leur backoff et leurs compteurs; avertissements cadences.
+# Garde commune DOA/AEC, diagnostic et reglages Expert XMOS; aucun nouveau polling.
+# ESPHome / XMOS 1.0.9 / broches / audio R21 / visage / HA / minuteurs inchanges.
+# Ne pas confondre ACK transport et confirmation optique DSP.
+# R21 - priorite audio Assistant, reprise musique et tampon microWakeWord.
+# Base R20 intacte : I2C, XMOS, visu, LED, minuteurs et seuils memorises inchanges.
+# R20 - visage: invalidation LVGL commune, LEDs RGB par etat.
+# Base R17-I2C-RETRY100-TRANSPORT; aucune modification des delais/protocole I2C.
+# Couleurs locales; luminosite et interrupteur HA existants conserves.
 # R17-I2C-RETRY100-TRANSPORT - experience 2, base Retry100 conservee.
 # AEC/DOA: 100 essais max par serie sur RETRY 0x40 ET erreur transport.
 # Pause cooperative >=10 ms; transport persistant: 50 ms apres 10 essais, 100 ms apres 30.
@@ -97,7 +103,7 @@ esphome:
             - script.execute:
                 id: listen_dsp_batch
                 operation: 2
-      - logger.log: "KIMIA : ASSISTANT DEMARRE - R22 I2C LED GUARD (R17-RETRY100-TRANSPORT)"
+      - logger.log: "KIMIA : ASSISTANT DEMARRE - R22 STABILISATION I2C (BASE R21)"
 
 esp32:
   board: esp32-s3-devkitc-1
@@ -287,6 +293,15 @@ media_player:
 
 # 0 = repos, 1 = ecoute, 2 = reflexion, 3 = reponse
 globals:
+  # Date de fin de la derniere tentative LED; partagee par scheduler et Expert.
+  - id: kimia_xvf_led_attempt_end_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: kimia_xvf_led_recent
+    type: bool
+    restore_value: false
+    initial_value: 'false'
   - id: kimia_i2c_diag_requested
     type: bool
     restore_value: no
@@ -645,20 +660,6 @@ switch:
     restore_mode: RESTORE_DEFAULT_ON
 
 number:
-  # Regler sans reflash pour une comparaison A/B sur le meme firmware.
-  - platform: template
-    id: kimia_xvf_led_quiet_ms
-    name: "I2C XVF garde apres LED"
-    entity_category: config
-    unit_of_measurement: "ms"
-    min_value: 0
-    max_value: 30
-    step: 10
-    initial_value: 20
-    restore_value: false
-    optimistic: true
-    update_interval: never
-    mode: box
   - platform: template
     id: kimia_face_front_angle
     name: "Ecran Regard Azimut face avant"
@@ -1678,6 +1679,8 @@ select:
 
 micro_wake_word:
   id: mww
+  # Absorber les blocages transitoires LVGL/I2C et demarrage Sendspin.
+  ring_buffer_duration: 500ms
   microphone:
     microphone: i2s_mics
     channels: 1
@@ -1774,7 +1777,7 @@ voice_assistant:
               duration: 0s
           - mixer_speaker.apply_ducking:
               id: media_mixing_input
-              decibel_reduction: 20
+              decibel_reduction: 50
               duration: 0s
         else:
           - voice_assistant.stop:
@@ -1782,7 +1785,15 @@ voice_assistant:
   on_listening:
     # Conversation continue : l'annonce precedente est terminee.
     - script.execute: kimia_restore_tts_volume
-    - lambda: if (!id(stop_in_progress) && !id(kimia_mic_muted)) id(voice_phase) = 1;
+    - if:
+        condition:
+          lambda: return !id(stop_in_progress) && !id(kimia_mic_muted);
+        then:
+          - mixer_speaker.apply_ducking:
+              id: media_mixing_input
+              decibel_reduction: 50
+              duration: 0s
+          - lambda: id(voice_phase) = 1;
     - logger.log: "KIMIA : ECOUTE"
 
   on_stt_vad_start:
@@ -1812,11 +1823,15 @@ voice_assistant:
                 response.clear();
               id(voice_phase) = 3;
               if (response == "OK_ACTION") {
-                // Canal annonce uniquement : laisser le TTS se terminer
-                // sans voix audible, sans toucher au volume DAC ni a la musique.
+                // TTS silencieux : conserver le volume DAC media et rendre
+                // la musique audible sans attendre le telechargement du FLAC.
                 id(announcement_mixing_input).apply_ducking(120, 0);
-                ESP_LOGI("kimia", "OK_ACTION -> annonce silencieuse");
+                id(media_mixing_input).apply_ducking(0, 300);
+                ESP_LOGI("kimia", "OK_ACTION -> annonce silencieuse, media libere");
               } else {
+                // Le DAC commun monte a 95 % : attenuer le media avant
+                // cette hausse de gain pour garder la voix prioritaire.
+                id(media_mixing_input).apply_ducking(50, 0);
                 id(announcement_mixing_input).apply_ducking(0, 0);
                 if (!id(kimia_tts_volume_active)) {
                   const float previous = id(kimia_media_player).volume;
@@ -2552,45 +2567,57 @@ script:
                 height: 48
                 radius: 24
 
+  # R20: une zone d'invalidation commune aux deux yeux, avant les mutations.
+  # LVGL peut la decouper en bandes horizontales; les deux yeux restent dans
+  # chaque bande. Pas de rafraichissement force ni de changement SPI/buffer.
+  - id: kimia_blink_draw
+    mode: single
+    parameters:
+      closed: bool
+    then:
+      - lambda: |-
+          auto *left = id(kimia_eye_left);
+          auto *right = id(kimia_eye_right);
+          auto *parent = lv_obj_get_parent(left);
+          if (parent == nullptr || parent != lv_obj_get_parent(right)) return;
+          lv_area_t area = {20, 78, 340, 221};
+          lv_obj_invalidate_area(parent, &area);
+          if (closed) {
+            lv_obj_add_flag(id(kimia_pupil_left), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_add_flag(id(kimia_pupil_right), LV_OBJ_FLAG_HIDDEN);
+          }
+          lv_obj_set_y(left, closed ? 144 : 82);
+          lv_obj_set_y(right, closed ? 144 : 82);
+          lv_obj_set_height(left, closed ? 12 : 136);
+          lv_obj_set_height(right, closed ? 12 : 136);
+          if (!closed) {
+            lv_obj_remove_flag(id(kimia_pupil_left), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_remove_flag(id(kimia_pupil_right), LV_OBJ_FLAG_HIDDEN);
+          }
+
   - id: kimia_blink
     mode: single
     then:
-      - lvgl.widget.update:
-          id: [kimia_pupil_left, kimia_pupil_right]
-          hidden: true
-      - lvgl.widget.update:
-          id: [kimia_eye_left, kimia_eye_right]
-          y: 144
-          height: 12
+      - script.execute:
+          id: kimia_blink_draw
+          closed: true
       - delay: 180ms
-      - lvgl.widget.update:
-          id: [kimia_eye_left, kimia_eye_right]
-          y: 82
-          height: 136
-      - lvgl.widget.update:
-          id: [kimia_pupil_left, kimia_pupil_right]
-          hidden: false
+      - script.execute:
+          id: kimia_blink_draw
+          closed: false
       # Environ 1 clignement sur 8 est un double-clignement.
       - if:
           condition:
             lambda: 'return (random_uint32() % 8) == 0;'
           then:
             - delay: 150ms
-            - lvgl.widget.update:
-                id: [kimia_pupil_left, kimia_pupil_right]
-                hidden: true
-            - lvgl.widget.update:
-                id: [kimia_eye_left, kimia_eye_right]
-                y: 144
-                height: 12
+            - script.execute:
+                id: kimia_blink_draw
+                closed: true
             - delay: 160ms
-            - lvgl.widget.update:
-                id: [kimia_eye_left, kimia_eye_right]
-                y: 82
-                height: 136
-            - lvgl.widget.update:
-                id: [kimia_pupil_left, kimia_pupil_right]
-                hidden: false
+            - script.execute:
+                id: kimia_blink_draw
+                closed: false
 
 
   # operation 0=lecture, 1=reglage, 2=restauration sauvegarde, 3=retour initial.
@@ -2603,6 +2630,11 @@ script:
       operation: int
       requested: float
     then:
+      # Le scheduler ne transmet pas de LED pendant l'execution de ce script.
+      # Attendre seulement le temps restant, sans bloquer la boucle ESPHome.
+      - delay: !lambda |-
+          const uint32_t elapsed = millis() - id(kimia_xvf_led_attempt_end_ms);
+          return id(kimia_xvf_led_recent) && elapsed < 20U ? 20U - elapsed : 0U;
       - lambda: |-
           id(listen_last_ok) = false;
           // Priorite aux vrais reglages; le diagnostic lecture seule sera annule.
@@ -2649,14 +2681,14 @@ script:
           };
           auto *bus = id(internal_i2c);
           auto rd = [&](uint8_t res, uint8_t cmd, uint8_t *out, uint8_t len) -> bool {
-            // Reemettre la commande si status 64, avec pause bornee entre essais.
+            // Reemettre si WAIT (1) ou RETRY (64); conserver trois essais bornes.
             for (int attempt=0; attempt<3; ++attempt) {
               const uint8_t req[3] = {res, (uint8_t)(cmd | 0x80), (uint8_t)(len+1)};
               uint8_t reply[5] = {};
               if (bus->write_readv(0x2C, req, 3, nullptr, 0) == i2c::ERROR_OK &&
                   bus->write_readv(0x2C, nullptr, 0, reply, len+1) == i2c::ERROR_OK) {
                 if (reply[0] == 0) { memcpy(out, reply+1, len); return true; }
-                if (reply[0] != 64) {
+                if (reply[0] != 64 && reply[0] != 1) {
                   ESP_LOGW("listen_dsp", "XMOS %u/%u status %u", res, cmd, reply[0]);
                   return false;
                 }
@@ -3130,7 +3162,7 @@ script:
                 duration: 0s
             - mixer_speaker.apply_ducking:
                 id: media_mixing_input
-                decibel_reduction: 20
+                decibel_reduction: 50
                 duration: 0s
             - media_player.play_media:
                 id: kimia_media_player
@@ -3245,15 +3277,22 @@ script:
   - id: return_to_idle
     mode: restart
     then:
+      # Ne pas remonter la musique tant que la reponse est encore audible.
       - wait_until:
           condition:
-            not:
-              voice_assistant.is_running:
+            and:
+              - not:
+                  voice_assistant.is_running:
+              - not:
+                  media_player.is_announcing: kimia_media_player
       # Eviter une transition transitoire pendant une reprise de conversation.
       - delay: 300ms
       - if:
           condition:
-            lambda: return !id(stop_in_progress) && !id(va).is_running_or_continuous();
+            and:
+              - lambda: return !id(stop_in_progress) && !id(va).is_running_or_continuous();
+              - not:
+                  media_player.is_announcing: kimia_media_player
           then:
             - script.execute: kimia_restore_tts_volume
             - script.execute: leds_off
@@ -3358,8 +3397,6 @@ interval:
           static uint16_t consecutive_transport = 0;
           static bool led_cooling = false;
           // Horodater la FIN de chaque tentative LED, y compris un timeout/NACK.
-          static bool led_recent = false;
-          static uint32_t led_attempt_end = 0;
           static bool az_deferred = false, doa_deferred = false;
           static uint32_t guard_aec = 0, guard_doa = 0, guard_diag_ticks = 0;
           static uint32_t live_read_lt20 = 0, live_err_lt20 = 0;
@@ -3373,7 +3410,7 @@ interval:
           };
           auto transport_ok = [&]() { consecutive_transport = 0; };
           struct RetryStats {
-            uint32_t first=0, recovered=0, busy=0, exhausted=0, failed=0, cancelled=0;
+            uint32_t first=0, recovered=0, busy=0, wait01=0, exhausted=0, failed=0, cancelled=0;
             uint32_t nack=0, timeout=0, bus_other=0, status_other=0, invalid=0;
             uint32_t tx_err=0, rx_err=0, bus_recovered=0;
             uint16_t chain=0, maximum=0, chain_bus=0;
@@ -3408,18 +3445,16 @@ interval:
           };
           static Timing led_ok, led_err, az_ok, az_err;
           static Timing az_tx_ok, az_tx_err, az_rx_ok, az_rx_err;
-          static uint32_t az_done = 0, az_retry = 0, az_other = 0;
+          static uint32_t az_done = 0, az_retry = 0, az_wait = 0, az_other = 0;
           static uint32_t last_report = 0;
           const uint32_t now = millis();
-          const float requested_guard = id(kimia_xvf_led_quiet_ms).state;
-          const uint32_t guard_ms = std::isfinite(requested_guard) ?
-              (uint32_t) fmaxf(0.0f, fminf(30.0f, requested_guard)) : 20U;
+          constexpr uint32_t guard_ms = 20U;
           // Soustraction non signee: correcte au retour a zero de millis().
-          const uint32_t since_led = now - led_attempt_end;
-          if (led_recent && since_led >= 30U) led_recent = false;
-          const bool led_quiet = led_recent && since_led < guard_ms;
-          // Mesure aussi en mode temoin (garde=0), sans compter le diagnostic manuel.
-          const bool live_read_near_led = led_recent && since_led < 20U;
+          const uint32_t since_led = now - id(kimia_xvf_led_attempt_end_ms);
+          if (id(kimia_xvf_led_recent) && since_led >= 30U) id(kimia_xvf_led_recent) = false;
+          const bool led_quiet = id(kimia_xvf_led_recent) && since_led < guard_ms;
+          // Invariant de diagnostic: aucun essai live ne doit partir dans les 20 ms.
+          const bool live_read_near_led = id(kimia_xvf_led_recent) && since_led < 20U;
 
           // Diagnostic manuel, lecture seule. Meme bus, meme scheduler, jamais de boucle bloquante.
           // Chaque essai reemet la commande puis lit avec STOP/START, comme la R17.
@@ -3443,18 +3478,18 @@ interval:
           };
           static bool diag_running=false;
           static uint32_t diag_next=0;
-          static unsigned diag_idx=0, diag_attempt=0, diag_busy=0, diag_nack=0,
+          static unsigned diag_idx=0, diag_attempt=0, diag_busy=0, diag_wait01=0, diag_nack=0,
               diag_timeout=0, diag_bus_other=0, diag_status_other=0,
               diag_tx=0, diag_rx=0, diag_first=0, diag_recovered=0, diag_failed=0,
               diag_skipped=0, diag_max=0;
           static unsigned diag_cmd_busy=0, diag_cmd_bus=0;
           const unsigned diag_count=sizeof(cmds)/sizeof(cmds[0]);
           auto finish_diag = [&](bool aborted) {
-            char summary[230];
+            char summary[250];
             snprintf(summary,sizeof(summary),
-                "%s %u/%u: 1er=%u recuperes=%u KO=%u ignores=%u max=%u WAIT=%u NACK=%u TIMEOUT=%u BUS_AUTRE=%u STATUT_AUTRE=%u TX_ERR=%u RX_ERR=%u",
+                "%s %u/%u: 1er=%u recuperes=%u KO=%u ignores=%u max=%u WAIT=%u WAIT_01=%u NACK=%u TIMEOUT=%u BUS_AUTRE=%u STATUT_AUTRE=%u TX_ERR=%u RX_ERR=%u",
                 aborted?"Interrompu":"Termine",diag_idx,diag_count,diag_first,diag_recovered,
-                diag_failed,diag_skipped,diag_max,diag_busy,diag_nack,diag_timeout,
+                diag_failed,diag_skipped,diag_max,diag_busy,diag_wait01,diag_nack,diag_timeout,
                 diag_bus_other,diag_status_other,diag_tx,diag_rx);
             ESP_LOGI("xvf_retry100","%s",summary);
             id(kimia_i2c_diag_status).publish_state(summary);
@@ -3474,10 +3509,11 @@ interval:
             id(kimia_i2c_diag_requested)=false;
             id(kimia_i2c_diag_status).publish_state("Diagnostic annule: appareil occupe");
           }
+          if (id(listen_dsp_param).is_running()) return;
           if (id(kimia_i2c_diag_requested)) {
             if (!diag_running) {
               diag_running=true; diag_next=now;
-              diag_idx=diag_attempt=diag_busy=diag_nack=diag_timeout=diag_bus_other=0;
+              diag_idx=diag_attempt=diag_busy=diag_wait01=diag_nack=diag_timeout=diag_bus_other=0;
               diag_status_other=diag_tx=diag_rx=diag_first=diag_recovered=diag_failed=0;
               diag_skipped=diag_max=diag_cmd_busy=diag_cmd_bus=0;
               az_series.cancel(); doa_series.cancel();
@@ -3513,8 +3549,9 @@ interval:
               ESP_LOGD("xvf_retry100","%s essai=%u I2C_%s=%d",c.name,diag_attempt,tx_ok?"RX":"TX",(int)err);
             } else if (resp[0]==0) {
               success=true; terminal=true;
-            } else if (resp[0]==64) {
+            } else if (resp[0]==64 || resp[0]==1) {
               ++diag_busy; ++diag_cmd_busy;
+              if (resp[0]==1) ++diag_wait01;
             } else {
               ++diag_status_other; terminal=true;
               ESP_LOGW("xvf_retry100","%s statut non RETRY=0x%02X",c.name,(unsigned)resp[0]);
@@ -3528,7 +3565,7 @@ interval:
               ++diag_idx; diag_attempt=diag_cmd_busy=diag_cmd_bus=0;
               if (diag_idx>=diag_count) { finish_diag(false); return; }
             }
-            diag_next=millis()+10U;
+            diag_next=millis()+((diag_attempt && err==i2c::ERROR_OK && resp[0]==1) ? 100U : 10U);
             return;
           }
 
@@ -3549,16 +3586,16 @@ interval:
             report("AZ TX ERR", az_tx_err);
             report("AZ RX OK", az_rx_ok);
             report("AZ RX ERR", az_rx_err);
-            if (az_done || az_retry || az_other) {
-              ESP_LOGI("i2c_diag", "AZ statut: DONE=%lu RETRY_64=%lu AUTRE=%lu",
+            if (az_done || az_retry || az_wait || az_other) {
+              ESP_LOGI("i2c_diag", "AZ statut: DONE=%lu RETRY_64=%lu WAIT_01=%lu AUTRE=%lu",
                        (unsigned long)az_done, (unsigned long)az_retry,
-                       (unsigned long)az_other);
-              az_done = az_retry = az_other = 0;
+                       (unsigned long)az_wait, (unsigned long)az_other);
+              az_done = az_retry = az_wait = az_other = 0;
             }
             auto series_report = [](const char *name, const RetryStats &v) {
               ESP_LOGI("xvf_retry100",
-                  "%s cumul: 1er=%u recuperes=%u WAIT=%u MAX=%u EPUISES=%u KO=%u ANN=%u NACK=%u TIMEOUT=%u BUS_AUTRE=%u STATUT_AUTRE=%u INVALID=%u",
-                  name,(unsigned)v.first,(unsigned)v.recovered,(unsigned)v.busy,(unsigned)v.maximum,
+                  "%s cumul: 1er=%u recuperes=%u WAIT=%u WAIT_01=%u MAX=%u EPUISES=%u KO=%u ANN=%u NACK=%u TIMEOUT=%u BUS_AUTRE=%u STATUT_AUTRE=%u INVALID=%u",
+                  name,(unsigned)v.first,(unsigned)v.recovered,(unsigned)v.busy,(unsigned)v.wait01,(unsigned)v.maximum,
                   (unsigned)v.exhausted,(unsigned)v.failed,(unsigned)v.cancelled,(unsigned)v.nack,
                   (unsigned)v.timeout,(unsigned)v.bus_other,(unsigned)v.status_other,(unsigned)v.invalid);
               ESP_LOGI("xvf_retry100","%s transport cumul: RECUP_BUS=%u TX_ERR=%u RX_ERR=%u EN_COURS=%u",
@@ -3617,32 +3654,71 @@ interval:
             if (ambient_due && !doa_deferred) { doa_deferred=true; ++guard_doa; }
           }
 
+          // R20: palette RGB purement visuelle. Ne pas modifier actual_phase,
+          // phase, changed, les priorites d'azimut ou les delais de transport.
+          // 0=off, 1=ecoute, 2=reflexion, 3=TTS, 4=erreur, 5=musique, 6=mute.
+          int visual_phase = phase;
+          if (!id(enable_voice_leds).state) {
+            visual_phase = 0;
+          } else if (id(kimia_mic_muted)) {
+            visual_phase = 6;
+          } else if (phase == 0) {
+            const bool face_error = id(kimia_face_error_until) != 0 &&
+                (int32_t)(id(kimia_face_error_until) - now) > 0;
+            const bool music = id(kimia_music_playing) ||
+                id(kimia_media_player).state == media_player::MEDIA_PLAYER_STATE_PLAYING ||
+                id(sendspin_group_media_player).state == media_player::MEDIA_PLAYER_STATE_PLAYING;
+            if (face_error || !id(kimia_ha_online)) visual_phase = 4;
+            else if (music) visual_phase = 5;
+          }
+          static int last_visual_phase = -1;
+          static uint32_t visual_started = 0;
+          if (visual_phase != last_visual_phase) {
+            last_visual_phase = visual_phase;
+            visual_started = now;
+          }
+
           uint32_t colors[12] = {0};
           float level = id(led_brightness).state / 100.0f;
           if (!std::isfinite(level)) level = 0.35f;
           level = fmaxf(0.0f, fminf(1.0f, level));
-          const uint32_t blue = (uint32_t)(255.0f * level);
+          // 0xRRGGBB; serialisation B,G,R,0 existante et conservee.
+          auto rgb_scaled = [level](uint32_t rgb, float factor) -> uint32_t {
+            const float scale = level * fmaxf(0.0f, fminf(1.0f, factor));
+            const uint32_t r = (uint32_t)(((rgb >> 16) & 0xFF) * scale);
+            const uint32_t g = (uint32_t)(((rgb >> 8) & 0xFF) * scale);
+            const uint32_t b = (uint32_t)((rgb & 0xFF) * scale);
+            return (r << 16) | (g << 8) | b;
+          };
 
-          if (phase == 1) {
+          if (visual_phase == 1) {
             if (!beam_valid) {
-              for (int i = 0; i < 12; ++i) colors[i] = blue;
+              for (int i = 0; i < 12; ++i) colors[i] = rgb_scaled(0x00D9FF, 1.0f);
             } else {
-              // Degrade lumineux autour d'une position angulaire filtree.
+              // Degrade directionnel existant.
               for (int i = 0; i < 12; ++i) {
                 float dist = fabsf((float)i - beam);
                 dist = fminf(dist, 12.0f - dist);
                 float factor = fmaxf(0.0f, 1.0f - dist / 2.0f);
-                colors[i] = (uint32_t)(blue * factor);
+                colors[i] = rgb_scaled(0x00D9FF, factor);
               }
             }
-          } else if (phase == 2) {
+          } else if (visual_phase == 2) {
             const int pos = ((now - phase_started) / 50U) % 12;
-            colors[pos] = blue;
-            colors[(pos + 11) % 12] = blue / 3;
-            colors[(pos + 10) % 12] = blue / 6;
-          } else if (phase == 3) {
+            colors[pos] = rgb_scaled(0xA855F7, 1.0f);
+            colors[(pos + 11) % 12] = rgb_scaled(0xA855F7, 1.0f / 3.0f);
+            colors[(pos + 10) % 12] = rgb_scaled(0xA855F7, 1.0f / 6.0f);
+          } else if (visual_phase == 3) {
             const float pulse = 0.6f + 0.4f * sinf((now - phase_started) / 350.0f);
-            for (int i = 0; i < 12; ++i) colors[i] = (uint32_t)(blue * pulse);
+            for (int i = 0; i < 12; ++i) colors[i] = rgb_scaled(0x22C55E, pulse);
+          } else if (visual_phase == 4) {
+            // Orange lent: une transition par seconde, pas de polling additionnel.
+            if (((now - visual_started) / 1000U) % 2U == 0)
+              for (int i = 0; i < 12; ++i) colors[i] = rgb_scaled(0xFF7900, 0.5f);
+          } else if (visual_phase == 5) {
+            for (int i = 0; i < 12; ++i) colors[i] = rgb_scaled(0xF5B942, 0.25f);
+          } else if (visual_phase == 6) {
+            for (int i = 0; i < 12; ++i) colors[i] = rgb_scaled(0xFF2525, 0.6f);
           }
 
           const bool led_pending = !frame_valid || memcmp(last_frame, colors, sizeof(colors)) != 0;
@@ -3676,21 +3752,23 @@ interval:
                 if (ambient_failures < 5) ++ambient_failures;
                 next_ambient=millis()+1000U*ambient_failures;
               }
-              ESP_LOGW("kimia_doa","DOA I2C %s err=%d duree=%lu us essai=%u/100",
+              if (attempt == 1U || attempt % 10U == 0U)
+                ESP_LOGW("kimia_doa","DOA I2C %s err=%d duree=%lu us essai=%u/100",
                        tx_ok?"RX":"TX",(int)err,(unsigned long)(micros()-t0),attempt);
               return;
             }
             transport_ok();
-            if (resp[0] != 0 && resp[0] != 64) {
+            if (resp[0] != 0 && resp[0] != 64 && resp[0] != 1) {
               ++doa_series.status_other; doa_series.failure();
               if (ambient_failures < 5) ++ambient_failures;
               next_ambient = millis() + 1000U * ambient_failures;
               ESP_LOGW("kimia_doa","DOA statut non RETRY=0x%02X",(unsigned)resp[0]);
               return;
             }
-            if (resp[0] == 64) {
+            if (resp[0] == 64 || resp[0] == 1) {
               ++doa_series.busy;
-              if (doa_series.chain < 100U) next_ambient = millis() + 10U;
+              if (resp[0] == 1) ++doa_series.wait01;
+              if (doa_series.chain < 100U) next_ambient = millis() + (resp[0] == 1 ? 100U : 10U);
               else {
                 ++doa_series.exhausted; doa_series.failure();
                 if (ambient_failures < 5) ++ambient_failures;
@@ -3774,16 +3852,19 @@ interval:
                 ++az_series.exhausted; az_series.failure();
                 next_az=millis()+1000U;
               }
-              ESP_LOGW("kimia_led","Azimut I2C %s err=%d duree=%lu us essai=%u/100",
+              if (attempt == 1U || attempt % 10U == 0U)
+                ESP_LOGW("kimia_led","Azimut I2C %s err=%d duree=%lu us essai=%u/100",
                        tx_ok?"RX":"TX",(int)err,(unsigned long)az_us,attempt);
               return;
             }
             transport_ok();
             az_ok.add(az_us);
             if (response[0] == 0) ++az_done;
-            else if (response[0] == 64) {
-              ++az_retry; ++az_series.busy;
-              if (az_series.chain<100U) next_az=millis()+10U;
+            else if (response[0] == 64 || response[0] == 1) {
+              ++az_series.busy;
+              if (response[0] == 1) { ++az_wait; ++az_series.wait01; }
+              else ++az_retry;
+              if (az_series.chain<100U) next_az=millis()+(response[0] == 1 ? 100U : 10U);
               else {
                 ++az_series.exhausted; az_series.failure();
                 next_az=millis()+1000U;
@@ -3851,8 +3932,8 @@ interval:
           auto err = id(internal_i2c).write_readv(
               0x2C, payload, sizeof(payload), nullptr, 0);
           const uint32_t led_us = micros() - led_t0;
-          led_attempt_end = millis();
-          led_recent = true;
+          id(kimia_xvf_led_attempt_end_ms) = millis();
+          id(kimia_xvf_led_recent) = true;
           if (err == i2c::ERROR_OK) {
             transport_ok();
             led_ok.add(led_us);
@@ -3876,7 +3957,8 @@ interval:
               led_cooling=true;
               next_led=millis()+1000U;
             }
-            ESP_LOGW("kimia_led","LED I2C err=%d duree=%lu us essai=%u/100",
+            if (attempt == 1U || attempt % 10U == 0U)
+                ESP_LOGW("kimia_led","LED I2C err=%d duree=%lu us essai=%u/100",
                      (int)err,(unsigned long)led_us,attempt);
           }
 
@@ -4106,6 +4188,12 @@ interval:
               return true;
           then:
             - script.stop: kimia_blink
+            - lambda: |-
+                auto *parent = lv_obj_get_parent(id(kimia_eye_left));
+                if (parent != nullptr) {
+                  lv_area_t area = {20, 78, 340, 221};
+                  lv_obj_invalidate_area(parent, &area);
+                }
             - lvgl.widget.update:
                 id: [kimia_pupil_left, kimia_pupil_right]
                 hidden: true
