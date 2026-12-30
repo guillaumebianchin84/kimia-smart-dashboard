@@ -1,0 +1,140 @@
+KIMIA VOICE — VEILLE TECHNIQUE XVF3800 / XIAOZHI / ISSUE #44
+Date : 30 décembre 2026
+Objet : idées pour les prochaines évolutions du firmware KIMIA (audio, I2C, DoA, écran, robustesse).
+Statut : analyse documentaire, AUCUNE modification ou validation sur le firmware KIMIA.
+Conserver Home Assistant / ESPHome et le firmware XMOS actuel. Ne pas modifier Ikabot.
+Les paramètres proposés sont des pistes à tester, pas des corrections validées.
+
+SYNTHÈSE / PRIORITÉS
+P1 : fiabiliser le regard azimutal à partir du beam libre (index 2) et d'un filtre circulaire avec validation temporelle, en comparaison avec DOA_VALUE. Source très pertinente : issue #44.
+P1 : réduire le trafic I2C LED avec effets natifs XMOS lorsque possible ; garder les effets personnalisés seulement si nécessaires, coalescer les dernières couleurs.
+P1 : mesurer les saturations des flux audio et vérifier les transitions musique/TTS/wake word. Étudier l'architecture producteur/consommateur de Xiaozhi ; ne pas réutiliser aveuglément son dimensionnement audio.
+P2 : comparer, sur un diagnostic séparé, les transactions XMOS via handle natif ESP-IDF dédié et via ESPHome ; pas de double initialisation du même contrôleur I2C.
+P2 : proposer un reset XMOS contrôlé sur demande si le tracking se bloque, puis revalider la configuration ; jamais un reboot automatique sur une simple absence de parole.
+P3 : journalisation des états/mémoire et boucle de test audio locale ; configuration réseau et affichage sans callbacks audio bloquants.
+
+1. RÉFÉRENCE KIMIA : PROBLÈME I2C DÉJÀ DOCUMENTÉ (#48)
+- ESP32-S3 externe N16R8, XVF3800 standard, XMOS I2S master v1.0.9 à 48 kHz ; ESP32 I2S secondary, ESPHome 2026.11.0/2026.11.1, ESP-IDF 5.5.6 (configuration déclarée dans le ticket).
+- SDA GPIO5, SCL GPIO6, XMOS 0x2C (adresse 7 bits), codec AIC3104 0x18. Ne pas confondre avec un numéro de commande ou une autre adresse.
+- Timeouts intermittents/NACK, notamment LED_RING_COLOR (20/19) et AEC_AZIMUTH_VALUES (33/75). Lecture de version possible. Code transport 2 dans ESPHome ne vaut pas statut protocole 0x40 RETRY.
+- Déjà essayé : deux cartes XVF3800, plusieurs ESP32, GPIO divers, alimentation séparée avec masse commune, câblage direct/soudé, pull-up 4,7 kΩ, 100 ET 400 kHz, XMOS v1.0.5/1.0.7/1.0.9, versions formatBCE, diminution du polling, diagnostics sans audio/LED, repeated START, scan désactivé et timeout 13 ms. Ne pas représenter ces essais comme de nouvelles pistes.
+- XMOS signale 100 kHz dans sa datasheet et l'exemple ESPHome Seeed emploie 100 kHz, mais ce changement n'a pas résolu nos erreurs.
+- Sur le prototype avec retries : jusqu'à 100 tentatives (limite configurée), délai entre tentatives, gestion distincte du status 0x40 et des erreurs transport. Diagnostic : 130/130 réussites, 129 retours RETRY et 10 erreurs transport, maximum 6 tentatives.
+- Stress test 13/12/2026 sur ~22 min : DOA 3949/3949, 214 erreurs transport, max 3 tentatives ; AEC azimut 240/241, 37 erreurs transport, max 11 ; LED 1683/1683 ACK transport, 67 erreurs, max 10. Total 5872/5873 (99,98 %). Le ACK LED ne certifie pas à lui seul l'application de la couleur. Des bursts LED pendant TTS se sont résorbés après 9-10 tentatives.
+- Le mécanisme de retry est efficace mais ne supprime pas la cause. Aucun retour technique Seeed au #48 constaté au 30/12/2026.
+Sources :
+https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/issues/48
+https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/issues/48#issuecomment-7671344382
+https://github.com/guillaumebianchin84/kimia-smart-dashboard/commit/2215fcec364be2791ee48cc96022f1acf27cc700
+https://github.com/guillaumebianchin84/kimia-smart-dashboard/commit/272bf1fd8b9ade393a411f951672615f19a8adf3
+https://github.com/guillaumebianchin84/kimia-smart-dashboard/commit/c52e34f3de4674db80d7355a1abf49b1e79e105c
+https://github.com/guillaumebianchin84/kimia-smart-dashboard/commit/2b3eb0ec9850cbd69bb290b4dbcec629e9d210d1
+
+2. ISSUE #44 — DOA, FAISCEAUX ADAPTATIFS ET REGARD AMBIANT (TRÈS PERTINENT)
+Contexte externe : quatre XVF3800 avec XIAO, firmware out-of-box 1.0.4 ou I2S slave 16 kHz 1.0.8/1.0.9. Mesures à ~17 Hz, source fixe, parfois percussion. Ce n'est pas le montage I2S master 48 kHz de KIMIA : les observations doivent être reproduites chez nous.
+
+Faits rapportés :
+- Les deux beams focalisés peuvent garder longtemps un azimut incorrect. DOA peut suivre un mauvais faisceau momentanément dominant ; les erreurs varient au démarrage malgré une source fixe. Un redémarrage ESP32 ne réinitialise pas le runtime XVF3800.
+- Seeed (Wkstr, 12-13/11) confirme que DOA_VALUE est la direction utilisée par la LED avec lissage/maintien. En mode adaptatif AEC_FIXEDBEAMSONOFF=0, c'est la valeur recommandée en première intention.
+- En mode fixe AEC_FIXEDBEAMSONOFF=1, deux directions sont sélectionnées et maintenues, pas de suivi continu. Les deux directions sont initialement 0° par défaut dans l'implémentation décrite ; DOA_VALUE=[0,1] peut être normal. AEC_FIXEDBEAMSAZIMUTH_VALUES règle les directions fixes en radians (0 et pi pour 0°/180°). Ce réglage ne pilote PAS l'initialisation des faisceaux adaptatifs.
+- Énergies toutes à zéro et flag voix=0 : peut signifier absence de parole reconnue, même si le son est audible (percussions par exemple). Ce n'est pas en soi une panne I2C.
+- MIC_GAIN joue sur le niveau d'entrée, pas directement sur le suivi. Selon Seeed, les paramètres PP_* n'agissent pas directement sur l'adaptation des faisceaux.
+- REBOOT est le seul reset de l'état adaptatif confirmé dans les échanges ; aucun ordre de reacquisition sans reboot n'est documenté, et un toggle fixed/adaptive n'est pas validé.
+- Le développeur du robot observe au reboot une direction proche de 85-90° brute, dépendante de son montage, puis des directions accrochées fausses. Seeed précise de ne pas universaliser cette valeur. Le développeur rapporte avoir amélioré son suivi en comparant le beam libre, en validant par plusieurs mesures et en filtrant sa direction de repos spécifique. Il utilise un IMU pour compenser les rotations de son robot ; inutile pour KIMIA fixe. Résultat rapporté par ce tiers 95-100 % sur ses quatre orientations fixes, non transférable directement à KIMIA.
+
+Commandes utiles (table officielle, valeurs brutes avant correction orientation écran) :
+  DOA_VALUE : res 20 cmd 18, 2 uint16, 4 octets (angle 0-359° et indicateur voix).
+  AEC_AZIMUTH_VALUES : res 33 cmd 75, 4 flottants en radians, 16 octets.
+    index 0 / 1 = faisceaux focalisés ; index 2 = libre (free-running) ; index 3 = autoselect.
+  AEC_SPENERGY_VALUES : res 33 cmd 80, 4 flottants, 16 octets, même ordre.
+  AEC_FIXEDBEAMSONOFF : res 33 cmd 37, int32, 0 adaptatif / 1 fixe.
+  AEC_FIXEDBEAMSAZIMUTH_VALUES : res 33 cmd 81, 2 flottants radians.
+  REBOOT : res 48 cmd 7, uint8 1 octet, écriture seule (vérifier le paramètre exact avant utilisation).
+  VERSION : res 48 cmd 0, 3 uint8 ; lecture de validation après reset.
+  AEC_AECCONVERGED : res 33 cmd 3, 1 int32 ; AEC_RT60 : res 33 cmd 9, 1 float.
+    Optionnels pour diagnostic acoustique de l'assemblage, pas une preuve de bonne direction.
+
+Proposition KIMIA (nouvelle variante de test, pas de modification de prod) :
+A. Pendant repos et écoute, enregistrer DOA/flag voix et les 4 azimuts ; comparer le beam libre idx 2 (conversion radians->degrés) au DOA filtré. SPENERGY en lecture à faible fréquence seulement pour caractériser, pas nécessairement en permanent : on ne veut pas multiplier les erreurs I2C.
+B. Valider chaque angle : réponse protocole OK, valeurs finies, signal pertinent, timestamp récent. Gérer explicitement silence, échec I2C, status RETRY et mesure périmée ; ne pas remplacer un angle invalidé par zéro. VAD=0 ne garantit pas que toute source sonore est absente.
+C. Lisser sur le cercle (sin/cos ou vote par secteurs circulaires ; 359° et 1° sont voisins). Appliquer hystérésis, confirmation sur plusieurs échantillons successifs, durée minimale et retour neutre après expiration. Favoriser le beam libre uniquement si les mesures KIMIA démontrent sa robustesse ; garder DOA natif en comparaison/repli. Geler/limiter le regard pendant TTS ou musique si les essais montrent que le HP fait diverger la direction. Le filtre doit rester compatible avec le regard ambiant souhaité.
+D. Ne jamais exclure systématiquement 85-90°. Si un angle de repli existe chez KIMIA, le caractériser après démarrages à froid et redémarrages XMOS, mesurer les quatre directions et les vraies voix situées à cet angle. Filtre conditionnel seulement si démontré ; éviter de créer une zone aveugle.
+E. Essais comparatifs : 0/90/180/270°, déplacement lent, interlocuteurs alternés, silence, percussion, parole pendant musique/TTS, plusieurs distances et redémarrages, avec caisson final et orifices micros dégagés. Mesurer erreur angulaire circulaire, taux de bonnes directions, faux changements, temps de suivi et taux d'erreurs I2C. Si utile noter RT60 et convergence AEC avant/après assemblage.
+F. REBOOT contrôlé : commande diagnostique manuelle uniquement au début. Seeed dit que les paramètres enregistrés en flash survivent ; les paramètres volatils peuvent revenir aux valeurs sauvegardées/défaut. Le robot constate ~1,5 s de redémarrage, pas un délai garanti. KIMIA étant I2S secondary, un reset du XMOS master interrompt aussi les horloges audio : arrêter les flux, attendre le retour VERSION, vérifier/rejouer les réglages non persistés, puis réinitialiser/reprendre l'audio si nécessaire. Vérifier AEC, volume, LEDs, mute et wake word. Ne pas confondre REBOOT, CLEAR_CONFIGURATION et DFU ; aucune écriture flash automatique ni reset périodique agressif.
+
+Sources :
+https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/issues/44
+https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/issues/44#issuecomment-6820125503
+https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/issues/44#issuecomment-6841135025
+https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/issues/44#issuecomment-6920271650
+https://wiki.seeedstudio.com/respeaker_xvf_3800_i2c_list/
+
+3. RÉDUCTION DU TRAFIC I2C LED / AZIMUT
+La table Seeed confirme que LED_RING_COLOR transporte 48 octets pour 12 couleurs ; DOA_VALUE seulement 4 octets. Le XMOS offre des effets internes :
+  LED_EFFECT (20/12) : 0 off, 1 respiration, 2 arc-en-ciel, 3 fixe, 4 DoA, 5 anneau personnalisé.
+  LED_BRIGHTNESS (20/13), LED_SPEED (20/15), LED_COLOR (20/16), LED_DOA_COLOR (20/17).
+Idée : utiliser le moteur interne XMOS pour respiration/écoute directionnelle/couleur fixe ou l'état mute lorsque ces effets conviennent ; envoyer seulement les changements d'état, luminosité et couleur, sans modifier la logique de mute matériel. Les animations personnalisées KIMIA restent possibles, mais ne pas envoyer une couleur identique ni rejouer une animation périmée après retry ; limiter les mises à jour et conserver uniquement la dernière couleur demandée. Donner priorité aux commandes indispensables, poller les diagnostics uniquement à la demande. Sérialiser une transaction logique complète requête/réponse, pas seulement chaque accès bus ; prévoir un budget de retries par intervalle et ne jamais bloquer la boucle audio. Comparer à l'état actuel plutôt que de présumer ce qui est déjà implémenté.
+Source : table de commandes officielle, lien section 2.
+
+4. XIAOZHI — I2C ET DIFFÉRENCES AVEC ESPHOME
+Dépôt étudié : Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker, commit de référence c5b5f427fcef80d584e1e20c3771474d70f95d73.
+- shared_i2c_bus.c crée une seule instance du contrôleur I2C0 (GPIO5/6) par API native ESP-IDF, pull-up internes, filtre glitch 7, horloge défaut, priorité interruption auto, queue asynchrone 0.
+- audio_bsp.c fait seulement un probe de l'adresse 0x2C au démarrage (argument pdMS_TO_TICKS(200), attention : API probe attend un timeout en millisecondes, pas en ticks ; ne pas le recopier sans corriger/valider). Échec = log warning ; pas d'initialisation réelle des paramètres du XVF ni mécanisme de récupération.
+- Le même bus sert à l'OLED SSD1306 0x3C (400 kHz POUR L'OLED, pas une preuve de vitesse supportée par XMOS). Aucun polling DOA, AEC azimut, LED_RING_COLOR XMOS trouvé dans les chemins examinés. Une LED GPIO21 est utilisée. Le projet ne reproduit donc pas notre stress I2C.
+- ESPHome 2026.11.1 utilise lui aussi glitch_ignore_cnt=7, horloge défaut, pull-ups configurables, et API ESP-IDF I2C. Différence : device générique I2C_DEVICE_ADDRESS_NOT_USED et séquences START/address/WRITE/READ/STOP définies manuellement via i2c_master_execute_defined_operations(...,100). scl_wait_us issu du timeout configuré (limite ESPHome 13 ms). Ne pas confondre le délai d'attente SCL et le timeout logiciel global de la transaction.
+- Piste expérimentale : sur l'ESP32 externe, comparer le même script de lecture VERSION puis DOA/azimut/LED (mêmes trames XMOS, fréquence, timeout, cadence, charge) avec un device natif 7 bits 0x2C enregistré sur le contrôleur ESP-IDF et i2c_master_transmit / i2c_master_receive. Pour les lectures, respecter la séquence XMOS documentée et compter le statut séparément ; le repeated START a déjà été essayé. N'utiliser qu'une seule instance/gestionnaire par bus, ne pas ajouter un second driver concurrent à ESPHome. Un firmware minimal ESP-IDF indépendant est préférable en premier, avant tout portage. Vérifier avec analyseur logique SCL/SDA si possible : durée maintien SCL, NACK, présence STOP, temps entre commande et réponse, comparaison avec codec 0x18. En cas de stuck-bus, identifier si SDA ou SCL est basse avant de tenter récupération ; éviter toute réinitialisation aveugle.
+- Conclusion : aucune correction I2C directement transposable trouvée dans Xiaozhi. Le pilote direct est une hypothèse expérimentale, les 100 kHz et les retries ne sont pas nouveaux.
+
+Sources :
+https://wiki.seeedstudio.com/respeaker_xvf_3800_xiaozhi/
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/main/shared_i2c_bus.c
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/main/audio_bsp.c
+https://github.com/esphome/esphome/blob/2026.11.1/esphome/components/i2c/i2c_bus_esp_idf.cpp
+
+5. XIAOZHI — ARCHITECTURE AUDIO, BUFFER, MUSIQUE/TTS (P1 À ÉTUDIER)
+- Les sources séparent acquisition micro, sortie HP et encodage/décodage Opus en tâches FreeRTOS ; priorité entrée 8, sortie 3, codec 2. Avec traitement audio activé, entrée épinglée sur core 1. Chaque producteur/consommateur est découplé par files protégées et notifications ; la tâche I2S ne traite pas la logique réseau/affichage.
+- Files PCM volontairement petites (2 trames d'encodage et 2 de lecture) ; les paquets compressés Opus peuvent être plus nombreux (40 trames de 60 ms = 2,4 s). Si la queue de réception est pleine, le producteur peut attendre ou retourner une erreur. Ce dimensionnement est pour leur flux conversationnel Opus mono 16 kHz, pas pour un flux PCM stéréo 48 kHz de KIMIA ni Music Assistant. Ne pas recopier ces chiffres.
+- Le flux micro est converti en 16 kHz pour le traitement/ASR quand nécessaire ; la sortie est rééchantillonnée selon le format matériel. Opus encodeur mono à complexité 0. Le pilote duplex utilise 6 descripteurs DMA de 240 frames avec nettoyage auto à la fin ; ces constantes ne sont pas un correctif prouvé.
+- Différence fondamentale : code Xiaozhi initialise ESP32 en I2S_ROLE_MASTER, 16 kHz, 32-bit mono, GPIO8 BCLK, 7 WS, 43 DIN, 44 DOUT. KIMIA utilise le XVF3800 en master 48 kHz et ESP32 secondary. Les instructions Seeed ESPHome montrent 48 kHz, 32-bit stéréo, secondary ; conserver notre firmware et horloges fonctionnels, ne jamais relier deux maîtres sur les mêmes horloges. UART0 43/44 doit rester libre si utilisé audio ; log USB Serial/JTAG.
+- ReSpeakerAudioCodec::SetOutputVolume est un no-op dans cette adaptation, malgré le commentaire annonçant un volume matériel configuré par audio_bsp (qui ne le fait pas). Ne PAS reprendre cette gestion de volume ; conserver notre mixer et contrôle AIC3104/XVF.
+- L'AEC est réalisé par XVF3800 ; vérifier que le signal ASR est le bon canal et qu'on n'applique pas inutilement une seconde AEC/AGC/suppression de bruit ESP32. L'architecture Xiaozhi générique permet AFE ou traitement bypass ; cela ne prouve pas qu'un second AEC améliore KIMIA.
+- Recommandations pour l'erreur observée 'Not enough free bytes in ring buffer' : identifier précisément quel composant/flux écrit et lequel consomme, compter événements, durée, occupation max, octets/trames perdus, état musique/TTS/wake word, heap interne et PSRAM. Comparer repos, streaming continu, TTS longue et TTS pendant musique. Examiner en priorité les blocages I2C/affichage/réseau sur le chemin audio et les tailles de blocs producteur/consommateur. Ne pas masquer les erreurs par un buffer arbitrairement géant ; choisir latence, politique overflow/backpressure/débordement contrôlé et durée selon flux. Les buffers DMA doivent respecter les contraintes matérielles ESP-IDF ; la PSRAM ne remplace pas automatiquement le heap interne/DMA.
+- Utiliser un mixer avec deux entrées séparées musique / annonce HA ; ducking pendant écoute/annonce si nécessaire, restauration au bon moment ; ne pas vider la musique lorsqu'on réinitialise une annonce. Vérifier les resamplers et le format du haut-parleur selon notre config ESPHome opérationnelle. Le mélangeur et ducking figurent déjà dans l'exemple Seeed pour Home Assistant et peuvent déjà exister chez KIMIA ; auditer avant d'ajouter.
+- Aucun test Xiaozhi observé sur Music Assistant, 48 kHz stéréo, KIMIA ou nos ring buffers. Ce sont des principes, pas une preuve de résolution.
+
+Sources :
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/main/audio/README.md
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/main/audio/audio_service.h
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/main/audio/audio_service.cc
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/main/audio/codecs/no_audio_codec.cc
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/main/boards/xiao-esp32s3-sense/xiao_esp32s3_sense.cc
+https://wiki.seeedstudio.com/respeaker_xvf3800_xiao_home_assistant/
+
+6. XIAOZHI — WAKE WORD, ÉTATS, ÉCRAN, MÉMOIRE, DIAGNOSTIC
+- State machine explicite : idle / connecting / listening / speaking / audio testing / autres états de démarrage. Événements centralisés et callbacks mis en file ; affichage/LED changent selon l'état, pas en pilotant directement les tâches audio. Après fermeture du canal réseau, retour idle. Sur erreur réseau, retour idle avec alerte. KIMIA : s'assurer que tous les chemins erreur/fin/annulation restaurent l'état écran, ducking et active/désactive wake word sans course entre callbacks ; retour automatique vers veille après interruption API HA, puis réactivation à reconnexion.
+- Wake word actif au repos, traitement voix à l'écoute. En TTS, la possibilité d'interrompre dépend du mode AEC et du moteur wake word ; ils n'activent pas systématiquement le wake word sur la propre voix du HP. KIMIA : tester interruption 'stop' et wake word pendant musique/TTS sans auto-déclenchement. Garder wake word natif ESPHome et pipeline HA.
+- Le décodeur et ses queues de lecture sont remis à zéro aux transitions pertinentes ; le traitement voix a un temps de stabilisation de 120 ms dans leur code. Pour KIMIA, vérifier la nécessité d'un flush contrôlé du flux annonce/TTS et de la remise à zéro lors d'une annulation ou reconnexion ; ne pas imposer 120 ms, couper le début de la parole ou interrompre la musique arbitrairement.
+- Leur moteur AFE conserve environ 2 s d'audio avant wake word et encode le contexte dans une tâche séparée (pile PSRAM) ; intérêt conceptuel si commandes prononcées immédiatement après le mot d'activation sont tronquées. Ne pas copier le transfert du pré-roll à un serveur, ni changer les règles de confidentialité ; HA/micro_wake_word peuvent avoir leur propre mécanisme. Mesurer d'abord.
+- Mode de test audio embarqué : capture limitée à 10 s puis relecture ; idée d'un test local manuel micro->HP court pour mise en service, pas d'enregistrement permanent ni envoi cloud. Utile après montage du haut-parleur / écran et pour contrôler sensibilité/volume et flux audio. Utiliser un niveau modéré et arrêter la lecture si larsen.
+- Le firmware journalise le heap toutes les 10 s ; à adapter en diagnostics HA (heap interne, PSRAM libre et largest block, éventuels high-water marks de pile, charge et compteurs audio/I2C) avec intervalle et logs adaptés afin de ne pas charger la boucle audio. Aucun contenu PCM brut en logs par défaut.
+- sdkconfig ESP32-S3 du dépôt : 240 MHz, PSRAM octal 80 MHz, 64 KiB réservés heap interne, caches 32/64 KiB. Réglages à comparer à notre N16R8 et ESPHome, pas à recopier (la wiki cible XIAO 8 MB de flash alors que sdkconfig.defaults.esp32s3 annonce 16 MB). Conserver les partitions et réglages mémoire KIMIA vérifiés. Éviter les allocations répétées de gros buffers en temps réel lorsque possible ; mesurer avant de modifier.
+- Économie d'énergie Xiaozhi : désactivation des canaux inutilisés après 15 s et réactivation à la demande. Ne pas transposer à notre I2S secondaire et architecture audio always-on/HA car les horloges et wake word peuvent être affectés. Seulement considérer la limitation des animations et des diagnostics en veille.
+- Interface Xiaozhi utilise un OLED I2C et LED GPIO ; KIMIA a son écran et ses animations de visage SPI. Ne pas changer le brochage. Intérêt : rendre les transitions yeux/états indépendantes des erreurs I2C et du rendu, throttler rafraîchissement si saturations constatées.
+- Le projet utilise son backend cloud (WebSocket/MQTT, activation Xiaozhi) ; pas utile de migrer KIMIA, dont l'objectif reste HA local et IA choisie par HA. Préserver la notion de pièce/zone de l'assistant dans HA pour les commandes locales (volets, lumières de chaque chambre), sujet distinct du firmware Xiaozhi.
+
+Sources :
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/main/application.cc
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/main/audio/audio_service.cc
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/main/audio/wake_words/afe_wake_word.cc
+https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d584e1e20c3771474d70f95d73/sdkconfig.defaults.esp32s3
+
+7. PLAN D'ESSAIS SUGGÉRÉ (À VALIDER)
+1) Faire référence de base sur le firmware KIMIA fonctionnel : logs I2C, direction et buffers audio dans les conditions habituelles, sans changer de fréquence ni firmware XMOS. Sauvegarder le YAML courant et les paramètres audio avant tout essai. La dernière version YAML déployée n'a pas été retrouvée dans les chemins examinés du dépôt, donc la présence de chaque fonction KIMIA reste à comparer au véritable code avant modification.
+2) Tester uniquement le regard libre vs DOA natif et la validation temporelle, à charge I2C comparable ; quantifier le gain et valider face à l'écran/musique/TTS.
+3) Tester uniquement la réduction du trafic LED / coalescing ; comparer erreurs et tentatives par type de commande et temps de CPU/audio. Conserver les animations nécessaires.
+4) Déclencher manuellement reset XMOS en mode diagnostic après sauvegarde ; vérifier redémarrage, retour son, mute, wake word, angles et réglages avant toute automatisation.
+5) Diagnostiquer et, si nécessaire, corriger la gestion du flux audio / buffers / transitions (une variable à la fois).
+6) Si erreurs I2C persistent, test ESP-IDF natif séparé avec mêmes commandes et mesure chronologique ; pas de régression dans le firmware stable.
+Critères : moins de fausses orientations, maintien de la réactivité, pas de zone aveugle ; moins d'erreurs transport/retries sans réduire la qualité des animations ; moins d'overflows et aucune coupure audible sur musique/TTS ; wake word et HA fiables. Mesurer sur durées et scénarios identiques à la référence.
+
+FIN — Document de veille, aucune modification du code source ni conclusion définitive sur la cause des timeouts.
