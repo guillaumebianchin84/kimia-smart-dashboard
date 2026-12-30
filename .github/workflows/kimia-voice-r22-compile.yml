@@ -1,0 +1,44 @@
+name: KIMIA R22 - compile only (no flash)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/kimia-voice-v6-i2c-led-guard-r22
+    paths:
+      - 'firmware/kimia-voice-v6/*r22-stable.yaml'
+      - 'firmware/kimia-voice-v6/tests/test_r22_guard.py'
+      - '.github/workflows/kimia-voice-r22-compile.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kimia-r22-compile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-r22:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: firmware/kimia-voice-v6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test real scheduler lambda on host
+        run: >-
+          python tests/test_r22_guard.py
+          kimia-voice-expert-ecran-v16-azimut-tts95-regard-ambiant-r22-stable.yaml
+          kimia-voice-expert-ecran-v16-azimut-tts95-regard-ambiant-r21-audio-stop.yaml
+      - name: Install same ESPHome release as installed device
+        run: python -m pip install 'esphome==2026.11.1'
+      - name: Create dummy CI-only Wi-Fi secret
+        run: printf 'wifi_password: "CI_DOES_NOT_CONNECT_123"\n' > secrets.yaml
+      - name: Validate R22 YAML with ESPHome
+        run: esphome config kimia-voice-expert-ecran-v16-azimut-tts95-regard-ambiant-r22-stable.yaml
+      - name: Build R22 without upload or flash
+        run: esphome compile kimia-voice-expert-ecran-v16-azimut-tts95-regard-ambiant-r22-stable.yaml
