@@ -137,4 +137,113 @@ https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker/blob/c5b5f427fcef80d
 6) Si erreurs I2C persistent, test ESP-IDF natif séparé avec mêmes commandes et mesure chronologique ; pas de régression dans le firmware stable.
 Critères : moins de fausses orientations, maintien de la réactivité, pas de zone aveugle ; moins d'erreurs transport/retries sans réduire la qualité des animations ; moins d'overflows et aucune coupure audible sur musique/TTS ; wake word et HA fiables. Mesurer sur durées et scénarios identiques à la référence.
 
+
+======================================================================
+COMPLÉMENT — SOURCES TRANSMISES PAR GUILLAUME (30/12/2026)
+======================================================================
+
+Priorités additionnelles avant toute nouvelle version KIMIA :
+P1 — Comparer notre stratégie de retry avec le protocole officiel et avec la fenêtre de silence I2C de 20 ms après transmission LED dans l'intégration formatBCE actuelle. Séparer erreurs physiques du bus et statuts applicatifs XMOS ; préserver le retry existant.
+P1 — Vérifier l'architecture des flux 48 -> 16 kHz et la saturation du ring buffer, sans changer l'horloge XMOS 48 kHz master actuelle.
+P1 — Préparer un essai isolé XMOS 1.1.0 I2S master 48 kHz en conservant une voie de retour au firmware actuel ; intérêt pour LED, mais résolution I2C NON démontrée.
+P2 — Optimiser cache LED, accès DOA, verrouillage des faisceaux et qualité/latence audio ; ne pas sacrifier l'animation du regard au repos.
+P2 — Préparer un diagnostic reproductible de chaque canal microphone et de la configuration DSP par firmware.
+
+A. RETRY : PROTOCOLE OFFICIEL XMOS
+Source : https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/blob/master/python_control/xvf_host.py
+Dans la fonction de lecture officielle : CONTROL_SUCCESS=0, SERVICER_COMMAND_RETRY=64 (0x40). Boucle de relecture avec limite nominale 100 et pause de 10 ms entre tentatives de retry. La condition de limite exacte du compteur est à reprendre avec précaution ; le premier retry peut être immédiat. Les autres statuts sont traités comme des erreurs. Les écritures USB sont unitaires.
+IMPORTANT : ce code fait des transferts de contrôle USB et non des transactions I2C. Il confirme le sens du statut DSP 0x40 et la nécessité d'attendre, pas une solution aux NACK/timeouts physiques I2C. Ne pas confondre code de retour du driver ESP-IDF avec octet de statut renvoyé par XMOS. Ne pas considérer un payload WAIT/RETRY comme une mesure valide.
+Capture Discord du 30/07/2026 : rampage reconnaît que le statut était un retry et confirme que la plupart des commandes fonctionnent après correction, certaines nécessitant plus de 8 tentatives. Il signale aussi des difficultés gain micro, volume HP et AEC avec 1.0.7 : témoignage à vérifier, pas une incompatibilité générale prouvée.
+Comparaison KIMIA : nos essais documentés autour de l'issue #48 mentionnent déjà une limite de 100 retries, un taux de réussite très élevé (99,98 % dans le relevé existant) et une concentration des retries pendant les mises à jour LED / TTS. La nouveauté n'est donc pas d'ajouter aveuglément 100 retries, mais d'en réduire la fréquence et le coût, en évitant les conflits de trafic. Le code publié sur main du fork Respeakerikabot contient encore les mécanismes de l'ancienne intégration (poll périodique, write_read unitaire) ; cette seule branche ne permet pas de confirmer le code exact flashé des derniers essais KIMIA. Identifier le YAML, la branche et le commit effectivement compilés avant tout changement.
+Sources : https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/issues/48
+https://github.com/guillaumebianchin84/Respeakerikabot-XVF3800-ESPHome-integration/blob/main/esphome/components/respeaker_xvf3800/respeaker_xvf3800.cpp
+
+B. ANCIENNE INTÉGRATION FORMATBCE : RETRY PAR POLL, CACHE DOA
+Source : https://github.com/formatBCE/Respeaker-XVF3800-ESPHome-integration/blob/main/esphome/components/respeaker_xvf3800/respeaker_xvf3800.cpp
+- xmos_read_bytes : écrit/lit une seule fois ; un échec du transport est distinct du statut XMOS. CTRL_WAIT (0x01) et SERVICER_COMMAND_RETRY (0x40) sont des états transitoires normaux. Pas de donnée valide dans ce cas. Réessai à la prochaine interrogation, typiquement 100 ms pour les faisceaux ; pas de longue boucle de relecture dans le callback. La transaction individuelle reste synchrone.
+- Les autres statuts sont des erreurs ; ne pas les masquer globalement. L'écriture ancienne n'a pas de boucle de retry et ne retourne pas de succès à l'appelant.
+- L'angle auto-sélectionné (index 3) est mis en cache et expire après 500 ms. Une lecture échouée ne remplace pas une mesure correcte par zéro. N'exposer une mesure qu'avec un âge acceptable ; un angle de 0° peut être parfaitement valide. Pour KIMIA, comparer index 2 (beam libre, voir #44) et index 3, y compris au repos et pendant la restitution.
+- Verrouillage des deux beams autour de l'angle mémorisé au wake word lorsque celui-ci est récent ; un rafraîchissement unique peut être tenté si nécessaire. Déverrouiller à la fin de la parole/STT, et en fin d'assistant, en cas d'erreur, d'annulation et de déconnexion. Prévoir une expiration de sécurité. Vérifier la réussite des écritures avant d'affirmer que le DSP est verrouillé ou libéré : l'ancien code ne le garantit pas.
+- Cache LED ancien mis à jour avant résultat de transmission : une trame perdue peut être considérée à tort comme envoyée. Ne pas reproduire ce comportement.
+
+C. DÉPÔT FORMATBCE ACTUEL — LE POINT LE PLUS PROMETTEUR POUR KIMIA
+L'ancien dépôt a migré vers https://github.com/formatBCE/Respeaker-ESPHome-integration
+Ancien README : https://github.com/formatBCE/Respeaker-XVF3800-ESPHome-integration
+Références : https://github.com/formatBCE/Respeaker-ESPHome-integration/blob/main/esphome/components/respeaker_xvf3800/respeaker_xvf3800.cpp
+https://github.com/formatBCE/Respeaker-ESPHome-integration/blob/main/esphome/components/respeaker_xvf3800/respeaker_xvf3800.h
+https://github.com/formatBCE/Respeaker-ESPHome-integration/blob/main/packages/xvf3800/hardware.yaml
+https://github.com/formatBCE/Respeaker-ESPHome-integration/blob/main/readme/xvf3800/README.md
+Version d'exemple dans la documentation : 2026.12.6 ; ne pas dépendre de main sans épingler une version/commit.
+
+C1 — Fenêtre de SILENCE I2C après les LED : LED_QUIET_MS = 20.
+Le code actuel horodate les tentatives de transmission des trames LED (même en cas d'échec), calcule le temps de garde restant, et reporte certaines lectures (état mute, firmware, beam, bouton mute) via des callbacks set_timeout nommés, plutôt que d'attendre activement. Le contrôle des LED est cadencé à 50 ms (20 images/s) et les beams à 100 ms. Le mute d'état et le bouton ont des cadences distinctes, respectivement 1 s et 200 ms. Ce n'est pas un verrou global sur toutes les transactions ni la preuve d'une cause unique du problème I2C. Toutefois cette stratégie correspond très bien au scénario KIMIA de retries en rafales pendant les animations.
+À tester d'abord sans changer les réglages du DSP ni la fréquence du bus :
+- Horodater chaque tentative de trame LED et chaque transaction de lecture du XVF, avec code ESP-IDF, statut XMOS et états audio.
+- Différer les lectures non critiques après une tentative LED de 20 ms (ou comparer 0/10/20/30 ms), utiliser le cache, éviter des callbacks concurrents ou des demandes répétées qui s'accumulent.
+- Centraliser accès au XVF, ordonnancer les commandes selon la priorité et la fraîcheur, fusionner les trames LED obsolètes et multiplier les consommateurs du cache DOA, pas les lectures.
+- Pour DOA/VAD et animation : privilégier la valeur récente à la répétition de lectures devenues obsolètes. Pour mute et réglages persistants : retries bornés, confirmation de transmission, lecture de retour si disponible, délai maximal et erreur visible si abandon. Ne jamais retarder indéfiniment une commande de confidentialité (mute).
+- Conserver d'abord le mécanisme de récupération actuel pour comparaison ; mesurer le taux de succès, la distribution et le maximum des retries, la latence, les timeouts, la fraîcheur DOA et la qualité TTS/musique. Scénarios identiques avec/sans LED, avec TTS/musique, au repos et avec parole ; modifier un seul facteur à la fois. Ne pas confondre le délai de protocole de 10 ms de l'hôte USB et le délai de garde LED de 20 ms.
+Le projet amont réduit fortement les interrogations des beams pendant certains états (thinking/reply/error) et ne les interroge au repos que dans certaines conditions de beam lock. KIMIA a un regard ambiant et doit conserver sa fonction : adapter la cadence sans désactiver intégralement le regard ; éviter famine des lectures lors d'une animation continue.
+
+C2 — Gestion robuste des LED et du démarrage : écrire retourne désormais bool (succès du transport). Le cache LED n'est validé qu'après succès ; sinon la dernière image peut être retransmise au prochain passage. Une image stable est renvoyée une fois après LED_FRAME_SETTLE_MS=1000 ms, ce qui aide au rendu final sans trafic permanent. Le retour I2C ne garantit toutefois pas le résultat optique. Le code commande aussi l'alimentation de l'anneau (GPO X0D33) lors des transitions noir/lumineux ; à vérifier matériellement sur la version KIMIA avant utilisation. Ne pas modifier matériellement les pistes. Les écritures LED sont suspendues pendant le DFU. Conserver un témoin mute fidèle à l'état réel.
+Démarrage : XMOS_BOOT_MS=3000 ms puis jusqu'à 10 lectures de version, espacées de 500 ms par set_timeout, avant de déclarer l'initialisation en échec. Intéressant pour un démarrage asynchrone ou conditions de reset différentes, sans bloquer l'ESP ni relancer aveuglément le DSP.
+Attention : à partir de la famille de firmware 1.0.8, source amont distingue commande LED 19 et commande DOA 18 ; vérifier les identifiants par firmware. Ne jamais réutiliser à l'identique une ancienne table de commandes sur une nouvelle version.
+
+C3 — Firmware XMOS 1.1.0 et LED parasites.
+L'intégration actuelle référence respeaker_xvf3800_i2s_master_v1.1.0_48k.bin dans son package matériel. Le ticket #115 détaille des couleurs/clignotements LED parasites :
+https://github.com/formatBCE/Respeaker-ESPHome-integration/issues/115
+Hypothèse initiale du mainteneur : accès I2C pendant pilotage LED (https://github.com/formatBCE/Respeaker-ESPHome-integration/issues/115#issuecomment-7225193447). Un autre utilisateur reproduit des défauts sans I2C et avec effets natifs (https://github.com/formatBCE/Respeaker-ESPHome-integration/issues/115#issuecomment-7243134450) ; cela limite la portée de l'hypothèse I2C. Le firmware 1.1.0 a ensuite été proposé/essayé (https://github.com/formatBCE/Respeaker-ESPHome-integration/issues/115#issuecomment-7289701135) ; le 1er décembre, l'auteur du ticket confirme la disparition des défauts LED et le mainteneur ne constate pas ces problèmes :
+https://github.com/formatBCE/Respeaker-ESPHome-integration/issues/115#issuecomment-7320060839
+https://github.com/formatBCE/Respeaker-ESPHome-integration/issues/115#issuecomment-7320117921
+Ce retour n'est PAS une confirmation de résolution des erreurs I2C KIMIA. Pas de changelog constructeur 1.1.0 suffisamment précis trouvé dans les sources examinées. Ne pas faire le contournement matériel (pilotage direct ESP/RMT de l'anneau) sur KIMIA. Si essai autorisé, isoler sur une carte non déployée, conserver fichier/RÉVISION du firmware précédent, référence/empreinte du binaire nouveau et méthode de retour. Rester en I2S master 48 kHz XMOS, ESP en secondaire pour l'architecture KIMIA. Vérifier compatibilité commandes, profils DSP, mute, AEC, USB/DFU, LED, DOA, micro, HP, musique, redémarrage et trafic I2C avant tout déploiement. Ne pas migrer le YAML KIMIA vers celui de la carte XIAO sans examen de toutes les broches et fonctions.
+
+D. ISSUE #52 — DIAGNOSTIC MICRO / I2S / VERSIONS
+https://github.com/formatBCE/Respeaker-XVF3800-ESPHome-integration/issues/52
+Cas distinct : pas de wake word, amplitude brute microphone nulle, DOA côté USB et reproduction audio opérationnelles. Le chemin RX (GPIO43 sur XIAO) reste sans données utiles alors que TX GPIO44 fonctionne et que l'I2C répond initialement (0x18/0x2C sur cette carte). Suite au passage USB/I2S, 0x2C disparaît ; le retour au bon firmware I2S master 48 kHz restaure la communication I2C, sans résoudre la panne RX initiale. Hypothèse soudure/piste RX, pas de cause définitivement démontrée. Les adresses/broches de cette carte ne sont pas celles à recopier dans KIMIA.
+Ce qu'on retient :
+- Le numéro de version seul n'identifie pas la variante USB/I2S ni le rôle master/slave. Vérifier le binaire exact en cas de test. DFU I2C nécessite que le DSP soit joignable ; changement de firmware à réserver à une procédure dédiée.
+- Diagnostic amplitude crête/RMS de chaque canal brut 32 bits avant décimation, compteurs de trames et éventuellement échantillons saturés, environ une fois par seconde en mode debug. Un callback de données par source, aucun identifiant micro dupliqué. Vérifier BCLK/WS et RX indépendamment du TX et de l'I2C ; vérifier mute, routage et niveau DSP.
+- Si besoin logger niveau compilé DEBUG et niveau initial DEBUG temporairement, puis retour INFO/normal pour ne pas saturer CPU, bus ou journaux.
+- Sur carte avec XIAO soudé, éviter double alimentation USB par les deux modules sans étudier le schéma (risque retour d'alimentation) ; architecture ESP externe différente, à analyser séparément.
+
+E. PR #5 ESPHome — DÉCIMATION ET BANDE PASSANTE AUDIO
+https://github.com/formatBCE/esphome/pull/5/changes
+PR de visibilité [DO NOT MERGE], fermée non fusionnée ; ne pas l'installer telle quelle. Patch historique pour décimer le micro stéréo 32 bits de 48 kHz à 16 kHz en gardant une frame stéréo de 8 octets sur 3 (24 octets), déclarer le nouveau débit au consommateur et réutiliser une allocation. Pas de filtre anti-repliement dans ce patch : hypothèse que le flux DSP voix est déjà suffisamment limité en bande, à confirmer. 
+Évolution propre dans le nouveau dépôt :
+https://github.com/formatBCE/Respeaker-ESPHome-integration/blob/main/esphome/components/decimator/microphone/decimator_microphone.cpp
+https://github.com/formatBCE/Respeaker-ESPHome-integration/blob/main/esphome/components/decimator/microphone/__init__.py
+Composant decimator indépendant, maintient la phase de décimation entre blocs, corrige les métadonnées/horodatages d'échantillons, utilise le même micro source avec plusieurs consommateurs et réutilise le buffer. Configuration récente : bus unique full_duplex, 48 kHz stéréo 32 bits, horloges XMOS, ESP secondaire ; flux micro décimé pour wake/STT, HP 48 kHz stéréo 32 bits, buffer HP 100 ms, pile tâche du mixer en PSRAM, entrées mixer/resampler 16 bits. L'amont annonce ESPHome >= 2026.10.0. L'amont évoque également une atténuation par le resampler standard de 2 à 17 dB dans la bande 4–7,5 kHz ; mesure rapportée par l'auteur, à reproduire avant de conclure.
+Pour les logs KIMIA « Not enough free bytes in ring buffer » :
+- Vérifier quel ring buffer déborde (capture, resampler, mixer ou autre), ses tailles, son producteur/consommateur, les cadences, les formats réels et déclarés.
+- 48 kHz stéréo 32 bits = 384 000 octets/s ; 16 kHz stéréo 32 bits = 128 000 octets/s. Une décimation correcte baisse d'un facteur trois le débit à traiter en aval mais ne change pas le débit sur le fil I2S. Vérifier où se fait déjà la conversion et ne jamais décimer deux fois. Pas de changement de fréquence physique XMOS pour résoudre le buffer.
+- Tester l'architecture actuelle et les gains mesurés (données perdues, charge CPU, latence, wake word, STT simultané à la restitution) avant adoption. Contrôler spectre/aliasing si conservation d'une bande large. Reprendre le principe et éventuellement le composant maintenu, pas l'ancien fork global ESPHome.
+
+F. XIAOZHI 2.4.2 — NOUVELLE VERSION DU CODE SEEED
+https://github.com/Seeed-Projects/reSpeaker_xiaozhi_2.4/tree/xiaozhi_respeaker_2.4.2/main/boards/respeaker-xvf3800
+Commit consulté : 0e6872a2bed01b0eecfe7ed18be6c8108fae70e8. Fichiers board, audio_codec et README de cette branche.
+- Dans cette carte de référence, I2C sert notamment à sonder le périphérique au démarrage ; pas de mécanisme intéressant de retry applicatif XVF dans ces fichiers. Contrairement à l'intégration ESPHome, cette base ne répond pas à tous nos besoins en contrôle dynamique.
+- Code réellement implémenté : ESP master / XVF slave à 16 kHz, duplex stéréo 32 bits physiques, réception canal 0 et duplication du signal mono vers les deux slots TX. Conversion du RX par décalage >>12 puis saturation ; volume logiciel avec courbe quadratique ; lecture bornée à 200 ms. La doc locale mentionne encore mono/slot gauche, alors que le code et la doc générale constatent que le passage stéréo duplex règle notamment la restitution muette. Se fier au code pour la configuration réelle.
+- Intérêt conceptuel : dissocier les slots physiques et le nombre de canaux audio logiques, gérer proprement les conversions, échelle et volume évitant saturation ; le volume logiciel est désormais réellement implémenté (contrairement à l'ancien exemple). La conversion >>12 dépend de leur échelle ; ne pas recopier arbitrairement ce gain, ni le choix du canal 0 seul, ni l'horloge master ESP dans KIMIA. Garder les deux canaux utiles pour wake word et STT. Pas d'AEC logiciel supplémentaire si la chaîne XVF traite déjà la référence audio.
+- Particularités XIAO : cible 8 Mo, USB Serial JTAG ; ne pas écraser la config ESP32-S3 externe N16R8 de KIMIA, son écran, ses bus et ses broches.
+
+G. ROUTAGE DSP, GAIN, MUSIQUE ET RÉGLAGES PERSISTANTS
+Source : README XVF3800 de l'intégration formatBCE actuelle et package hardware.yaml (liens section C).
+La documentation distingue le flux communication STT (ch0, AGC/réduction bruit adaptatifs) et le flux ASR wake word (ch1, gain fixe), et propose une option ASR sur les deux canaux. Exemples documentés : activation AEC_ASROUTONOFF=1, routage gauche (8,0) ou (7,3) suivant le mode, droite (7,3). Identifier précisément la signification dans les tables de la version XMOS installée avant d'écrire ces paramètres. Conserver une référence du wake word actuel ; tester distance, saturation, bruits et musique, ne pas changer tous les gains d'un coup. Les valeurs sont volatiles pour certains réglages DSP : réappliquer de manière maîtrisée après boot/version reconnue, relire quand possible et n'écrire que si nécessaire.
+Le nouveau package limite son réglage de gain analogique à 0..+6 dB, avec rétablissement après démarrage (5 s) et contrôle périodique de l'écart (60 s) ; ce modèle évite une réécriture continue. L'auteur déconseille la suramplification de la sortie HP de la carte et rapporte une distorsion au-delà d'environ 2,5–3 W (non vérifié sur notre matériel). Intéressant si KIMIA passe à un ampli externe/LINE OUT ; ne pas augmenter le gain intégré par principe avec le Dayton. Mesurer écrêtage, puissance, températures, AEC et intelligibilité.
+
+H. AUTRES CAPTURES DISCORD — MATÉRIEL ET MAINTENANCE
+19/08/2026, Golden_Dew : soupçonne que l'ancien programme ESPHome tourne en parallèle et communique avec XVF en I2C pendant le passage vers le firmware USB. Préconise de neutraliser provisoirement le programme ESP, passer en Safe Mode et flasher le firmware USB. À retenir uniquement en procédure de maintenance, si un reflash USB échoue : sauvegarder la configuration et préférer isoler/rendre silencieux l'hôte lorsque possible. Ne pas effacer l'ESP/KIMIA stable pour un simple retry I2C ni confondre Safe Mode XMOS avec safe_mode ESPHome.
+25/08/2026, Golden_Dew : la carte de montage XVF3800 est conçue physiquement pour le XIAO ESP32-S3 standard ; le Plus est plus délicat à souder. C'est une remarque de compatibilité mécanique des pads, pas une preuve d'incompatibilité électrique ni une cause identifiée sur l'ESP externe de KIMIA.
+30/07/2026, témoignage retry et version 1.0.7 traité section A.
+
+I. ORDRE CONSEILLÉ DES PROCHAINS ESSAIS (NON EXÉCUTÉS)
+1. Identifier précisément versions XMOS/ESPHome, YAML compilé, code du composant et configuration du bus. Capturer référence des stats sur le firmware stable. Comparer les sources avec ce code exact, pas seulement la branche main du fork.
+2. Essai isolé du garde-temps LED 20 ms et d'un ordonnancement/cache sans changement de firmware DSP. Critères : moins de retries et de timeouts, pas de hausse du délai utilisateur, pas de dégradation du regard ni du mute.
+3. Vérifier non-blocage des réessais longs, échéances et métriques des opérations, cache LED sur ACK seulement, DOA horodatée centralisée.
+4. Isoler la cause des débordements audio et comparer architecture de décimation/flux avant tout changement du format ou de l'horloge. Vérifier simultanéité musique/TTS/écoute et AEC.
+5. Évaluer séparément XMOS 1.1.0 uniquement après autorisation de flash et validation du retour arrière ; reprendre les essais ci-dessus. Ne pas attribuer une évolution des résultats à 1.1.0 si d'autres modifications sont introduites simultanément.
+6. Sélectionner éventuellement les améliorations beam lock, routage DSP, gain et restauration de paramètres, chacune avec tests mesurés et adaptés à KIMIA.
+
+Aucun code, YAML, firmware ni paramètre de carte déployée n'a été changé lors de cette veille. Les sources sont des références à comparer et non une correction déjà validée.
+
 FIN — Document de veille, aucune modification du code source ni conclusion définitive sur la cause des timeouts.
