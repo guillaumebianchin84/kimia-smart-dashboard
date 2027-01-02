@@ -1,0 +1,61 @@
+name: KIMIA A27 - contre audit assemblage A26
+on:
+  push:
+    branches:
+      - feature/kimia-voice-v7-acoustique
+    paths:
+      - 'hardware/kimia-voice/v7/auditer_a27_assemblage.py'
+      - '.github/workflows/kimia-v7-a27-audit.yml'
+  workflow_dispatch:
+concurrency:
+  group: kimia-a27-audit
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer CAO
+        run: python -m pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Auditer les STEP exportés sans les modifier
+        run: python hardware/kimia-voice/v7/auditer_a27_assemblage.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-A27-AUDIT-ASSEMBLAGE
+          path: hardware/kimia-voice/v7/audit_a27_assemblage/
+          if-no-files-found: warn
+      - name: Publier résultats et journal
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          base=Path('hardware/kimia-voice/v7')
+          r=json.loads((base/'audit_a27_assemblage/AUDIT_A27.json').read_text())
+          p=base/'JOURNAL_AVANCEMENT_MECANIQUE.md'
+          run=os.environ['GITHUB_RUN_ID']
+          joint=r['joint_plat']['selection']
+          pr=sum(x['fond_local_couvert'] for x in r['PR_fonds_pilotes'])
+          with p.open('a',encoding='utf-8') as f:
+              f.write('\n\n## A27 — calcul terminé (lecture des résultats requise)\n\n')
+              f.write(f"- [CI A27](https://github.com/guillaumebianchin84/kimia-smart-dashboard/actions/runs/{run}) ; [audit complet](audit_a27_assemblage/AUDIT_A27.json).\n")
+              f.write(f"- Fonds pilotes PR avec couverture locale complète aux quatre tranches : {pr}/8 (ne prouve pas une étanchéité complète).\n")
+              f.write(f"- Joint plat : {joint if joint else 'aucun candidat ne satisfait tous les critères testés'}.\n")
+              f.write("- Matrice des paires et contrôles après calcul disponibles dans le JSON. Les contacts d'interface intentionnels et les gabarits doivent être interprétés ; aucune libération impression, aucun STEP A26 écrasé.\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/audit_a27_assemblage/ hardware/kimia-voice/v7/JOURNAL_AVANCEMENT_MECANIQUE.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(v7): publier contre-audit A27 et compléter journal"
+          git fetch origin feature/kimia-voice-v7-acoustique
+          git rebase origin/feature/kimia-voice-v7-acoustique
+          git push origin HEAD:feature/kimia-voice-v7-acoustique

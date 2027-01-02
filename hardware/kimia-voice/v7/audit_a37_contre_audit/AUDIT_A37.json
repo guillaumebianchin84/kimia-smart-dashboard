@@ -1,0 +1,5174 @@
+{
+  "revision": "A37",
+  "liberation_impression": false,
+  "pieces": {
+    "coque": {
+      "sha256": "c3dfef4613078a38b3572e90823928134f56b7b2642af263505381d3a3be41e6",
+      "valid": true,
+      "bbox": [
+        -66.0673,
+        -67.7976,
+        3.8,
+        66.0673,
+        68.0592,
+        107.0
+      ]
+    },
+    "support_ecran": {
+      "sha256": "caf1030be22e55e5ab12fc251003964a0b2610875857f4ee7843d265e6770be8",
+      "valid": true,
+      "bbox": [
+        -35.5,
+        -58.9476,
+        18.697,
+        35.5,
+        -51.5976,
+        89.0
+      ]
+    },
+    "caisson": {
+      "sha256": "97b8f35fc426091acb21a21a32dc3ffd5d8784de81d00d95b1225df2bdc2f611",
+      "valid": true,
+      "bbox": [
+        -51.2793,
+        -60.0,
+        5.0,
+        51.2793,
+        60.0,
+        97.8
+      ]
+    },
+    "socle": {
+      "sha256": "d49d8a8a42fb90b4283e5832eedaa84185a2d9a52c392b34ce641d6183ef5830",
+      "valid": true,
+      "bbox": [
+        -66.0673,
+        -67.7976,
+        -10.0,
+        66.0673,
+        68.0592,
+        7.0
+      ]
+    }
+  },
+  "jeu_coque_caisson": {
+    "nominal": {
+      "distance_mm": 0.05,
+      "n": 298,
+      "points": [
+        {
+          "p1": [
+            -47.76274,
+            23.53694,
+            97.85
+          ],
+          "p2": [
+            -47.76274,
+            23.53694,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -44.92402,
+            29.05034,
+            97.85
+          ],
+          "p2": [
+            -44.92402,
+            29.05034,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -41.77784,
+            34.441,
+            97.85
+          ],
+          "p2": [
+            -41.77784,
+            34.441,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -38.32345,
+            39.65957,
+            97.85
+          ],
+          "p2": [
+            -38.32345,
+            39.65957,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -34.55576,
+            44.66962,
+            97.85
+          ],
+          "p2": [
+            -34.55576,
+            44.66962,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -30.46857,
+            49.4402,
+            97.85
+          ],
+          "p2": [
+            -30.46857,
+            49.4402,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -26.05412,
+            53.94591,
+            97.85
+          ],
+          "p2": [
+            -26.05412,
+            53.94591,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.91112,
+            56.78767,
+            97.85
+          ],
+          "p2": [
+            -22.91112,
+            56.78767,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.89173,
+            56.0395,
+            97.85
+          ],
+          "p2": [
+            -22.89173,
+            56.0395,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.06808,
+            55.55021,
+            97.85
+          ],
+          "p2": [
+            -23.06808,
+            55.55021,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.19562,
+            55.04598,
+            97.85
+          ],
+          "p2": [
+            -23.19562,
+            55.04598,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.27313,
+            54.53169,
+            97.85
+          ],
+          "p2": [
+            -23.27313,
+            54.53169,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.29985,
+            54.01227,
+            97.85
+          ],
+          "p2": [
+            -23.29985,
+            54.01227,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.27553,
+            53.49274,
+            97.85
+          ],
+          "p2": [
+            -23.27553,
+            53.49274,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.20041,
+            52.97809,
+            97.85
+          ],
+          "p2": [
+            -23.20041,
+            52.97809,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -23.0752,
+            52.47328,
+            97.85
+          ],
+          "p2": [
+            -23.0752,
+            52.47328,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.90112,
+            51.98317,
+            97.85
+          ],
+          "p2": [
+            -22.90112,
+            51.98317,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.67983,
+            51.51249,
+            97.85
+          ],
+          "p2": [
+            -22.67983,
+            51.51249,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.41348,
+            51.06576,
+            97.85
+          ],
+          "p2": [
+            -22.41348,
+            51.06576,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -22.10462,
+            50.6473,
+            97.85
+          ],
+          "p2": [
+            -22.10462,
+            50.6473,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -21.75624,
+            50.26112,
+            97.85
+          ],
+          "p2": [
+            -21.75624,
+            50.26112,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -21.37167,
+            49.91095,
+            97.85
+          ],
+          "p2": [
+            -21.37167,
+            49.91095,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -20.95464,
+            49.60015,
+            97.85
+          ],
+          "p2": [
+            -20.95464,
+            49.60015,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -20.50915,
+            49.33173,
+            97.85
+          ],
+          "p2": [
+            -20.50915,
+            49.33173,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -20.0395,
+            49.10827,
+            97.85
+          ],
+          "p2": [
+            -20.0395,
+            49.10827,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -39.99141,
+            -43.0,
+            97.85
+          ],
+          "p2": [
+            -39.99141,
+            -43.0,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -40.00169,
+            -59.68431,
+            97.85
+          ],
+          "p2": [
+            -40.00169,
+            -59.68431,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -40.04133,
+            -59.81499,
+            97.85
+          ],
+          "p2": [
+            -40.04133,
+            -59.81499,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -40.12796,
+            -59.92055,
+            97.85
+          ],
+          "p2": [
+            -40.12796,
+            -59.92055,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -40.2484,
+            -59.98493,
+            97.85
+          ],
+          "p2": [
+            -40.2484,
+            -59.98493,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -48.18015,
+            -60.0,
+            97.85
+          ],
+          "p2": [
+            -48.18015,
+            -60.0,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -49.02102,
+            -59.74124,
+            97.85
+          ],
+          "p2": [
+            -49.02102,
+            -59.74124,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -49.12757,
+            -59.69382,
+            97.85
+          ],
+          "p2": [
+            -49.12757,
+            -59.69382,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -49.22885,
+            -59.5968,
+            97.85
+          ],
+          "p2": [
+            -49.22885,
+            -59.5968,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -49.2839,
+            -59.46782,
+            97.85
+          ],
+          "p2": [
+            -49.2839,
+            -59.46782,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            -49.28913,
+            20.20523,
+            97.85
+          ],
+          "p2": [
+            -49.28913,
+            20.20523,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            26.05412,
+            53.94591,
+            97.85
+          ],
+          "p2": [
+            26.05412,
+            53.94591,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            30.46857,
+            49.4402,
+            97.85
+          ],
+          "p2": [
+            30.46857,
+            49.4402,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            34.55576,
+            44.66962,
+            97.85
+          ],
+          "p2": [
+            34.55576,
+            44.66962,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        },
+        {
+          "p1": [
+            38.32345,
+            39.65957,
+            97.85
+          ],
+          "p2": [
+            38.32345,
+            39.65957,
+            97.8
+          ],
+          "support1": "BRepExtrema_SupportType.BRepExtrema_IsInFace",
+          "support2": "BRepExtrema_SupportType.BRepExtrema_IsVertex"
+        }
+      ]
+    },
+    "tests": [
+      {
+        "type": "translation",
+        "parameters": [
+          -0.1,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.1,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          -0.1
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "intersection_mm3": 67.99856,
+        "regions": [
+          {
+            "bbox": [
+              34.5948,
+              -60.0,
+              97.85,
+              49.291,
+              -18.0897,
+              97.9
+            ],
+            "volume": 15.003561736193241
+          },
+          {
+            "bbox": [
+              -49.291,
+              -60.0,
+              97.85,
+              -34.5948,
+              -18.0897,
+              97.9
+            ],
+            "volume": 15.003561736195518
+          },
+          {
+            "bbox": [
+              -49.291,
+              6.4897,
+              97.85,
+              -20.0,
+              56.7877,
+              97.9
+            ],
+            "volume": 18.99571838476473
+          },
+          {
+            "bbox": [
+              20.0,
+              6.4897,
+              97.85,
+              49.291,
+              56.7877,
+              97.9
+            ],
+            "volume": 18.995718384769393
+          }
+        ]
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          -0.25,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.25,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          -0.25,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.25,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          -0.25
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          0.25
+        ],
+        "intersection_mm3": 270.698829,
+        "regions": [
+          {
+            "bbox": [
+              34.5948,
+              -60.0,
+              97.85,
+              49.291,
+              -18.0897,
+              98.05
+            ],
+            "volume": 60.01424694477724
+          },
+          {
+            "bbox": [
+              -49.291,
+              -60.0,
+              97.85,
+              -34.5948,
+              -18.0897,
+              98.05
+            ],
+            "volume": 60.01424694478634
+          },
+          {
+            "bbox": [
+              -49.291,
+              6.4897,
+              97.85,
+              -20.0,
+              56.7877,
+              98.05
+            ],
+            "volume": 75.3351673992481
+          },
+          {
+            "bbox": [
+              20.0,
+              6.4897,
+              97.85,
+              49.291,
+              56.7877,
+              98.05
+            ],
+            "volume": 75.33516739925655
+          }
+        ]
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          -0.5,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.5,
+          0.0,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          -0.5,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.5,
+          0.0
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          -0.5
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "translation",
+        "parameters": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "intersection_mm3": 607.453099,
+        "regions": [
+          {
+            "bbox": [
+              34.5948,
+              -60.0,
+              97.85,
+              49.291,
+              -18.0897,
+              98.3
+            ],
+            "volume": 135.03205562574766
+          },
+          {
+            "bbox": [
+              -49.291,
+              -60.0,
+              97.85,
+              -34.5948,
+              -18.0897,
+              98.3
+            ],
+            "volume": 135.0320556257683
+          },
+          {
+            "bbox": [
+              -49.291,
+              6.4897,
+              97.85,
+              -20.0,
+              56.7877,
+              98.3
+            ],
+            "volume": 168.6944939735238
+          },
+          {
+            "bbox": [
+              20.0,
+              6.4897,
+              97.85,
+              49.291,
+              56.7877,
+              98.3
+            ],
+            "volume": 168.69449397354356
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            1,
+            0,
+            0
+          ],
+          -0.25
+        ],
+        "intersection_mm3": 84.458074,
+        "regions": [
+          {
+            "bbox": [
+              34.811,
+              -59.7979,
+              97.85,
+              49.291,
+              -18.0897,
+              98.0614
+            ],
+            "volume": 42.22903751821479
+          },
+          {
+            "bbox": [
+              -49.291,
+              -59.7979,
+              97.85,
+              -34.811,
+              -18.0897,
+              98.0614
+            ],
+            "volume": 42.22903640801315
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            1,
+            0,
+            0
+          ],
+          0.25
+        ],
+        "intersection_mm3": 81.688505,
+        "regions": [
+          {
+            "bbox": [
+              -49.291,
+              11.3579,
+              97.85,
+              -20.0,
+              56.5855,
+              98.0473
+            ],
+            "volume": 40.84425249988076
+          },
+          {
+            "bbox": [
+              20.0,
+              11.3579,
+              97.85,
+              49.291,
+              56.5855,
+              98.0473
+            ],
+            "volume": 40.84425263711284
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            1,
+            0,
+            0
+          ],
+          -0.5
+        ],
+        "intersection_mm3": 196.710646,
+        "regions": [
+          {
+            "bbox": [
+              35.0239,
+              -59.5969,
+              97.85,
+              49.291,
+              -18.0897,
+              98.3218
+            ],
+            "volume": 98.35532291655242
+          },
+          {
+            "bbox": [
+              -49.291,
+              -59.5969,
+              97.85,
+              -35.0239,
+              -18.0897,
+              98.3218
+            ],
+            "volume": 98.3553229117642
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            1,
+            0,
+            0
+          ],
+          0.5
+        ],
+        "intersection_mm3": 197.213407,
+        "regions": [
+          {
+            "bbox": [
+              -49.291,
+              6.4897,
+              97.85,
+              -20.0,
+              56.3845,
+              98.2938
+            ],
+            "volume": 98.60670326314634
+          },
+          {
+            "bbox": [
+              20.0,
+              6.4897,
+              97.85,
+              49.291,
+              56.3845,
+              98.2938
+            ],
+            "volume": 98.60670365664224
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            1,
+            0
+          ],
+          -0.25
+        ],
+        "intersection_mm3": 79.021606,
+        "regions": [
+          {
+            "bbox": [
+              34.5948,
+              -60.0,
+              97.85,
+              49.0888,
+              -18.874,
+              98.0146
+            ],
+            "volume": 42.77062595642601
+          },
+          {
+            "bbox": [
+              19.7974,
+              7.274,
+              97.85,
+              49.0888,
+              56.7877,
+              98.0146
+            ],
+            "volume": 36.250980297514346
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            1,
+            0
+          ],
+          0.25
+        ],
+        "intersection_mm3": 79.021612,
+        "regions": [
+          {
+            "bbox": [
+              -49.0888,
+              -60.0,
+              97.85,
+              -34.5948,
+              -18.874,
+              98.0146
+            ],
+            "volume": 42.770631360994514
+          },
+          {
+            "bbox": [
+              -49.0888,
+              7.274,
+              97.85,
+              -19.7974,
+              56.7877,
+              98.0146
+            ],
+            "volume": 36.25098020020093
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            1,
+            0
+          ],
+          -0.5
+        ],
+        "intersection_mm3": 186.338915,
+        "regions": [
+          {
+            "bbox": [
+              34.5948,
+              -60.0,
+              97.85,
+              48.8875,
+              -19.6076,
+              98.2284
+            ],
+            "volume": 98.4557502280745
+          },
+          {
+            "bbox": [
+              19.5943,
+              8.0076,
+              97.85,
+              48.8875,
+              56.7877,
+              98.2284
+            ],
+            "volume": 87.88316512133213
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            1,
+            0
+          ],
+          0.5
+        ],
+        "intersection_mm3": 186.338926,
+        "regions": [
+          {
+            "bbox": [
+              -48.8875,
+              -60.0,
+              97.85,
+              -34.5948,
+              -19.6076,
+              98.2284
+            ],
+            "volume": 98.45576115455977
+          },
+          {
+            "bbox": [
+              -48.8875,
+              8.0076,
+              97.85,
+              -19.5943,
+              56.7877,
+              98.2284
+            ],
+            "volume": 87.88316438045335
+          }
+        ]
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            0,
+            1
+          ],
+          -0.25
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            0,
+            1
+          ],
+          0.25
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            0,
+            1
+          ],
+          -0.5
+        ],
+        "intersection_mm3": 0
+      },
+      {
+        "type": "rotation",
+        "parameters": [
+          [
+            0,
+            0,
+            1
+          ],
+          0.5
+        ],
+        "intersection_mm3": 0
+      }
+    ]
+  },
+  "jeu_trajet_caisson": [
+    {
+      "descente_mm": 0,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 0.25,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 0.5,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 1,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 2,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 3,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 5,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 8,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 12,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 16,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 20,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 30,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 40,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 50,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 60,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 70,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 80,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 90,
+      "intersection_mm3": 0
+    },
+    {
+      "descente_mm": 100,
+      "intersection_mm3": 0
+    }
+  ],
+  "XVF": {
+    "assumptions": {
+      "board": [
+        100.5,
+        1.1
+      ],
+      "underside_depth_estimated": 15,
+      "usb_jack_protrusion": 4,
+      "button_protrusion": 2,
+      "jack_offset": 17,
+      "usb_width_proxy": 10,
+      "jack_width_proxy": 12,
+      "edge_depth_proxy": 6,
+      "buttons_angles_unknown": true,
+      "plug_33x8x20_sides_hypothetical": true
+    },
+    "cases": [
+      {
+        "angle": 90,
+        "jack_sign": -1,
+        "plug_sign": -1,
+        "holes_xy": [
+          [
+            -24.5,
+            -27.155
+          ],
+          [
+            -24.5,
+            15.555
+          ],
+          [
+            34.0,
+            -5.800000000000002
+          ]
+        ],
+        "micro_xy": [
+          [
+            33.0,
+            -38.8
+          ],
+          [
+            -33.0,
+            -38.8
+          ],
+          [
+            33.0,
+            27.2
+          ],
+          [
+            -33.0,
+            27.2
+          ]
+        ],
+        "static": {
+          "USB_C": {
+            "coque": {
+              "intersection_mm3": 210.16237,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 50.6417,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 90.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.6091,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.5999,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 1.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.625,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 65.7233,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "jack": {
+            "coque": {
+              "intersection_mm3": 254.01526,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 34.9336,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 96.09546,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 88.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.2117,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 55.6141,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 2.4,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 71.9577,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 49.9607,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "prise": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 3.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 11.2976,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 2.8,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 75.8675,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 41.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 8.1295,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 8.1295,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 55.3,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 19.6161,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "PCB": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 5.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 95.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 61.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8002,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 24.025,
+              "seuil_etude_sans_collision": true
+            }
+          }
+        },
+        "button_sensitivity": [
+          {
+            "angle_local": 0,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 45,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 90,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 135,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 180,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 225,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 270,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 315,
+            "hits": {
+              "coque": 41.71373
+            }
+          }
+        ],
+        "insertion_shell": {
+          "USB_C": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 210.162366
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 201.332014
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 192.501663
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 174.84096
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 139.519554
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 104.198148
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 33.555336
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -90
+                ],
+                "hits": {
+                  "coque": 77.011912
+                }
+              }
+            ]
+          },
+          "jack": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 254.015265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 243.342354
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 232.669444
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 211.323624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 168.631982
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 125.940341
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 40.557059
+                }
+              }
+            ]
+          },
+          "prise": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          },
+          "PCB": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          }
+        }
+      },
+      {
+        "angle": 90,
+        "jack_sign": -1,
+        "plug_sign": 1,
+        "holes_xy": [
+          [
+            -24.5,
+            -27.155
+          ],
+          [
+            -24.5,
+            15.555
+          ],
+          [
+            34.0,
+            -5.800000000000002
+          ]
+        ],
+        "micro_xy": [
+          [
+            33.0,
+            -38.8
+          ],
+          [
+            -33.0,
+            -38.8
+          ],
+          [
+            33.0,
+            27.2
+          ],
+          [
+            -33.0,
+            27.2
+          ]
+        ],
+        "static": {
+          "USB_C": {
+            "coque": {
+              "intersection_mm3": 210.16237,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 50.6417,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 90.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.6091,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.5999,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 1.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.625,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 65.7233,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "jack": {
+            "coque": {
+              "intersection_mm3": 254.01526,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 34.9336,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 96.09546,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 88.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.2117,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 55.6141,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 2.4,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 71.9577,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 49.9607,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "prise": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 3.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 47.2976,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 2.8,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 78.9049,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 41.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6866,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6866,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 19.3,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 54.9856,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "PCB": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 5.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 95.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 61.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8002,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 24.025,
+              "seuil_etude_sans_collision": true
+            }
+          }
+        },
+        "button_sensitivity": [
+          {
+            "angle_local": 0,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 45,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 90,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 135,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 180,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 225,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 270,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 315,
+            "hits": {
+              "coque": 41.71373
+            }
+          }
+        ],
+        "insertion_shell": {
+          "USB_C": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 210.162366
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 201.332014
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 192.501663
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 174.84096
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 139.519554
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 104.198148
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 33.555336
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -90
+                ],
+                "hits": {
+                  "coque": 77.011912
+                }
+              }
+            ]
+          },
+          "jack": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 254.015265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 243.342354
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 232.669444
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 211.323624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 168.631982
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 125.940341
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 40.557059
+                }
+              }
+            ]
+          },
+          "prise": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          },
+          "PCB": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          }
+        }
+      },
+      {
+        "angle": 90,
+        "jack_sign": 1,
+        "plug_sign": -1,
+        "holes_xy": [
+          [
+            -24.5,
+            -27.155
+          ],
+          [
+            -24.5,
+            15.555
+          ],
+          [
+            34.0,
+            -5.800000000000002
+          ]
+        ],
+        "micro_xy": [
+          [
+            33.0,
+            -38.8
+          ],
+          [
+            -33.0,
+            -38.8
+          ],
+          [
+            33.0,
+            27.2
+          ],
+          [
+            -33.0,
+            27.2
+          ]
+        ],
+        "static": {
+          "USB_C": {
+            "coque": {
+              "intersection_mm3": 210.16237,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 50.6417,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 90.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.6091,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.5999,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 1.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.625,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 65.7233,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "jack": {
+            "coque": {
+              "intersection_mm3": 254.01526,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 62.6626,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 96.09546,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 88.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 56.2512,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.4553,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 1.36,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 43.9035,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 77.2924,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "prise": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 3.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 11.2976,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 2.8,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 75.8675,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 41.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 8.1295,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 8.1295,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 55.3,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 19.6161,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "PCB": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 5.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 95.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 61.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8002,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 24.025,
+              "seuil_etude_sans_collision": true
+            }
+          }
+        },
+        "button_sensitivity": [
+          {
+            "angle_local": 0,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 45,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 90,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 135,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 180,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 225,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 270,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 315,
+            "hits": {
+              "coque": 41.71373
+            }
+          }
+        ],
+        "insertion_shell": {
+          "USB_C": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 210.162366
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 201.332014
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 192.501663
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 174.84096
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 139.519554
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 104.198148
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 33.555336
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -90
+                ],
+                "hits": {
+                  "coque": 77.011912
+                }
+              }
+            ]
+          },
+          "jack": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 254.015265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 243.342354
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 232.669444
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 211.323624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 168.631982
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 125.940341
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 40.557059
+                }
+              }
+            ]
+          },
+          "prise": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          },
+          "PCB": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          }
+        }
+      },
+      {
+        "angle": 90,
+        "jack_sign": 1,
+        "plug_sign": 1,
+        "holes_xy": [
+          [
+            -24.5,
+            -27.155
+          ],
+          [
+            -24.5,
+            15.555
+          ],
+          [
+            34.0,
+            -5.800000000000002
+          ]
+        ],
+        "micro_xy": [
+          [
+            33.0,
+            -38.8
+          ],
+          [
+            -33.0,
+            -38.8
+          ],
+          [
+            33.0,
+            27.2
+          ],
+          [
+            -33.0,
+            27.2
+          ]
+        ],
+        "static": {
+          "USB_C": {
+            "coque": {
+              "intersection_mm3": 210.16237,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 50.6417,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 90.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.6091,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.5999,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 1.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.625,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 65.7233,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "jack": {
+            "coque": {
+              "intersection_mm3": 254.01526,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 62.6626,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 96.09546,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 88.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 56.2512,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.4553,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 1.36,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 43.9035,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 77.2924,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "prise": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 3.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 47.2976,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 2.8,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 78.9049,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 41.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6866,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6866,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 19.3,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 54.9856,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "PCB": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 5.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 95.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 61.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8002,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 24.025,
+              "seuil_etude_sans_collision": true
+            }
+          }
+        },
+        "button_sensitivity": [
+          {
+            "angle_local": 0,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 45,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 90,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 135,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 180,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 225,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 270,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 315,
+            "hits": {
+              "coque": 41.71373
+            }
+          }
+        ],
+        "insertion_shell": {
+          "USB_C": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 210.162366
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 201.332014
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 192.501663
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 174.84096
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 139.519554
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 104.198148
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 33.555336
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -90
+                ],
+                "hits": {
+                  "coque": 77.011912
+                }
+              }
+            ]
+          },
+          "jack": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 254.015265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 243.342354
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 232.669444
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 211.323624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 168.631982
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 125.940341
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 40.557059
+                }
+              }
+            ]
+          },
+          "prise": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          },
+          "PCB": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          }
+        }
+      },
+      {
+        "angle": 270,
+        "jack_sign": -1,
+        "plug_sign": -1,
+        "holes_xy": [
+          [
+            24.500000000000004,
+            15.554999999999996
+          ],
+          [
+            24.499999999999996,
+            -27.155000000000005
+          ],
+          [
+            -34.0,
+            -5.799999999999994
+          ]
+        ],
+        "micro_xy": [
+          [
+            -32.99999999999999,
+            27.200000000000006
+          ],
+          [
+            33.00000000000001,
+            27.199999999999992
+          ],
+          [
+            -33.00000000000001,
+            -38.79999999999999
+          ],
+          [
+            32.99999999999999,
+            -38.800000000000004
+          ]
+        ],
+        "static": {
+          "USB_C": {
+            "coque": {
+              "intersection_mm3": 210.16237,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 50.6417,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 90.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.6091,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 1.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.5999,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.625,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 65.7233,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "jack": {
+            "coque": {
+              "intersection_mm3": 254.01526,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 62.6626,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 96.09546,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 88.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 56.2512,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 1.36,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.4553,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 43.9035,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 77.2924,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "prise": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 3.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 47.2976,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 2.8,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 78.9049,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 41.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6866,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6866,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 19.3,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 54.9856,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "PCB": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 5.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 95.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 61.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8002,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 24.025,
+              "seuil_etude_sans_collision": true
+            }
+          }
+        },
+        "button_sensitivity": [
+          {
+            "angle_local": 0,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 45,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 90,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 135,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 180,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 225,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 270,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 315,
+            "hits": {
+              "coque": 41.71373
+            }
+          }
+        ],
+        "insertion_shell": {
+          "USB_C": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 210.162366
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 201.332014
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 192.501663
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 174.84096
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 139.519554
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 104.198148
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 33.555336
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -90
+                ],
+                "hits": {
+                  "coque": 77.011912
+                }
+              }
+            ]
+          },
+          "jack": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 254.015265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 243.342354
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 232.669444
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 211.323624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 168.631982
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 125.940341
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 40.557059
+                }
+              }
+            ]
+          },
+          "prise": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          },
+          "PCB": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          }
+        }
+      },
+      {
+        "angle": 270,
+        "jack_sign": -1,
+        "plug_sign": 1,
+        "holes_xy": [
+          [
+            24.500000000000004,
+            15.554999999999996
+          ],
+          [
+            24.499999999999996,
+            -27.155000000000005
+          ],
+          [
+            -34.0,
+            -5.799999999999994
+          ]
+        ],
+        "micro_xy": [
+          [
+            -32.99999999999999,
+            27.200000000000006
+          ],
+          [
+            33.00000000000001,
+            27.199999999999992
+          ],
+          [
+            -33.00000000000001,
+            -38.79999999999999
+          ],
+          [
+            32.99999999999999,
+            -38.800000000000004
+          ]
+        ],
+        "static": {
+          "USB_C": {
+            "coque": {
+              "intersection_mm3": 210.16237,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 50.6417,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 90.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.6091,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 1.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.5999,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.625,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 65.7233,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "jack": {
+            "coque": {
+              "intersection_mm3": 254.01526,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 62.6626,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 96.09546,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 88.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 56.2512,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 1.36,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.4553,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 43.9035,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 77.2924,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "prise": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 3.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 11.2976,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 2.8,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 75.8675,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 41.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 8.1295,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 8.1295,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 55.3,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 19.6161,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "PCB": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 5.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 95.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 61.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8002,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 24.025,
+              "seuil_etude_sans_collision": true
+            }
+          }
+        },
+        "button_sensitivity": [
+          {
+            "angle_local": 0,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 45,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 90,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 135,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 180,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 225,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 270,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 315,
+            "hits": {
+              "coque": 41.71373
+            }
+          }
+        ],
+        "insertion_shell": {
+          "USB_C": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 210.162366
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 201.332014
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 192.501663
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 174.84096
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 139.519554
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 104.198148
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 33.555336
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -90
+                ],
+                "hits": {
+                  "coque": 77.011912
+                }
+              }
+            ]
+          },
+          "jack": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 254.015265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 243.342354
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 232.669444
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 211.323624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 168.631982
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 125.940341
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 40.557059
+                }
+              }
+            ]
+          },
+          "prise": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          },
+          "PCB": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          }
+        }
+      },
+      {
+        "angle": 270,
+        "jack_sign": 1,
+        "plug_sign": -1,
+        "holes_xy": [
+          [
+            24.500000000000004,
+            15.554999999999996
+          ],
+          [
+            24.499999999999996,
+            -27.155000000000005
+          ],
+          [
+            -34.0,
+            -5.799999999999994
+          ]
+        ],
+        "micro_xy": [
+          [
+            -32.99999999999999,
+            27.200000000000006
+          ],
+          [
+            33.00000000000001,
+            27.199999999999992
+          ],
+          [
+            -33.00000000000001,
+            -38.79999999999999
+          ],
+          [
+            32.99999999999999,
+            -38.800000000000004
+          ]
+        ],
+        "static": {
+          "USB_C": {
+            "coque": {
+              "intersection_mm3": 210.16237,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 50.6417,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 90.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.6091,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 1.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.5999,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.625,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 65.7233,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "jack": {
+            "coque": {
+              "intersection_mm3": 254.01526,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 34.9336,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 96.09546,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 88.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.2117,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 2.4,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 55.6141,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 71.9577,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 49.9607,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "prise": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 3.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 47.2976,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 2.8,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 78.9049,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 41.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6866,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.6866,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 19.3,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 54.9856,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "PCB": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 5.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 95.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 61.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8002,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 24.025,
+              "seuil_etude_sans_collision": true
+            }
+          }
+        },
+        "button_sensitivity": [
+          {
+            "angle_local": 0,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 45,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 90,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 135,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 180,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 225,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 270,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 315,
+            "hits": {
+              "coque": 41.71373
+            }
+          }
+        ],
+        "insertion_shell": {
+          "USB_C": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 210.162366
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 201.332014
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 192.501663
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 174.84096
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 139.519554
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 104.198148
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 33.555336
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -90
+                ],
+                "hits": {
+                  "coque": 77.011912
+                }
+              }
+            ]
+          },
+          "jack": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 254.015265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 243.342354
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 232.669444
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 211.323624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 168.631982
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 125.940341
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 40.557059
+                }
+              }
+            ]
+          },
+          "prise": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          },
+          "PCB": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          }
+        }
+      },
+      {
+        "angle": 270,
+        "jack_sign": 1,
+        "plug_sign": 1,
+        "holes_xy": [
+          [
+            24.500000000000004,
+            15.554999999999996
+          ],
+          [
+            24.499999999999996,
+            -27.155000000000005
+          ],
+          [
+            -34.0,
+            -5.799999999999994
+          ]
+        ],
+        "micro_xy": [
+          [
+            -32.99999999999999,
+            27.200000000000006
+          ],
+          [
+            33.00000000000001,
+            27.199999999999992
+          ],
+          [
+            -33.00000000000001,
+            -38.79999999999999
+          ],
+          [
+            32.99999999999999,
+            -38.800000000000004
+          ]
+        ],
+        "static": {
+          "USB_C": {
+            "coque": {
+              "intersection_mm3": 210.16237,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 50.6417,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 90.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.6091,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 1.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.5999,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.625,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 65.7233,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "jack": {
+            "coque": {
+              "intersection_mm3": 254.01526,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 34.9336,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 96.09546,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 88.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 59.2117,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 2.4,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": false
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 55.6141,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 71.9577,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 49.9607,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "prise": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 3.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 11.2976,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 2.8,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 75.8675,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 41.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 8.1295,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 8.1295,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 55.3,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 19.6161,
+              "seuil_etude_sans_collision": true
+            }
+          },
+          "PCB": {
+            "coque": {
+              "intersection_mm3": 0,
+              "jeu_mm": 0.0,
+              "seuil_etude_sans_collision": true
+            },
+            "support_ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 13.8,
+              "seuil_etude_sans_collision": true
+            },
+            "caisson": {
+              "intersection_mm3": 0,
+              "jeu_mm": 5.0,
+              "seuil_etude_sans_collision": true
+            },
+            "socle": {
+              "intersection_mm3": 0,
+              "jeu_mm": 95.8,
+              "seuil_etude_sans_collision": true
+            },
+            "HP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 61.3,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_gauche": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "PR_droit": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8,
+              "seuil_etude_sans_collision": true
+            },
+            "ESP": {
+              "intersection_mm3": 0,
+              "jeu_mm": 6.8002,
+              "seuil_etude_sans_collision": true
+            },
+            "ecran": {
+              "intersection_mm3": 0,
+              "jeu_mm": 24.025,
+              "seuil_etude_sans_collision": true
+            }
+          }
+        },
+        "button_sensitivity": [
+          {
+            "angle_local": 0,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 45,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 90,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 135,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 180,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 225,
+            "hits": {
+              "coque": 41.71373
+            }
+          },
+          {
+            "angle_local": 270,
+            "hits": {
+              "coque": 39.410023
+            }
+          },
+          {
+            "angle_local": 315,
+            "hits": {
+              "coque": 41.71373
+            }
+          }
+        ],
+        "insertion_shell": {
+          "USB_C": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 210.162366
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 201.332014
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 192.501663
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 174.84096
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 139.519554
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 104.198148
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 33.555336
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -90
+                ],
+                "hits": {
+                  "coque": 77.011912
+                }
+              }
+            ]
+          },
+          "jack": {
+            "n": 20,
+            "ok": false,
+            "collisions": [
+              {
+                "offset": [
+                  0,
+                  0,
+                  0
+                ],
+                "hits": {
+                  "coque": 254.015265
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.25
+                ],
+                "hits": {
+                  "coque": 243.342354
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -0.5
+                ],
+                "hits": {
+                  "coque": 232.669444
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "hits": {
+                  "coque": 211.323624
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "hits": {
+                  "coque": 168.631982
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -3
+                ],
+                "hits": {
+                  "coque": 125.940341
+                }
+              },
+              {
+                "offset": [
+                  0,
+                  0,
+                  -5
+                ],
+                "hits": {
+                  "coque": 40.557059
+                }
+              }
+            ]
+          },
+          "prise": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          },
+          "PCB": {
+            "n": 20,
+            "ok": true,
+            "collisions": []
+          }
+        }
+      }
+    ]
+  },
+  "BME": {
+    "vent_centers": [
+      [
+        -64,
+        2,
+        26
+      ],
+      [
+        -64,
+        2,
+        32
+      ],
+      [
+        -64,
+        2,
+        38
+      ]
+    ],
+    "connected_dims": [
+      13.5,
+      10.5,
+      19
+    ],
+    "tested": 188,
+    "candidates": [],
+    "holder_not_designed": true,
+    "airflow_not_proven": true
+  },
+  "PR_conservateur": [
+    {
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.85,
+        "seuil_etude_sans_collision": true
+      },
+      "HP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.1655,
+        "seuil_etude_sans_collision": true
+      },
+      "ESP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 43.7586,
+        "seuil_etude_sans_collision": true
+      },
+      "ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 16.7822,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 25.0,
+        "seuil_etude_sans_collision": true
+      },
+      "support": {
+        "intersection_mm3": 0,
+        "jeu_mm": 4.5976,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.85,
+        "seuil_etude_sans_collision": true
+      },
+      "HP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.1655,
+        "seuil_etude_sans_collision": true
+      },
+      "ESP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 43.7586,
+        "seuil_etude_sans_collision": true
+      },
+      "ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 16.7822,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 25.0,
+        "seuil_etude_sans_collision": true
+      },
+      "support": {
+        "intersection_mm3": 0,
+        "jeu_mm": 4.5976,
+        "seuil_etude_sans_collision": true
+      }
+    }
+  ],
+  "visualisation": [
+    {
+      "name": "coque",
+      "shift": [
+        0,
+        0,
+        155
+      ]
+    },
+    {
+      "name": "support_ecran",
+      "shift": [
+        0,
+        -95,
+        0
+      ]
+    },
+    {
+      "name": "caisson",
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "socle",
+      "shift": [
+        0,
+        0,
+        -55
+      ]
+    },
+    {
+      "name": "HP_proxy",
+      "shift": [
+        0,
+        0,
+        -120
+      ]
+    },
+    {
+      "name": "PR_gauche_proxy",
+      "shift": [
+        -78,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "PR_droit_proxy",
+      "shift": [
+        78,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "ESP_proxy",
+      "shift": [
+        0,
+        85,
+        0
+      ]
+    },
+    {
+      "name": "XVF_PCB",
+      "shift": [
+        0,
+        0,
+        115
+      ]
+    },
+    {
+      "name": "ecran_proxy",
+      "shift": [
+        0,
+        -145,
+        0
+      ]
+    },
+    {
+      "name": "BME_proxy",
+      "shift": [
+        -90,
+        45,
+        0
+      ]
+    },
+    {
+      "name": "plexi_proxy",
+      "shift": [
+        0,
+        0,
+        195
+      ]
+    }
+  ],
+  "limites": [
+    "diagnostic no geometry changed",
+    "XVF edge widths, button positions, plugs and wire exits not exact",
+    "BME holder, air path and connector service not validated",
+    "screen side flex, tools and screws, HP terminals, joint compression and FDM not validated",
+    "visualisation uses proxies not vendor CAD"
+  ]
+}

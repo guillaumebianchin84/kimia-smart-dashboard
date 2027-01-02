@@ -1,0 +1,45 @@
+name: KIMIA A37 - contre-audit complet
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths: ['.github/workflows/kimia-v7-a37-contre-audit.yml','hardware/kimia-voice/v7/auditer_a37_contre_audit.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kimia-a37-contre-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Calcul A37
+        run: |
+          python -m py_compile hardware/kimia-voice/v7/auditer_a37_contre_audit.py
+          python hardware/kimia-voice/v7/auditer_a37_contre_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-A37-CONTRE-AUDIT
+          path: hardware/kimia-voice/v7/audit_a37_contre_audit/
+          if-no-files-found: warn
+      - name: Publier résultats
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/audit_a37_contre_audit/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(v7): publier preuves et vue éclatée A37"
+          for i in 1 2 3; do
+            git fetch origin feature/kimia-voice-v7-acoustique
+            git rebase origin/feature/kimia-voice-v7-acoustique
+            if git push origin HEAD:feature/kimia-voice-v7-acoustique; then exit 0; fi
+          done
+          exit 1

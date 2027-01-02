@@ -1,0 +1,1028 @@
+{
+  "revision": "A56",
+  "source": "A42+A49+A47",
+  "liberation_impression": false,
+  "trials": [
+    {
+      "width": 90.0,
+      "extension": 8.0,
+      "notch_radius": 28.0,
+      "z": [
+        18.0,
+        92.0
+      ],
+      "front_y": -51.0,
+      "rear_air_fraction": 1.0,
+      "added_hits": {
+        "coque": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0,
+        "BME": 0
+      },
+      "pilot_before": {
+        "PR_vis_-1_-23.0_-23.0": 0,
+        "PR_vis_-1_-23.0_23.0": 0,
+        "PR_vis_-1_23.0_-23.0": 0,
+        "PR_vis_-1_23.0_23.0": 0,
+        "PR_vis_1_-23.0_-23.0": 0,
+        "PR_vis_1_-23.0_23.0": 0,
+        "PR_vis_1_23.0_-23.0": 0,
+        "PR_vis_1_23.0_23.0": 0
+      },
+      "pilot_after": {
+        "PR_vis_-1_-23.0_-23.0": 0,
+        "PR_vis_-1_-23.0_23.0": 0,
+        "PR_vis_-1_23.0_-23.0": 0,
+        "PR_vis_-1_23.0_23.0": 0,
+        "PR_vis_1_-23.0_-23.0": 0,
+        "PR_vis_1_-23.0_23.0": 0,
+        "PR_vis_1_23.0_-23.0": 0,
+        "PR_vis_1_23.0_23.0": 0
+      },
+      "pad_before": {
+        "PR_vis_-1_-23.0_-23.0": 308.945792,
+        "PR_vis_-1_-23.0_23.0": 308.945792,
+        "PR_vis_-1_23.0_-23.0": 308.945792,
+        "PR_vis_-1_23.0_23.0": 308.945792,
+        "PR_vis_1_-23.0_-23.0": 308.945792,
+        "PR_vis_1_-23.0_23.0": 308.945792,
+        "PR_vis_1_23.0_-23.0": 308.945792,
+        "PR_vis_1_23.0_23.0": 308.945792
+      },
+      "pad_after": {
+        "PR_vis_-1_-23.0_-23.0": 308.945792,
+        "PR_vis_-1_-23.0_23.0": 308.945792,
+        "PR_vis_-1_23.0_-23.0": 308.945792,
+        "PR_vis_-1_23.0_23.0": 308.945792,
+        "PR_vis_1_-23.0_-23.0": 308.945792,
+        "PR_vis_1_-23.0_23.0": 308.945792,
+        "PR_vis_1_23.0_-23.0": 308.945792,
+        "PR_vis_1_23.0_23.0": 308.945792
+      },
+      "outside_tool_added": {
+        "PR_vis_-1_-23.0_-23.0": 0,
+        "PR_vis_-1_-23.0_23.0": 0,
+        "PR_vis_-1_23.0_-23.0": 0,
+        "PR_vis_-1_23.0_23.0": 0,
+        "PR_vis_1_-23.0_-23.0": 0,
+        "PR_vis_1_-23.0_23.0": 0,
+        "PR_vis_1_23.0_-23.0": 0,
+        "PR_vis_1_23.0_23.0": 0
+      },
+      "valid": true,
+      "solids": 1,
+      "static": {
+        "coque": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0,
+        "BME": 0
+      },
+      "joint_coverage": 1.0,
+      "new_shell_gap": 3.6978,
+      "new_screen_gap": 9.1657,
+      "gain_net_proxy_ml": 10.00384,
+      "path": {
+        "max": {
+          "coque": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 16,
+        "ok": true
+      },
+      "added_path_margin": 9.1657,
+      "added_shell_path_margin": 3.56,
+      "PR_lateral_paths": [
+        {
+          "max": {
+            "caisson": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        },
+        {
+          "max": {
+            "caisson": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        }
+      ],
+      "PR_conservative_reference": [
+        {
+          "max": {
+            "caisson": 84.0376
+          },
+          "collisions": [
+            {
+              "offset": [
+                -3,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -4,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -5,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -6,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -8,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -10,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -12,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -16,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            }
+          ],
+          "n": 17,
+          "ok": false
+        },
+        {
+          "max": {
+            "caisson": 84.0376
+          },
+          "collisions": [
+            {
+              "offset": [
+                3,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                4,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                5,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                6,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                8,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                10,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                12,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                16,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            }
+          ],
+          "n": 17,
+          "ok": false
+        }
+      ],
+      "PR_conservative_candidate": [
+        {
+          "max": {
+            "caisson": 84.0376
+          },
+          "collisions": [
+            {
+              "offset": [
+                -3,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -4,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -5,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -6,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -8,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -10,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -12,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                -16,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            }
+          ],
+          "n": 17,
+          "ok": false
+        },
+        {
+          "max": {
+            "caisson": 84.0376
+          },
+          "collisions": [
+            {
+              "offset": [
+                3,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                4,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                5,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                6,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                8,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                10,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                12,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            },
+            {
+              "offset": [
+                16,
+                0,
+                0
+              ],
+              "hits": {
+                "caisson": 84.0376
+              }
+            }
+          ],
+          "n": 17,
+          "ok": false
+        }
+      ],
+      "PR_conservative_new_hits": [
+        {
+          "max": {
+            "new_material": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        },
+        {
+          "max": {
+            "new_material": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        }
+      ],
+      "export": true
+    }
+  ],
+  "selection": {
+    "width": 90.0,
+    "extension": 8.0,
+    "notch_radius": 28.0,
+    "z": [
+      18.0,
+      92.0
+    ],
+    "front_y": -51.0,
+    "rear_air_fraction": 1.0,
+    "added_hits": {
+      "coque": 0,
+      "socle": 0,
+      "HP": 0,
+      "PR1": 0,
+      "PR2": 0,
+      "ESP": 0,
+      "XVF": 0,
+      "prise1": 0,
+      "prise2": 0,
+      "ecran": 0,
+      "BME": 0
+    },
+    "pilot_before": {
+      "PR_vis_-1_-23.0_-23.0": 0,
+      "PR_vis_-1_-23.0_23.0": 0,
+      "PR_vis_-1_23.0_-23.0": 0,
+      "PR_vis_-1_23.0_23.0": 0,
+      "PR_vis_1_-23.0_-23.0": 0,
+      "PR_vis_1_-23.0_23.0": 0,
+      "PR_vis_1_23.0_-23.0": 0,
+      "PR_vis_1_23.0_23.0": 0
+    },
+    "pilot_after": {
+      "PR_vis_-1_-23.0_-23.0": 0,
+      "PR_vis_-1_-23.0_23.0": 0,
+      "PR_vis_-1_23.0_-23.0": 0,
+      "PR_vis_-1_23.0_23.0": 0,
+      "PR_vis_1_-23.0_-23.0": 0,
+      "PR_vis_1_-23.0_23.0": 0,
+      "PR_vis_1_23.0_-23.0": 0,
+      "PR_vis_1_23.0_23.0": 0
+    },
+    "pad_before": {
+      "PR_vis_-1_-23.0_-23.0": 308.945792,
+      "PR_vis_-1_-23.0_23.0": 308.945792,
+      "PR_vis_-1_23.0_-23.0": 308.945792,
+      "PR_vis_-1_23.0_23.0": 308.945792,
+      "PR_vis_1_-23.0_-23.0": 308.945792,
+      "PR_vis_1_-23.0_23.0": 308.945792,
+      "PR_vis_1_23.0_-23.0": 308.945792,
+      "PR_vis_1_23.0_23.0": 308.945792
+    },
+    "pad_after": {
+      "PR_vis_-1_-23.0_-23.0": 308.945792,
+      "PR_vis_-1_-23.0_23.0": 308.945792,
+      "PR_vis_-1_23.0_-23.0": 308.945792,
+      "PR_vis_-1_23.0_23.0": 308.945792,
+      "PR_vis_1_-23.0_-23.0": 308.945792,
+      "PR_vis_1_-23.0_23.0": 308.945792,
+      "PR_vis_1_23.0_-23.0": 308.945792,
+      "PR_vis_1_23.0_23.0": 308.945792
+    },
+    "outside_tool_added": {
+      "PR_vis_-1_-23.0_-23.0": 0,
+      "PR_vis_-1_-23.0_23.0": 0,
+      "PR_vis_-1_23.0_-23.0": 0,
+      "PR_vis_-1_23.0_23.0": 0,
+      "PR_vis_1_-23.0_-23.0": 0,
+      "PR_vis_1_-23.0_23.0": 0,
+      "PR_vis_1_23.0_-23.0": 0,
+      "PR_vis_1_23.0_23.0": 0
+    },
+    "valid": true,
+    "solids": 1,
+    "static": {
+      "coque": 0,
+      "socle": 0,
+      "HP": 0,
+      "PR1": 0,
+      "PR2": 0,
+      "ESP": 0,
+      "XVF": 0,
+      "prise1": 0,
+      "prise2": 0,
+      "ecran": 0,
+      "BME": 0
+    },
+    "joint_coverage": 1.0,
+    "new_shell_gap": 3.6978,
+    "new_screen_gap": 9.1657,
+    "gain_net_proxy_ml": 10.00384,
+    "path": {
+      "max": {
+        "coque": 0,
+        "ecran": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 16,
+      "ok": true
+    },
+    "added_path_margin": 9.1657,
+    "added_shell_path_margin": 3.56,
+    "PR_lateral_paths": [
+      {
+        "max": {
+          "caisson": 0
+        },
+        "collisions": [],
+        "n": 17,
+        "ok": true
+      },
+      {
+        "max": {
+          "caisson": 0
+        },
+        "collisions": [],
+        "n": 17,
+        "ok": true
+      }
+    ],
+    "PR_conservative_reference": [
+      {
+        "max": {
+          "caisson": 84.0376
+        },
+        "collisions": [
+          {
+            "offset": [
+              -3,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -4,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -5,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -6,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -8,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -10,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -12,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -16,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          }
+        ],
+        "n": 17,
+        "ok": false
+      },
+      {
+        "max": {
+          "caisson": 84.0376
+        },
+        "collisions": [
+          {
+            "offset": [
+              3,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              4,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              5,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              6,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              8,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              10,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              12,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              16,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          }
+        ],
+        "n": 17,
+        "ok": false
+      }
+    ],
+    "PR_conservative_candidate": [
+      {
+        "max": {
+          "caisson": 84.0376
+        },
+        "collisions": [
+          {
+            "offset": [
+              -3,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -4,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -5,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -6,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -8,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -10,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -12,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              -16,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          }
+        ],
+        "n": 17,
+        "ok": false
+      },
+      {
+        "max": {
+          "caisson": 84.0376
+        },
+        "collisions": [
+          {
+            "offset": [
+              3,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              4,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              5,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              6,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              8,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              10,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              12,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          },
+          {
+            "offset": [
+              16,
+              0,
+              0
+            ],
+            "hits": {
+              "caisson": 84.0376
+            }
+          }
+        ],
+        "n": 17,
+        "ok": false
+      }
+    ],
+    "PR_conservative_new_hits": [
+      {
+        "max": {
+          "new_material": 0
+        },
+        "collisions": [],
+        "n": 17,
+        "ok": true
+      },
+      {
+        "max": {
+          "new_material": 0
+        },
+        "collisions": [],
+        "n": 17,
+        "ok": true
+      }
+    ],
+    "export": true
+  },
+  "baseline_net_A44_ml": 413.9267,
+  "limits": [
+    "Intermediate A51 U candidate only, not A53+A54 consolidation",
+    "Nominal PR insertion and no new conservative insertion collision required; conservative 54mm absolute insertion remains unresolved pending physical dimensions",
+    "A49 face circularity unresolved",
+    "U lobe geometry only, not physical acoustic seal; check remaining PR round protrusions visually",
+    "volume incremental proxy, A44 seal diagnosis pending",
+    "PR excursion and cables approximate; no FDM release",
+    "A42/A49/A47 unchanged",
+    "PR blind pilot and pad geometry from A26; actual screws and driver to verify; no artificial 13mm internal exclusion"
+  ]
+}

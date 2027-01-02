@@ -1,0 +1,99 @@
+{
+  "revision": "A70",
+  "reference": "A67 exact STEP from A68",
+  "liberation_impression": false,
+  "transition_z_mm": 32.35,
+  "missing_floor_xy_area_mm2": 267.85929251011066,
+  "repair_profile_area_mm2": 433.35541956729907,
+  "lower_transition_missing_xy_mm2": 194.70623845461685,
+  "trials": [],
+  "selection": null,
+  "preview": {
+    "added_mm3": 981.42998,
+    "expected_A70_mm3": 981.42998,
+    "static": {
+      "coque": 0,
+      "socle": 0,
+      "HP": 0,
+      "PR1": 0,
+      "PR2": 0,
+      "ESP": 0,
+      "XVF": 0,
+      "prise1": 0,
+      "prise2": 0,
+      "ecran": 0,
+      "BME": 0
+    },
+    "seal": {
+      "bounded_main": false,
+      "isolated_fraction": 0.0,
+      "regions": [
+        {
+          "i": 0,
+          "vol_ml": 3674.69108,
+          "nominal_overlap_ml": 607.72196,
+          "bbox": [
+            -90.0,
+            -90.0,
+            -8.0,
+            90.0,
+            90.0,
+            112.0
+          ]
+        },
+        {
+          "i": 1,
+          "vol_ml": 0.02577,
+          "nominal_overlap_ml": 0.0,
+          "bbox": [
+            45.8293,
+            -34.2153,
+            5.9,
+            48.3293,
+            -31.7153,
+            11.15
+          ]
+        },
+        {
+          "i": 2,
+          "vol_ml": 0.02577,
+          "nominal_overlap_ml": 0.0,
+          "bbox": [
+            -48.3293,
+            -34.2153,
+            5.9,
+            -45.8293,
+            -31.7153,
+            11.15
+          ]
+        },
+        {
+          "i": 3,
+          "vol_ml": 0.02577,
+          "nominal_overlap_ml": 0.00303,
+          "bbox": [
+            -42.9878,
+            27.9751,
+            5.9,
+            -40.4878,
+            30.4751,
+            11.15
+          ]
+        },
+        {
+          "i": 4,
+          "vol_ml": 0.02577,
+          "nominal_overlap_ml": 0.00303,
+          "bbox": [
+            40.4878,
+            27.9751,
+            5.9,
+            42.9878,
+            30.4751,
+            11.15
+          ]
+        }
+      ]
+    }
+  }
+}

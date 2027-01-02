@@ -1,0 +1,4545 @@
+{
+  "revision": "A45",
+  "source": "A43 intacte",
+  "liberation_impression": false,
+  "trials": [
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 2.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 18.2212,
+      "valid": true,
+      "gain_gross_ml": 0.27169,
+      "gain_net_proxy_ml": 0.27169,
+      "lost_existing_air_ml": 0.90758,
+      "incremental_net_proxy_ml": -0.63589,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 4.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 16.7976,
+      "valid": true,
+      "gain_gross_ml": 0.54369,
+      "gain_net_proxy_ml": 0.54369,
+      "lost_existing_air_ml": 0.90758,
+      "incremental_net_proxy_ml": -0.36389,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 6.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 14.7976,
+      "valid": true,
+      "gain_gross_ml": 0.81569,
+      "gain_net_proxy_ml": 0.81569,
+      "lost_existing_air_ml": 0.90758,
+      "incremental_net_proxy_ml": -0.09189,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 8.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 12.7976,
+      "reject": "margin"
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 2.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 12.7516,
+      "valid": true,
+      "gain_gross_ml": 0.52769,
+      "gain_net_proxy_ml": 0.52769,
+      "lost_existing_air_ml": 1.36838,
+      "incremental_net_proxy_ml": -0.84069,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 4.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 11.1422,
+      "valid": true,
+      "gain_gross_ml": 1.05569,
+      "gain_net_proxy_ml": 1.05569,
+      "lost_existing_air_ml": 1.36838,
+      "incremental_net_proxy_ml": -0.31269,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 6.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 9.627,
+      "valid": true,
+      "gain_gross_ml": 1.58369,
+      "gain_net_proxy_ml": 1.58369,
+      "lost_existing_air_ml": 1.36838,
+      "incremental_net_proxy_ml": 0.21531,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 8.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 8.237,
+      "reject": "margin"
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 2.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 9.7334,
+      "valid": true,
+      "gain_gross_ml": 0.78369,
+      "gain_net_proxy_ml": 0.78369,
+      "lost_existing_air_ml": 1.82918,
+      "incremental_net_proxy_ml": -1.04549,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 4.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 7.7592,
+      "valid": true,
+      "gain_gross_ml": 1.56769,
+      "gain_net_proxy_ml": 1.56769,
+      "lost_existing_air_ml": 1.82918,
+      "incremental_net_proxy_ml": -0.26149,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 6.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 5.7947,
+      "valid": true,
+      "gain_gross_ml": 2.35169,
+      "gain_net_proxy_ml": 2.35169,
+      "lost_existing_air_ml": 1.82918,
+      "incremental_net_proxy_ml": 0.52251,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "bas",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 8.0,
+      "z": [
+        10.0,
+        25.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 3.8462,
+      "reject": "margin"
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 2.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 18.2212,
+      "valid": true,
+      "gain_gross_ml": 0.47546,
+      "gain_net_proxy_ml": 0.47546,
+      "lost_existing_air_ml": 1.08508,
+      "incremental_net_proxy_ml": -0.60962,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 4.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 16.7976,
+      "valid": true,
+      "gain_gross_ml": 0.95146,
+      "gain_net_proxy_ml": 0.95146,
+      "lost_existing_air_ml": 1.08508,
+      "incremental_net_proxy_ml": -0.13362,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 6.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 14.7976,
+      "valid": true,
+      "gain_gross_ml": 1.42746,
+      "gain_net_proxy_ml": 1.42746,
+      "lost_existing_air_ml": 1.08508,
+      "incremental_net_proxy_ml": 0.34238,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 8.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 12.7976,
+      "reject": "margin"
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 2.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 12.7516,
+      "valid": true,
+      "gain_gross_ml": 0.92346,
+      "gain_net_proxy_ml": 0.92346,
+      "lost_existing_air_ml": 1.55548,
+      "incremental_net_proxy_ml": -0.63202,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 4.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 11.1422,
+      "valid": true,
+      "gain_gross_ml": 1.84746,
+      "gain_net_proxy_ml": 1.84746,
+      "lost_existing_air_ml": 1.55548,
+      "incremental_net_proxy_ml": 0.29198,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 6.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 9.627,
+      "valid": true,
+      "gain_gross_ml": 2.77146,
+      "gain_net_proxy_ml": 2.77146,
+      "lost_existing_air_ml": 1.55548,
+      "incremental_net_proxy_ml": 1.21598,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 8.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 8.237,
+      "reject": "margin"
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 2.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 9.7334,
+      "valid": true,
+      "gain_gross_ml": 1.37146,
+      "gain_net_proxy_ml": 1.37146,
+      "lost_existing_air_ml": 2.02588,
+      "incremental_net_proxy_ml": -0.65442,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 4.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 7.7592,
+      "valid": true,
+      "gain_gross_ml": 2.74346,
+      "gain_net_proxy_ml": 2.74346,
+      "lost_existing_air_ml": 2.02588,
+      "incremental_net_proxy_ml": 0.71758,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 6.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 5.7947,
+      "valid": true,
+      "gain_gross_ml": 4.11546,
+      "gain_net_proxy_ml": 4.11546,
+      "lost_existing_air_ml": 2.02588,
+      "incremental_net_proxy_ml": 2.08958,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "bas_haut",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 8.0,
+      "z": [
+        12.0,
+        33.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 3.8462,
+      "reject": "margin"
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 2.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 18.6551,
+      "valid": true,
+      "gain_gross_ml": 0.47546,
+      "gain_net_proxy_ml": 0.47546,
+      "lost_existing_air_ml": 1.08508,
+      "incremental_net_proxy_ml": -0.60962,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 4.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 16.7976,
+      "valid": true,
+      "gain_gross_ml": 0.95146,
+      "gain_net_proxy_ml": 0.95146,
+      "lost_existing_air_ml": 1.08508,
+      "incremental_net_proxy_ml": -0.13362,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 6.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 14.7976,
+      "valid": true,
+      "gain_gross_ml": 1.42746,
+      "gain_net_proxy_ml": 1.42746,
+      "lost_existing_air_ml": 1.08508,
+      "incremental_net_proxy_ml": 0.34238,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 8.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 12.7976,
+      "reject": "margin"
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 2.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 13.3643,
+      "valid": true,
+      "gain_gross_ml": 0.92346,
+      "gain_net_proxy_ml": 0.92346,
+      "lost_existing_air_ml": 1.55548,
+      "incremental_net_proxy_ml": -0.63202,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 4.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 11.8384,
+      "valid": true,
+      "gain_gross_ml": 1.84746,
+      "gain_net_proxy_ml": 1.84746,
+      "lost_existing_air_ml": 1.55548,
+      "incremental_net_proxy_ml": 0.29198,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 6.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 10.4249,
+      "valid": true,
+      "gain_gross_ml": 2.77146,
+      "gain_net_proxy_ml": 2.77146,
+      "lost_existing_air_ml": 1.55548,
+      "incremental_net_proxy_ml": 1.21598,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 8.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 9.1569,
+      "reject": "margin"
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 2.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 10.5232,
+      "valid": true,
+      "gain_gross_ml": 1.37146,
+      "gain_net_proxy_ml": 1.37146,
+      "lost_existing_air_ml": 2.02588,
+      "incremental_net_proxy_ml": -0.65442,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 4.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 8.7295,
+      "valid": true,
+      "gain_gross_ml": 2.74346,
+      "gain_net_proxy_ml": 2.74346,
+      "lost_existing_air_ml": 2.02588,
+      "incremental_net_proxy_ml": 0.71758,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 6.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 7.0412,
+      "valid": true,
+      "gain_gross_ml": 4.11546,
+      "gain_net_proxy_ml": 4.11546,
+      "lost_existing_air_ml": 2.02588,
+      "incremental_net_proxy_ml": 2.08958,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "milieu_bas",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 8.0,
+      "z": [
+        21.0,
+        42.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 5.5492,
+      "reject": "margin"
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 2.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 18.3979,
+      "valid": true,
+      "gain_gross_ml": 0.91695,
+      "gain_net_proxy_ml": 0.91695,
+      "lost_existing_air_ml": 1.469665,
+      "incremental_net_proxy_ml": -0.55271,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 4.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 17.0751,
+      "valid": true,
+      "gain_gross_ml": 1.83495,
+      "gain_net_proxy_ml": 1.83495,
+      "lost_existing_air_ml": 1.469665,
+      "incremental_net_proxy_ml": 0.36529,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 6.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 15.1115,
+      "valid": true,
+      "gain_gross_ml": 2.75295,
+      "gain_net_proxy_ml": 2.75295,
+      "lost_existing_air_ml": 1.469665,
+      "incremental_net_proxy_ml": 1.28328,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 8.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 13.1589,
+      "reject": "margin"
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 2.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 12.4588,
+      "valid": true,
+      "gain_gross_ml": 1.78095,
+      "gain_net_proxy_ml": 1.78095,
+      "lost_existing_air_ml": 1.960865,
+      "incremental_net_proxy_ml": -0.17992,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 4.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 10.9298,
+      "valid": true,
+      "gain_gross_ml": 3.56295,
+      "gain_net_proxy_ml": 3.56295,
+      "lost_existing_air_ml": 1.960865,
+      "incremental_net_proxy_ml": 1.60208,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 6.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 9.5656,
+      "valid": true,
+      "gain_gross_ml": 5.34495,
+      "gain_net_proxy_ml": 5.34495,
+      "lost_existing_air_ml": 1.960865,
+      "incremental_net_proxy_ml": 3.38408,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 8.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 8.4416,
+      "reject": "margin"
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 2.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 9.7976,
+      "valid": true,
+      "gain_gross_ml": 2.64495,
+      "gain_net_proxy_ml": 2.64495,
+      "lost_existing_air_ml": 2.884363,
+      "incremental_net_proxy_ml": -0.23941,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 4.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 7.8748,
+      "valid": true,
+      "gain_gross_ml": 5.29095,
+      "gain_net_proxy_ml": 5.29095,
+      "lost_existing_air_ml": 2.978412,
+      "incremental_net_proxy_ml": 2.31254,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 6.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 5.7976,
+      "valid": true,
+      "gain_gross_ml": 7.93695,
+      "gain_net_proxy_ml": 7.93695,
+      "lost_existing_air_ml": 2.992886,
+      "incremental_net_proxy_ml": 4.94406,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true,
+      "path": {
+        "max": {
+          "coque": 0,
+          "support": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 16,
+        "ok": true
+      },
+      "export": true
+    },
+    {
+      "label": "milieu",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 8.0,
+      "z": [
+        31.0,
+        65.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 3.7976,
+      "reject": "margin"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 2.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 19.0463,
+      "valid": true,
+      "gain_gross_ml": 0.16981,
+      "gain_net_proxy_ml": 0.16981,
+      "lost_existing_air_ml": 0.818829,
+      "incremental_net_proxy_ml": -0.64902,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 4.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 17.0751,
+      "valid": true,
+      "gain_gross_ml": 0.33981,
+      "gain_net_proxy_ml": 0.33981,
+      "lost_existing_air_ml": 0.818829,
+      "incremental_net_proxy_ml": -0.47902,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 6.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 15.1115,
+      "valid": true,
+      "gain_gross_ml": 0.50981,
+      "gain_net_proxy_ml": 0.50981,
+      "lost_existing_air_ml": 0.818829,
+      "incremental_net_proxy_ml": -0.30902,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 8.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 13.1589,
+      "reject": "margin"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 2.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 14.9572,
+      "valid": true,
+      "gain_gross_ml": 0.32981,
+      "gain_net_proxy_ml": 0.32981,
+      "lost_existing_air_ml": 1.274829,
+      "incremental_net_proxy_ml": -0.94502,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 4.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 13.7058,
+      "valid": true,
+      "gain_gross_ml": 0.65981,
+      "gain_net_proxy_ml": 0.65981,
+      "lost_existing_air_ml": 1.274829,
+      "incremental_net_proxy_ml": -0.61502,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 6.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 12.6394,
+      "valid": true,
+      "gain_gross_ml": 0.98981,
+      "gain_net_proxy_ml": 0.98981,
+      "lost_existing_air_ml": 1.274829,
+      "incremental_net_proxy_ml": -0.28502,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 8.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 11.8062,
+      "reject": "margin"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 2.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 11.5734,
+      "valid": true,
+      "gain_gross_ml": 0.48981,
+      "gain_net_proxy_ml": 0.48981,
+      "lost_existing_air_ml": 2.033667,
+      "incremental_net_proxy_ml": -1.54386,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 4.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 9.9322,
+      "valid": true,
+      "gain_gross_ml": 0.97981,
+      "gain_net_proxy_ml": 0.97981,
+      "lost_existing_air_ml": 2.118467,
+      "incremental_net_proxy_ml": -1.13866,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 6.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 9.3256,
+      "valid": true,
+      "gain_gross_ml": 1.46981,
+      "gain_net_proxy_ml": 1.46981,
+      "lost_existing_air_ml": 2.130043,
+      "incremental_net_proxy_ml": -0.66023,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 8.0,
+      "z": [
+        64.0,
+        76.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 7.1947,
+      "reject": "margin"
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 2.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 18.8012,
+      "valid": true,
+      "gain_gross_ml": 0.40753,
+      "gain_net_proxy_ml": 0.40753,
+      "lost_existing_air_ml": 0.73838,
+      "incremental_net_proxy_ml": -0.33085,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 4.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 16.8016,
+      "valid": true,
+      "gain_gross_ml": 0.81553,
+      "gain_net_proxy_ml": 0.81553,
+      "lost_existing_air_ml": 0.73838,
+      "incremental_net_proxy_ml": 0.07715,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 6.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 14.8022,
+      "valid": true,
+      "gain_gross_ml": 1.22353,
+      "gain_net_proxy_ml": 1.22353,
+      "lost_existing_air_ml": 0.73838,
+      "incremental_net_proxy_ml": 0.48515,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 24.0,
+      "extension": 8.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 12.8029,
+      "reject": "margin"
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 2.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 13.4253,
+      "valid": true,
+      "gain_gross_ml": 0.79153,
+      "gain_net_proxy_ml": 0.79153,
+      "lost_existing_air_ml": 1.01358,
+      "incremental_net_proxy_ml": -0.22205,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 4.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 12.0178,
+      "valid": true,
+      "gain_gross_ml": 1.58353,
+      "gain_net_proxy_ml": 1.58353,
+      "lost_existing_air_ml": 1.01358,
+      "incremental_net_proxy_ml": 0.56995,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 6.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 10.7898,
+      "valid": true,
+      "gain_gross_ml": 2.37553,
+      "gain_net_proxy_ml": 2.37553,
+      "lost_existing_air_ml": 1.01358,
+      "incremental_net_proxy_ml": 1.36195,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 40.0,
+      "extension": 8.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 9.8032,
+      "reject": "margin"
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 2.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 6.5976,
+      "added_shell_gap": 10.2019,
+      "valid": true,
+      "gain_gross_ml": 1.17553,
+      "gain_net_proxy_ml": 1.17553,
+      "lost_existing_air_ml": 1.863183,
+      "incremental_net_proxy_ml": -0.68765,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "volume_joint_static"
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 4.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 4.5976,
+      "added_shell_gap": 8.2972,
+      "valid": true,
+      "gain_gross_ml": 2.35153,
+      "gain_net_proxy_ml": 2.35153,
+      "lost_existing_air_ml": 1.98494,
+      "incremental_net_proxy_ml": 0.36659,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 6.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 2.5976,
+      "added_shell_gap": 7.8954,
+      "valid": true,
+      "gain_gross_ml": 3.52753,
+      "gain_net_proxy_ml": 3.52753,
+      "lost_existing_air_ml": 2.00643,
+      "incremental_net_proxy_ml": 1.5211,
+      "joint_coverage": 1.0,
+      "static": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "candidate": true
+    },
+    {
+      "label": "haut_long",
+      "center_x": 0.0,
+      "width": 56.0,
+      "extension": 8.0,
+      "z": [
+        60.0,
+        79.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "added_screen_gap": 0.5976,
+      "added_shell_gap": 4.7151,
+      "reject": "margin"
+    },
+    {
+      "label": "lateral",
+      "center_x": -27.0,
+      "width": 16.0,
+      "extension": 2.0,
+      "z": [
+        24.0,
+        72.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 1370.0275,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "component"
+    },
+    {
+      "label": "lateral",
+      "center_x": -27.0,
+      "width": 16.0,
+      "extension": 4.0,
+      "z": [
+        24.0,
+        72.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 1522.366157,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "component"
+    },
+    {
+      "label": "lateral",
+      "center_x": -27.0,
+      "width": 16.0,
+      "extension": 6.0,
+      "z": [
+        24.0,
+        72.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 1522.743251,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "component"
+    },
+    {
+      "label": "lateral",
+      "center_x": 27.0,
+      "width": 16.0,
+      "extension": 2.0,
+      "z": [
+        24.0,
+        72.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 1370.0275,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "component"
+    },
+    {
+      "label": "lateral",
+      "center_x": 27.0,
+      "width": 16.0,
+      "extension": 4.0,
+      "z": [
+        24.0,
+        72.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 1522.366157,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "component"
+    },
+    {
+      "label": "lateral",
+      "center_x": 27.0,
+      "width": 16.0,
+      "extension": 6.0,
+      "z": [
+        24.0,
+        72.0
+      ],
+      "rear_air_fraction": 1.0,
+      "added_intersections": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ecran": 0,
+        "socle": 0,
+        "cache_BME": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 1522.743251,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "reject": "component"
+    }
+  ],
+  "selection": {
+    "label": "milieu",
+    "center_x": 0.0,
+    "width": 56.0,
+    "extension": 6.0,
+    "z": [
+      31.0,
+      65.0
+    ],
+    "rear_air_fraction": 1.0,
+    "added_intersections": {
+      "coque": 0,
+      "support_ecran": 0,
+      "ecran": 0,
+      "socle": 0,
+      "cache_BME": 0,
+      "HP": 0,
+      "PR1": 0,
+      "PR2": 0,
+      "ESP": 0,
+      "XVF": 0,
+      "prise1": 0,
+      "prise2": 0
+    },
+    "added_screen_gap": 2.5976,
+    "added_shell_gap": 5.7976,
+    "valid": true,
+    "gain_gross_ml": 7.93695,
+    "gain_net_proxy_ml": 7.93695,
+    "lost_existing_air_ml": 2.992886,
+    "incremental_net_proxy_ml": 4.94406,
+    "joint_coverage": 1.0,
+    "static": {
+      "coque": 0,
+      "support_ecran": 0,
+      "ecran": 0,
+      "socle": 0,
+      "cache_BME": 0,
+      "HP": 0,
+      "PR1": 0,
+      "PR2": 0,
+      "ESP": 0,
+      "XVF": 0,
+      "prise1": 0,
+      "prise2": 0
+    },
+    "candidate": true,
+    "path": {
+      "max": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 16,
+      "ok": true
+    },
+    "export": true
+  },
+  "baseline_screen": {
+    "support": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.9976,
+      "seuil_etude_sans_collision": true
+    },
+    "ecran": {
+      "intersection_mm3": 0,
+      "jeu_mm": 12.3526,
+      "seuil_etude_sans_collision": true
+    },
+    "coque": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.4875,
+      "seuil_etude_sans_collision": true
+    }
+  },
+  "front_map": [
+    {
+      "x": -30,
+      "z": 12,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 18,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 24,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 30,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 36,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 42,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 48,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 40.1867,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 54,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 112.8536,
+        "HP": 0,
+        "PR1": 6.8267,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 60,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 109.2479,
+        "HP": 0,
+        "PR1": 36.5968,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 66,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 108.4536,
+        "HP": 0,
+        "PR1": 41.6083,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 72,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 112.6129,
+        "HP": 0,
+        "PR1": 16.6053,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 78,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 76.3627,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -30,
+      "z": 84,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0.8661,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 12,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 18,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 24,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 30,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 36,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 42,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 48,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 54,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 60,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 66,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 72,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 78,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -20,
+      "z": 84,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 12,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 18,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 24,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 30,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 36,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 42,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 48,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 54,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 60,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 66,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 72,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 78,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": -10,
+      "z": 84,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 12,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 18,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 24,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 30,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 36,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 42,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 48,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 54,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 60,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 66,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 72,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 78,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 0,
+      "z": 84,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 12,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 18,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 24,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 30,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 36,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 42,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 48,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 54,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 60,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 66,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 72,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 78,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 10,
+      "z": 84,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 12,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 18,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 24,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 30,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 36,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 42,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 48,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 54,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 60,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 66,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 72,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 78,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 20,
+      "z": 84,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 30,
+      "z": 12,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 30,
+      "z": 18,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 30,
+      "z": 24,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 30,
+      "z": 30,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 30,
+      "z": 36,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 30,
+      "z": 42,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 30,
+      "z": 48,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 40.1867,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 30,
+      "z": 54,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 112.8536,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 6.8267
+      }
+    },
+    {
+      "x": 30,
+      "z": 60,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 109.2479,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 36.5968
+      }
+    },
+    {
+      "x": 30,
+      "z": 66,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 108.4536,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 41.6083
+      }
+    },
+    {
+      "x": 30,
+      "z": 72,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 112.6129,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 16.6053
+      }
+    },
+    {
+      "x": 30,
+      "z": 78,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 76.3627,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    },
+    {
+      "x": 30,
+      "z": 84,
+      "hits": {
+        "coque": 0,
+        "support": 0,
+        "ecran": 0,
+        "caisson": 0.8661,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0
+      }
+    }
+  ],
+  "limitations": [
+    "incremental volume is a CAD proxy; recalculate with sealed cavity method A44 if chosen",
+    "screen flexible cable/actual tool access not certified",
+    "sampled trajectories only; no physical leak test or print release",
+    "A43 retained even if an A45 candidate is exported"
+  ]
+}

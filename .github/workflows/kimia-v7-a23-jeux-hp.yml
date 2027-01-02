@@ -1,0 +1,31 @@
+name: KIMIA V7 - A23 essai jeux HP caisson
+on:
+  push:
+    branches:
+      - feature/kimia-voice-v7-acoustique
+    paths:
+      - '.github/workflows/kimia-v7-a23-jeux-hp.yml'
+      - 'hardware/kimia-voice/v7/etude_a23_jeux_hp_caisson.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-a23:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer dépendances CAO
+        run: python -m pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Scanner variantes HP/caisson A23 sans modifier A22
+        run: python hardware/kimia-voice/v7/etude_a23_jeux_hp_caisson.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A23-ETUDE-NON-IMPRIMABLE
+          path: hardware/kimia-voice/v7/etude_a23_jeux_hp_caisson/
+          if-no-files-found: warn
+          retention-days: 30

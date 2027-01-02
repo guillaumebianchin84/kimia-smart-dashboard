@@ -1,0 +1,26 @@
+name: KIMIA V7 A12 - ESP external rear chamber trimmed
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - '.github/workflows/kimia-v7-a12-rear-simple.yml'
+      - 'hardware/kimia-voice/v7/generer_kimia_v7_a12_arriere_simple.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - run: python hardware/kimia-voice/v7/generer_kimia_v7_a12_arriere_simple.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A12-CAISSON-ARRIERE-ESP-DEHORS
+          path: hardware/kimia-voice/v7/audio_a12_arriere_simple/

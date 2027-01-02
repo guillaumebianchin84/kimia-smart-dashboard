@@ -1,0 +1,446 @@
+{
+  "version": "A22 allonge arrière 1/2 mm",
+  "source": "A3 originale, mais extension arrière paramétrique; A3 source ne change pas",
+  "etat": "ETUDE_3D_NON_PRETE_A_IMPRIMER",
+  "coque_et_socle_modifies_uniquement_a_l_arriere": true,
+  "HAUTEUR_IDENTIQUE": true,
+  "largeur_max_identique": true,
+  "HP_et_radiateurs_passifs_non_deplaces": true,
+  "toit_central_z_mm": 80.0,
+  "connecteur_XVF_encoche": false,
+  "comparatif": [
+    {
+      "allongement_arriere_mm": 1.0,
+      "ESP_centre_XYZ_mm": [
+        0.0,
+        54.5,
+        65.0
+      ],
+      "ESP_dimensions_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "epaisseur_paroi_locale_mm": 3.2,
+      "epaisseur_paroi_ailleurs_mm": 3.5,
+      "jeu_nu_ESP_coque_mm": 0.113,
+      "jeu_caisson_HP_mm": 0.15,
+      "collision_mm3": {
+        "ESP_coque": 0.0,
+        "ESP_caisson": 0.0,
+        "ESP_HP": 0.0,
+        "ESP_PR_gauche": 0.0,
+        "ESP_PR_droit": 0.0,
+        "ESP_ecran": 0.0,
+        "ESP_XVF": 0.0,
+        "caisson_coque": 0.0,
+        "caisson_HP": 0.0,
+        "caisson_ecran": 0.0,
+        "caisson_XVF": 0.0,
+        "caisson_XVF_connecteur_hypothetique": 0.0,
+        "air_paroi": 0.0
+      },
+      "PR_contacts_herites_mm3": [
+        166.504,
+        166.504
+      ],
+      "carte_traverse_zone_prise_arriere_mm3": 1400.0,
+      "prise_reelle_et_cable_modelises": false,
+      "volume_air_net_proxy_ml": 378.73,
+      "variation_vs_A3_ml": 2.59,
+      "coque_solide_valide": true,
+      "caisson_solide_valide": true,
+      "caisson_nb_solides": 1,
+      "coque_bbox_mm": {
+        "x": 132.135,
+        "y": 134.857,
+        "z": 102.0
+      },
+      "coque_avant_y_mm": -67.798,
+      "coque_arriere_y_mm": 67.059,
+      "coque_largeur_mm": 132.135,
+      "aucune_collision_nouvelle_gabarits": true,
+      "geometrie_preselectionnable": false
+    },
+    {
+      "allongement_arriere_mm": 2.0,
+      "ESP_centre_XYZ_mm": [
+        0.0,
+        54.5,
+        65.0
+      ],
+      "ESP_dimensions_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "epaisseur_paroi_locale_mm": 3.2,
+      "epaisseur_paroi_ailleurs_mm": 3.5,
+      "jeu_nu_ESP_coque_mm": 0.85,
+      "jeu_caisson_HP_mm": 0.15,
+      "collision_mm3": {
+        "ESP_coque": 0.0,
+        "ESP_caisson": 0.0,
+        "ESP_HP": 0.0,
+        "ESP_PR_gauche": 0.0,
+        "ESP_PR_droit": 0.0,
+        "ESP_ecran": 0.0,
+        "ESP_XVF": 0.0,
+        "caisson_coque": 0.0,
+        "caisson_HP": 0.0,
+        "caisson_ecran": 0.0,
+        "caisson_XVF": 0.0,
+        "caisson_XVF_connecteur_hypothetique": 0.0,
+        "air_paroi": 0.0
+      },
+      "PR_contacts_herites_mm3": [
+        166.504,
+        166.504
+      ],
+      "carte_traverse_zone_prise_arriere_mm3": 1400.0,
+      "prise_reelle_et_cable_modelises": false,
+      "volume_air_net_proxy_ml": 381.75,
+      "variation_vs_A3_ml": 5.61,
+      "coque_solide_valide": true,
+      "caisson_solide_valide": true,
+      "caisson_nb_solides": 1,
+      "coque_bbox_mm": {
+        "x": 132.135,
+        "y": 135.857,
+        "z": 102.0
+      },
+      "coque_avant_y_mm": -67.798,
+      "coque_arriere_y_mm": 68.059,
+      "coque_largeur_mm": 132.135,
+      "aucune_collision_nouvelle_gabarits": true,
+      "geometrie_preselectionnable": true
+    },
+    {
+      "allongement_arriere_mm": 2.0,
+      "ESP_centre_XYZ_mm": [
+        0.0,
+        54.7,
+        65.0
+      ],
+      "ESP_dimensions_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "epaisseur_paroi_locale_mm": 3.5,
+      "epaisseur_paroi_ailleurs_mm": 3.5,
+      "jeu_nu_ESP_coque_mm": 0.85,
+      "jeu_caisson_HP_mm": 0.05,
+      "collision_mm3": {
+        "ESP_coque": 0.0,
+        "ESP_caisson": 0.0,
+        "ESP_HP": 0.0,
+        "ESP_PR_gauche": 0.0,
+        "ESP_PR_droit": 0.0,
+        "ESP_ecran": 0.0,
+        "ESP_XVF": 0.0,
+        "caisson_coque": 0.0,
+        "caisson_HP": 0.0,
+        "caisson_ecran": 0.0,
+        "caisson_XVF": 0.0,
+        "caisson_XVF_connecteur_hypothetique": 0.0,
+        "air_paroi": 0.0
+      },
+      "PR_contacts_herites_mm3": [
+        166.504,
+        166.504
+      ],
+      "carte_traverse_zone_prise_arriere_mm3": 1440.0,
+      "prise_reelle_et_cable_modelises": false,
+      "volume_air_net_proxy_ml": 381.92,
+      "variation_vs_A3_ml": 5.78,
+      "coque_solide_valide": true,
+      "caisson_solide_valide": true,
+      "caisson_nb_solides": 1,
+      "coque_bbox_mm": {
+        "x": 132.135,
+        "y": 135.857,
+        "z": 102.0
+      },
+      "coque_avant_y_mm": -67.798,
+      "coque_arriere_y_mm": 68.059,
+      "coque_largeur_mm": 132.135,
+      "aucune_collision_nouvelle_gabarits": true,
+      "geometrie_preselectionnable": false
+    },
+    {
+      "allongement_arriere_mm": 2.0,
+      "ESP_centre_XYZ_mm": [
+        0.0,
+        54.78,
+        65.0
+      ],
+      "ESP_dimensions_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "epaisseur_paroi_locale_mm": 3.5,
+      "epaisseur_paroi_ailleurs_mm": 3.5,
+      "jeu_nu_ESP_coque_mm": 0.809,
+      "jeu_caisson_HP_mm": 0.13,
+      "collision_mm3": {
+        "ESP_coque": 0.0,
+        "ESP_caisson": 0.0,
+        "ESP_HP": 0.0,
+        "ESP_PR_gauche": 0.0,
+        "ESP_PR_droit": 0.0,
+        "ESP_ecran": 0.0,
+        "ESP_XVF": 0.0,
+        "caisson_coque": 0.0,
+        "caisson_HP": 0.0,
+        "caisson_ecran": 0.0,
+        "caisson_XVF": 0.0,
+        "caisson_XVF_connecteur_hypothetique": 0.0,
+        "air_paroi": 0.0
+      },
+      "PR_contacts_herites_mm3": [
+        166.504,
+        166.504
+      ],
+      "carte_traverse_zone_prise_arriere_mm3": 1456.0,
+      "prise_reelle_et_cable_modelises": false,
+      "volume_air_net_proxy_ml": 382.05,
+      "variation_vs_A3_ml": 5.91,
+      "coque_solide_valide": true,
+      "caisson_solide_valide": true,
+      "caisson_nb_solides": 1,
+      "coque_bbox_mm": {
+        "x": 132.135,
+        "y": 135.857,
+        "z": 102.0
+      },
+      "coque_avant_y_mm": -67.798,
+      "coque_arriere_y_mm": 68.059,
+      "coque_largeur_mm": 132.135,
+      "aucune_collision_nouvelle_gabarits": true,
+      "geometrie_preselectionnable": false
+    },
+    {
+      "allongement_arriere_mm": 2.0,
+      "ESP_centre_XYZ_mm": [
+        0.0,
+        54.8,
+        65.0
+      ],
+      "ESP_dimensions_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "epaisseur_paroi_locale_mm": 3.5,
+      "epaisseur_paroi_ailleurs_mm": 3.5,
+      "jeu_nu_ESP_coque_mm": 0.79,
+      "jeu_caisson_HP_mm": 0.15,
+      "collision_mm3": {
+        "ESP_coque": 0.0,
+        "ESP_caisson": 0.0,
+        "ESP_HP": 0.0,
+        "ESP_PR_gauche": 0.0,
+        "ESP_PR_droit": 0.0,
+        "ESP_ecran": 0.0,
+        "ESP_XVF": 0.0,
+        "caisson_coque": 0.0,
+        "caisson_HP": 0.0,
+        "caisson_ecran": 0.0,
+        "caisson_XVF": 0.0,
+        "caisson_XVF_connecteur_hypothetique": 0.0,
+        "air_paroi": 0.0
+      },
+      "PR_contacts_herites_mm3": [
+        166.504,
+        166.504
+      ],
+      "carte_traverse_zone_prise_arriere_mm3": 1460.0,
+      "prise_reelle_et_cable_modelises": false,
+      "volume_air_net_proxy_ml": 382.08,
+      "variation_vs_A3_ml": 5.94,
+      "coque_solide_valide": true,
+      "caisson_solide_valide": true,
+      "caisson_nb_solides": 1,
+      "coque_bbox_mm": {
+        "x": 132.135,
+        "y": 135.857,
+        "z": 102.0
+      },
+      "coque_avant_y_mm": -67.798,
+      "coque_arriere_y_mm": 68.059,
+      "coque_largeur_mm": 132.135,
+      "aucune_collision_nouvelle_gabarits": true,
+      "geometrie_preselectionnable": false
+    },
+    {
+      "allongement_arriere_mm": 2.0,
+      "ESP_centre_XYZ_mm": [
+        0.0,
+        54.82,
+        65.0
+      ],
+      "ESP_dimensions_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "epaisseur_paroi_locale_mm": 3.5,
+      "epaisseur_paroi_ailleurs_mm": 3.5,
+      "jeu_nu_ESP_coque_mm": 0.77,
+      "jeu_caisson_HP_mm": 0.17,
+      "collision_mm3": {
+        "ESP_coque": 0.0,
+        "ESP_caisson": 0.0,
+        "ESP_HP": 0.0,
+        "ESP_PR_gauche": 0.0,
+        "ESP_PR_droit": 0.0,
+        "ESP_ecran": 0.0,
+        "ESP_XVF": 0.0,
+        "caisson_coque": 0.0,
+        "caisson_HP": 0.0,
+        "caisson_ecran": 0.0,
+        "caisson_XVF": 0.0,
+        "caisson_XVF_connecteur_hypothetique": 0.0,
+        "air_paroi": 0.0
+      },
+      "PR_contacts_herites_mm3": [
+        166.504,
+        166.504
+      ],
+      "carte_traverse_zone_prise_arriere_mm3": 1464.0,
+      "prise_reelle_et_cable_modelises": false,
+      "volume_air_net_proxy_ml": 382.11,
+      "variation_vs_A3_ml": 5.97,
+      "coque_solide_valide": true,
+      "caisson_solide_valide": true,
+      "caisson_nb_solides": 1,
+      "coque_bbox_mm": {
+        "x": 132.135,
+        "y": 135.857,
+        "z": 102.0
+      },
+      "coque_avant_y_mm": -67.798,
+      "coque_arriere_y_mm": 68.059,
+      "coque_largeur_mm": 132.135,
+      "aucune_collision_nouvelle_gabarits": true,
+      "geometrie_preselectionnable": false
+    },
+    {
+      "allongement_arriere_mm": 2.0,
+      "ESP_centre_XYZ_mm": [
+        0.0,
+        54.85,
+        65.0
+      ],
+      "ESP_dimensions_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "epaisseur_paroi_locale_mm": 3.5,
+      "epaisseur_paroi_ailleurs_mm": 3.5,
+      "jeu_nu_ESP_coque_mm": 0.741,
+      "jeu_caisson_HP_mm": 0.2,
+      "collision_mm3": {
+        "ESP_coque": 0.0,
+        "ESP_caisson": 0.0,
+        "ESP_HP": 0.0,
+        "ESP_PR_gauche": 0.0,
+        "ESP_PR_droit": 0.0,
+        "ESP_ecran": 0.0,
+        "ESP_XVF": 0.0,
+        "caisson_coque": 0.0,
+        "caisson_HP": 0.0,
+        "caisson_ecran": 0.0,
+        "caisson_XVF": 0.0,
+        "caisson_XVF_connecteur_hypothetique": 0.0,
+        "air_paroi": 0.0
+      },
+      "PR_contacts_herites_mm3": [
+        166.504,
+        166.504
+      ],
+      "carte_traverse_zone_prise_arriere_mm3": 1470.0,
+      "prise_reelle_et_cable_modelises": false,
+      "volume_air_net_proxy_ml": 382.16,
+      "variation_vs_A3_ml": 6.02,
+      "coque_solide_valide": true,
+      "caisson_solide_valide": true,
+      "caisson_nb_solides": 1,
+      "coque_bbox_mm": {
+        "x": 132.135,
+        "y": 135.857,
+        "z": 102.0
+      },
+      "coque_avant_y_mm": -67.798,
+      "coque_arriere_y_mm": 68.059,
+      "coque_largeur_mm": 132.135,
+      "aucune_collision_nouvelle_gabarits": true,
+      "geometrie_preselectionnable": false
+    }
+  ],
+  "meilleure_option_SELON_CRITERES_LIMITES": {
+    "allongement_arriere_mm": 2.0,
+    "ESP_centre_XYZ_mm": [
+      0.0,
+      54.5,
+      65.0
+    ],
+    "ESP_dimensions_XYZ_mm": [
+      28.0,
+      13.0,
+      64.0
+    ],
+    "epaisseur_paroi_locale_mm": 3.2,
+    "epaisseur_paroi_ailleurs_mm": 3.5,
+    "jeu_nu_ESP_coque_mm": 0.85,
+    "jeu_caisson_HP_mm": 0.15,
+    "collision_mm3": {
+      "ESP_coque": 0.0,
+      "ESP_caisson": 0.0,
+      "ESP_HP": 0.0,
+      "ESP_PR_gauche": 0.0,
+      "ESP_PR_droit": 0.0,
+      "ESP_ecran": 0.0,
+      "ESP_XVF": 0.0,
+      "caisson_coque": 0.0,
+      "caisson_HP": 0.0,
+      "caisson_ecran": 0.0,
+      "caisson_XVF": 0.0,
+      "caisson_XVF_connecteur_hypothetique": 0.0,
+      "air_paroi": 0.0
+    },
+    "PR_contacts_herites_mm3": [
+      166.504,
+      166.504
+    ],
+    "carte_traverse_zone_prise_arriere_mm3": 1400.0,
+    "prise_reelle_et_cable_modelises": false,
+    "volume_air_net_proxy_ml": 381.75,
+    "variation_vs_A3_ml": 5.61,
+    "coque_solide_valide": true,
+    "caisson_solide_valide": true,
+    "caisson_nb_solides": 1,
+    "coque_bbox_mm": {
+      "x": 132.135,
+      "y": 135.857,
+      "z": 102.0
+    },
+    "coque_avant_y_mm": -67.798,
+    "coque_arriere_y_mm": 68.059,
+    "coque_largeur_mm": 132.135,
+    "aucune_collision_nouvelle_gabarits": true,
+    "geometrie_preselectionnable": true
+  },
+  "points_non_valides": [
+    "Le volume rectangulaire de la future prise d alimentation arriere se superpose a la carte verticale; aucune vraie prise/modeles cables definis",
+    "La marge de la carte ne compte ni fils, ni composants saillants, ni fixation",
+    "Le connecteur XVF est une hypothese d orientation non recalee par les 3 vis",
+    "La bride HP sur socle et perçages PCD doivent etre corriges",
+    "Les deux radiateurs ont des chevauchements de brides A3",
+    "6 fixations coque, 4 fixations caisson, support ESP, LCD et BME en chantier",
+    "Aucune validation impression FDM, etancheite, insertions et grilles."
+  ]
+}

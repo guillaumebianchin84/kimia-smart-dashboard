@@ -1,0 +1,554 @@
+{
+  "revision": "A71",
+  "reference": "A67 exact STEP from A68",
+  "liberation_impression": false,
+  "transition_z_mm": 32.35,
+  "missing_floor_xy_area_mm2": 267.85929251011066,
+  "repair_profile_area_mm2": 433.35541956729907,
+  "lower_transition_missing_xy_mm2": 194.70623845461685,
+  "trials": [
+    {
+      "wall_mm": 3.2,
+      "valid": true,
+      "added_mm3": 2272.97204,
+      "bbox": [
+        -30.4697,
+        44.0,
+        19.45,
+        30.4697,
+        60.0,
+        32.4
+      ],
+      "static": {
+        "coque": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0,
+        "BME": 0
+      },
+      "HP_gap_mm": 0.55,
+      "ESP_gap_mm": 0.6,
+      "joint_coverage": 1.0,
+      "net_proxy_ml": 435.30971,
+      "visual": "A71_3p2_VISUEL_NON_LIBERE",
+      "seal": {
+        "bounded_main": false,
+        "isolated_fraction": 0.0,
+        "regions": [
+          {
+            "i": 0,
+            "vol_ml": 3673.39953,
+            "nominal_overlap_ml": 607.20935,
+            "bbox": [
+              -90.0,
+              -90.0,
+              -8.0,
+              90.0,
+              90.0,
+              112.0
+            ]
+          },
+          {
+            "i": 1,
+            "vol_ml": 0.02577,
+            "nominal_overlap_ml": 0.0,
+            "bbox": [
+              45.8293,
+              -34.2153,
+              5.9,
+              48.3293,
+              -31.7153,
+              11.15
+            ]
+          },
+          {
+            "i": 2,
+            "vol_ml": 0.02577,
+            "nominal_overlap_ml": 0.0,
+            "bbox": [
+              -48.3293,
+              -34.2153,
+              5.9,
+              -45.8293,
+              -31.7153,
+              11.15
+            ]
+          },
+          {
+            "i": 3,
+            "vol_ml": 0.02577,
+            "nominal_overlap_ml": 0.00303,
+            "bbox": [
+              -42.9878,
+              27.9751,
+              5.9,
+              -40.4878,
+              30.4751,
+              11.15
+            ]
+          },
+          {
+            "i": 4,
+            "vol_ml": 0.02577,
+            "nominal_overlap_ml": 0.00303,
+            "bbox": [
+              40.4878,
+              27.9751,
+              5.9,
+              42.9878,
+              30.4751,
+              11.15
+            ]
+          }
+        ]
+      },
+      "new_matter_closure": {
+        "max": {
+          "coque": 809.47692,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              0,
+              -4
+            ],
+            "hits": {
+              "coque": 229.38311,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -6
+            ],
+            "hits": {
+              "coque": 496.324,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -8
+            ],
+            "hits": {
+              "coque": 598.72009,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -12
+            ],
+            "hits": {
+              "coque": 731.94287,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 809.47692,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 273.2448,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          }
+        ],
+        "n": 16,
+        "ok": false
+      },
+      "new_matter_HP": {
+        "max": {
+          "ajout": 0
+        },
+        "collisions": [],
+        "n": 13,
+        "ok": true
+      },
+      "new_matter_PR": [
+        {
+          "max": {
+            "ajout": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        },
+        {
+          "max": {
+            "ajout": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        }
+      ],
+      "mounting_ok": false
+    },
+    {
+      "wall_mm": 2.4,
+      "valid": true,
+      "added_mm3": 1738.01621,
+      "bbox": [
+        -30.4697,
+        44.1004,
+        19.45,
+        30.4697,
+        60.0,
+        32.4
+      ],
+      "static": {
+        "coque": 0,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0,
+        "BME": 0
+      },
+      "HP_gap_mm": 0.55,
+      "ESP_gap_mm": 0.6,
+      "joint_coverage": 1.0,
+      "net_proxy_ml": 435.67188,
+      "visual": "A71_2p4_VISUEL_NON_LIBERE",
+      "seal": {
+        "bounded_main": false,
+        "isolated_fraction": 0.0,
+        "regions": [
+          {
+            "i": 0,
+            "vol_ml": 3673.93449,
+            "nominal_overlap_ml": 607.57153,
+            "bbox": [
+              -90.0,
+              -90.0,
+              -8.0,
+              90.0,
+              90.0,
+              112.0
+            ]
+          },
+          {
+            "i": 1,
+            "vol_ml": 0.02577,
+            "nominal_overlap_ml": 0.0,
+            "bbox": [
+              45.8293,
+              -34.2153,
+              5.9,
+              48.3293,
+              -31.7153,
+              11.15
+            ]
+          },
+          {
+            "i": 2,
+            "vol_ml": 0.02577,
+            "nominal_overlap_ml": 0.0,
+            "bbox": [
+              -48.3293,
+              -34.2153,
+              5.9,
+              -45.8293,
+              -31.7153,
+              11.15
+            ]
+          },
+          {
+            "i": 3,
+            "vol_ml": 0.02577,
+            "nominal_overlap_ml": 0.00303,
+            "bbox": [
+              -42.9878,
+              27.9751,
+              5.9,
+              -40.4878,
+              30.4751,
+              11.15
+            ]
+          },
+          {
+            "i": 4,
+            "vol_ml": 0.02577,
+            "nominal_overlap_ml": 0.00303,
+            "bbox": [
+              40.4878,
+              27.9751,
+              5.9,
+              42.9878,
+              30.4751,
+              11.15
+            ]
+          }
+        ]
+      },
+      "new_matter_closure": {
+        "max": {
+          "coque": 588.38106,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              0,
+              -4
+            ],
+            "hits": {
+              "coque": 229.38311,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -6
+            ],
+            "hits": {
+              "coque": 402.29908,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -8
+            ],
+            "hits": {
+              "coque": 474.52778,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -12
+            ],
+            "hits": {
+              "coque": 547.41575,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 588.38106,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 216.31105,
+              "ecran": 0,
+              "ESP": 0,
+              "XVF": 0,
+              "prise1": 0,
+              "prise2": 0
+            }
+          }
+        ],
+        "n": 16,
+        "ok": false
+      },
+      "new_matter_HP": {
+        "max": {
+          "ajout": 0
+        },
+        "collisions": [],
+        "n": 13,
+        "ok": true
+      },
+      "new_matter_PR": [
+        {
+          "max": {
+            "ajout": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        },
+        {
+          "max": {
+            "ajout": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        }
+      ],
+      "mounting_ok": false
+    }
+  ],
+  "selection": null,
+  "baseline_seal": {
+    "bounded_main": false,
+    "isolated_fraction": 0.0,
+    "regions": [
+      {
+        "i": 0,
+        "vol_ml": 3675.67251,
+        "nominal_overlap_ml": 608.65327,
+        "bbox": [
+          -90.0,
+          -90.0,
+          -8.0,
+          90.0,
+          90.0,
+          112.0
+        ]
+      },
+      {
+        "i": 1,
+        "vol_ml": 0.02577,
+        "nominal_overlap_ml": 0.0,
+        "bbox": [
+          45.8293,
+          -34.2153,
+          5.9,
+          48.3293,
+          -31.7153,
+          11.15
+        ]
+      },
+      {
+        "i": 2,
+        "vol_ml": 0.02577,
+        "nominal_overlap_ml": 0.0,
+        "bbox": [
+          -48.3293,
+          -34.2153,
+          5.9,
+          -45.8293,
+          -31.7153,
+          11.15
+        ]
+      },
+      {
+        "i": 3,
+        "vol_ml": 0.02577,
+        "nominal_overlap_ml": 0.00303,
+        "bbox": [
+          -42.9878,
+          27.9751,
+          5.9,
+          -40.4878,
+          30.4751,
+          11.15
+        ]
+      },
+      {
+        "i": 4,
+        "vol_ml": 0.02577,
+        "nominal_overlap_ml": 0.00303,
+        "bbox": [
+          40.4878,
+          27.9751,
+          5.9,
+          42.9878,
+          30.4751,
+          11.15
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "A71 visual candidates, no release without isolated cavity and sampled mounting checks",
+    "XVF shell unchanged",
+    "No physical seal test"
+  ]
+}

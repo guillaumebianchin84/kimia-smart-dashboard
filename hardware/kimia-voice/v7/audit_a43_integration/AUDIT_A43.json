@@ -1,0 +1,880 @@
+{
+  "revision": "A43",
+  "liberation_impression": false,
+  "BME": {
+    "trials": [
+      {
+        "center": [
+          0.0,
+          -50.0
+        ],
+        "rotation": 0,
+        "size": [
+          24.0,
+          18.0
+        ],
+        "reject": null,
+        "setback_mm": 8.7976,
+        "guard_hits": {
+          "coque": 0.0,
+          "caisson": 0.0,
+          "support": 0.0,
+          "HP": 0.0,
+          "PR1": 0.0,
+          "PR2": 0.0,
+          "ESP": 0.0,
+          "XVF": 0.0,
+          "joint": 0.0,
+          "base": 0,
+          "outil0": 0.0,
+          "outil1": 0.0,
+          "outil2": 0.0,
+          "outil3": 0.0,
+          "outil4": 0.0,
+          "outil5": 0.0,
+          "outil6": 0.0,
+          "outil7": 0.0,
+          "outil8": 0.0,
+          "outil9": 0.0,
+          "outil10": 0.0,
+          "outil11": 0.0,
+          "outil12": 0.0,
+          "outil13": 0.0
+        },
+        "holder_hits": {
+          "coque": 0.0,
+          "caisson": 0.0,
+          "support": 0.0,
+          "HP": 0.0,
+          "PR1": 0.0,
+          "PR2": 0.0,
+          "ESP": 0.0,
+          "XVF": 0.0,
+          "joint": 0.0,
+          "module": 0,
+          "outil0": 0.0,
+          "outil1": 0.0,
+          "outil2": 0.0,
+          "outil3": 0.0,
+          "outil4": 0.0,
+          "outil5": 0.0,
+          "outil6": 0.0,
+          "outil7": 0.0,
+          "outil8": 0.0,
+          "outil9": 0.0,
+          "outil10": 0.0,
+          "outil11": 0.0,
+          "outil12": 0.0,
+          "outil13": 0.0
+        },
+        "wire_trials": [
+          {
+            "local": [
+              0,
+              -6.475
+            ],
+            "radius": 1.2,
+            "hits": {
+              "coque": 0,
+              "caisson": 0,
+              "support": 0.0,
+              "HP": 0.0,
+              "PR1": 0.0,
+              "PR2": 0.0,
+              "ESP": 0.0,
+              "XVF": 0.0,
+              "joint": 0,
+              "module": 0.0,
+              "outil0": 0.0,
+              "outil1": 0.0,
+              "outil2": 0.0,
+              "outil3": 0.0,
+              "outil4": 0.0,
+              "outil5": 0.0,
+              "outil6": 0.0,
+              "outil7": 0.0,
+              "outil8": 0.0,
+              "outil9": 0.0,
+              "outil10": 0.0,
+              "outil11": 0.0,
+              "outil12": 0.0,
+              "outil13": 0.0,
+              "holder": 0
+            }
+          }
+        ],
+        "wire_local": [
+          0,
+          -6.475
+        ],
+        "wire_diameter": 2.4,
+        "base_valid": true,
+        "cover_valid": true,
+        "bbox_preserved": true,
+        "floor_clearance_mm": 2.0,
+        "base_hits": {
+          "coque": 0,
+          "caisson": 0,
+          "support": 0.0,
+          "HP": 0,
+          "PR1": 0.0,
+          "PR2": 0.0,
+          "ESP": 0.0,
+          "XVF": 0.0,
+          "joint": 0
+        },
+        "cover_hits": {
+          "coque": 0.0,
+          "caisson": 0.0,
+          "support": 0.0,
+          "HP": 0.0,
+          "PR1": 0.0,
+          "PR2": 0.0,
+          "ESP": 0.0,
+          "XVF": 0.0,
+          "joint": 0.0,
+          "base": 0,
+          "module": 0.0,
+          "outil0": 0.0,
+          "outil1": 0.0,
+          "outil2": 0.0,
+          "outil3": 0.0,
+          "outil4": 0.0,
+          "outil5": 0.0,
+          "outil6": 0.0,
+          "outil7": 0.0,
+          "outil8": 0.0,
+          "outil9": 0.0,
+          "outil10": 0.0,
+          "outil11": 0.0,
+          "outil12": 0.0,
+          "outil13": 0.0
+        },
+        "module_hits": {
+          "coque": 0.0,
+          "caisson": 0.0,
+          "support": 0.0,
+          "HP": 0.0,
+          "PR1": 0.0,
+          "PR2": 0.0,
+          "ESP": 0.0,
+          "XVF": 0.0,
+          "joint": 0.0,
+          "base": 0
+        },
+        "joint_coverage": 1.0,
+        "module_removal": {
+          "max": {
+            "base": 0,
+            "HP": 0
+          },
+          "collisions": [],
+          "n": 10,
+          "ok": true
+        },
+        "cover_removal": {
+          "max": {
+            "base": 0,
+            "HP": 0
+          },
+          "collisions": [],
+          "n": 8,
+          "ok": true
+        },
+        "base_export": true,
+        "cover_export": true
+      }
+    ],
+    "selection": {
+      "center": [
+        0.0,
+        -50.0
+      ],
+      "rotation": 0,
+      "size": [
+        24.0,
+        18.0
+      ],
+      "reject": null,
+      "setback_mm": 8.7976,
+      "guard_hits": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "support": 0.0,
+        "HP": 0.0,
+        "PR1": 0.0,
+        "PR2": 0.0,
+        "ESP": 0.0,
+        "XVF": 0.0,
+        "joint": 0.0,
+        "base": 0,
+        "outil0": 0.0,
+        "outil1": 0.0,
+        "outil2": 0.0,
+        "outil3": 0.0,
+        "outil4": 0.0,
+        "outil5": 0.0,
+        "outil6": 0.0,
+        "outil7": 0.0,
+        "outil8": 0.0,
+        "outil9": 0.0,
+        "outil10": 0.0,
+        "outil11": 0.0,
+        "outil12": 0.0,
+        "outil13": 0.0
+      },
+      "holder_hits": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "support": 0.0,
+        "HP": 0.0,
+        "PR1": 0.0,
+        "PR2": 0.0,
+        "ESP": 0.0,
+        "XVF": 0.0,
+        "joint": 0.0,
+        "module": 0,
+        "outil0": 0.0,
+        "outil1": 0.0,
+        "outil2": 0.0,
+        "outil3": 0.0,
+        "outil4": 0.0,
+        "outil5": 0.0,
+        "outil6": 0.0,
+        "outil7": 0.0,
+        "outil8": 0.0,
+        "outil9": 0.0,
+        "outil10": 0.0,
+        "outil11": 0.0,
+        "outil12": 0.0,
+        "outil13": 0.0
+      },
+      "wire_trials": [
+        {
+          "local": [
+            0,
+            -6.475
+          ],
+          "radius": 1.2,
+          "hits": {
+            "coque": 0,
+            "caisson": 0,
+            "support": 0.0,
+            "HP": 0.0,
+            "PR1": 0.0,
+            "PR2": 0.0,
+            "ESP": 0.0,
+            "XVF": 0.0,
+            "joint": 0,
+            "module": 0.0,
+            "outil0": 0.0,
+            "outil1": 0.0,
+            "outil2": 0.0,
+            "outil3": 0.0,
+            "outil4": 0.0,
+            "outil5": 0.0,
+            "outil6": 0.0,
+            "outil7": 0.0,
+            "outil8": 0.0,
+            "outil9": 0.0,
+            "outil10": 0.0,
+            "outil11": 0.0,
+            "outil12": 0.0,
+            "outil13": 0.0,
+            "holder": 0
+          }
+        }
+      ],
+      "wire_local": [
+        0,
+        -6.475
+      ],
+      "wire_diameter": 2.4,
+      "base_valid": true,
+      "cover_valid": true,
+      "bbox_preserved": true,
+      "floor_clearance_mm": 2.0,
+      "base_hits": {
+        "coque": 0,
+        "caisson": 0,
+        "support": 0.0,
+        "HP": 0,
+        "PR1": 0.0,
+        "PR2": 0.0,
+        "ESP": 0.0,
+        "XVF": 0.0,
+        "joint": 0
+      },
+      "cover_hits": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "support": 0.0,
+        "HP": 0.0,
+        "PR1": 0.0,
+        "PR2": 0.0,
+        "ESP": 0.0,
+        "XVF": 0.0,
+        "joint": 0.0,
+        "base": 0,
+        "module": 0.0,
+        "outil0": 0.0,
+        "outil1": 0.0,
+        "outil2": 0.0,
+        "outil3": 0.0,
+        "outil4": 0.0,
+        "outil5": 0.0,
+        "outil6": 0.0,
+        "outil7": 0.0,
+        "outil8": 0.0,
+        "outil9": 0.0,
+        "outil10": 0.0,
+        "outil11": 0.0,
+        "outil12": 0.0,
+        "outil13": 0.0
+      },
+      "module_hits": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "support": 0.0,
+        "HP": 0.0,
+        "PR1": 0.0,
+        "PR2": 0.0,
+        "ESP": 0.0,
+        "XVF": 0.0,
+        "joint": 0.0,
+        "base": 0
+      },
+      "joint_coverage": 1.0,
+      "module_removal": {
+        "max": {
+          "base": 0,
+          "HP": 0
+        },
+        "collisions": [],
+        "n": 10,
+        "ok": true
+      },
+      "cover_removal": {
+        "max": {
+          "base": 0,
+          "HP": 0
+        },
+        "collisions": [],
+        "n": 8,
+        "ok": true
+      },
+      "base_export": true,
+      "cover_export": true
+    }
+  },
+  "assembly": {
+    "static": {
+      "coque/support_ecran": 0,
+      "coque/caisson": 0,
+      "coque/socle": 0,
+      "coque/HP": 0,
+      "coque/PR_gauche": 0,
+      "coque/PR_droit": 0,
+      "coque/ESP": 0,
+      "coque/XVF": 0,
+      "coque/ecran": 0,
+      "coque/BME": 0.0,
+      "coque/cache_BME": 0.0,
+      "support_ecran/caisson": 0,
+      "support_ecran/socle": 0.0,
+      "support_ecran/HP": 0.0,
+      "support_ecran/PR_gauche": 0,
+      "support_ecran/PR_droit": 0,
+      "support_ecran/ESP": 0.0,
+      "support_ecran/XVF": 0.0,
+      "support_ecran/ecran": 0.0,
+      "support_ecran/BME": 0.0,
+      "support_ecran/cache_BME": 0.0,
+      "caisson/socle": 0,
+      "caisson/HP": 0,
+      "caisson/PR_gauche": 0,
+      "caisson/PR_droit": 0,
+      "caisson/ESP": 0,
+      "caisson/XVF": 0.0,
+      "caisson/ecran": 0,
+      "caisson/BME": 0.0,
+      "caisson/cache_BME": 0.0,
+      "socle/HP": 0,
+      "socle/PR_gauche": 0.0,
+      "socle/PR_droit": 0.0,
+      "socle/ESP": 0.0,
+      "socle/XVF": 0.0,
+      "socle/ecran": 0.0,
+      "socle/BME": 0,
+      "socle/cache_BME": 0,
+      "HP/PR_gauche": 0,
+      "HP/PR_droit": 0,
+      "HP/ESP": 0.0,
+      "HP/XVF": 0.0,
+      "HP/ecran": 0.0,
+      "HP/BME": 0.0,
+      "HP/cache_BME": 0.0,
+      "PR_gauche/PR_droit": 0.0,
+      "PR_gauche/ESP": 0.0,
+      "PR_gauche/XVF": 0.0,
+      "PR_gauche/ecran": 0.0,
+      "PR_gauche/BME": 0.0,
+      "PR_gauche/cache_BME": 0.0,
+      "PR_droit/ESP": 0.0,
+      "PR_droit/XVF": 0.0,
+      "PR_droit/ecran": 0.0,
+      "PR_droit/BME": 0.0,
+      "PR_droit/cache_BME": 0.0,
+      "ESP/XVF": 0.0,
+      "ESP/ecran": 0.0,
+      "ESP/BME": 0.0,
+      "ESP/cache_BME": 0.0,
+      "XVF/ecran": 0.0,
+      "XVF/BME": 0.0,
+      "XVF/cache_BME": 0.0,
+      "ecran/BME": 0.0,
+      "ecran/cache_BME": 0.0,
+      "BME/cache_BME": 0.0
+    },
+    "interferences": {},
+    "routes": {
+      "caisson": {
+        "max": {
+          "coque": 0,
+          "support": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 16,
+        "ok": true
+      },
+      "PR_gauche": {
+        "max": {
+          "coque": 0,
+          "support": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 16,
+        "ok": true
+      },
+      "PR_droit": {
+        "max": {
+          "coque": 0,
+          "support": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 16,
+        "ok": true
+      },
+      "socle": {
+        "max": {
+          "coque": 0,
+          "support": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0,
+          "caisson": 0,
+          "PR_gauche": 0,
+          "PR_droit": 0
+        },
+        "collisions": [],
+        "n": 13,
+        "ok": true
+      },
+      "HP": {
+        "max": {
+          "coque": 0,
+          "support": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0,
+          "caisson": 0,
+          "PR_gauche": 0,
+          "PR_droit": 0
+        },
+        "collisions": [],
+        "n": 13,
+        "ok": true
+      },
+      "BME": {
+        "max": {
+          "coque": 0,
+          "support": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0,
+          "caisson": 0,
+          "PR_gauche": 0,
+          "PR_droit": 0
+        },
+        "collisions": [],
+        "n": 13,
+        "ok": true
+      },
+      "cache_BME": {
+        "max": {
+          "coque": 0,
+          "support": 0,
+          "ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0,
+          "caisson": 0,
+          "PR_gauche": 0,
+          "PR_droit": 0
+        },
+        "collisions": [],
+        "n": 13,
+        "ok": true
+      }
+    },
+    "XVF": [
+      {
+        "mirror": -1,
+        "static": {
+          "USB": {
+            "coque": 0,
+            "support_ecran": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "HP": 0.0,
+            "PR_gauche": 0.0,
+            "PR_droit": 0.0,
+            "ESP": 0.0,
+            "ecran": 0.0,
+            "BME": 0.0,
+            "cache_BME": 0.0
+          },
+          "jack": {
+            "coque": 0,
+            "support_ecran": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "HP": 0.0,
+            "PR_gauche": 0.0,
+            "PR_droit": 0.0,
+            "ESP": 0.0,
+            "ecran": 0.0,
+            "BME": 0.0,
+            "cache_BME": 0.0
+          },
+          "bouton1": {
+            "coque": 0,
+            "support_ecran": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "HP": 0.0,
+            "PR_gauche": 0.0,
+            "PR_droit": 0.0,
+            "ESP": 0.0,
+            "ecran": 0.0,
+            "BME": 0.0,
+            "cache_BME": 0.0
+          },
+          "bouton2": {
+            "coque": 0,
+            "support_ecran": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "HP": 0.0,
+            "PR_gauche": 0.0,
+            "PR_droit": 0.0,
+            "ESP": 0.0,
+            "ecran": 0.0,
+            "BME": 0.0,
+            "cache_BME": 0.0
+          },
+          "XIAO": {
+            "coque": 0,
+            "support_ecran": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "HP": 0.0,
+            "PR_gauche": 0.0,
+            "PR_droit": 0.0,
+            "ESP": 0.0,
+            "ecran": 0.0,
+            "BME": 0.0,
+            "cache_BME": 0.0
+          }
+        },
+        "caisson_equipped_path": {
+          "caisson": {
+            "max": {
+              "USB": 0,
+              "jack": 0,
+              "bouton1": 0,
+              "bouton2": 0,
+              "XIAO": 0
+            },
+            "collisions": [],
+            "n": 16,
+            "ok": true
+          },
+          "PR_gauche": {
+            "max": {
+              "USB": 0,
+              "jack": 0,
+              "bouton1": 0,
+              "bouton2": 0,
+              "XIAO": 0
+            },
+            "collisions": [],
+            "n": 16,
+            "ok": true
+          },
+          "PR_droit": {
+            "max": {
+              "USB": 0,
+              "jack": 0,
+              "bouton1": 0,
+              "bouton2": 0,
+              "XIAO": 0
+            },
+            "collisions": [],
+            "n": 16,
+            "ok": true
+          }
+        },
+        "insertion": {
+          "USB": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 14,
+            "ok": true
+          },
+          "jack": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 14,
+            "ok": true
+          },
+          "bouton1": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 14,
+            "ok": true
+          },
+          "bouton2": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 14,
+            "ok": true
+          },
+          "XIAO": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 14,
+            "ok": true
+          }
+        }
+      },
+      {
+        "mirror": 1,
+        "static": {
+          "USB": {
+            "coque": 0,
+            "support_ecran": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "HP": 0.0,
+            "PR_gauche": 0.0,
+            "PR_droit": 0.0,
+            "ESP": 0.0,
+            "ecran": 0.0,
+            "BME": 0.0,
+            "cache_BME": 0.0
+          },
+          "jack": {
+            "coque": 0,
+            "support_ecran": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "HP": 0.0,
+            "PR_gauche": 0.0,
+            "PR_droit": 0.0,
+            "ESP": 0.0,
+            "ecran": 0.0,
+            "BME": 0.0,
+            "cache_BME": 0.0
+          },
+          "bouton1": {
+            "coque": 0,
+            "support_ecran": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "HP": 0.0,
+            "PR_gauche": 0.0,
+            "PR_droit": 0.0,
+            "ESP": 0.0,
+            "ecran": 0.0,
+            "BME": 0.0,
+            "cache_BME": 0.0
+          },
+          "bouton2": {
+            "coque": 0,
+            "support_ecran": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "HP": 0.0,
+            "PR_gauche": 0.0,
+            "PR_droit": 0.0,
+            "ESP": 0.0,
+            "ecran": 0.0,
+            "BME": 0.0,
+            "cache_BME": 0.0
+          },
+          "XIAO": {
+            "coque": 0,
+            "support_ecran": 0.0,
+            "caisson": 0.0,
+            "socle": 0.0,
+            "HP": 0.0,
+            "PR_gauche": 0.0,
+            "PR_droit": 0.0,
+            "ESP": 0.0,
+            "ecran": 0.0,
+            "BME": 0.0,
+            "cache_BME": 0.0
+          }
+        },
+        "caisson_equipped_path": {
+          "caisson": {
+            "max": {
+              "USB": 0,
+              "jack": 0,
+              "bouton1": 0,
+              "bouton2": 0,
+              "XIAO": 0
+            },
+            "collisions": [],
+            "n": 16,
+            "ok": true
+          },
+          "PR_gauche": {
+            "max": {
+              "USB": 0,
+              "jack": 0,
+              "bouton1": 0,
+              "bouton2": 0,
+              "XIAO": 0
+            },
+            "collisions": [],
+            "n": 16,
+            "ok": true
+          },
+          "PR_droit": {
+            "max": {
+              "USB": 0,
+              "jack": 0,
+              "bouton1": 0,
+              "bouton2": 0,
+              "XIAO": 0
+            },
+            "collisions": [],
+            "n": 16,
+            "ok": true
+          }
+        },
+        "insertion": {
+          "USB": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 14,
+            "ok": true
+          },
+          "jack": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 14,
+            "ok": true
+          },
+          "bouton1": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 14,
+            "ok": true
+          },
+          "bouton2": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 14,
+            "ok": true
+          },
+          "XIAO": {
+            "max": {
+              "coque": 0
+            },
+            "collisions": [],
+            "n": 14,
+            "ok": true
+          }
+        }
+      }
+    ],
+    "geom_candidate": true
+  },
+  "vent_closure": {
+    "valid": true,
+    "bbox_preserved": true,
+    "added_mm3": 291.808763,
+    "hits": {
+      "caisson": 0,
+      "socle": 0,
+      "support": 0,
+      "HP": 0,
+      "PR1": 0,
+      "PR2": 0,
+      "ESP": 0,
+      "XVF": 0
+    },
+    "candidate": true,
+    "export": true
+  },
+  "limits": [
+    "BME 6mm requires compact cable modification; heat/ventilation untested",
+    "actual cable paths and screws not fully modelled; power inlet deferred",
+    "XVF edge shapes remain proxies; assembly paths sampled",
+    "no slicer or physical validation; no print release",
+    "if BME fails, visualization uses old A32 base and no BME proxy"
+  ]
+}

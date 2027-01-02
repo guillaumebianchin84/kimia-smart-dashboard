@@ -1,0 +1,196 @@
+{
+  "status": "ETUDE_NOMINALE_PAS_PRETE_IMPRESSION",
+  "design": "Croquis ESP vertical bas arrière + toit plein rehaussé en haut",
+  "exterior_A3_unchanged": true,
+  "selected": {
+    "name": "A15_4",
+    "roof_z": 96.0,
+    "extension_half_width": 24.0,
+    "rear_end": 43.0
+  },
+  "candidates": [
+    {
+      "nom": "A15_1",
+      "toit_central_z_mm": 92.0,
+      "largeur_centrale_mm": 38.0,
+      "fin_extension_arriere_y_mm": 39.0,
+      "ESP_centre_xyz_mm": [
+        0.0,
+        39.0,
+        65.0
+      ],
+      "air_net_estime_ml": 348.08,
+      "reference_meme_methode_ml": 376.14,
+      "difference_estimee_ml": -28.06,
+      "pcb_intersections_mm3": {
+        "ESP/caisson": 0.0,
+        "ESP/coque": 0.0,
+        "ESP/HP": 0.0,
+        "ESP/PR_gauche": 0.0,
+        "ESP/PR_droit": 0.0,
+        "ESP/ecran": 0.0,
+        "ESP/connecteur_XVF": 0.0
+      },
+      "caisson_intersections_mm3": {
+        "caisson/coque": 0.0,
+        "caisson/HP": 0.0,
+        "caisson/PR_gauche": 166.504,
+        "caisson/PR_droit": 166.504,
+        "caisson/XVF_PCB": 0.0,
+        "caisson/XVF_connecteur": 250.8,
+        "caisson/ecran": 0.0,
+        "caisson/support_ecran": 0.0
+      },
+      "additional_pr_overlaps_mm3": {
+        "caisson/HP": 0.0,
+        "caisson/PR_gauche": 0.0,
+        "caisson/PR_droit": 0.0,
+        "caisson/XVF_connecteur": 0.0
+      },
+      "air_volume_inside_solid_mm3": 0.0,
+      "pcb_pass": true,
+      "print_ready": false
+    },
+    {
+      "nom": "A15_2",
+      "toit_central_z_mm": 94.0,
+      "largeur_centrale_mm": 44.0,
+      "fin_extension_arriere_y_mm": 39.0,
+      "ESP_centre_xyz_mm": [
+        0.0,
+        39.0,
+        65.0
+      ],
+      "air_net_estime_ml": 356.11,
+      "reference_meme_methode_ml": 376.14,
+      "difference_estimee_ml": -20.03,
+      "pcb_intersections_mm3": {
+        "ESP/caisson": 0.0,
+        "ESP/coque": 0.0,
+        "ESP/HP": 0.0,
+        "ESP/PR_gauche": 0.0,
+        "ESP/PR_droit": 0.0,
+        "ESP/ecran": 0.0,
+        "ESP/connecteur_XVF": 0.0
+      },
+      "caisson_intersections_mm3": {
+        "caisson/coque": 0.0,
+        "caisson/HP": 0.0,
+        "caisson/PR_gauche": 166.504,
+        "caisson/PR_droit": 166.504,
+        "caisson/XVF_PCB": 0.0,
+        "caisson/XVF_connecteur": 118.8,
+        "caisson/ecran": 0.0,
+        "caisson/support_ecran": 0.0
+      },
+      "additional_pr_overlaps_mm3": {
+        "caisson/HP": 0.0,
+        "caisson/PR_gauche": 0.0,
+        "caisson/PR_droit": 0.0,
+        "caisson/XVF_connecteur": 0.0
+      },
+      "air_volume_inside_solid_mm3": 0.0,
+      "pcb_pass": true,
+      "print_ready": false
+    },
+    {
+      "nom": "A15_3",
+      "toit_central_z_mm": 95.0,
+      "largeur_centrale_mm": 46.0,
+      "fin_extension_arriere_y_mm": 43.0,
+      "ESP_centre_xyz_mm": [
+        0.0,
+        39.0,
+        65.0
+      ],
+      "air_net_estime_ml": 360.87,
+      "reference_meme_methode_ml": 376.14,
+      "difference_estimee_ml": -15.27,
+      "pcb_intersections_mm3": {
+        "ESP/caisson": 0.0,
+        "ESP/coque": 0.0,
+        "ESP/HP": 0.0,
+        "ESP/PR_gauche": 0.0,
+        "ESP/PR_droit": 0.0,
+        "ESP/ecran": 0.0,
+        "ESP/connecteur_XVF": 0.0
+      },
+      "caisson_intersections_mm3": {
+        "caisson/coque": 0.0,
+        "caisson/HP": 0.0,
+        "caisson/PR_gauche": 166.504,
+        "caisson/PR_droit": 166.504,
+        "caisson/XVF_PCB": 0.0,
+        "caisson/XVF_connecteur": 52.8,
+        "caisson/ecran": 0.0,
+        "caisson/support_ecran": 0.0
+      },
+      "additional_pr_overlaps_mm3": {
+        "caisson/HP": 0.0,
+        "caisson/PR_gauche": 0.0,
+        "caisson/PR_droit": 0.0,
+        "caisson/XVF_connecteur": 0.0
+      },
+      "air_volume_inside_solid_mm3": 0.0,
+      "pcb_pass": true,
+      "print_ready": false
+    },
+    {
+      "nom": "A15_4",
+      "toit_central_z_mm": 96.0,
+      "largeur_centrale_mm": 48.0,
+      "fin_extension_arriere_y_mm": 43.0,
+      "ESP_centre_xyz_mm": [
+        0.0,
+        39.0,
+        65.0
+      ],
+      "air_net_estime_ml": 365.04,
+      "reference_meme_methode_ml": 376.14,
+      "difference_estimee_ml": -11.1,
+      "pcb_intersections_mm3": {
+        "ESP/caisson": 0.0,
+        "ESP/coque": 0.0,
+        "ESP/HP": 0.0,
+        "ESP/PR_gauche": 0.0,
+        "ESP/PR_droit": 0.0,
+        "ESP/ecran": 0.0,
+        "ESP/connecteur_XVF": 0.0
+      },
+      "caisson_intersections_mm3": {
+        "caisson/coque": 0.0,
+        "caisson/HP": 0.0,
+        "caisson/PR_gauche": 166.504,
+        "caisson/PR_droit": 166.504,
+        "caisson/XVF_PCB": 0.0,
+        "caisson/XVF_connecteur": 0.0,
+        "caisson/ecran": 0.0,
+        "caisson/support_ecran": 0.0
+      },
+      "additional_pr_overlaps_mm3": {
+        "caisson/HP": 0.0,
+        "caisson/PR_gauche": 0.0,
+        "caisson/PR_droit": 0.0,
+        "caisson/XVF_connecteur": 0.0
+      },
+      "air_volume_inside_solid_mm3": 0.0,
+      "pcb_pass": true,
+      "print_ready": false
+    }
+  ],
+  "inherited_collision_baseline_mm3": {
+    "caisson/PR_gauche": 166.504,
+    "caisson/PR_droit": 166.504,
+    "caisson/XVF_connecteur": 990.0,
+    "caisson/HP": 0.0
+  },
+  "limits": [
+    "étanchéité locale et vraie paroi autour des ouvertures à valider",
+    "fixation ESP + jeu des câbles et nappes non vérifiés",
+    "prise XVF x=+18 est hypothèse de signe de la photo",
+    "jeu d’insertion au montage par le bas non simulé",
+    "audit PR/HP utilise des gabarits simplifiés, existants A1",
+    "volume net estimé, pas une mesure acoustique",
+    "ne pas imprimer un caisson final avant corrections"
+  ]
+}

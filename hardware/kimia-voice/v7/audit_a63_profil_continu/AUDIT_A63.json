@@ -1,0 +1,163 @@
+{
+  "revision": "A63",
+  "source": "A42+A49+A47",
+  "liberation_impression": false,
+  "trials": [
+    {
+      "inner_x": 24.0,
+      "outer_x": 49.291,
+      "extension": 10.0,
+      "z": [
+        9.0,
+        94.0
+      ],
+      "front_y": -53.0,
+      "central_corridor_mm": 48.0,
+      "front_profile_bounds": [
+        [
+          -49.291,
+          -60.0,
+          -24.0,
+          -35.3
+        ],
+        [
+          24.0,
+          -60.0,
+          49.291,
+          -35.3
+        ]
+      ],
+      "front_void_inside_outer": 1.0,
+      "front_air_overlap_mm3": 14762.10441,
+      "PR_hits_before_preserving_bores": {
+        "PR1": 316.477491,
+        "PR2": 316.477491
+      },
+      "bore_intrusion_before": {
+        "-1": 333.875016,
+        "1": 333.875016
+      },
+      "added_hits": {
+        "coque": 220.397009,
+        "socle": 0,
+        "HP": 0,
+        "PR1": 0,
+        "PR2": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0,
+        "ecran": 0,
+        "BME": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "bore_intrusion_after": {
+        "-1": 0,
+        "1": 0
+      },
+      "reject": "added_collision"
+    }
+  ],
+  "selection": null,
+  "baseline_net_A44_ml": 413.9267,
+  "baseline_bore_material_mm3": {
+    "-1": 0,
+    "1": 0
+  },
+  "baseline_PR_hits": {
+    "PR1": 0,
+    "PR2": 0
+  },
+  "PR_bore_diameter_mm": 53.0,
+  "lower": {
+    "edge_radius_mm": [
+      0.0,
+      0.0
+    ],
+    "method": [
+      "same_symmetric_profile_no_cap_fillet",
+      "same_symmetric_profile_no_cap_fillet"
+    ],
+    "profile_rounding_mm": 2.0,
+    "setback": 5.5,
+    "z": [
+      9,
+      30
+    ],
+    "y": [
+      -53,
+      28
+    ],
+    "actual_bounds": [
+      [
+        -60.56672423124037,
+        -53.0,
+        -32.0,
+        28.0
+      ],
+      [
+        32.0,
+        -53.0,
+        60.54668432823852,
+        28.0
+      ]
+    ],
+    "air_overlap_mm3": [
+      9424.24595,
+      9424.09657
+    ],
+    "screw_axes": [
+      [
+        -29.68,
+        -59.36
+      ],
+      [
+        29.68,
+        -59.36
+      ],
+      [
+        -18.0,
+        54.0
+      ],
+      [
+        18.0,
+        54.0
+      ],
+      [
+        -55.0,
+        -10.0
+      ],
+      [
+        55.0,
+        -10.0
+      ]
+    ]
+  },
+  "pad_baseline_fresh": {
+    "PR_vis_-1_-23.0_-23.0": 308.945792,
+    "PR_vis_-1_-23.0_23.0": 308.945792,
+    "PR_vis_-1_23.0_-23.0": 308.945792,
+    "PR_vis_-1_23.0_23.0": 308.945792,
+    "PR_vis_1_-23.0_-23.0": 308.945792,
+    "PR_vis_1_-23.0_23.0": 308.945792,
+    "PR_vis_1_23.0_-23.0": 308.945792,
+    "PR_vis_1_23.0_23.0": 308.945792
+  },
+  "limits": [
+    "A63 new continuous front profile, targeted lower skin check; screenshot slot exact coordinates not established; visual review and physical seal required",
+    "rounded lower profile and optional native end fillets; nominal cavity offset preserved but local wall thickness and physical seal not certified",
+    "A59 XVF insertion remains unresolved independently; A49 shell and A47 base are unchanged",
+    "A49 face circularity unresolved",
+    "A54 front and A53 lower combined from A42, not stacked on A56; nominal insertion required and conservative pre-existing overlap reported; no physical acoustic seal or FDM release",
+    "volume incremental proxy, A44 seal diagnosis pending",
+    "PR excursion and cables approximate; no FDM release",
+    "A42/A49/A47 unchanged",
+    "PR blind pilots and pads from A26; A32 53mm bore explicitly preserved in added material; no collision test disabled",
+    "A52 constant collision cause is tested quantitatively before and after correction"
+  ]
+}

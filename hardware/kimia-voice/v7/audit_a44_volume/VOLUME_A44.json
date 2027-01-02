@@ -1,0 +1,178 @@
+{
+  "revision": "A44",
+  "liberation_impression": false,
+  "method_proxy": {
+    "A32": {
+      "gross_ml": 619.6524,
+      "driver_displacement_ml": 203.0183,
+      "net_ml": 416.6342,
+      "cavity_valid": true,
+      "net_valid": true
+    },
+    "A43": {
+      "gross_ml": 616.9425,
+      "driver_displacement_ml": 203.0158,
+      "net_ml": 413.9267,
+      "cavity_valid": true,
+      "net_valid": true
+    }
+  },
+  "method_sealed_complement": {
+    "A32": {
+      "regions": [
+        {
+          "index": 0,
+          "gross_ml": 5032.6477,
+          "bbox": [
+            -100.0,
+            -100.0,
+            -13.0,
+            100.0,
+            100.0,
+            117.0
+          ],
+          "overlap_nominal_air_ml": 619.5272
+        },
+        {
+          "index": 1,
+          "gross_ml": 0.0302,
+          "bbox": [
+            45.8293,
+            -34.2153,
+            5.0,
+            48.3293,
+            -31.7153,
+            11.15
+          ],
+          "overlap_nominal_air_ml": 0.0,
+          "net_ml": 0.0302
+        },
+        {
+          "index": 2,
+          "gross_ml": 0.0302,
+          "bbox": [
+            40.4878,
+            27.9751,
+            5.0,
+            42.9878,
+            30.4751,
+            11.15
+          ],
+          "overlap_nominal_air_ml": 0.0035,
+          "net_ml": 0.0302
+        },
+        {
+          "index": 3,
+          "gross_ml": 0.0302,
+          "bbox": [
+            -48.3293,
+            -34.2153,
+            5.0,
+            -45.8293,
+            -31.7153,
+            11.15
+          ],
+          "overlap_nominal_air_ml": 0.0,
+          "net_ml": 0.0302
+        },
+        {
+          "index": 4,
+          "gross_ml": 0.0302,
+          "bbox": [
+            -42.9878,
+            27.9751,
+            5.0,
+            -40.4878,
+            30.4751,
+            11.15
+          ],
+          "overlap_nominal_air_ml": 0.0035,
+          "net_ml": 0.0302
+        }
+      ],
+      "main_cavity": null,
+      "status": "unsealed or disconnected; use proxy with caveat"
+    },
+    "A43": {
+      "regions": [
+        {
+          "index": 0,
+          "gross_ml": 5033.9885,
+          "bbox": [
+            -100.0,
+            -100.0,
+            -13.0,
+            100.0,
+            100.0,
+            117.0
+          ],
+          "overlap_nominal_air_ml": 616.8891
+        },
+        {
+          "index": 1,
+          "gross_ml": 0.0302,
+          "bbox": [
+            40.4878,
+            27.9751,
+            5.0,
+            42.9878,
+            30.4751,
+            11.15
+          ],
+          "overlap_nominal_air_ml": 0.0035,
+          "net_ml": 0.0302
+        },
+        {
+          "index": 2,
+          "gross_ml": 0.0302,
+          "bbox": [
+            45.8293,
+            -34.2153,
+            5.0,
+            48.3293,
+            -31.7153,
+            11.15
+          ],
+          "overlap_nominal_air_ml": 0.0,
+          "net_ml": 0.0302
+        },
+        {
+          "index": 3,
+          "gross_ml": 0.0302,
+          "bbox": [
+            -42.9878,
+            27.9751,
+            5.0,
+            -40.4878,
+            30.4751,
+            11.15
+          ],
+          "overlap_nominal_air_ml": 0.0035,
+          "net_ml": 0.0302
+        },
+        {
+          "index": 4,
+          "gross_ml": 0.0302,
+          "bbox": [
+            -48.3293,
+            -34.2153,
+            5.0,
+            -45.8293,
+            -31.7153,
+            11.15
+          ],
+          "overlap_nominal_air_ml": 0.0,
+          "net_ml": 0.0302
+        }
+      ],
+      "main_cavity": null,
+      "status": "unsealed or disconnected; use proxy with caveat"
+    }
+  },
+  "limitations": [
+    "speaker and passive radiator displacement approximated by conservative solid envelopes, including inward excursion reserve; true acoustic volume differs",
+    "nominal reference may omit additional small cavities",
+    "virtual wire seal and caps define measuring planes, not physical leak test",
+    "no geometry changes"
+  ]
+}

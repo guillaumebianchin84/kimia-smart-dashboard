@@ -1,0 +1,1010 @@
+{
+  "reference": "A3 originale, aucun changement coque/HP/PR/socle",
+  "study": "A18 contour arrière: vis uniquement en bas, ESP réel vertical, toit A3 Z80 sans trou XVF",
+  "status": "ETUDE_3D_NON_VALIDEE_IMPRESSION",
+  "scan_2d": {
+    "no_rear_profile_area_mm2": 9340.9,
+    "old_profile_area_mm2": 9090.3,
+    "gain_profile_area_mm2": 250.6,
+    "hp_top_outside_initial_air_area_mm2": 0.0,
+    "hp_top_initial_wall_overlap_area_mm2": 0.0,
+    "feasible_2d_candidates": [
+      {
+        "x": -24.0,
+        "y": 58.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7749.8,
+        "board_front": 51.5,
+        "notch_front": 50.0
+      },
+      {
+        "x": 24.0,
+        "y": 58.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7749.8,
+        "board_front": 51.5,
+        "notch_front": 50.0
+      },
+      {
+        "x": -24.0,
+        "y": 57.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7727.6,
+        "board_front": 50.5,
+        "notch_front": 49.0
+      },
+      {
+        "x": 24.0,
+        "y": 57.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7727.6,
+        "board_front": 50.5,
+        "notch_front": 49.0
+      },
+      {
+        "x": -24.0,
+        "y": 56.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7704.3,
+        "board_front": 49.5,
+        "notch_front": 48.0
+      },
+      {
+        "x": 24.0,
+        "y": 56.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7704.3,
+        "board_front": 49.5,
+        "notch_front": 48.0
+      },
+      {
+        "x": -24.0,
+        "y": 55.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7680.1,
+        "board_front": 48.5,
+        "notch_front": 47.0
+      },
+      {
+        "x": 24.0,
+        "y": 55.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7680.1,
+        "board_front": 48.5,
+        "notch_front": 47.0
+      },
+      {
+        "x": -16.0,
+        "y": 58.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7670.3,
+        "board_front": 51.5,
+        "notch_front": 50.0
+      },
+      {
+        "x": 16.0,
+        "y": 58.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7670.3,
+        "board_front": 51.5,
+        "notch_front": 50.0
+      },
+      {
+        "x": -16.0,
+        "y": 57.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7640.0,
+        "board_front": 50.5,
+        "notch_front": 49.0
+      },
+      {
+        "x": 16.0,
+        "y": 57.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7640.0,
+        "board_front": 50.5,
+        "notch_front": 49.0
+      },
+      {
+        "x": -16.0,
+        "y": 56.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7608.7,
+        "board_front": 49.5,
+        "notch_front": 48.0
+      },
+      {
+        "x": 16.0,
+        "y": 56.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7608.7,
+        "board_front": 49.5,
+        "notch_front": 48.0
+      },
+      {
+        "x": -8.0,
+        "y": 58.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7596.3,
+        "board_front": 51.5,
+        "notch_front": 50.0
+      },
+      {
+        "x": 8.0,
+        "y": 58.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7596.3,
+        "board_front": 51.5,
+        "notch_front": 50.0
+      },
+      {
+        "x": 0.0,
+        "y": 58.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7564.9,
+        "board_front": 51.5,
+        "notch_front": 50.0
+      },
+      {
+        "x": -8.0,
+        "y": 57.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7559.1,
+        "board_front": 50.5,
+        "notch_front": 49.0
+      },
+      {
+        "x": 8.0,
+        "y": 57.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7559.1,
+        "board_front": 50.5,
+        "notch_front": 49.0
+      },
+      {
+        "x": 0.0,
+        "y": 57.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7526.9,
+        "board_front": 50.5,
+        "notch_front": 49.0
+      },
+      {
+        "x": -8.0,
+        "y": 56.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7521.6,
+        "board_front": 49.5,
+        "notch_front": 48.0
+      },
+      {
+        "x": 8.0,
+        "y": 56.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7521.6,
+        "board_front": 49.5,
+        "notch_front": 48.0
+      },
+      {
+        "x": 0.0,
+        "y": 56.0,
+        "hp_wall_area": 0.0,
+        "air_area": 7488.9,
+        "board_front": 49.5,
+        "notch_front": 48.0
+      }
+    ]
+  },
+  "baseline_net_ml": 376.14,
+  "best": {
+    "pcb_xyz": [
+      0.0,
+      54.0,
+      65.0
+    ],
+    "pcb_64mm_vertical": true,
+    "pcb_hit_mm3": {
+      "coque": 38.6,
+      "caisson": 0.0,
+      "HP": 0.0,
+      "PR_gauche": 0.0,
+      "PR_droit": 0.0,
+      "ecran": 0.0,
+      "XVF": 0.0
+    },
+    "caisson_hit_mm3": {
+      "coque": 0.0,
+      "HP": 239.334,
+      "PR_gauche": 166.504,
+      "PR_droit": 166.504,
+      "ecran": 0.0,
+      "XVF": 0.0
+    },
+    "airwall_mm3": 0.0,
+    "net_ml": 372.27,
+    "delta_ml": -3.87,
+    "XVF_connector_hypotheses_mm3": [
+      990.0,
+      772.0,
+      990.0,
+      772.0
+    ],
+    "new_interference_compared_A3_mm3": {
+      "HP": 239.334,
+      "PR_gauche": 0.0,
+      "PR_droit": 0.0
+    },
+    "solid_valid": true,
+    "solid_count": 1,
+    "pass_gabarits_sans_nouveau_conflit": false
+  },
+  "results": [
+    {
+      "pcb_xyz": [
+        0.0,
+        51.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 1094.278,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 368.19,
+      "delta_ml": -7.96,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 1094.278,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        0.0,
+        52.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 844.601,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 369.5,
+      "delta_ml": -6.64,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 844.601,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        0.0,
+        53.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 512.425,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 370.86,
+      "delta_ml": -5.29,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 512.425,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        0.0,
+        54.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 38.6,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 239.334,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 372.27,
+      "delta_ml": -3.87,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 239.334,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        0.0,
+        55.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 550.738,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 46.286,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 373.77,
+      "delta_ml": -2.37,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 46.286,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        0.0,
+        56.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 1868.758,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 375.42,
+      "delta_ml": -0.72,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        -8.0,
+        50.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 0.0,
+        "caisson": 430.894,
+        "HP": 40.731,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 1112.76,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 368.2,
+      "delta_ml": -7.94,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 1112.76,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        -8.0,
+        52.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 56.103,
+        "caisson": 361.694,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 783.737,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 370.91,
+      "delta_ml": -5.23,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 783.737,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        -8.0,
+        54.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 790.471,
+        "caisson": 292.494,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 236.925,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 373.74,
+      "delta_ml": -2.4,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 236.925,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        8.0,
+        50.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 0.0,
+        "caisson": 430.894,
+        "HP": 40.731,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 1112.76,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 368.2,
+      "delta_ml": -7.94,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 1112.76,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        8.0,
+        52.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 56.103,
+        "caisson": 361.694,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 783.737,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 370.91,
+      "delta_ml": -5.23,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 783.737,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        8.0,
+        54.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 790.471,
+        "caisson": 292.494,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 236.925,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 373.74,
+      "delta_ml": -2.4,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 236.925,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        -16.0,
+        50.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 998.44,
+        "caisson": 1341.225,
+        "HP": 9.839,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 823.547,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 372.61,
+      "delta_ml": -3.53,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 823.547,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        -16.0,
+        52.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 1854.42,
+        "caisson": 1142.339,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 518.672,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 375.32,
+      "delta_ml": -0.83,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 518.672,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        -16.0,
+        54.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 3193.284,
+        "caisson": 889.311,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 147.098,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 378.0,
+      "delta_ml": 1.86,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 147.098,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        16.0,
+        50.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 998.44,
+        "caisson": 1341.226,
+        "HP": 9.839,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 823.547,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 372.61,
+      "delta_ml": -3.53,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 823.547,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        16.0,
+        52.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 1854.42,
+        "caisson": 1142.339,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 518.672,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 375.32,
+      "delta_ml": -0.83,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 518.672,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    },
+    {
+      "pcb_xyz": [
+        16.0,
+        54.0,
+        65.0
+      ],
+      "pcb_64mm_vertical": true,
+      "pcb_hit_mm3": {
+        "coque": 3193.284,
+        "caisson": 889.311,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "caisson_hit_mm3": {
+        "coque": 0.0,
+        "HP": 147.098,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "ecran": 0.0,
+        "XVF": 0.0
+      },
+      "airwall_mm3": 0.0,
+      "net_ml": 378.0,
+      "delta_ml": 1.86,
+      "XVF_connector_hypotheses_mm3": [
+        990.0,
+        772.0,
+        990.0,
+        772.0
+      ],
+      "new_interference_compared_A3_mm3": {
+        "HP": 147.098,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0
+      },
+      "solid_valid": true,
+      "solid_count": 1,
+      "pass_gabarits_sans_nouveau_conflit": false
+    }
+  ],
+  "only_run_selected_trial": true,
+  "notes": [
+    "empreinte caisson en bas identique A3, hors perte éventuelle par séquences 3D",
+    "gabarit PCB nu seul, pas ses prises ni fixations",
+    "XVF photo dessous: orientation du connecteur non déterminée",
+    "prise arrière et câblage non modélisés",
+    "HP, PR et vitrage simplifiés non validés physiquement",
+    "parois intermédiaires et étanchéité à vérifier au STL",
+    "toit central conserve Z80: aucun logement de connecteur XVF inventé",
+    "les collerettes PR ont des intersections héritées du A3"
+  ]
+}

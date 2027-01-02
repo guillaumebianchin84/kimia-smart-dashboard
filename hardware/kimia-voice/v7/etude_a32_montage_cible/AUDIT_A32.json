@@ -1,0 +1,1523 @@
+{
+  "revision": "A32",
+  "origine": "A29 intacte",
+  "liberation_impression": false,
+  "gabarits_revises": {
+    "HP": {
+      "socle": {
+        "intersection_mm3": 96.0906,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.55,
+        "seuil_etude_sans_collision": true
+      },
+      "PR1": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.7308,
+        "seuil_etude_sans_collision": true
+      },
+      "PR2": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.7308,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    "PR0": {
+      "caisson": {
+        "intersection_mm3": 24.57511,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.85,
+        "seuil_etude_sans_collision": true
+      },
+      "HP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.7308,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    "PR0_excursion_exterieure": {
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.0,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    "PR1": {
+      "caisson": {
+        "intersection_mm3": 24.57511,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 1.85,
+        "seuil_etude_sans_collision": true
+      },
+      "HP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.7308,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    "PR1_excursion_exterieure": {
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.0,
+        "seuil_etude_sans_collision": true
+      }
+    }
+  },
+  "essais": {
+    "ESP": [
+      {
+        "avance": 0,
+        "translation": {
+          "max": {
+            "coque": 0,
+            "XVF": 0,
+            "prise1": 0,
+            "prise2": 0
+          },
+          "collisions": [],
+          "n": 1,
+          "ok": true
+        },
+        "descente": {
+          "max": {
+            "coque": 69.14389,
+            "XVF": 0,
+            "prise1": 0,
+            "prise2": 0
+          },
+          "collisions": [
+            {
+              "offset": [
+                0,
+                0,
+                -18
+              ],
+              "hits": {
+                "coque": 11.52398,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -21
+              ],
+              "hits": {
+                "coque": 28.80996,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -24
+              ],
+              "hits": {
+                "coque": 46.09593,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -27
+              ],
+              "hits": {
+                "coque": 63.3819,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -30
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -33
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -36
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -39
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -42
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -45
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -48
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -51
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -54
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -57
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -60
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -63
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -66
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -69
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -72
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -75
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -78
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -81
+              ],
+              "hits": {
+                "coque": 63.3819,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -84
+              ],
+              "hits": {
+                "coque": 46.09593,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -87
+              ],
+              "hits": {
+                "coque": 28.80996,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -90
+              ],
+              "hits": {
+                "coque": 11.52398,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            }
+          ],
+          "n": 36,
+          "ok": false
+        },
+        "ok": false
+      },
+      {
+        "avance": 4,
+        "translation": {
+          "max": {
+            "coque": 0,
+            "XVF": 0,
+            "prise1": 0,
+            "prise2": 0
+          },
+          "collisions": [],
+          "n": 3,
+          "ok": true
+        },
+        "descente": {
+          "max": {
+            "coque": 69.14389,
+            "XVF": 0,
+            "prise1": 0,
+            "prise2": 0
+          },
+          "collisions": [
+            {
+              "offset": [
+                0,
+                -4,
+                -18
+              ],
+              "hits": {
+                "coque": 11.52398,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -21
+              ],
+              "hits": {
+                "coque": 28.80996,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -24
+              ],
+              "hits": {
+                "coque": 46.09593,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -27
+              ],
+              "hits": {
+                "coque": 63.3819,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -30
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -33
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -36
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -39
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -42
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -45
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -48
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -51
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -54
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -57
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -60
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -63
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -66
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -69
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -72
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -75
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -78
+              ],
+              "hits": {
+                "coque": 69.14389,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -81
+              ],
+              "hits": {
+                "coque": 63.3819,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -84
+              ],
+              "hits": {
+                "coque": 46.09593,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -87
+              ],
+              "hits": {
+                "coque": 28.80996,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -4,
+                -90
+              ],
+              "hits": {
+                "coque": 11.52398,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            }
+          ],
+          "n": 36,
+          "ok": false
+        },
+        "ok": false
+      },
+      {
+        "avance": 8,
+        "translation": {
+          "max": {
+            "coque": 0,
+            "XVF": 0,
+            "prise1": 0,
+            "prise2": 0
+          },
+          "collisions": [],
+          "n": 5,
+          "ok": true
+        },
+        "descente": {
+          "max": {
+            "coque": 16.21079,
+            "XVF": 0,
+            "prise1": 0,
+            "prise2": 0
+          },
+          "collisions": [
+            {
+              "offset": [
+                0,
+                -8,
+                -18
+              ],
+              "hits": {
+                "coque": 2.7018,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -21
+              ],
+              "hits": {
+                "coque": 6.7545,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -24
+              ],
+              "hits": {
+                "coque": 10.80719,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -27
+              ],
+              "hits": {
+                "coque": 14.85989,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -30
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -33
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -36
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -39
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -42
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -45
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -48
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -51
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -54
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -57
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -60
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -63
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -66
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -69
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -72
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -75
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -78
+              ],
+              "hits": {
+                "coque": 16.21079,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -81
+              ],
+              "hits": {
+                "coque": 14.85989,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -84
+              ],
+              "hits": {
+                "coque": 10.80719,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -87
+              ],
+              "hits": {
+                "coque": 6.7545,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                -8,
+                -90
+              ],
+              "hits": {
+                "coque": 2.7018,
+                "XVF": 0,
+                "prise1": 0,
+                "prise2": 0
+              }
+            }
+          ],
+          "n": 36,
+          "ok": false
+        },
+        "ok": false
+      },
+      {
+        "avance": 12,
+        "translation": {
+          "max": {
+            "coque": 0,
+            "XVF": 0,
+            "prise1": 0,
+            "prise2": 0
+          },
+          "collisions": [],
+          "n": 7,
+          "ok": true
+        },
+        "descente": {
+          "max": {
+            "coque": 0,
+            "XVF": 0,
+            "prise1": 0,
+            "prise2": 0
+          },
+          "collisions": [],
+          "n": 36,
+          "ok": true
+        },
+        "ok": true
+      }
+    ],
+    "PR_trajet": [
+      {
+        "max": {
+          "coque": 0,
+          "support_ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 40,
+        "ok": true
+      },
+      {
+        "max": {
+          "coque": 0,
+          "support_ecran": 0,
+          "ESP": 0,
+          "XVF": 0,
+          "prise1": 0,
+          "prise2": 0
+        },
+        "collisions": [],
+        "n": 40,
+        "ok": true
+      }
+    ],
+    "HP_socle": [
+      {
+        "diametre_mm": 64.6,
+        "valid": true,
+        "bbox": true,
+        "HP": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "caisson": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "coque": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "ligament_vis_min_mm": 4.891,
+        "ok": true,
+        "export": true
+      }
+    ],
+    "PR_caisson": [
+      {
+        "diametre_mm": 53.0,
+        "valid": true,
+        "bbox": true,
+        "PR": [
+          {
+            "intersection_mm3": 0,
+            "jeu_mm": 0.0,
+            "seuil_etude_sans_collision": true
+          },
+          {
+            "intersection_mm3": 0,
+            "jeu_mm": 0.0,
+            "seuil_etude_sans_collision": true
+          }
+        ],
+        "PR_max_mesure": [
+          {
+            "intersection_mm3": 0,
+            "jeu_mm": 0.0,
+            "seuil_etude_sans_collision": true
+          },
+          {
+            "intersection_mm3": 0,
+            "jeu_mm": 0.0,
+            "seuil_etude_sans_collision": true
+          }
+        ],
+        "HP": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.55,
+          "seuil_etude_sans_collision": true
+        },
+        "coque": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.05,
+          "seuil_etude_sans_collision": true
+        },
+        "ligament_pilote_mm": 4.727,
+        "ok": true,
+        "export": true
+      }
+    ],
+    "ecran": [
+      {
+        "jeu_radial_mm": 0.2,
+        "valid": true,
+        "bbox": true,
+        "route": {
+          "max": {
+            "coque": 12.184
+          },
+          "collisions": [
+            {
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "hits": {
+                "coque": 12.184
+              }
+            }
+          ],
+          "n": 9,
+          "ok": false
+        },
+        "support": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.2,
+          "seuil_etude_sans_collision": true
+        },
+        "caisson": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.05,
+          "seuil_etude_sans_collision": true
+        },
+        "volume_retire_mm3": 280.4009,
+        "ok": false
+      },
+      {
+        "jeu_radial_mm": 0.35,
+        "valid": true,
+        "bbox": true,
+        "route": {
+          "max": {
+            "coque": 11.17864
+          },
+          "collisions": [
+            {
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "hits": {
+                "coque": 11.17864
+              }
+            }
+          ],
+          "n": 9,
+          "ok": false
+        },
+        "support": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.2,
+          "seuil_etude_sans_collision": true
+        },
+        "caisson": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.05,
+          "seuil_etude_sans_collision": true
+        },
+        "volume_retire_mm3": 299.1269,
+        "ok": false
+      }
+    ],
+    "support_ecran": [
+      {
+        "offset_y": 0,
+        "horizontal": {
+          "max": {
+            "coque": 0,
+            "XVF": 0
+          },
+          "collisions": [],
+          "n": 1,
+          "ok": true
+        },
+        "vertical": {
+          "max": {
+            "coque": 0.72203,
+            "XVF": 0
+          },
+          "collisions": [
+            {
+              "offset": [
+                0,
+                0,
+                -20
+              ],
+              "hits": {
+                "coque": 0.17875,
+                "XVF": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -25
+              ],
+              "hits": {
+                "coque": 0.47959,
+                "XVF": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -30
+              ],
+              "hits": {
+                "coque": 0.72203,
+                "XVF": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -40
+              ],
+              "hits": {
+                "coque": 0.72203,
+                "XVF": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -50
+              ],
+              "hits": {
+                "coque": 0.72203,
+                "XVF": 0
+              }
+            },
+            {
+              "offset": [
+                0,
+                0,
+                -60
+              ],
+              "hits": {
+                "coque": 0.47959,
+                "XVF": 0
+              }
+            }
+          ],
+          "n": 17,
+          "ok": false
+        },
+        "ok": false
+      },
+      {
+        "offset_y": 1,
+        "horizontal": {
+          "max": {
+            "coque": 0,
+            "XVF": 0
+          },
+          "collisions": [],
+          "n": 2,
+          "ok": true
+        },
+        "vertical": {
+          "max": {
+            "coque": 0,
+            "XVF": 0
+          },
+          "collisions": [],
+          "n": 17,
+          "ok": true
+        },
+        "ok": true
+      }
+    ]
+  },
+  "exports": {},
+  "joint": {
+    "portee_socle": 1.0,
+    "portee_caisson": 1.0
+  },
+  "final": {
+    "coque_caisson": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.05,
+      "seuil_etude_sans_collision": true
+    },
+    "socle_caisson": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "socle_coque": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "HP": {
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.55,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "PR1": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.7308,
+        "seuil_etude_sans_collision": true
+      },
+      "PR2": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.7308,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    "PR": [
+      {
+        "caisson": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "coque": {
+          "intersection_mm3": 0,
+          "jeu_mm": 1.85,
+          "seuil_etude_sans_collision": true
+        }
+      },
+      {
+        "caisson": {
+          "intersection_mm3": 0,
+          "jeu_mm": 0.0,
+          "seuil_etude_sans_collision": true
+        },
+        "coque": {
+          "intersection_mm3": 0,
+          "jeu_mm": 1.85,
+          "seuil_etude_sans_collision": true
+        }
+      }
+    ]
+  },
+  "limites": [
+    "gabarits approximes, cote HP 69 a localiser sur piece, bornes et cable HP non modelises",
+    "PR course des masses et grille a verifier, profil exact de la platine non mesure",
+    "chemins discretises, maintien, outil et connectique reels non valides",
+    "ecran nappe/entretoises et appui reel non valides; aucune liberation impression"
+  ]
+}

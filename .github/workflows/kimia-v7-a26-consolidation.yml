@@ -1,0 +1,53 @@
+name: KIMIA A26 - consolidation mécanique A22
+on:
+  push:
+    branches:
+      - feature/kimia-voice-v7-acoustique
+    paths:
+      - '.github/workflows/kimia-v7-a26-consolidation.yml'
+      - 'hardware/kimia-voice/v7/generer_a26_consolidation.py'
+  workflow_dispatch:
+concurrency:
+  group: kimia-a26-consolidation
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  audit-a26:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/kimia-voice-v7-acoustique
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer CadQuery et Shapely
+        run: python -m pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Construire les pieces A26 et auditer les conflits
+        run: python hardware/kimia-voice/v7/generer_a26_consolidation.py
+      - name: Archiver les rapports et STEP non imprimables
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: KIMIA-A26-CONSOLIDATION-ETUDE
+          path: hardware/kimia-voice/v7/preview_a26_consolidation_FIXATIONS/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Publier les modeles et l'audit A26 dans GitHub
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/preview_a26_consolidation_FIXATIONS/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(v7): publier l'audit et les STEP de consolidation A26"
+          for i in 1 2 3; do
+            git fetch origin feature/kimia-voice-v7-acoustique
+            git rebase origin/feature/kimia-voice-v7-acoustique
+            if git push origin HEAD:feature/kimia-voice-v7-acoustique; then exit 0; fi
+            sleep 2
+          done
+          exit 1

@@ -1,0 +1,2392 @@
+{
+  "revision": "A59",
+  "source": "A57 + A49 + A47",
+  "liberation_impression": false,
+  "selection": null,
+  "checks": {},
+  "paths": {
+    "screen": {
+      "max": {
+        "coque": 0
+      },
+      "collisions": [],
+      "n": 81,
+      "ok": true
+    },
+    "XVF_-1": {
+      "ok": false,
+      "max": {
+        "coque": "no tested path"
+      }
+    },
+    "XVF_1": {
+      "ok": false,
+      "max": {
+        "coque": "no tested path"
+      }
+    },
+    "ESP": {
+      "max": {
+        "coque": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 31,
+      "ok": true
+    },
+    "PR_nominal_-1": {
+      "max": {
+        "caisson": 0
+      },
+      "collisions": [],
+      "n": 17,
+      "ok": true
+    },
+    "PR_majoration_nouvelle_-1": {
+      "max": {
+        "nouvelle_matiere": 0
+      },
+      "collisions": [],
+      "n": 17,
+      "ok": true
+    },
+    "PR_nominal_1": {
+      "max": {
+        "caisson": 0
+      },
+      "collisions": [],
+      "n": 17,
+      "ok": true
+    },
+    "PR_majoration_nouvelle_1": {
+      "max": {
+        "nouvelle_matiere": 0
+      },
+      "collisions": [],
+      "n": 17,
+      "ok": true
+    },
+    "BME_top": {
+      "max": {
+        "socle": 0,
+        "HP": 0,
+        "caisson": 0,
+        "PR1": 0,
+        "PR2": 0
+      },
+      "collisions": [],
+      "n": 14,
+      "ok": true
+    },
+    "caisson_sur_socle": {
+      "max": {
+        "socle": 0,
+        "HP": 0,
+        "BME": 0
+      },
+      "collisions": [],
+      "n": 14,
+      "ok": true
+    },
+    "PR1_sur_socle": {
+      "max": {
+        "socle": 0,
+        "HP": 0,
+        "BME": 0
+      },
+      "collisions": [],
+      "n": 14,
+      "ok": true
+    },
+    "PR2_sur_socle": {
+      "max": {
+        "socle": 0,
+        "HP": 0,
+        "BME": 0
+      },
+      "collisions": [],
+      "n": 14,
+      "ok": true
+    },
+    "caisson_coque_equipee": {
+      "max": {
+        "coque": 0,
+        "ecran": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 18,
+      "ok": true
+    },
+    "PR1_coque_equipee": {
+      "max": {
+        "coque": 0,
+        "ecran": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 18,
+      "ok": true
+    },
+    "PR2_coque_equipee": {
+      "max": {
+        "coque": 0,
+        "ecran": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 18,
+      "ok": true
+    },
+    "socle_coque_equipee": {
+      "max": {
+        "coque": 0,
+        "ecran": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 18,
+      "ok": true
+    },
+    "HP_coque_equipee": {
+      "max": {
+        "coque": 0,
+        "ecran": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 18,
+      "ok": true
+    },
+    "BME_coque_equipee": {
+      "max": {
+        "coque": 0,
+        "ecran": 0,
+        "ESP": 0,
+        "XVF": 0,
+        "prise1": 0,
+        "prise2": 0
+      },
+      "collisions": [],
+      "n": 18,
+      "ok": true
+    }
+  },
+  "face": {
+    "mouth_radius_before": [
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009
+    ],
+    "mouth_radius_after": [
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009,
+      30.0009
+    ],
+    "rear_radius_before": [
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      27.7007,
+      27.7007,
+      27.7007,
+      27.7007,
+      27.7007,
+      27.7007,
+      27.7007,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987
+    ],
+    "rear_radius_after": [
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987,
+      27.0079,
+      27.7007,
+      27.7007,
+      27.7007,
+      27.7007,
+      27.7007,
+      27.7007,
+      27.7007,
+      27.0079,
+      25.6987,
+      25.6987,
+      25.6987,
+      25.6987
+    ],
+    "seat_before": 0.73175,
+    "seat_after": 0.69234,
+    "removed_mm3": 6.18026,
+    "rear_shape": "smooth variable radius for PCB clearance; not a single circle",
+    "bbox_preserved": true
+  },
+  "pieces": {
+    "coque": {
+      "valid": true,
+      "bbox": [
+        -66.0673,
+        -67.7976,
+        3.8,
+        66.0673,
+        68.0592,
+        107.0
+      ]
+    },
+    "caisson": {
+      "valid": true,
+      "bbox": [
+        -60.5669,
+        -60.0,
+        5.0,
+        60.5669,
+        60.0,
+        97.05
+      ]
+    },
+    "socle": {
+      "valid": true,
+      "bbox": [
+        -66.0673,
+        -67.7976,
+        -10.0,
+        66.0673,
+        68.0592,
+        7.0
+      ]
+    }
+  },
+  "static": {
+    "coque/caisson": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.4875,
+      "seuil_etude_sans_collision": true
+    },
+    "coque/socle": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "coque/HP": {
+      "intersection_mm3": 0,
+      "jeu_mm": 4.9482,
+      "seuil_etude_sans_collision": true
+    },
+    "coque/PR1": {
+      "intersection_mm3": 0,
+      "jeu_mm": 1.85,
+      "seuil_etude_sans_collision": true
+    },
+    "coque/PR2": {
+      "intersection_mm3": 0,
+      "jeu_mm": 1.85,
+      "seuil_etude_sans_collision": true
+    },
+    "coque/ESP": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.5,
+      "seuil_etude_sans_collision": true
+    },
+    "coque/XVF": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "coque/ecran": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "coque/BME": {
+      "intersection_mm3": 0,
+      "jeu_mm": 6.5476,
+      "seuil_etude_sans_collision": true
+    },
+    "caisson/socle": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "caisson/HP": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.55,
+      "seuil_etude_sans_collision": true
+    },
+    "caisson/PR1": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "caisson/PR2": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "caisson/ESP": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.65,
+      "seuil_etude_sans_collision": true
+    },
+    "caisson/XVF": {
+      "intersection_mm3": 0,
+      "jeu_mm": 5.75,
+      "seuil_etude_sans_collision": true
+    },
+    "caisson/ecran": {
+      "intersection_mm3": 0,
+      "jeu_mm": 8.9965,
+      "seuil_etude_sans_collision": true
+    },
+    "caisson/BME": {
+      "intersection_mm3": 0,
+      "jeu_mm": 3.75,
+      "seuil_etude_sans_collision": true
+    },
+    "socle/HP": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "socle/PR1": {
+      "intersection_mm3": 0,
+      "jeu_mm": 25.0,
+      "seuil_etude_sans_collision": true
+    },
+    "socle/PR2": {
+      "intersection_mm3": 0,
+      "jeu_mm": 25.0,
+      "seuil_etude_sans_collision": true
+    },
+    "socle/ESP": {
+      "intersection_mm3": 0,
+      "jeu_mm": 26.0,
+      "seuil_etude_sans_collision": true
+    },
+    "socle/XVF": {
+      "intersection_mm3": 0,
+      "jeu_mm": 95.8,
+      "seuil_etude_sans_collision": true
+    },
+    "socle/ecran": {
+      "intersection_mm3": 0,
+      "jeu_mm": 21.0,
+      "seuil_etude_sans_collision": true
+    },
+    "socle/BME": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.0,
+      "seuil_etude_sans_collision": true
+    },
+    "HP/PR1": {
+      "intersection_mm3": 0,
+      "jeu_mm": 3.1655,
+      "seuil_etude_sans_collision": true
+    },
+    "HP/PR2": {
+      "intersection_mm3": 0,
+      "jeu_mm": 3.1655,
+      "seuil_etude_sans_collision": true
+    },
+    "HP/ESP": {
+      "intersection_mm3": 0,
+      "jeu_mm": 4.4,
+      "seuil_etude_sans_collision": true
+    },
+    "HP/XVF": {
+      "intersection_mm3": 0,
+      "jeu_mm": 61.3,
+      "seuil_etude_sans_collision": true
+    },
+    "HP/ecran": {
+      "intersection_mm3": 0,
+      "jeu_mm": 42.383,
+      "seuil_etude_sans_collision": true
+    },
+    "HP/BME": {
+      "intersection_mm3": 0,
+      "jeu_mm": 24.75,
+      "seuil_etude_sans_collision": true
+    },
+    "PR1/PR2": {
+      "intersection_mm3": 0,
+      "jeu_mm": 12.582,
+      "seuil_etude_sans_collision": true
+    },
+    "PR1/ESP": {
+      "intersection_mm3": 0,
+      "jeu_mm": 43.7586,
+      "seuil_etude_sans_collision": true
+    },
+    "PR1/XVF": {
+      "intersection_mm3": 0,
+      "jeu_mm": 6.8,
+      "seuil_etude_sans_collision": true
+    },
+    "PR1/ecran": {
+      "intersection_mm3": 0,
+      "jeu_mm": 16.7822,
+      "seuil_etude_sans_collision": true
+    },
+    "PR1/BME": {
+      "intersection_mm3": 0,
+      "jeu_mm": 37.6425,
+      "seuil_etude_sans_collision": true
+    },
+    "PR2/ESP": {
+      "intersection_mm3": 0,
+      "jeu_mm": 43.7586,
+      "seuil_etude_sans_collision": true
+    },
+    "PR2/XVF": {
+      "intersection_mm3": 0,
+      "jeu_mm": 6.8,
+      "seuil_etude_sans_collision": true
+    },
+    "PR2/ecran": {
+      "intersection_mm3": 0,
+      "jeu_mm": 16.7822,
+      "seuil_etude_sans_collision": true
+    },
+    "PR2/BME": {
+      "intersection_mm3": 0,
+      "jeu_mm": 37.6425,
+      "seuil_etude_sans_collision": true
+    },
+    "ESP/XVF": {
+      "intersection_mm3": 0,
+      "jeu_mm": 6.8002,
+      "seuil_etude_sans_collision": true
+    },
+    "ESP/ecran": {
+      "intersection_mm3": 0,
+      "jeu_mm": 106.9476,
+      "seuil_etude_sans_collision": true
+    },
+    "ESP/BME": {
+      "intersection_mm3": 0,
+      "jeu_mm": 96.7358,
+      "seuil_etude_sans_collision": true
+    },
+    "XVF/ecran": {
+      "intersection_mm3": 0,
+      "jeu_mm": 24.025,
+      "seuil_etude_sans_collision": true
+    },
+    "XVF/BME": {
+      "intersection_mm3": 0,
+      "jeu_mm": 89.3,
+      "seuil_etude_sans_collision": true
+    },
+    "ecran/BME": {
+      "intersection_mm3": 0,
+      "jeu_mm": 13.7373,
+      "seuil_etude_sans_collision": true
+    }
+  },
+  "static_hits": {},
+  "plugs": [
+    {
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.0,
+        "seuil_etude_sans_collision": true
+      },
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.8,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 75.8675,
+        "seuil_etude_sans_collision": true
+      },
+      "HP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 41.3,
+        "seuil_etude_sans_collision": true
+      },
+      "PR1": {
+        "intersection_mm3": 0,
+        "jeu_mm": 8.1295,
+        "seuil_etude_sans_collision": true
+      },
+      "PR2": {
+        "intersection_mm3": 0,
+        "jeu_mm": 8.1295,
+        "seuil_etude_sans_collision": true
+      },
+      "ESP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 55.3,
+        "seuil_etude_sans_collision": true
+      },
+      "ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 19.6161,
+        "seuil_etude_sans_collision": true
+      },
+      "BME": {
+        "intersection_mm3": 0,
+        "jeu_mm": 69.5995,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 3.0,
+        "seuil_etude_sans_collision": true
+      },
+      "caisson": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.8,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 78.9049,
+        "seuil_etude_sans_collision": true
+      },
+      "HP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 41.3,
+        "seuil_etude_sans_collision": true
+      },
+      "PR1": {
+        "intersection_mm3": 0,
+        "jeu_mm": 13.6866,
+        "seuil_etude_sans_collision": true
+      },
+      "PR2": {
+        "intersection_mm3": 0,
+        "jeu_mm": 13.6866,
+        "seuil_etude_sans_collision": true
+      },
+      "ESP": {
+        "intersection_mm3": 0,
+        "jeu_mm": 19.3,
+        "seuil_etude_sans_collision": true
+      },
+      "ecran": {
+        "intersection_mm3": 0,
+        "jeu_mm": 54.9856,
+        "seuil_etude_sans_collision": true
+      },
+      "BME": {
+        "intersection_mm3": 0,
+        "jeu_mm": 81.268,
+        "seuil_etude_sans_collision": true
+      }
+    }
+  ],
+  "excursion_PR": [
+    {
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.0,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 32.0,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    {
+      "coque": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.0,
+        "seuil_etude_sans_collision": true
+      },
+      "socle": {
+        "intersection_mm3": 0,
+        "jeu_mm": 32.0,
+        "seuil_etude_sans_collision": true
+      }
+    }
+  ],
+  "joint": {
+    "caisson": 1.0,
+    "socle": 1.0
+  },
+  "screen_tool": [
+    0,
+    0,
+    0
+  ],
+  "shell_screw_new_hits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "XVF_reference_comparison": {
+    "A42": [
+      {
+        "offset_z": 0,
+        "mm3": 0,
+        "solids": []
+      },
+      {
+        "offset_z": -16,
+        "mm3": 0,
+        "solids": []
+      },
+      {
+        "offset_z": -24,
+        "mm3": 0,
+        "solids": []
+      },
+      {
+        "offset_z": -32,
+        "mm3": 0,
+        "solids": []
+      },
+      {
+        "offset_z": -40,
+        "mm3": 0,
+        "solids": []
+      },
+      {
+        "offset_z": -52,
+        "mm3": 0,
+        "solids": []
+      }
+    ],
+    "A49": [
+      {
+        "offset_z": 0,
+        "mm3": 0,
+        "solids": []
+      },
+      {
+        "offset_z": -16,
+        "mm3": 0.452965,
+        "solids": [
+          {
+            "volume_mm3": 0.452965,
+            "bbox": [
+              -2.924,
+              -56.05,
+              86.8,
+              2.924,
+              -55.9476,
+              87.9
+            ]
+          }
+        ]
+      },
+      {
+        "offset_z": -24,
+        "mm3": 0.4677,
+        "solids": [
+          {
+            "volume_mm3": 0.4677,
+            "bbox": [
+              -2.75,
+              -56.05,
+              78.8,
+              2.75,
+              -55.9476,
+              79.9
+            ]
+          }
+        ]
+      },
+      {
+        "offset_z": -32,
+        "mm3": 0.44157,
+        "solids": [
+          {
+            "volume_mm3": 0.44157,
+            "bbox": [
+              -2.8884,
+              -56.05,
+              70.8,
+              2.8884,
+              -55.9476,
+              71.9
+            ]
+          }
+        ]
+      },
+      {
+        "offset_z": -40,
+        "mm3": 0.423739,
+        "solids": [
+          {
+            "volume_mm3": 0.423739,
+            "bbox": [
+              -2.25,
+              -56.05,
+              62.8,
+              2.25,
+              -55.9476,
+              63.9
+            ]
+          }
+        ]
+      },
+      {
+        "offset_z": -52,
+        "mm3": 0.48165,
+        "solids": [
+          {
+            "volume_mm3": 0.48165,
+            "bbox": [
+              -3.2064,
+              -56.05,
+              50.8,
+              3.2064,
+              -55.9476,
+              51.9
+            ]
+          }
+        ]
+      }
+    ],
+    "A59_fresh": [
+      {
+        "offset_z": 0,
+        "mm3": 0,
+        "solids": []
+      },
+      {
+        "offset_z": -16,
+        "mm3": 0.452965,
+        "solids": [
+          {
+            "volume_mm3": 0.452965,
+            "bbox": [
+              -2.924,
+              -56.05,
+              86.8,
+              2.924,
+              -55.9476,
+              87.9
+            ]
+          }
+        ]
+      },
+      {
+        "offset_z": -24,
+        "mm3": 0.4677,
+        "solids": [
+          {
+            "volume_mm3": 0.4677,
+            "bbox": [
+              -2.75,
+              -56.05,
+              78.8,
+              2.75,
+              -55.9476,
+              79.9
+            ]
+          }
+        ]
+      },
+      {
+        "offset_z": -32,
+        "mm3": 0.44157,
+        "solids": [
+          {
+            "volume_mm3": 0.44157,
+            "bbox": [
+              -2.8884,
+              -56.05,
+              70.8,
+              2.8884,
+              -55.9476,
+              71.9
+            ]
+          }
+        ]
+      },
+      {
+        "offset_z": -40,
+        "mm3": 0.423739,
+        "solids": [
+          {
+            "volume_mm3": 0.423739,
+            "bbox": [
+              -2.25,
+              -56.05,
+              62.8,
+              2.25,
+              -55.9476,
+              63.9
+            ]
+          }
+        ]
+      },
+      {
+        "offset_z": -52,
+        "mm3": 0.48165,
+        "solids": [
+          {
+            "volume_mm3": 0.48165,
+            "bbox": [
+              -3.2064,
+              -56.05,
+              50.8,
+              3.2064,
+              -55.9476,
+              51.9
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "XVF_route_search": [
+    {
+      "mirror": -1,
+      "dx": 0,
+      "dy": 0,
+      "pre": {
+        "max": {
+          "coque": 39.34737
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 39.34737
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 38.63401
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -32
+            ],
+            "hits": {
+              "coque": 35.44653
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -40
+            ],
+            "hits": {
+              "coque": 35.4287
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -52
+            ],
+            "hits": {
+              "coque": 18.89089
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": -1,
+      "dx": 0,
+      "dy": 0.5,
+      "pre": {
+        "max": {
+          "coque": 29.6444
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              0.5,
+              -16
+            ],
+            "hits": {
+              "coque": 29.6444
+            }
+          },
+          {
+            "offset": [
+              0,
+              0.5,
+              -24
+            ],
+            "hits": {
+              "coque": 29.08947
+            }
+          },
+          {
+            "offset": [
+              0,
+              0.5,
+              -32
+            ],
+            "hits": {
+              "coque": 26.67996
+            }
+          },
+          {
+            "offset": [
+              0,
+              0.5,
+              -40
+            ],
+            "hits": {
+              "coque": 26.67996
+            }
+          },
+          {
+            "offset": [
+              0,
+              0.5,
+              -52
+            ],
+            "hits": {
+              "coque": 14.03109
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": -1,
+      "dx": 0,
+      "dy": -0.5,
+      "pre": {
+        "max": {
+          "coque": 51.43681
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              -0.5,
+              -16
+            ],
+            "hits": {
+              "coque": 51.43681
+            }
+          },
+          {
+            "offset": [
+              0,
+              -0.5,
+              -24
+            ],
+            "hits": {
+              "coque": 50.73585
+            }
+          },
+          {
+            "offset": [
+              0,
+              -0.5,
+              -32
+            ],
+            "hits": {
+              "coque": 46.46208
+            }
+          },
+          {
+            "offset": [
+              0,
+              -0.5,
+              -40
+            ],
+            "hits": {
+              "coque": 46.2287
+            }
+          },
+          {
+            "offset": [
+              0,
+              -0.5,
+              -52
+            ],
+            "hits": {
+              "coque": 28.71642
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": -1,
+      "dx": 0.5,
+      "dy": 0,
+      "pre": {
+        "max": {
+          "coque": 38.79091
+        },
+        "collisions": [
+          {
+            "offset": [
+              0.5,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 38.79091
+            }
+          },
+          {
+            "offset": [
+              0.5,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 37.43043
+            }
+          },
+          {
+            "offset": [
+              0.5,
+              0,
+              -32
+            ],
+            "hits": {
+              "coque": 33.48849
+            }
+          },
+          {
+            "offset": [
+              0.5,
+              0,
+              -40
+            ],
+            "hits": {
+              "coque": 33.47165
+            }
+          },
+          {
+            "offset": [
+              0.5,
+              0,
+              -52
+            ],
+            "hits": {
+              "coque": 19.42006
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": -1,
+      "dx": -0.5,
+      "dy": 0,
+      "pre": {
+        "max": {
+          "coque": 38.79091
+        },
+        "collisions": [
+          {
+            "offset": [
+              -0.5,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 38.79091
+            }
+          },
+          {
+            "offset": [
+              -0.5,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 37.43043
+            }
+          },
+          {
+            "offset": [
+              -0.5,
+              0,
+              -32
+            ],
+            "hits": {
+              "coque": 33.48849
+            }
+          },
+          {
+            "offset": [
+              -0.5,
+              0,
+              -40
+            ],
+            "hits": {
+              "coque": 33.47165
+            }
+          },
+          {
+            "offset": [
+              -0.5,
+              0,
+              -52
+            ],
+            "hits": {
+              "coque": 19.42006
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": -1,
+      "dx": 0,
+      "dy": 1,
+      "pre": {
+        "max": {
+          "coque": 20.3944
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              1,
+              -16
+            ],
+            "hits": {
+              "coque": 20.3944
+            }
+          },
+          {
+            "offset": [
+              0,
+              1,
+              -24
+            ],
+            "hits": {
+              "coque": 20.01262
+            }
+          },
+          {
+            "offset": [
+              0,
+              1,
+              -32
+            ],
+            "hits": {
+              "coque": 18.35496
+            }
+          },
+          {
+            "offset": [
+              0,
+              1,
+              -40
+            ],
+            "hits": {
+              "coque": 18.35496
+            }
+          },
+          {
+            "offset": [
+              0,
+              1,
+              -52
+            ],
+            "hits": {
+              "coque": 9.65294
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": -1,
+      "dx": 0,
+      "dy": -1,
+      "pre": {
+        "max": {
+          "coque": 63.51136
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              -1,
+              -16
+            ],
+            "hits": {
+              "coque": 63.51136
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1,
+              -24
+            ],
+            "hits": {
+              "coque": 60.97876
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1,
+              -32
+            ],
+            "hits": {
+              "coque": 55.77267
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1,
+              -40
+            ],
+            "hits": {
+              "coque": 55.32374
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1,
+              -52
+            ],
+            "hits": {
+              "coque": 38.03541
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": -1,
+      "dx": 1,
+      "dy": 0,
+      "pre": {
+        "max": {
+          "coque": 35.49433
+        },
+        "collisions": [
+          {
+            "offset": [
+              1,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 35.49433
+            }
+          },
+          {
+            "offset": [
+              1,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 34.40395
+            }
+          },
+          {
+            "offset": [
+              1,
+              0,
+              -32
+            ],
+            "hits": {
+              "coque": 29.56268
+            }
+          },
+          {
+            "offset": [
+              1,
+              0,
+              -40
+            ],
+            "hits": {
+              "coque": 29.5453
+            }
+          },
+          {
+            "offset": [
+              1,
+              0,
+              -52
+            ],
+            "hits": {
+              "coque": 20.90294
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": -1,
+      "dx": -1,
+      "dy": 0,
+      "pre": {
+        "max": {
+          "coque": 35.49433
+        },
+        "collisions": [
+          {
+            "offset": [
+              -1,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 35.49433
+            }
+          },
+          {
+            "offset": [
+              -1,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 34.40395
+            }
+          },
+          {
+            "offset": [
+              -1,
+              0,
+              -32
+            ],
+            "hits": {
+              "coque": 29.56268
+            }
+          },
+          {
+            "offset": [
+              -1,
+              0,
+              -40
+            ],
+            "hits": {
+              "coque": 29.5453
+            }
+          },
+          {
+            "offset": [
+              -1,
+              0,
+              -52
+            ],
+            "hits": {
+              "coque": 20.90294
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": -1,
+      "dx": 0,
+      "dy": 1.5,
+      "pre": {
+        "max": {
+          "coque": 11.1444
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              1.5,
+              -16
+            ],
+            "hits": {
+              "coque": 11.1444
+            }
+          },
+          {
+            "offset": [
+              0,
+              1.5,
+              -24
+            ],
+            "hits": {
+              "coque": 10.93578
+            }
+          },
+          {
+            "offset": [
+              0,
+              1.5,
+              -32
+            ],
+            "hits": {
+              "coque": 10.02996
+            }
+          },
+          {
+            "offset": [
+              0,
+              1.5,
+              -40
+            ],
+            "hits": {
+              "coque": 10.02996
+            }
+          },
+          {
+            "offset": [
+              0,
+              1.5,
+              -52
+            ],
+            "hits": {
+              "coque": 5.27479
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": -1,
+      "dx": 0,
+      "dy": -1.5,
+      "pre": {
+        "max": {
+          "coque": 75.52813
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              -1.5,
+              -16
+            ],
+            "hits": {
+              "coque": 75.52813
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1.5,
+              -24
+            ],
+            "hits": {
+              "coque": 64.00376
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1.5,
+              -32
+            ],
+            "hits": {
+              "coque": 58.46322
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1.5,
+              -40
+            ],
+            "hits": {
+              "coque": 57.79874
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1.5,
+              -52
+            ],
+            "hits": {
+              "coque": 43.8729
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": 0,
+      "dy": 0,
+      "pre": {
+        "max": {
+          "coque": 39.34737
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 39.34737
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 38.63401
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -32
+            ],
+            "hits": {
+              "coque": 35.44653
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -40
+            ],
+            "hits": {
+              "coque": 35.4287
+            }
+          },
+          {
+            "offset": [
+              0,
+              0,
+              -52
+            ],
+            "hits": {
+              "coque": 18.89089
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": 0,
+      "dy": 0.5,
+      "pre": {
+        "max": {
+          "coque": 29.6444
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              0.5,
+              -16
+            ],
+            "hits": {
+              "coque": 29.6444
+            }
+          },
+          {
+            "offset": [
+              0,
+              0.5,
+              -24
+            ],
+            "hits": {
+              "coque": 29.08947
+            }
+          },
+          {
+            "offset": [
+              0,
+              0.5,
+              -32
+            ],
+            "hits": {
+              "coque": 26.67996
+            }
+          },
+          {
+            "offset": [
+              0,
+              0.5,
+              -40
+            ],
+            "hits": {
+              "coque": 26.67996
+            }
+          },
+          {
+            "offset": [
+              0,
+              0.5,
+              -52
+            ],
+            "hits": {
+              "coque": 14.03109
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": 0,
+      "dy": -0.5,
+      "pre": {
+        "max": {
+          "coque": 51.43681
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              -0.5,
+              -16
+            ],
+            "hits": {
+              "coque": 51.43681
+            }
+          },
+          {
+            "offset": [
+              0,
+              -0.5,
+              -24
+            ],
+            "hits": {
+              "coque": 50.73585
+            }
+          },
+          {
+            "offset": [
+              0,
+              -0.5,
+              -32
+            ],
+            "hits": {
+              "coque": 46.46208
+            }
+          },
+          {
+            "offset": [
+              0,
+              -0.5,
+              -40
+            ],
+            "hits": {
+              "coque": 46.2287
+            }
+          },
+          {
+            "offset": [
+              0,
+              -0.5,
+              -52
+            ],
+            "hits": {
+              "coque": 28.71642
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": 0.5,
+      "dy": 0,
+      "pre": {
+        "max": {
+          "coque": 38.79091
+        },
+        "collisions": [
+          {
+            "offset": [
+              0.5,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 38.79091
+            }
+          },
+          {
+            "offset": [
+              0.5,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 37.43043
+            }
+          },
+          {
+            "offset": [
+              0.5,
+              0,
+              -32
+            ],
+            "hits": {
+              "coque": 33.48849
+            }
+          },
+          {
+            "offset": [
+              0.5,
+              0,
+              -40
+            ],
+            "hits": {
+              "coque": 33.47165
+            }
+          },
+          {
+            "offset": [
+              0.5,
+              0,
+              -52
+            ],
+            "hits": {
+              "coque": 19.42006
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": -0.5,
+      "dy": 0,
+      "pre": {
+        "max": {
+          "coque": 38.79091
+        },
+        "collisions": [
+          {
+            "offset": [
+              -0.5,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 38.79091
+            }
+          },
+          {
+            "offset": [
+              -0.5,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 37.43043
+            }
+          },
+          {
+            "offset": [
+              -0.5,
+              0,
+              -32
+            ],
+            "hits": {
+              "coque": 33.48849
+            }
+          },
+          {
+            "offset": [
+              -0.5,
+              0,
+              -40
+            ],
+            "hits": {
+              "coque": 33.47165
+            }
+          },
+          {
+            "offset": [
+              -0.5,
+              0,
+              -52
+            ],
+            "hits": {
+              "coque": 19.42006
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": 0,
+      "dy": 1,
+      "pre": {
+        "max": {
+          "coque": 20.3944
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              1,
+              -16
+            ],
+            "hits": {
+              "coque": 20.3944
+            }
+          },
+          {
+            "offset": [
+              0,
+              1,
+              -24
+            ],
+            "hits": {
+              "coque": 20.01262
+            }
+          },
+          {
+            "offset": [
+              0,
+              1,
+              -32
+            ],
+            "hits": {
+              "coque": 18.35496
+            }
+          },
+          {
+            "offset": [
+              0,
+              1,
+              -40
+            ],
+            "hits": {
+              "coque": 18.35496
+            }
+          },
+          {
+            "offset": [
+              0,
+              1,
+              -52
+            ],
+            "hits": {
+              "coque": 9.65294
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": 0,
+      "dy": -1,
+      "pre": {
+        "max": {
+          "coque": 63.51136
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              -1,
+              -16
+            ],
+            "hits": {
+              "coque": 63.51136
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1,
+              -24
+            ],
+            "hits": {
+              "coque": 60.97876
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1,
+              -32
+            ],
+            "hits": {
+              "coque": 55.77267
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1,
+              -40
+            ],
+            "hits": {
+              "coque": 55.32374
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1,
+              -52
+            ],
+            "hits": {
+              "coque": 38.03541
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": 1,
+      "dy": 0,
+      "pre": {
+        "max": {
+          "coque": 35.49433
+        },
+        "collisions": [
+          {
+            "offset": [
+              1,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 35.49433
+            }
+          },
+          {
+            "offset": [
+              1,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 34.40395
+            }
+          },
+          {
+            "offset": [
+              1,
+              0,
+              -32
+            ],
+            "hits": {
+              "coque": 29.56268
+            }
+          },
+          {
+            "offset": [
+              1,
+              0,
+              -40
+            ],
+            "hits": {
+              "coque": 29.5453
+            }
+          },
+          {
+            "offset": [
+              1,
+              0,
+              -52
+            ],
+            "hits": {
+              "coque": 20.90294
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": -1,
+      "dy": 0,
+      "pre": {
+        "max": {
+          "coque": 35.49433
+        },
+        "collisions": [
+          {
+            "offset": [
+              -1,
+              0,
+              -16
+            ],
+            "hits": {
+              "coque": 35.49433
+            }
+          },
+          {
+            "offset": [
+              -1,
+              0,
+              -24
+            ],
+            "hits": {
+              "coque": 34.40395
+            }
+          },
+          {
+            "offset": [
+              -1,
+              0,
+              -32
+            ],
+            "hits": {
+              "coque": 29.56268
+            }
+          },
+          {
+            "offset": [
+              -1,
+              0,
+              -40
+            ],
+            "hits": {
+              "coque": 29.5453
+            }
+          },
+          {
+            "offset": [
+              -1,
+              0,
+              -52
+            ],
+            "hits": {
+              "coque": 20.90294
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": 0,
+      "dy": 1.5,
+      "pre": {
+        "max": {
+          "coque": 11.1444
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              1.5,
+              -16
+            ],
+            "hits": {
+              "coque": 11.1444
+            }
+          },
+          {
+            "offset": [
+              0,
+              1.5,
+              -24
+            ],
+            "hits": {
+              "coque": 10.93578
+            }
+          },
+          {
+            "offset": [
+              0,
+              1.5,
+              -32
+            ],
+            "hits": {
+              "coque": 10.02996
+            }
+          },
+          {
+            "offset": [
+              0,
+              1.5,
+              -40
+            ],
+            "hits": {
+              "coque": 10.02996
+            }
+          },
+          {
+            "offset": [
+              0,
+              1.5,
+              -52
+            ],
+            "hits": {
+              "coque": 5.27479
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    },
+    {
+      "mirror": 1,
+      "dx": 0,
+      "dy": -1.5,
+      "pre": {
+        "max": {
+          "coque": 75.52813
+        },
+        "collisions": [
+          {
+            "offset": [
+              0,
+              -1.5,
+              -16
+            ],
+            "hits": {
+              "coque": 75.52813
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1.5,
+              -24
+            ],
+            "hits": {
+              "coque": 64.00376
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1.5,
+              -32
+            ],
+            "hits": {
+              "coque": 58.46322
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1.5,
+              -40
+            ],
+            "hits": {
+              "coque": 57.79874
+            }
+          },
+          {
+            "offset": [
+              0,
+              -1.5,
+              -52
+            ],
+            "hits": {
+              "coque": 43.8729
+            }
+          }
+        ],
+        "n": 5,
+        "ok": false
+      }
+    }
+  ],
+  "XVF_hypotheses": {},
+  "gain_net_proxy_ml": 19.39869,
+  "volume_net_proxy_ml": 433.32539,
+  "limits": [
+    "XVF insertion paths use rigid A42 edge component envelopes, mirrored hypotheses independently, no physical cable validation",
+    "rear PCB opening not mathematically circular; rounded transition while visible mouth nominal 60mm",
+    "PR 54mm conservative absolute insertion overlap pre-existing; actual hardware measurement needed",
+    "no physical seal/FDM validation; wires and power connector not modeled",
+    "paths sampled; contact surfaces intentional"
+  ],
+  "reject": "global_paths"
+}

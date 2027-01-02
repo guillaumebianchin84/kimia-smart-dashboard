@@ -1,0 +1,2493 @@
+{
+  "revision": "A30",
+  "source": "A26 coque + A29 caisson et socle",
+  "liberation_impression": false,
+  "etapes": [
+    {
+      "etape": "1_XVF_PCB_nu_par_dessous",
+      "positions": [
+        {
+          "descente_mm": 0.0,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 0.5,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 1.0,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 2.0,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 3.0,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 5.0,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 8.0,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 10.0,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 12,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 15,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 18,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 21,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 24,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 27,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 30,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 33,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 36,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 39,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 42,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 45,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 48,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 51,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 54,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 57,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 60,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 63,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 66,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 69,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 72,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 75,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 78,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 81,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 84,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 87,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 90,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 93,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 96,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 99,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 102,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 105,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        }
+      ],
+      "maximum_mm3": {
+        "coque": 0
+      },
+      "passe_aux_positions_testees": true
+    },
+    {
+      "etape": "1b_XVF_enveloppe_extreme_connecteurs_peripheriques",
+      "positions": [
+        {
+          "descente_mm": 0,
+          "intersections_mm3": {
+            "coque": 1248.55601
+          }
+        },
+        {
+          "descente_mm": 1,
+          "intersections_mm3": {
+            "coque": 1231.06795
+          }
+        },
+        {
+          "descente_mm": 3,
+          "intersections_mm3": {
+            "coque": 1231.06795
+          }
+        },
+        {
+          "descente_mm": 6,
+          "intersections_mm3": {
+            "coque": 56.92919
+          }
+        },
+        {
+          "descente_mm": 10,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 20,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 30,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 40,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 50,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 60,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 70,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 80,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 90,
+          "intersections_mm3": {
+            "coque": 42.91641
+          }
+        },
+        {
+          "descente_mm": 100,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "descente_mm": 105,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        }
+      ],
+      "maximum_mm3": {
+        "coque": 1248.55601
+      },
+      "passe_aux_positions_testees": false
+    },
+    {
+      "etape": "2_ESP_par_dessous",
+      "positions": [
+        {
+          "descente_mm": 0.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 0.5,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 1.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 2.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 3.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 5.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 8.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 10.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 12,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 15,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 18,
+          "intersections_mm3": {
+            "coque": 11.52398,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 21,
+          "intersections_mm3": {
+            "coque": 28.80996,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 24,
+          "intersections_mm3": {
+            "coque": 46.09593,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 27,
+          "intersections_mm3": {
+            "coque": 63.3819,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 30,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 33,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 36,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 39,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 42,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 45,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 48,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 51,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 54,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 57,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 60,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 63,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 66,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 69,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 72,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 75,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 78,
+          "intersections_mm3": {
+            "coque": 69.14389,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 81,
+          "intersections_mm3": {
+            "coque": 63.3819,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 84,
+          "intersections_mm3": {
+            "coque": 46.09593,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 87,
+          "intersections_mm3": {
+            "coque": 28.80996,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 90,
+          "intersections_mm3": {
+            "coque": 11.52398,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 93,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 96,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        },
+        {
+          "descente_mm": 99,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF_PCB": 0
+          }
+        }
+      ],
+      "maximum_mm3": {
+        "coque": 69.14389,
+        "XVF_PCB": 0
+      },
+      "passe_aux_positions_testees": false
+    },
+    {
+      "etape": "3_ecran_depuis_facade",
+      "positions": [
+        {
+          "decalage_y_mm": -15,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "decalage_y_mm": -10,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "decalage_y_mm": -6,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "decalage_y_mm": -4,
+          "intersections_mm3": {
+            "coque": 0
+          }
+        },
+        {
+          "decalage_y_mm": -3,
+          "intersections_mm3": {
+            "coque": 85.1995
+          }
+        },
+        {
+          "decalage_y_mm": -2,
+          "intersections_mm3": {
+            "coque": 255.5985
+          }
+        },
+        {
+          "decalage_y_mm": -1,
+          "intersections_mm3": {
+            "coque": 255.5985
+          }
+        },
+        {
+          "decalage_y_mm": -0.5,
+          "intersections_mm3": {
+            "coque": 255.5985
+          }
+        },
+        {
+          "decalage_y_mm": 0,
+          "intersections_mm3": {
+            "coque": 269.12001
+          }
+        }
+      ],
+      "maximum_mm3": {
+        "coque": 269.12001
+      },
+      "passe_aux_positions_testees": false
+    },
+    {
+      "etape": "3b_support_ecran_par_dessous",
+      "positions": [
+        {
+          "descente_mm": 0,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 0.5,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 1,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 2,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 3,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 5,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 8,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 10,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 15,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 20,
+          "intersections_mm3": {
+            "coque": 0.17875,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 30,
+          "intersections_mm3": {
+            "coque": 0.72203,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 40,
+          "intersections_mm3": {
+            "coque": 0.72203,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 50,
+          "intersections_mm3": {
+            "coque": 0.72203,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 60,
+          "intersections_mm3": {
+            "coque": 0.47959,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 70,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 80,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        },
+        {
+          "descente_mm": 90,
+          "intersections_mm3": {
+            "coque": 0,
+            "XVF": 0
+          }
+        }
+      ],
+      "maximum_mm3": {
+        "coque": 0.72203,
+        "XVF": 0
+      },
+      "passe_aux_positions_testees": false
+    },
+    {
+      "etape": "4_caisson_A29",
+      "positions": [
+        {
+          "descente_mm": 0.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 0.5,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 1.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 2.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 3.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 5.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 7.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 9.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 11.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 13.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 15.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 17.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 19.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 20,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 23,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 26,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 29,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 32,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 35,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 38,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 41,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 44,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 47,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 50,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 53,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 56,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 59,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 62,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 65,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 68,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 71,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 74,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 77,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 80,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 83,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 86,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 89,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 92,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 95,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 98,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 101,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        }
+      ],
+      "maximum_mm3": {
+        "coque": 0,
+        "support_ecran": 0,
+        "ESP": 0,
+        "XVF_PCB": 0,
+        "prise_XVF_1": 0,
+        "prise_XVF_2": 0
+      },
+      "passe_aux_positions_testees": true
+    },
+    {
+      "etape": "4_PR_gauche_sur_caisson",
+      "positions": [
+        {
+          "descente_mm": 0.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 0.5,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 1.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 2.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 3.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 5.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 7.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 9.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 11.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 13.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 15.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 17.0,
+          "intersections_mm3": {
+            "coque": 13.29616,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 19.0,
+          "intersections_mm3": {
+            "coque": 26.59232,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 20,
+          "intersections_mm3": {
+            "coque": 33.2404,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 23,
+          "intersections_mm3": {
+            "coque": 53.18464,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 26,
+          "intersections_mm3": {
+            "coque": 73.12888,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 29,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 32,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 35,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 38,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 41,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 44,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 47,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 50,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 53,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 56,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 59,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 62,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 65,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 68,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 71,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 74,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 77,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 80,
+          "intersections_mm3": {
+            "coque": 73.12888,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 83,
+          "intersections_mm3": {
+            "coque": 53.18464,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 86,
+          "intersections_mm3": {
+            "coque": 33.2404,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 89,
+          "intersections_mm3": {
+            "coque": 13.29616,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 92,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 95,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 98,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 101,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        }
+      ],
+      "maximum_mm3": {
+        "coque": 79.77696,
+        "support_ecran": 0,
+        "ESP": 0,
+        "XVF_PCB": 0,
+        "prise_XVF_1": 0,
+        "prise_XVF_2": 0
+      },
+      "passe_aux_positions_testees": false
+    },
+    {
+      "etape": "4_PR_droit_sur_caisson",
+      "positions": [
+        {
+          "descente_mm": 0.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 0.5,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 1.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 2.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 3.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 5.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 7.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 9.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 11.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 13.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 15.0,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 17.0,
+          "intersections_mm3": {
+            "coque": 13.29616,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 19.0,
+          "intersections_mm3": {
+            "coque": 26.59232,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 20,
+          "intersections_mm3": {
+            "coque": 33.2404,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 23,
+          "intersections_mm3": {
+            "coque": 53.18464,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 26,
+          "intersections_mm3": {
+            "coque": 73.12888,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 29,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 32,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 35,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 38,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 41,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 44,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 47,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 50,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 53,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 56,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 59,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 62,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 65,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 68,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 71,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 74,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 77,
+          "intersections_mm3": {
+            "coque": 79.77696,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 80,
+          "intersections_mm3": {
+            "coque": 73.12888,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 83,
+          "intersections_mm3": {
+            "coque": 53.18464,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 86,
+          "intersections_mm3": {
+            "coque": 33.2404,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 89,
+          "intersections_mm3": {
+            "coque": 13.29616,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 92,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 95,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 98,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        },
+        {
+          "descente_mm": 101,
+          "intersections_mm3": {
+            "coque": 0,
+            "support_ecran": 0,
+            "ESP": 0,
+            "XVF_PCB": 0,
+            "prise_XVF_1": 0,
+            "prise_XVF_2": 0
+          }
+        }
+      ],
+      "maximum_mm3": {
+        "coque": 79.77696,
+        "support_ecran": 0,
+        "ESP": 0,
+        "XVF_PCB": 0,
+        "prise_XVF_1": 0,
+        "prise_XVF_2": 0
+      },
+      "passe_aux_positions_testees": false
+    },
+    {
+      "etape": "5_socle_A29",
+      "positions": [
+        {
+          "descente_mm": 0,
+          "intersections_mm3": {
+            "coque": 0,
+            "caisson": 0
+          }
+        },
+        {
+          "descente_mm": 0.25,
+          "intersections_mm3": {
+            "coque": 0,
+            "caisson": 0
+          }
+        },
+        {
+          "descente_mm": 0.5,
+          "intersections_mm3": {
+            "coque": 0,
+            "caisson": 0
+          }
+        },
+        {
+          "descente_mm": 1,
+          "intersections_mm3": {
+            "coque": 0,
+            "caisson": 0
+          }
+        },
+        {
+          "descente_mm": 2,
+          "intersections_mm3": {
+            "coque": 0,
+            "caisson": 0
+          }
+        },
+        {
+          "descente_mm": 3,
+          "intersections_mm3": {
+            "coque": 0,
+            "caisson": 0
+          }
+        },
+        {
+          "descente_mm": 5,
+          "intersections_mm3": {
+            "coque": 0,
+            "caisson": 0
+          }
+        },
+        {
+          "descente_mm": 10,
+          "intersections_mm3": {
+            "coque": 0,
+            "caisson": 0
+          }
+        },
+        {
+          "descente_mm": 15,
+          "intersections_mm3": {
+            "coque": 0,
+            "caisson": 0
+          }
+        }
+      ],
+      "maximum_mm3": {
+        "coque": 0,
+        "caisson": 0
+      },
+      "passe_aux_positions_testees": true
+    },
+    {
+      "etape": "5b_HP_sur_socle",
+      "positions": [
+        {
+          "descente_mm": 0,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 0.5,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 1,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 2,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 3,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 5,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 8,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 10,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 15,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 20,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 30,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 40,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        },
+        {
+          "descente_mm": 50,
+          "intersections_mm3": {
+            "caisson": 0,
+            "coque": 0,
+            "PR_gauche": 0,
+            "PR_droit": 0
+          }
+        }
+      ],
+      "maximum_mm3": {
+        "caisson": 0,
+        "coque": 0,
+        "PR_gauche": 0,
+        "PR_droit": 0
+      },
+      "passe_aux_positions_testees": true
+    }
+  ],
+  "interfaces": {
+    "HP_ouverture_socle": {
+      "plate_70x70x1": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": true
+      },
+      "diametre_69_sur_5mm_hypothese": {
+        "intersection_mm3": 2169.45822,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "aimant_59_hypothese": {
+        "intersection_mm3": 0,
+        "jeu_mm": 2.4,
+        "seuil_etude_sans_collision": true
+      },
+      "HP_proxy_historique": {
+        "intersection_mm3": 1121.3915,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      }
+    },
+    "HP_PR": {
+      "gauche": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0665,
+        "seuil_etude_sans_collision": true
+      },
+      "droit": {
+        "intersection_mm3": 0,
+        "jeu_mm": 0.0665,
+        "seuil_etude_sans_collision": true
+      }
+    },
+    "HP_caisson": {
+      "intersection_mm3": 0,
+      "jeu_mm": 0.15,
+      "seuil_etude_sans_collision": true
+    },
+    "PR_caisson": {
+      "gauche": {
+        "intersection_mm3": 166.50441,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      },
+      "droit": {
+        "intersection_mm3": 166.50441,
+        "jeu_mm": 0.0,
+        "seuil_etude_sans_collision": false
+      }
+    },
+    "joint_A27_sur_A29": {
+      "portee_socle": 1.0,
+      "portee_caisson": 1.0,
+      "etancheite_physique": false
+    }
+  },
+  "mesures_reelles": "main:hardware/kimia-voice/v6/PLAN_MONTAGE_V6.md",
+  "ordre_propose": [
+    "poser XVF puis connecter ses faisceaux indépendants",
+    "poser ESP et fixer faisceaux",
+    "insérer écran de l'extérieur et support par dessous",
+    "fixer les deux PR sur le caisson, préparer fil HP et joint",
+    "insérer caisson équipé par dessous",
+    "fixer caisson et socle puis six vis coque",
+    "contrôler accès HP, BME, câble et démontage inverse"
+  ],
+  "limites": [
+    "gabarits partiels, positions angulaires prises et boutons à confirmer",
+    "profil axial HP, forme exacte PR, course des membranes et nappe non établis",
+    "aucun test physique ou slicer ; aucune correction automatique sur résultats incertains"
+  ]
+}

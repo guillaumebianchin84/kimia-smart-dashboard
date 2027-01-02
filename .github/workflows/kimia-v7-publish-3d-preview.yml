@@ -1,0 +1,48 @@
+name: KIMIA V7 - publish validated CAD preview
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths: ['.github/workflows/kimia-v7-publish-3d-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/feature/kimia-voice-v7-acoustique'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/kimia-voice-v7-acoustique
+      - uses: actions/download-artifact@v4
+        with:
+          name: KIMIA-V7-AUDIO-A1-PREVIEW-NOT-PRINT-READY
+          run-id: 46176991122
+          github-token: ${{ github.token }}
+          path: /tmp/kimia-a1
+      - name: Verify source CAD and audit; publish preview files only
+        run: |
+          set -euo pipefail
+          test "$(git hash-object hardware/kimia-voice/v7/generer_kimia_v7_audio_a1.py)" = "36819c4e2f25f50846e9d6851f3ce7bc941ed8c7"
+          python - <<'PY'
+          import json, pathlib, shutil
+          src=pathlib.Path('/tmp/kimia-a1')
+          audit=json.loads((src/'AUDIT_A1.json').read_text())
+          assert all(audit['geometry_valid'].values())
+          assert len(audit['overlaps_mm3']) == 23
+          assert all(v < .05 for v in audit['overlaps_mm3'].values())
+          assert len(audit['insertion_mm3']) == 96
+          assert all(max(v[1:]) < .05 for v in audit['insertion_mm3'])
+          dst=pathlib.Path('hardware/kimia-voice/v7/preview_3d')
+          dst.mkdir(exist_ok=True)
+          for name in ['00_V7_AUDIO_ASSEMBLAGE_ENVELOPPES.stl','00_V7_AUDIO_ECLATE.stl','01_COQUE_V7_AUDIO_PREVIEW.stl','02_SOCLE_CE70PR_PREVIEW.stl','03_CAISSON_DUAL_PR_PREVIEW.stl','04_SUPPORT_ECRAN_V7_PREVIEW.stl','AUDIT_A1.json']:
+              shutil.copy2(src/name,dst/name)
+          (dst/'README.md').write_text('# Aperçus 3D KIMIA V7 Audio A1\n\nSTL issus du run 46176991122, commit CAO 9359e64f. Les contrôles des enveloppes théoriques sont réussis. Prévisualisation uniquement, pas de validation physique ni autorisation d’impression définitive. Ouvrir un STL dans GitHub pour le faire pivoter.\n',encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/preview_3d
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated V7 A1 STL previews for GitHub viewer"
+          git push origin HEAD:feature/kimia-voice-v7-acoustique

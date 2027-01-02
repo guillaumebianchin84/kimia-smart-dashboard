@@ -1,0 +1,54 @@
+name: KIMIA V7 Audio A2 - smooth top preview
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - 'hardware/kimia-voice/v7/generer_kimia_v7_audio_a2_top.py'
+      - '.github/workflows/kimia-v7-a2-smooth-top.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/feature/kimia-voice-v7-acoustique'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - name: Generate A2 and audit collisions
+        run: python hardware/kimia-voice/v7/generer_kimia_v7_audio_a2_top.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A2-SMOOTH-TOP-PREVIEW
+          path: hardware/kimia-voice/v7/audio_a2_top/
+          if-no-files-found: warn
+      - name: Publish STL previews after successful audit
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, shutil
+          src=pathlib.Path('hardware/kimia-voice/v7/audio_a2_top')
+          a=json.loads((src/'AUDIT_A2_TOP.json').read_text())
+          assert all(a['geometry_valid'].values())
+          assert all(v<.05 for v in a['overlaps_mm3'].values())
+          assert len(a['insertion_mm3'])==96
+          assert all(max(v[1:])<.05 for v in a['insertion_mm3'])
+          assert all(v<.05 for v in a['top_extra_overlaps_mm3'].values())
+          dst=src.parent/'preview_3d_a2_top'
+          dst.mkdir(exist_ok=True)
+          for p in src.glob('*.stl'):
+              shutil.copy2(p,dst/p.name)
+          shutil.copy2(src/'AUDIT_A2_TOP.json',dst/'AUDIT_A2_TOP.json')
+          (dst/'README.md').write_text('# V7 Audio A2 - dessus lisse monobloc\n\nCoque sans plexiglas, toit 0,8 mm dans la zone LED et 1,2 mm au centre. Géométrie audio A1 conservée. Aperçu CAO uniquement : les quatre trous micro et les trois fixations définitives du XVF restent à coter sur la carte réelle. Les coupons servent à tester le filament. Ne pas imprimer la coque pour utilisation finale.\n',encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/kimia-voice/v7/preview_3d_a2_top
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish A2 smooth-top CAD previews after audit"
+          git push origin HEAD:feature/kimia-voice-v7-acoustique

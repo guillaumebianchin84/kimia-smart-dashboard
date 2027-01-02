@@ -1,0 +1,355 @@
+{
+  "status": "ETUDE_3D_NON_VALIDEE_IMPRESSION",
+  "design": "ESP vertical 64mm Z, 28mm X, 13mm Y, caisson reduit localement arriere et agrandi en haut sans trou XVF",
+  "exterior_A3_unchanged": true,
+  "selected": {
+    "pcb_center_xyz_mm": [
+      0.0,
+      53.0,
+      65.0
+    ],
+    "PCB_dim_XYZ_mm": [
+      28.0,
+      13.0,
+      64.0
+    ],
+    "roof_z_mm": 97.0,
+    "roof_width_max_mm": 72.0,
+    "air_net_ml": 401.31,
+    "baseline_net_ml": 376.14,
+    "delta_net_ml": 25.16,
+    "PCB_collision_mm3": {
+      "coque": 0.0,
+      "caisson": 0.0,
+      "HP": 0.0,
+      "PR_gauche": 0.0,
+      "PR_droit": 0.0,
+      "ecran": 0.0,
+      "connecteur_XVF": 0.0,
+      "carte_XVF": 0.0
+    },
+    "chamber_collision_mm3": {
+      "coque": 0.0,
+      "HP": 1048.342,
+      "PR_gauche": 166.504,
+      "PR_droit": 166.504,
+      "connecteur_XVF": 990.0,
+      "carte_XVF": 0.0,
+      "ecran": 0.0,
+      "support_ecran": 0.0
+    },
+    "introduced_collision_mm3": {
+      "HP": 1048.342,
+      "PR_gauche": 0.0,
+      "PR_droit": 0.0,
+      "connecteur_XVF": 0.0
+    },
+    "air_intersect_wall_mm3": 0.0,
+    "pcb_clear": true,
+    "introduced_collision_count": 1,
+    "print_ready": false
+  },
+  "candidates": [
+    {
+      "pcb_center_xyz_mm": [
+        0.0,
+        51.0,
+        65.0
+      ],
+      "PCB_dim_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "roof_z_mm": 95.0,
+      "roof_width_max_mm": 72.0,
+      "air_net_ml": 392.51,
+      "baseline_net_ml": 376.14,
+      "delta_net_ml": 16.36,
+      "PCB_collision_mm3": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "connecteur_XVF": 0.0,
+        "carte_XVF": 0.0
+      },
+      "chamber_collision_mm3": {
+        "coque": 0.0,
+        "HP": 1838.012,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "connecteur_XVF": 990.0,
+        "carte_XVF": 0.0,
+        "ecran": 0.0,
+        "support_ecran": 0.0
+      },
+      "introduced_collision_mm3": {
+        "HP": 1838.012,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "connecteur_XVF": 0.0
+      },
+      "air_intersect_wall_mm3": 0.0,
+      "pcb_clear": true,
+      "introduced_collision_count": 1,
+      "print_ready": false
+    },
+    {
+      "pcb_center_xyz_mm": [
+        0.0,
+        51.0,
+        65.0
+      ],
+      "PCB_dim_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "roof_z_mm": 97.0,
+      "roof_width_max_mm": 72.0,
+      "air_net_ml": 396.96,
+      "baseline_net_ml": 376.14,
+      "delta_net_ml": 20.82,
+      "PCB_collision_mm3": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "connecteur_XVF": 0.0,
+        "carte_XVF": 0.0
+      },
+      "chamber_collision_mm3": {
+        "coque": 0.0,
+        "HP": 1838.012,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "connecteur_XVF": 990.0,
+        "carte_XVF": 0.0,
+        "ecran": 0.0,
+        "support_ecran": 0.0
+      },
+      "introduced_collision_mm3": {
+        "HP": 1838.012,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "connecteur_XVF": 0.0
+      },
+      "air_intersect_wall_mm3": 0.0,
+      "pcb_clear": true,
+      "introduced_collision_count": 1,
+      "print_ready": false
+    },
+    {
+      "pcb_center_xyz_mm": [
+        0.0,
+        52.0,
+        65.0
+      ],
+      "PCB_dim_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "roof_z_mm": 95.0,
+      "roof_width_max_mm": 72.0,
+      "air_net_ml": 394.55,
+      "baseline_net_ml": 376.14,
+      "delta_net_ml": 18.41,
+      "PCB_collision_mm3": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "connecteur_XVF": 0.0,
+        "carte_XVF": 0.0
+      },
+      "chamber_collision_mm3": {
+        "coque": 0.0,
+        "HP": 1491.645,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "connecteur_XVF": 990.0,
+        "carte_XVF": 0.0,
+        "ecran": 0.0,
+        "support_ecran": 0.0
+      },
+      "introduced_collision_mm3": {
+        "HP": 1491.645,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "connecteur_XVF": 0.0
+      },
+      "air_intersect_wall_mm3": 0.0,
+      "pcb_clear": true,
+      "introduced_collision_count": 1,
+      "print_ready": false
+    },
+    {
+      "pcb_center_xyz_mm": [
+        0.0,
+        52.0,
+        65.0
+      ],
+      "PCB_dim_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "roof_z_mm": 97.0,
+      "roof_width_max_mm": 72.0,
+      "air_net_ml": 399.11,
+      "baseline_net_ml": 376.14,
+      "delta_net_ml": 22.97,
+      "PCB_collision_mm3": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "connecteur_XVF": 0.0,
+        "carte_XVF": 0.0
+      },
+      "chamber_collision_mm3": {
+        "coque": 0.0,
+        "HP": 1491.645,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "connecteur_XVF": 990.0,
+        "carte_XVF": 0.0,
+        "ecran": 0.0,
+        "support_ecran": 0.0
+      },
+      "introduced_collision_mm3": {
+        "HP": 1491.645,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "connecteur_XVF": 0.0
+      },
+      "air_intersect_wall_mm3": 0.0,
+      "pcb_clear": true,
+      "introduced_collision_count": 1,
+      "print_ready": false
+    },
+    {
+      "pcb_center_xyz_mm": [
+        0.0,
+        53.0,
+        65.0
+      ],
+      "PCB_dim_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "roof_z_mm": 95.0,
+      "roof_width_max_mm": 72.0,
+      "air_net_ml": 396.66,
+      "baseline_net_ml": 376.14,
+      "delta_net_ml": 20.52,
+      "PCB_collision_mm3": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "connecteur_XVF": 0.0,
+        "carte_XVF": 0.0
+      },
+      "chamber_collision_mm3": {
+        "coque": 0.0,
+        "HP": 1048.342,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "connecteur_XVF": 990.0,
+        "carte_XVF": 0.0,
+        "ecran": 0.0,
+        "support_ecran": 0.0
+      },
+      "introduced_collision_mm3": {
+        "HP": 1048.342,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "connecteur_XVF": 0.0
+      },
+      "air_intersect_wall_mm3": 0.0,
+      "pcb_clear": true,
+      "introduced_collision_count": 1,
+      "print_ready": false
+    },
+    {
+      "pcb_center_xyz_mm": [
+        0.0,
+        53.0,
+        65.0
+      ],
+      "PCB_dim_XYZ_mm": [
+        28.0,
+        13.0,
+        64.0
+      ],
+      "roof_z_mm": 97.0,
+      "roof_width_max_mm": 72.0,
+      "air_net_ml": 401.31,
+      "baseline_net_ml": 376.14,
+      "delta_net_ml": 25.16,
+      "PCB_collision_mm3": {
+        "coque": 0.0,
+        "caisson": 0.0,
+        "HP": 0.0,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "ecran": 0.0,
+        "connecteur_XVF": 0.0,
+        "carte_XVF": 0.0
+      },
+      "chamber_collision_mm3": {
+        "coque": 0.0,
+        "HP": 1048.342,
+        "PR_gauche": 166.504,
+        "PR_droit": 166.504,
+        "connecteur_XVF": 990.0,
+        "carte_XVF": 0.0,
+        "ecran": 0.0,
+        "support_ecran": 0.0
+      },
+      "introduced_collision_mm3": {
+        "HP": 1048.342,
+        "PR_gauche": 0.0,
+        "PR_droit": 0.0,
+        "connecteur_XVF": 0.0
+      },
+      "air_intersect_wall_mm3": 0.0,
+      "pcb_clear": true,
+      "introduced_collision_count": 1,
+      "print_ready": false
+    }
+  ],
+  "selected_valid_geometry": false,
+  "baseline_legacy_overlaps_mm3": {
+    "HP": 0.0,
+    "PR_gauche": 166.5044106402596,
+    "PR_droit": 166.5044106402596,
+    "connecteur_XVF": 990.0
+  },
+  "notes": [
+    "trou XVF non ajouté; plafond localement moins haut si fiche descend",
+    "position connecteur XVF côté +/-X reste à confirmer",
+    "volume géométrique nominal, pas caractérisation acoustique"
+  ],
+  "limitations": [
+    "étanchéité des surfaces, raccordements et parois a vérifier",
+    "fixations ESP, branchements et câbles manquants",
+    "volume utile réel et excursion PR/HP non vérifiés",
+    "montage et démontage non étudiés",
+    "support 3D seulement, pas STL à imprimer"
+  ]
+}

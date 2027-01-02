@@ -1,0 +1,349 @@
+{
+  "revision": "A24_AUDIT_GLOBAL_SUR_REFERENCE_A22",
+  "date": "2026-12-13",
+  "etat": "AUDIT_INTEGRATION_INCOMPLET_NI_CERTIFIE_NI_IMPRIMABLE",
+  "source": "A22 allongement +2mm, ESP (0,54.5,65), paroi locale 3.2",
+  "aucune_modification_CAO": true,
+  "intersection_mm3": {
+    "coque_caisson": 0.0,
+    "ESP_coque": 0.0,
+    "ESP_caisson": 0.0,
+    "ESP_HP": 0.0,
+    "ESP_PR_gauche": 0.0,
+    "ESP_PR_droit": 0.0,
+    "ESP_ecran": 0.0,
+    "ESP_XVF_PCB": 0.0,
+    "HP_caisson": 0.0,
+    "HP_socle": 1121.391,
+    "PR_gauche_caisson": 166.504,
+    "PR_droit_caisson": 166.504,
+    "PR_gauche_coque": 0.0,
+    "PR_droit_coque": 0.0,
+    "support_ecran_caisson": 0.0,
+    "grille_HP": 0.0,
+    "grille_socle": 0.0,
+    "XVF_PCB_reel_100p5_coque": 0.0,
+    "XVF_PCB_reel_100p5_caisson": 0.0,
+    "air_caisson": 0.0
+  },
+  "controle_LCD_8p2mm": {
+    "caisson_mm3": 0.0,
+    "ESP_mm3": 0.0,
+    "HP_mm3": 0.0,
+    "XVF_mm3": 0.0
+  },
+  "XVF_connecteur_5_hypotheses": [
+    {
+      "hypothese": "centre_AV_test_A22",
+      "dimensions_xyz_mm": [
+        33.0,
+        8.0,
+        20.0
+      ],
+      "caisson_mm3": 0.0,
+      "ESP_mm3": 0.0,
+      "coque_mm3": 0.0,
+      "HP_mm3": 0.0
+    },
+    {
+      "hypothese": "lateral_X_moins_8x33",
+      "dimensions_xyz_mm": [
+        8.0,
+        33.0,
+        20.0
+      ],
+      "caisson_mm3": 990.0,
+      "ESP_mm3": 0.0,
+      "coque_mm3": 0.0,
+      "HP_mm3": 0.0
+    },
+    {
+      "hypothese": "lateral_X_plus_8x33",
+      "dimensions_xyz_mm": [
+        8.0,
+        33.0,
+        20.0
+      ],
+      "caisson_mm3": 990.0,
+      "ESP_mm3": 0.0,
+      "coque_mm3": 0.0,
+      "HP_mm3": 0.0
+    },
+    {
+      "hypothese": "lateral_X_moins_33x8",
+      "dimensions_xyz_mm": [
+        33.0,
+        8.0,
+        20.0
+      ],
+      "caisson_mm3": 772.0,
+      "ESP_mm3": 0.0,
+      "coque_mm3": 0.0,
+      "HP_mm3": 0.0
+    },
+    {
+      "hypothese": "lateral_X_plus_33x8",
+      "dimensions_xyz_mm": [
+        33.0,
+        8.0,
+        20.0
+      ],
+      "caisson_mm3": 772.0,
+      "ESP_mm3": 0.0,
+      "coque_mm3": 0.0,
+      "HP_mm3": 0.0
+    }
+  ],
+  "BME_emplacements_echantillonnes": 24,
+  "BME_positions_gabarits_sans_collision": [],
+  "elements": [
+    {
+      "element": "Coque A22 +2 mm",
+      "statut": "GEOMETRIE_PASSE",
+      "resultat": {
+        "dimension_hors_pieds_xyz_mm": [
+          132.135,
+          135.857,
+          102.0
+        ],
+        "piece_valide": true,
+        "chevauchement_caisson_mm3": 0.0
+      },
+      "reserves": "Ne prouve pas l'epaisseur mini apres percement, vis et supports."
+    },
+    {
+      "element": "Caisson acoustique / parois",
+      "statut": "INSUFFISANT_A_VALIDER",
+      "resultat": {
+        "solide_valide": true,
+        "nombre_solides": 1,
+        "paroi_nomme_locale_mm": 3.2,
+        "paroi_standard_mm": 3.5,
+        "paroi_radiale_renfort_PR_nominale_mm": 3.0,
+        "toit_centre_nominal_mm": 4.0,
+        "HP_jeu_mm": 0.15
+      },
+      "reserves": "Pas de carte d'epaisseur 3D exhaustive, transitions, visserie ni joint; jeu HP trop petit pour une marge FDM."
+    },
+    {
+      "element": "Dayton CE70PR-4 + grille inferieure",
+      "statut": "ECHEC_A_CORRIGER",
+      "resultat": {
+        "jeu_HP_caisson_mm": 0.15,
+        "HP_socle_proxy_mm3": 1121.391,
+        "erreur_centre_trou_par_trou_mm": 0.609,
+        "model_PCD_mm": 79.0,
+        "PCD_mesure_55x55_mm": 77.782,
+        "ouverture_socle_mm": 63.8,
+        "panier_mesure_D_max_mm": 69.0,
+        "grille_sep_A3_sans_fixation": true
+      },
+      "reserves": "Le chevauchement HP/socle peut correspondre a une bride d'appui mais l'axe du panier reel reste inconnu; perçages reels et espace sous grille a reprendre."
+    },
+    {
+      "element": "ND65-PR gauche ET droit",
+      "statut": "ECHEC_A_CORRIGER",
+      "resultat": {
+        "PR_gauche_caisson_proxy_mm3": 166.504,
+        "PR_droit_caisson_proxy_mm3": 166.504,
+        "perçages_sur_les_deux_passifs": 0,
+        "perçages_a_faire": 8,
+        "profondeur_modelee_avec_course_mm": 48.0,
+        "profondeur_mesuree_repos_mm": 38.0
+      },
+      "reserves": "166.5mm3/PR peut etre contact bride attendu, pas validé; les deux masses/debattements reels et les joints sont absents."
+    },
+    {
+      "element": "ESP32-S3 nu vertical",
+      "statut": "GABARIT_SEUL_PASSE",
+      "resultat": {
+        "centre_xyz_mm": [
+          0.0,
+          54.5,
+          65.0
+        ],
+        "dimensions_xyz_mm": [
+          28.0,
+          13.0,
+          64.0
+        ],
+        "ESP_coque_mm3": 0.0,
+        "ESP_caisson_mm3": 0.0,
+        "ESP_HP_mm3": 0.0,
+        "jeu_ESP_coque_mm": 0.85,
+        "jeu_ESP_caisson_mm": 0.65
+      },
+      "reserves": "Prises USB/pins, carte adaptateur, câblage, système de fixation, extractions non representes; 0.85mm ne garantit pas un ensemble demontable."
+    },
+    {
+      "element": "XVF3800 PCB et sortie nappe",
+      "statut": "A_VERIFIER_ORIENTATION",
+      "resultat": {
+        "PCB_mesure_diametre_mm": 100.5,
+        "PCB_proxy_original_diametre_mm": 100.0,
+        "PCB_proxy_reel_coque_mm3": 0.0,
+        "hypotheses_connecteur": [
+          {
+            "hypothese": "centre_AV_test_A22",
+            "dimensions_xyz_mm": [
+              33.0,
+              8.0,
+              20.0
+            ],
+            "caisson_mm3": 0.0,
+            "ESP_mm3": 0.0,
+            "coque_mm3": 0.0,
+            "HP_mm3": 0.0
+          },
+          {
+            "hypothese": "lateral_X_moins_8x33",
+            "dimensions_xyz_mm": [
+              8.0,
+              33.0,
+              20.0
+            ],
+            "caisson_mm3": 990.0,
+            "ESP_mm3": 0.0,
+            "coque_mm3": 0.0,
+            "HP_mm3": 0.0
+          },
+          {
+            "hypothese": "lateral_X_plus_8x33",
+            "dimensions_xyz_mm": [
+              8.0,
+              33.0,
+              20.0
+            ],
+            "caisson_mm3": 990.0,
+            "ESP_mm3": 0.0,
+            "coque_mm3": 0.0,
+            "HP_mm3": 0.0
+          },
+          {
+            "hypothese": "lateral_X_moins_33x8",
+            "dimensions_xyz_mm": [
+              33.0,
+              8.0,
+              20.0
+            ],
+            "caisson_mm3": 772.0,
+            "ESP_mm3": 0.0,
+            "coque_mm3": 0.0,
+            "HP_mm3": 0.0
+          },
+          {
+            "hypothese": "lateral_X_plus_33x8",
+            "dimensions_xyz_mm": [
+              33.0,
+              8.0,
+              20.0
+            ],
+            "caisson_mm3": 772.0,
+            "ESP_mm3": 0.0,
+            "coque_mm3": 0.0,
+            "HP_mm3": 0.0
+          }
+        ],
+        "descente_connecteur_branche_mm": 20.0,
+        "toit_ferme_Z_mm": 80.0,
+        "fixation_trois_trous_finale": false,
+        "percages_micro_definitifs": false
+      },
+      "reserves": "PCB diamètre réel pris en compte, mais rotation trois trous Ø2, 4 positions micro, USB/jack et nappe sont non connus en XYZ absolu."
+    },
+    {
+      "element": "Ecran rond Waveshare 1.85",
+      "statut": "GABARIT_SEUL_PASSE",
+      "resultat": {
+        "diametre_verre_mm": 55.0,
+        "profondeur_mesuree_mm": 8.2,
+        "proxy_caisson_mm3": 0.0,
+        "proxy_ESP_mm3": 0.0,
+        "entraxe_bas_support_actuel_mm": 29.7,
+        "entraxe_bas_releve_mm": 29.5,
+        "entraxe_cote_support_mm": 38.804,
+        "entraxe_cote_mesure_mm": 38.5
+      },
+      "reserves": "Nappe et support M2 non adaptes aux cotes reelles; verre en arc inferieur affleurant à la platine : appui circulaire continu interdit."
+    },
+    {
+      "element": "BME280 ventilé",
+      "statut": "NON_IMPLANTE",
+      "resultat": {
+        "dims_incl_connecteur_xyz_mm": [
+          13.5,
+          10.5,
+          19.0
+        ],
+        "nombre_emplacements_gabarit_libres": 0,
+        "echantillon_emplacements_sans_intersection": []
+      },
+      "reserves": "Une boite qui tient dans la coque ne suffit pas : pas de support, ni protection thermique, ni arrivee d'air ambiant validee."
+    },
+    {
+      "element": "Fixations coque/socle + rainure",
+      "statut": "ECHEC_A_CORRIGER",
+      "resultat": {
+        "vis_coque_socle_existantes": 4,
+        "vis_souhaitees": 6,
+        "rainure_peripherique_au_bord_presente": false,
+        "filetages_direct_dans_plastique_non_dimensionnes": true
+      },
+      "reserves": "Ajouter deux vis laterales avec leurs bossages, logements têtes et passages outil; pas de depassement du socle."
+    },
+    {
+      "element": "Fixations caisson + etancheite",
+      "statut": "ECHEC_A_CORRIGER",
+      "resultat": {
+        "vis_caisson_socle_existantes": 0,
+        "vis_souhaitees": 4,
+        "passe_fil_caisson_diametre_mm": 4.0,
+        "passe_fil_etanche_modele": false,
+        "joint_caisson_socle_modele_et_comprime": false
+      },
+      "reserves": "Implanter quatre oreilles et joints sans affaiblir parois ou communiquer avec volume acoustique."
+    },
+    {
+      "element": "Alimentation arriere (choix reporte)",
+      "statut": "NON_MODELISE_REPORT",
+      "resultat": {
+        "recouvrement_volume_futur_ouverture_ESP_mm3": 1400.0
+      },
+      "reserves": "Aucun connecteur choisi ni fixations. Empreinte rectangulaire theorique non interpretable comme collision physique avec une vraie prise."
+    },
+    {
+      "element": "Assemblage / insertion / FDM",
+      "statut": "NON_VERIFIE",
+      "resultat": {
+        "jeu_min_exploratoire_HP_mm": 0.5,
+        "jeu_min_exploratoire_ESP_mm": 0.8,
+        "test_insertion_avec_vis_cables": false,
+        "controle_minimum_epaisseur_localise_3D": false,
+        "cote_joint_et_rayon_courbure_cable": false
+      },
+      "reserves": "La CI n'est PAS un certificat de fabrication; jeu, accès outil, micro, ventilation, vibrations et conduits a confirmer."
+    }
+  ],
+  "statut_final": "REFUSE_COMME_PIECE_PRETE_A_IMPRIMER",
+  "causes": {
+    "certaines": [
+      "HP: jeu 0.15 mm < marge d'etude 0.5mm",
+      "HP: entraxes de trous dessines differents du releve reel de 55x55",
+      "PR: pas de leurs huit ancrages, chevauchements de brides proxies non verifies",
+      "ESP: pas de support ni câbles dans le gabarit",
+      "Coque/socle: deux vis laterales manquantes et rainure manquante",
+      "Caisson: quatre vis dediees et joint manquants",
+      "XVF: 3 fixations reelles et quatre conduits micro manquants",
+      "LCD: entraxes et portee verre a corriger",
+      "BME: support et ventilation non modelises",
+      "Parois: pas d'audit complet d'epaisseur minimales surfaces transitoires"
+    ],
+    "conditionnelles": [
+      "HP/socle contact proxy 1121mm3 selon section panier non relevee",
+      "PR/caisson bride 166.5mm3 par cote, contact fonctionnel incertain",
+      "XVF nappe/caisson selon rotation XY inconnue",
+      "BME liberte volumetrique ne signifie pas montage realisable",
+      "Alimentation arriere decision utilisateur reportee"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "revision": "A40",
+  "liberation_impression": false,
+  "user_constraint": "BME concealed under FRONT of base, preferentially centred; preserve outline and feet",
+  "BME": {
+    "trials": [],
+    "selection": null,
+    "legacy_cage_removed_mm3": 723.9076,
+    "limits": [
+      "6mm cable target not verified on real module",
+      "cover opaque sides, bottom ventilation; no optical/thermal test",
+      "2mm nominal table clearance below cover; flush countersunk screw proxy, actual screw and airflow to check",
+      "if no front candidate retain A32, do not move rearward without review"
+    ]
+  }
+}

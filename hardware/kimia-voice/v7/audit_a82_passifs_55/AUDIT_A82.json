@@ -1,0 +1,101 @@
+{
+  "revision": "A82",
+  "selected": true,
+  "source": "A75/A80/A81",
+  "opening_diameter_mm": 55,
+  "body_diameter_mm": 54,
+  "radial_entrance_clearance_mm": 0.5,
+  "limits": [
+    "Measured \u00d854 modeled conservatively as cylindrical basket; true profile, cables, excursion and FDM tolerances still physical checks",
+    "Virtual caps/joints do not certify physical airtightness",
+    "A80 and A81 unchanged; XVF/USB real fit reservations retained."
+  ],
+  "removed_mm3": [
+    169.646003,
+    169.646003
+  ],
+  "expected_each_mm3": 169.646003,
+  "volume_error_mm3": 1e-06,
+  "valid": true,
+  "solids": 1,
+  "bounds_unchanged": true,
+  "pilot_ligament_mm": 3.726912,
+  "pilot_backing": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "pilot_guard_hits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "PR_seat_coverage": [
+    {
+      "before": 1.0,
+      "after": 1.0
+    },
+    {
+      "before": 1.0,
+      "after": 1.0
+    }
+  ],
+  "bottom_joint_coverage": 1.0,
+  "static": {
+    "coque": 0,
+    "socle": 0,
+    "HP": 0,
+    "PR1": 0,
+    "PR2": 0,
+    "ESP": 0
+  },
+  "continuous_sweep": [
+    {
+      "side": -1,
+      "basket_before": 84.037603,
+      "basket_after": 0,
+      "tail_after": 0,
+      "flange_after": 0,
+      "basket_54p4_after": 0,
+      "minimum_gap_54_mm": 0.5
+    },
+    {
+      "side": 1,
+      "basket_before": 84.037603,
+      "basket_after": 0,
+      "tail_after": 0,
+      "flange_after": 0,
+      "basket_54p4_after": 0,
+      "minimum_gap_54_mm": 0.5
+    }
+  ],
+  "seal_reimport": {
+    "isolated": true,
+    "region_index": 1,
+    "vol_ml": 432.44766,
+    "bbox": [
+      -48.691,
+      -56.5,
+      0.0,
+      48.691,
+      56.5,
+      93.8
+    ]
+  },
+  "mesh": {
+    "triangles": 22194,
+    "degenerate_vertices": 0,
+    "bad_edges": 0,
+    "orientation_errors": 0
+  }
+}

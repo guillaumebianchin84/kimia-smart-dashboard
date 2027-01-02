@@ -1,0 +1,26 @@
+{
+  "screen_z_old_mm": 51.0,
+  "screen_z_new_mm": 53.5,
+  "screen_center_shift_mm": 2.5,
+  "pitch_mm": 9.5,
+  "web_mm": 1.5,
+  "projected_side_pattern_open_cm2": 18.94,
+  "projected_bottom_pattern_open_cm2": 23.47,
+  "bottom_grille_mockup_z_mm": [
+    -7.0,
+    -5.2
+  ],
+  "bottom_grille_nominal_table_gap_mm": 3.0,
+  "shell/XVF nominal mm3": 0.0,
+  "shell/ESP nominal mm3": 0.0,
+  "grille/HP static envelope mm3": 0.0,
+  "grille/base mm3": 0.0,
+  "status": "DESIGN_PREVIEW_ONLY",
+  "limitations": [
+    "projected areas, not effective shell airflow",
+    "bottom grille not attached; actual moving membrane clearance and underbody airflow unverified",
+    "all mounting and power connector dimensions pending",
+    "chamber geometry unchanged; expansion pending",
+    "microphone openings and actual XVF fasteners pending"
+  ]
+}

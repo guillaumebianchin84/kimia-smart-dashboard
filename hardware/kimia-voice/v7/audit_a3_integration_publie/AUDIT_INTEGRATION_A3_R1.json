@@ -1,0 +1,570 @@
+{
+  "study": "KIMIA V7 - A3 REFERENCE - mechanical integration gate R1",
+  "date": "2026-12-13",
+  "status": "AUDIT_SEULEMENT_NON_FABRICABLE",
+  "exterior_A3_changed": false,
+  "source_generators": [
+    "generer_kimia_v7_audio_a1.py",
+    "generer_kimia_v7_audio_a2_top.py",
+    "generer_kimia_v7_audio_a3_design.py"
+  ],
+  "solid_info": {
+    "coque_A3": {
+      "valid": true,
+      "number_of_solids": 1,
+      "bbox_xyz_mm": [
+        -66.07,
+        66.07,
+        -67.8,
+        66.06,
+        5.0,
+        107.0
+      ],
+      "volume_matter_mm3": 206784.94
+    },
+    "socle_A1": {
+      "valid": true,
+      "number_of_solids": 1,
+      "bbox_xyz_mm": [
+        -66.07,
+        66.07,
+        -67.8,
+        66.06,
+        -10.0,
+        7.0
+      ],
+      "volume_matter_mm3": 62516.36
+    },
+    "caisson_A1": {
+      "valid": true,
+      "number_of_solids": 1,
+      "bbox_xyz_mm": [
+        -49.29,
+        49.29,
+        -60.0,
+        60.0,
+        5.0,
+        97.8
+      ],
+      "volume_matter_mm3": 157971.17
+    },
+    "support_ecran_A1": {
+      "valid": true,
+      "number_of_solids": 1,
+      "bbox_xyz_mm": [
+        -35.5,
+        35.5,
+        -58.05,
+        -51.6,
+        18.7,
+        89.0
+      ],
+      "volume_matter_mm3": 9175.9
+    },
+    "grille_basse_A3": {
+      "valid": true,
+      "number_of_solids": 1,
+      "bbox_xyz_mm": [
+        -35.5,
+        35.5,
+        -22.5,
+        48.5,
+        -7.0,
+        -5.2
+      ],
+      "volume_matter_mm3": 2902.49
+    },
+    "HP_gabarit_A1": {
+      "valid": true,
+      "number_of_solids": 1,
+      "bbox_xyz_mm": [
+        -35.0,
+        35.0,
+        -22.0,
+        48.0,
+        -2.0,
+        44.0
+      ],
+      "volume_matter_mm3": 154618.7
+    },
+    "PR_gauche_gabarit_A1": {
+      "valid": true,
+      "number_of_solids": 1,
+      "bbox_xyz_mm": [
+        -52.29,
+        -1.29,
+        -52.0,
+        12.0,
+        32.0,
+        96.0
+      ],
+      "volume_matter_mm3": 72556.31
+    },
+    "PR_droit_gabarit_A1": {
+      "valid": true,
+      "number_of_solids": 1,
+      "bbox_xyz_mm": [
+        1.29,
+        52.29,
+        -52.0,
+        12.0,
+        32.0,
+        96.0
+      ],
+      "volume_matter_mm3": 72556.31
+    },
+    "ecran_support_et_verre_proxy": {
+      "valid": true,
+      "number_of_solids": 1,
+      "bbox_xyz_mm": [
+        -35.5,
+        35.5,
+        -67.15,
+        -51.6,
+        18.7,
+        89.0
+      ],
+      "volume_matter_mm3": 35090.67
+    },
+    "XVF_disque_proxy": {
+      "valid": true,
+      "number_of_solids": 1,
+      "bbox_xyz_mm": [
+        -50.0,
+        50.0,
+        -55.8,
+        44.2,
+        102.8,
+        104.4
+      ],
+      "volume_matter_mm3": 12566.37
+    }
+  },
+  "interface_overlap_mm3": {
+    "coque_caisson": 0.0,
+    "coque_socle": 0.0,
+    "coque_support_ecran": 0.0,
+    "support_ecran_caisson": 0.0,
+    "ecran_proxy_caisson": 0.0,
+    "HP_caisson": 0.0,
+    "HP_socle": 1121.391,
+    "HP_grille": 0.0,
+    "PR_gauche_caisson": 166.504,
+    "PR_droit_caisson": 166.504,
+    "PR_gauche_coque": 0.0,
+    "PR_droit_coque": 0.0,
+    "XVF_PCB_coque": 0.0,
+    "XVF_PCB_caisson": 0.0,
+    "grille_socle": 0.0
+  },
+  "nominal_air_volume_ml": {
+    "gross": 620.58,
+    "net_A1_proxy": 376.14,
+    "air_inside_solid_mm3": 0.0
+  },
+  "HP": {
+    "real_flange_mm": [
+      70,
+      70
+    ],
+    "measured_hole_pitch_XY_mm": [
+      55,
+      55
+    ],
+    "measured_hole_diameter_mm": 4.0,
+    "real_derived_PCD_mm": 77.782,
+    "A3_hole_PCD_mm": 79.0,
+    "center_axis_error_per_hole_mm": 0.609,
+    "nominal_X_error_per_hole_mm": 0.431,
+    "A3_socle_aperture_diameter_mm": 63.8,
+    "physical_basket_max_diameter_mm": 69.0,
+    "diameter_disagreement_mm": 5.2,
+    "physical_rear_depth_from_flange_mm": 42.5,
+    "A3_HP_shape_depth_mm": 44.0,
+    "status": "GEOMETRIE_PERCAGES_A_CORRIGER_ET_PROFIL_AXIAL_A_RELEVER"
+  },
+  "PR": [
+    {
+      "side": "gauche",
+      "model_mounting_X_mm": -49.291,
+      "real_pitch_YZ_mm": [
+        46.0,
+        46.0
+      ],
+      "real_hole_diameter_mm": 4.0,
+      "nominal_4_hole_centres_YZ_mm": [
+        {
+          "Y_mm": -43.0,
+          "Z_mm": 41.0
+        },
+        {
+          "Y_mm": -43.0,
+          "Z_mm": 87.0
+        },
+        {
+          "Y_mm": 3.0,
+          "Z_mm": 41.0
+        },
+        {
+          "Y_mm": 3.0,
+          "Z_mm": 87.0
+        }
+      ],
+      "radial_distance_from_PR_center_mm": 32.53,
+      "A1_added_outer_basket_boss_radius_mm": 30.6,
+      "difference_beyond_round_boss_mm": 1.93,
+      "fastener_pilot_holes_modelled_in_A3": false,
+      "real_rear_depth_with_mass_mm": 38.0,
+      "A3_provisional_envelope_rear_mm": 48.0,
+      "status": "4_TROUS_AJOUTER_ET_PORTANCE_POUR_VIS_A_VERIFIER"
+    },
+    {
+      "side": "droite",
+      "model_mounting_X_mm": 49.291,
+      "real_pitch_YZ_mm": [
+        46.0,
+        46.0
+      ],
+      "real_hole_diameter_mm": 4.0,
+      "nominal_4_hole_centres_YZ_mm": [
+        {
+          "Y_mm": -43.0,
+          "Z_mm": 41.0
+        },
+        {
+          "Y_mm": -43.0,
+          "Z_mm": 87.0
+        },
+        {
+          "Y_mm": 3.0,
+          "Z_mm": 41.0
+        },
+        {
+          "Y_mm": 3.0,
+          "Z_mm": 87.0
+        }
+      ],
+      "radial_distance_from_PR_center_mm": 32.53,
+      "A1_added_outer_basket_boss_radius_mm": 30.6,
+      "difference_beyond_round_boss_mm": 1.93,
+      "fastener_pilot_holes_modelled_in_A3": false,
+      "real_rear_depth_with_mass_mm": 38.0,
+      "A3_provisional_envelope_rear_mm": 48.0,
+      "status": "4_TROUS_AJOUTER_ET_PORTANCE_POUR_VIS_A_VERIFIER"
+    }
+  ],
+  "screen": {
+    "real_lower_pitch_mm": 29.5,
+    "real_side_length_mm": 38.5,
+    "modeled_lower_pitch_mm": 29.7,
+    "modeled_side_length_mm": 38.804,
+    "modeled_in_A3": 3,
+    "glass_outer_diameter_mm": 55,
+    "real_glass_overhang_mm_approx": 2,
+    "actual_bottom_glass_lip_not_continuous": true,
+    "screen_center_z_mm": 53.5,
+    "status": "3_POSTS_EXISTENT_MAIS_ENTRAXES_ET_APPUI_REEL_A_REVOIR"
+  },
+  "XVF": {
+    "real_PCB_diameter_mm": 100.5,
+    "real_PCB_thickness_mm": 1.1,
+    "real_three_holes_diameter_mm": 2.0,
+    "real_hole_triangle_distances_mm": [
+      62.0,
+      62.0,
+      42.0
+    ],
+    "hole_center_XY_positions_measured": false,
+    "A3_final_three_screw_posts_present": false,
+    "A3_legacy_clip_pockets_present": true,
+    "real_plug_footprint_mm": [
+      33.0,
+      8.0
+    ],
+    "real_plug_horizontal_distance_from_PCB_center_mm_approx": 18.0,
+    "real_plug_assembly_depth_below_board_mm_approx": 20.0,
+    "connector_orientation_not_established": true,
+    "status": "BLOQUANT_POUR_FIXER_LA_CARTE_ET_VALIDER_TOIT_CAISSON"
+  },
+  "ESP_vertical_A3_unchanged": [
+    {
+      "centre_XYZ_mm": [
+        -20.0,
+        45.0,
+        65.0
+      ],
+      "bbox_XYZ_mm": [
+        28,
+        13,
+        64
+      ],
+      "gabarit_touche_piece": {
+        "coque": 640.311,
+        "caisson": 7584.343,
+        "HP": 374.503
+      },
+      "tous_gabarits_sans_collision": false,
+      "fixation_et_cables_testes": false
+    },
+    {
+      "centre_XYZ_mm": [
+        -20.0,
+        50.0,
+        65.0
+      ],
+      "bbox_XYZ_mm": [
+        28,
+        13,
+        64
+      ],
+      "gabarit_touche_piece": {
+        "coque": 2453.606,
+        "caisson": 6946.827
+      },
+      "tous_gabarits_sans_collision": false,
+      "fixation_et_cables_testes": false
+    },
+    {
+      "centre_XYZ_mm": [
+        -20.0,
+        53.0,
+        65.0
+      ],
+      "bbox_XYZ_mm": [
+        28,
+        13,
+        64
+      ],
+      "gabarit_touche_piece": {
+        "coque": 3901.487,
+        "caisson": 4656.453
+      },
+      "tous_gabarits_sans_collision": false,
+      "fixation_et_cables_testes": false
+    },
+    {
+      "centre_XYZ_mm": [
+        0.0,
+        45.0,
+        65.0
+      ],
+      "bbox_XYZ_mm": [
+        28,
+        13,
+        64
+      ],
+      "gabarit_touche_piece": {
+        "caisson": 3759.844,
+        "HP": 1358.707
+      },
+      "tous_gabarits_sans_collision": false,
+      "fixation_et_cables_testes": false
+    },
+    {
+      "centre_XYZ_mm": [
+        0.0,
+        50.0,
+        65.0
+      ],
+      "bbox_XYZ_mm": [
+        28,
+        13,
+        64
+      ],
+      "gabarit_touche_piece": {
+        "caisson": 5266.117,
+        "HP": 40.731
+      },
+      "tous_gabarits_sans_collision": false,
+      "fixation_et_cables_testes": false
+    },
+    {
+      "centre_XYZ_mm": [
+        0.0,
+        53.0,
+        65.0
+      ],
+      "bbox_XYZ_mm": [
+        28,
+        13,
+        64
+      ],
+      "gabarit_touche_piece": {
+        "caisson": 7426.685
+      },
+      "tous_gabarits_sans_collision": false,
+      "fixation_et_cables_testes": false
+    },
+    {
+      "centre_XYZ_mm": [
+        20.0,
+        45.0,
+        65.0
+      ],
+      "bbox_XYZ_mm": [
+        28,
+        13,
+        64
+      ],
+      "gabarit_touche_piece": {
+        "coque": 640.311,
+        "caisson": 7584.339,
+        "HP": 374.503
+      },
+      "tous_gabarits_sans_collision": false,
+      "fixation_et_cables_testes": false
+    },
+    {
+      "centre_XYZ_mm": [
+        20.0,
+        50.0,
+        65.0
+      ],
+      "bbox_XYZ_mm": [
+        28,
+        13,
+        64
+      ],
+      "gabarit_touche_piece": {
+        "coque": 2453.606,
+        "caisson": 6946.826
+      },
+      "tous_gabarits_sans_collision": false,
+      "fixation_et_cables_testes": false
+    },
+    {
+      "centre_XYZ_mm": [
+        20.0,
+        53.0,
+        65.0
+      ],
+      "bbox_XYZ_mm": [
+        28,
+        13,
+        64
+      ],
+      "gabarit_touche_piece": {
+        "coque": 3901.487,
+        "caisson": 4656.455
+      },
+      "tous_gabarits_sans_collision": false,
+      "fixation_et_cables_testes": false
+    }
+  ],
+  "XVF_connector_orientation_sensitivity": [
+    {
+      "hypothese": "centre X-18, taille XY 8x33 (signe et rotation a confirmer)",
+      "connecteur_bas_z_mm": 82.8,
+      "caisson_intersection_mm3": 990.0,
+      "coque_intersection_mm3": 0.0
+    },
+    {
+      "hypothese": "centre X-18, taille XY 33x8 (signe et rotation a confirmer)",
+      "connecteur_bas_z_mm": 82.8,
+      "caisson_intersection_mm3": 772.0,
+      "coque_intersection_mm3": 0.0
+    },
+    {
+      "hypothese": "centre X+18, taille XY 8x33 (signe et rotation a confirmer)",
+      "connecteur_bas_z_mm": 82.8,
+      "caisson_intersection_mm3": 990.0,
+      "coque_intersection_mm3": 0.0
+    },
+    {
+      "hypothese": "centre X+18, taille XY 33x8 (signe et rotation a confirmer)",
+      "connecteur_bas_z_mm": 82.8,
+      "caisson_intersection_mm3": 772.0,
+      "coque_intersection_mm3": 0.0
+    }
+  ],
+  "fixations_coque_socle_caisson": {
+    "A3_existing_base_shell_mounts_count": 4,
+    "existing_XY": [
+      {
+        "XY_mm": [
+          -29.68,
+          -59.36
+        ],
+        "distance_to_envelope_outer_boundary_mm": 8.438,
+        "distance_to_acoustic_F_mm": 10.32
+      },
+      {
+        "XY_mm": [
+          29.68,
+          -59.36
+        ],
+        "distance_to_envelope_outer_boundary_mm": 8.438,
+        "distance_to_acoustic_F_mm": 10.32
+      },
+      {
+        "XY_mm": [
+          -18.0,
+          54.0
+        ],
+        "distance_to_envelope_outer_boundary_mm": 8.805,
+        "distance_to_acoustic_F_mm": 7.491
+      },
+      {
+        "XY_mm": [
+          18.0,
+          54.0
+        ],
+        "distance_to_envelope_outer_boundary_mm": 8.805,
+        "distance_to_acoustic_F_mm": 7.491
+      }
+    ],
+    "total_requested_base_shell_screws": 6,
+    "additional_lateral_screws_physically_generated": 0,
+    "rear_screws_have_local_wall_cutouts": true,
+    "acoustic_enclosure_independent_mounts_requested": 4,
+    "acoustic_enclosure_independent_mounts_generated": 0,
+    "base_to_shell_peripheral_flush_tongue_generated": false,
+    "cable_port_in_caisson_nominal_diameter_mm": 4,
+    "caisson_cable_passage_sealed_in_CAD": false,
+    "status": "FIXATIONS_COQUE_ET_ETANCHEITE_CAISSON_INCOMPLETES"
+  },
+  "BME280": {
+    "real_PCB_xy_mm": [
+      13.5,
+      10.5
+    ],
+    "real_height_including_plug_mm": 19.0,
+    "existing_A3_BME_holder_present": false,
+    "old_V6_holder_assumed_board_xy_mm": [
+      20,
+      15
+    ],
+    "physical_air_contact_path_validated": false,
+    "status": "SUPPORT_REFAIRE_ET_VERIFIER_AIR_EXTERIEUR"
+  },
+  "power_rear": {
+    "A3_shell_cutout_center_XYZ_mm": [
+      0,
+      65,
+      39
+    ],
+    "A3_shell_cutout_dimensions_XYZ_mm": [
+      20,
+      22,
+      10
+    ],
+    "actual_connector_mount_present": false,
+    "recess_and_attached_wire_envelope_known": false,
+    "status": "PRISE_D_ALIMENTATION_NON_IMPLANTEE"
+  },
+  "independent_mounting_and_insertion_verified": false,
+  "unmodelled_safety": [
+    "real speaker shape and connector terminals connected",
+    "passive radiators rear motion incl masses and real screws",
+    "real XVF PCB 3 hole XY and microphone ducts",
+    "XVF ribbon 20 mm connector depth and cable bend radius",
+    "LCD actual PCB, ribbon connector and screw head clearance",
+    "ESP attached connector height USB access and retention",
+    "BME bracket 13.5x10.5 and vent paths",
+    "six shell screws, four chamber fixing screws and flush tongue",
+    "cable gland sealing acoustic enclosure",
+    "rear power socket and inside plugs",
+    "insertion sweep of assembled cable-connected components",
+    "acoustic response and FDM print tolerance"
+  ]
+}

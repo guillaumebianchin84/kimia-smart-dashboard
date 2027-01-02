@@ -1,0 +1,26 @@
+name: KIMIA V7 A11 - ESP before under elevated screen
+on:
+  push:
+    branches: [feature/kimia-voice-v7-acoustique]
+    paths:
+      - '.github/workflows/kimia-v7-a11-front-screen.yml'
+      - 'hardware/kimia-voice/v7/verifier_esp32_avant_a11.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'cadquery>=2.4,<3' 'shapely>=2,<3'
+      - run: python hardware/kimia-voice/v7/verifier_esp32_avant_a11.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KIMIA-V7-A11-ESP-FRONT
+          path: hardware/kimia-voice/v7/AUDIT_ESP32_AVANT_A11.json
